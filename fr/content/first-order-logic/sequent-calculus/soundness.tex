@@ -175,9 +175,9 @@ conditions de satisfaction de la prémisse et de la conclusion sont
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, et $!C \in \Xi$ puisque
   $\Xi = \Delta$. Dans tous les cas,
   \iftag{FOL}{$\Struct M$}{$\pAssign{v}$} satisfait donc
-  $!A \land !B, \Gamma \Sequent \Delta$.
+  $!A \land !B, \Gamma \Sequent \Delta$, c'est-à-dire $\Theta \Sequent \Xi$.
   Puisque \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} était arbitraire,
-  $!A \land !B, \Gamma \Sequent \Delta$ est valide.
+  $\Theta \Sequent \Xi$ est valide.
 %
 %
   Le cas où $!A \land !B$ est introduit à partir de $!B$ se traite
@@ -236,9 +236,9 @@ conditions de satisfaction de la prémisse et de la conclusion sont
   Dans le cas (d), il existe $!C \in \Delta$ tel que
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.
   Dans tous les cas, \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
-  satisfait $\Gamma \Sequent \Delta, !A \lif !B$.
+  satisfait $\Gamma \Sequent \Delta, !A \lif !B$, c'est-à-dire $\Theta \Sequent \Xi$.
   Puisque \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} était arbitraire,
-  $\Gamma \Sequent \Delta, !A \lif !B$ est valide.
+  $\Theta \Sequent \Xi$ est valide.
   \iftag{FOL}{%
 \item La dernière inférence est \LeftR{\lforall}. Il existe alors
   une !!{formula}~$!A(x)$ et un terme clos~$t$ tels que $\pi$
@@ -262,7 +262,7 @@ conditions de satisfaction de la prémisse et de la conclusion sont
   Dans les cas (b) et (c), $\Struct{M}$ satisfait également
   $\lforall[x][!A(x)], \Gamma \Sequent \Delta$.
   Puisque $\Struct M$ était arbitraire,
-  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$ est valide.
+  le séquent $\lforall[x][!A(x)], \Gamma \Sequent \Delta$, soit $\Theta \Sequent \Xi$, est valide.
 \item La dernière inférence est \RightR{\lexists} : cas laissé en exercice.
 \item La dernière inférence est \RightR{\lforall}. Il existe alors
   une !!{formula}~$!A(x)$ et une !!{constant}~$a$ telles que $\pi$
@@ -349,7 +349,7 @@ Considérons maintenant les inférences à deux prémisses.
   Si \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfait
   $\Gamma \Sequent \Delta$, le résultat est acquis.
   Supposons donc que ce ne soit pas le cas. Puisque
-  $\Gamma \fCenter \Delta, !A$ est valide par hypothèse de récurrence,
+  $\Gamma \Sequent \Delta, !A$ est valide par hypothèse de récurrence,
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
   De même, la validité de $\Gamma \Sequent \Delta, !B$ entraîne
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$.

@@ -56,8 +56,8 @@ Un dernier résultat nous permettra d'obtenir le théorème de
 Schröder--Bernstein.
 
 \begin{prop}\ollabel{sbhelper}
-Si $A \subseteq B \subseteq C$ et $A \approx C$, alors
-$\cardeq{\cardeq{A}{B}}{C}$.
+Si $A \subseteq B \subseteq C$ et $\cardeq{A}{C}$, alors
+$\cardeq{A}{B}$ et $\cardeq{B}{C}$.
 \end{prop}
 
 \begin{proof}
@@ -72,9 +72,9 @@ fonction $g$ de domaine $C$ par
 			x &\text{sinon}.
 		\end{cases}
 \]
-Nous allons montrer que $g$ est !!a{bijection} de $C$ sur $B$.
+Nous allons montrer que $g$ est !!a{bijection} de $C$ sur $B$, donc que $\cardeq{B}{C}$.
 Il s'ensuivra que $\comp{f^{-1}}{g}\colon A\to B$ est
-!!a{bijection}, ce qui achèvera la preuve.
+!!a{bijection}. On aura donc aussi $\cardeq{A}{B}$.
 
 Montrons d'abord que, si $x\in F$ et $y\notin F$, alors
 $g(x)\neq g(y)$. Supposons le contraire pour obtenir une contradiction :

@@ -62,7 +62,8 @@ $!A \lor (!B \land !C) \Sequent (!A \lor !B) \land
 (!A \lor !C)$, commençant par
 $\sFmla{\True}{!A \lor (!B \land !C)}$
 et $\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$ :
-\begin{oltableau}
+\begin{maxwidth}
+\begin{tableau}{}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
     [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
@@ -120,7 +121,8 @@ et $\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$ :
       ]
     ]
   ]
-\end{oltableau}
+\end{tableau}
+\end{maxwidth}
 
 Une coche indique que la règle correspondante
 a été appliquée à la formule sur toutes les
@@ -270,8 +272,8 @@ la preuve plus concise suivante. Si les
 formules aux feuilles d'identité ne sont
 pas atomiques, ces feuilles sont à développer
 en leurs preuves d'identité.
-{\small\[
-\Axiom$!A \fCenter !A, !B$
+\begin{maxwidth}
+$\Axiom$!A \fCenter !A, !B$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!A \fCenter !A \lor !B$
 \Axiom$!A \fCenter !A, !C$
@@ -295,7 +297,7 @@ en leurs preuves d'identité.
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$!A \lor (!B \land !C) \fCenter (!A \lor !B) \land
 (!A \lor !C)$
-\DisplayProof
-\]}
+\DisplayProof$
+\end{maxwidth}
 
 \end{document}

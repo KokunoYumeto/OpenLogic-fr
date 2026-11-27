@@ -62,13 +62,9 @@ leurs ensembles de constantes, soit construit à
 l'étape~$n$. À l'étape~$n+1$, on traite chacun des
 séquents supérieurs comme suit.
 
-Si une même formule~$!A$ figure à gauche et à droite,
-ou si le membre gauche contient~$\lfalse$, on clôt
-la recherche sur cette feuille et on ne la développe
-plus. Un tel séquent possède une preuve dans \Log{G3c}.
-La clôture sur une formule composée demandera de
-greffer une preuve d'identité lors de la reconstruction
-de la preuve finale.
+Si une même formule atomique~$!A$ figure à gauche et à droite,
+ou si le membre gauche contient~$\lfalse$, le séquent est un
+axiome de \Log{G3c}. On ne développe plus cette feuille.
 
 Si la feuille n'est pas close et ne contient aucune
 formule non atomique, l'algorithme s'arrête sans succès.
@@ -79,9 +75,8 @@ section suivante.
 Sinon, on choisit la formule non atomique~$!A$
 d'indice~$i$ minimal. Le séquent considéré est alors
 $!A^i, \Pi \Sequent \Lambda$ ou $\Pi \Sequent \Lambda, !A^i$.
-On note $k$ le premier indice neuf, égal à l'indice
-maximal du séquent augmenté de un, et $C$ l'ensemble
-de constantes associé à ce séquent.
+On note $k$ l'indice maximal de ce séquent et $C$ l'ensemble
+de constantes qui lui est associé.
 
 Réduire $!A^i$ consiste à engendrer les prémisses
 de la règle déterminée par son opérateur principal
@@ -92,7 +87,7 @@ et par le membre, gauche ou droit, où elle figure.
   on ajoute une seule prémisse au-dessus de
   $(!B \land !C)^i, \Pi \Sequent \Lambda$ :
   \[
-  \Axiom$!B^k, !C^{k+1}, \Pi \fCenter \Lambda$
+  \Axiom$!B^{k+1}, !C^{k+2}, \Pi \fCenter \Lambda$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$(!B \land !C)^i, \Pi \fCenter \Lambda$
   \DisplayProof
@@ -103,8 +98,8 @@ et par le membre, gauche ou droit, où elle figure.
   on ajoute deux prémisses au-dessus de
   $\Pi \Sequent \Lambda, (!B \land !C)^i$ :
   \[
-  \Axiom$\Pi \fCenter \Lambda, !B^k$
-  \Axiom$\Pi \fCenter \Lambda, !C^k$
+  \Axiom$\Pi \fCenter \Lambda, !B^{k+1}$
+  \Axiom$\Pi \fCenter \Lambda, !C^{k+1}$
   \RightLabel{\RightR{\land}}
   \BinaryInf$\Pi \fCenter \Lambda, (!B \land !C)^i$
   \DisplayProof
@@ -120,7 +115,7 @@ et par le membre, gauche ou droit, où elle figure.
   on ajoute une prémisse au-dessus de
   $\lexists[x][!B(x)]^i, \Pi \Sequent \Lambda$ :
   \[
-  \Axiom$!B(c)^k, \Pi \fCenter \Lambda$
+  \Axiom$!B(c)^{k+1}, \Pi \fCenter \Lambda$
   \RightLabel{\LeftR{\lexists}}
   \UnaryInf$\lexists[x][!B(x)]^i, \Pi \fCenter \Lambda$
   \DisplayProof
@@ -132,7 +127,7 @@ et par le membre, gauche ou droit, où elle figure.
   on ajoute une prémisse au-dessus de
   $\Pi \Sequent \Lambda, \lexists[x][!B(x)]$ :
   \[
-  \Axiom$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^k, !B(t)^{k+1}$
+  \Axiom$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^{k+1}, !B(t)^{k+2}$
   \RightLabel{\RightR{\lexists}}
   \UnaryInf$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^i$
   \DisplayProof
@@ -174,12 +169,11 @@ son historique comme pour l'existentielle à droite.
 première constante absente de $C$, que l'on ajoute
 à l'ensemble associé.
 
-Dans chaque prémisse, une seule nouvelle occurrence
-reçoit l'indice $k$ ; lorsqu'il y en a deux, elles
-reçoivent, dans l'ordre où elles viennent d'être
-indiquées, $k$ et $k+1$. Pour les quantificateurs
-conservés, l'occurrence réindexée reçoit $k$ et
-l'instance reçoit $k+1$. Les autres indices sont
+Dans chaque prémisse, s'il y a une seule nouvelle occurrence,
+elle reçoit l'indice $k+1$. S'il y en a deux, elles reçoivent
+respectivement $k+1$ et $k+2$, dans l'ordre indiqué.
+Pour les quantificateurs conservés, l'occurrence réindexée
+reçoit $k+1$ et l'instance reçoit $k+2$. Les autres indices sont
 inchangés. Les ensembles de constantes restent
 inchangés sauf lors de l'introduction d'une constante
 propre. L'absurde est ici une formule atomique
@@ -200,26 +194,14 @@ sur~$C$ : l'historique étant fini, le parcours finit par
 trouver un terme disponible encore inutilisé. Le rang fini
 de chaque terme assure l'équité lorsque~$C$ croît.
 
-La clôture sur une formule composée utilise la
-\olref[pt][seq][ex]{prop:G3c-axioms} : ce séquent
-d'identité est prouvable, même lorsqu'il n'est pas
-lui-même un axiome atomique. On greffe cette preuve
-à la feuille correspondante pour obtenir un arbre
-%
-de preuve de \Log{G3c}.
-
 Si, à l'étape $n+1$, aucun séquent supérieur n'a
 été développé, toutes les feuilles sont closes :
 l'algorithme s'arrête avec succès. On obtient
-une preuve de~$\Gamma \Sequent \Delta$ en effaçant
-les indices de l'arbre de l'étape $n+1$ et en
-greffant les preuves d'identité nécessaires.
-Les feuilles de recherche ont toutes la forme
-$!A, \Pi \Sequent \Lambda, !A$ ou
-$\lfalse, \Pi \Sequent \Lambda$.
-Après ces greffes, les feuilles sont des axiomes
-et toutes les inférences sont des instances correctes
-des règles de \Log{G3c}. C'est immédiat pour les
+une preuve de~$\Gamma \Sequent \Delta$ en effaçant les indices
+de l'arbre. Chaque feuille est un axiome : soit
+$!A, \Pi \Sequent \Lambda, !A$ avec $!A$ atomique, soit
+$\lfalse, \Pi \Sequent \Lambda$. Toutes les inférences sont des
+instances des règles de \Log{G3c}. C'est immédiat pour les
 règles propositionnelles. À chaque étape, l'ensemble~$C$
 associé à un séquent contient toutes les constantes
 de ce séquent. Pour \LeftR{\lexists} et \RightR{\lforall},
@@ -233,5 +215,12 @@ L'algorithme de recherche pour \Log{G3c} est correct :
 s'il s'arrête avec succès, le séquent initial
 $\Gamma \Sequent \Delta$ possède une preuve.
 \end{prop}
+
+\emph{Variante.} On peut aussi arrêter la recherche sur une branche
+dès qu'une même formule composée figure des deux côtés du séquent.
+Ce séquent d'identité n'est alors pas un axiome, mais la
+\olref[pt][seq][ex]{prop:G3c-axioms} en donne une preuve.
+Pour reconstruire la preuve de \Log{G3c}, on greffe cette preuve
+à chacune des feuilles ainsi fermées.
 
 \end{document}

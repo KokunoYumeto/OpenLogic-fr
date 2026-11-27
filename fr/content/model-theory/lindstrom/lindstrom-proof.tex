@@ -84,6 +84,84 @@ inverse, les deux logiques
 sont équivalentes.\footnote{Précision éditoriale : nous rétablissons la normalité, omise dans l'énoncé source mais utilisée dans sa preuve pour la dépendance finie, le renommage, la relativisation et la représentation du premier ordre.}
 \end{thm}
 
+\paragraph{Argument du texte source.}
+D'après le \olref{lem:lindstrom}, il suffit de montrer que, pour tout
+$!E\in L(\Lang{L})$ avec $\Lang{L}$ fini, il existe un entier $n\in\Nat$
+tel que deux structures $n$-équivalentes $\Struct{M}$ et $\Struct{N}$
+s'accordent sur $!E$. En effet, $!E$ est alors équivalent à un énoncé
+du premier ordre, d'où $\tuple{L,\models_L}\leq\tuple{F,\models}$.
+Comme le langage est fini et purement relationnel, le
+\olref[bas][pis]{thm:b-n-f} permet de remplacer
+$\Struct{M}\equiv_n\Struct{N}$ par la condition algébrique
+$I_n(\emptyset,\emptyset)$.
+
+Fixons $!E$ et supposons, par l'absurde, que pour tout $n$ il existe
+des structures $\Struct{M}_n$ et $\Struct{N}_n$ pour lesquelles
+$I_n(\emptyset,\emptyset)$, alors que, par exemple,
+$\Struct{M}_n\models_L !E$ et $\Struct{N}_n\not\models_L !E$.
+Par invariance par isomorphisme, on peut supposer que toutes les
+$\Struct{M}_n$ interprètent les constantes du langage par les mêmes
+objets. Il n'y a qu'un nombre fini d'énoncés atomiques dans ce
+langage. On peut donc aussi supposer que toutes les $\Struct{M}_n$
+satisfont les mêmes énoncés atomiques, quitte à extraire une
+sous-suite des $\Struct{M}_n$. Soit $\Struct{M}$ leur réunion,
+c'est-à-dire la plus petite structure qui admet chacune des
+$\Struct{M}_n$ comme sous-structure. Comme dans la preuve du
+\olref[lsp]{thm:abstract-p-isom}, on étend $\Struct{M}$ en une
+structure $\Struct{M}^*$ de domaine
+$\Domain{M}\cup\Domain{M}^{<\omega}$, dans le langage enrichi
+des prédicats de concaténation $P$ et $Q$.
+
+On définit de même les $\Struct{N}_n$, leur réunion $\Struct{N}$ et
+son extension $\Struct{N}^*$. Le texte emploie à présent la notation
+$\Struct{M}$ pour la structure qui réunit les domaines de
+$\Struct{M}^*$ et $\Struct{N}^*$ ainsi que les entiers naturels
+$\Nat$ munis de leur ordre usuel $\le$. Des prédicats supplémentaires
+désignent $\Domain{M}$, $\Domain{N}$, $\Domain{M}^{<\omega}$
+et $\Domain{N}^{<\omega}$. D'autres prédicats codent les domaines
+des $\Struct{M}_n$ et des $\Struct{N}_n$, au sens suivant :
+\begin{align*}
+  \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a,n)}; &
+  \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
+  \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
+  \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}.
+\end{align*}
+La structure $\Struct{M}$ porte aussi une relation ternaire $J$ :
+$J(n,\mathbf{a},\mathbf{b})$ vaut si et seulement si
+$I_n(\mathbf{a},\mathbf{b})$.
+
+Il existe alors, dans le langage $\Lang{L}$ enrichi de $R$, $S$,
+$J$, etc., un énoncé $!D$ qui exprime les conditions suivantes.
+L'ordre $\le$ est linéaire et discret, avec un premier élément et
+sans dernier élément. On a $\Struct{M}_n\models !E$ et
+$\Struct{N}_n\not\models !E$ et, pour tout $n$ de cet ordre,
+$J(n,\mathbf{a},\mathbf{b})$ vaut si et seulement si
+$I_n(\mathbf{a},\mathbf{b})$.
+
+Par compacité, $!D$ admet un modèle $\Struct{M}^*$ dont l'ordre
+contient un élément non standard $n^*$. En particulier,
+$\Struct{M^*}$ contient des sous-structures $\Struct{M_{n^*}}$
+et $\Struct{N_{n^*}}$ telles que $\Struct{M_{n^*}}\models_L !E$
+et $\Struct{N_{n^*}}\not\models_L !E$. On définit une famille
+$\mathcal{I}$ de couples de $k$-uplets pris respectivement dans
+$\Domain{M_{n^*}}$ et $\Domain{N_{n^*}}$ en posant
+\[
+  \tuple{\mathbf{a},\mathbf{b}}\in\mathcal{I}
+  \quad\Longleftrightarrow\quad J(n^*-k,\mathbf{a},\mathbf{b}),
+\]
+où $k$ est la longueur commune des deux uplets. Puisque $n^*$ est
+non standard, $n^*-k>0$ pour tout entier standard $k$. Le texte
+en conclut que $\mathcal{I}$ témoigne de l'isomorphisme partiel
+$\Struct{M_{n^*}}\simeq_p\Struct{N_{n^*}}$. Or, d'après le
+\olref[lsp]{thm:abstract-p-isom}, ces deux structures sont alors
+$L$-équivalentes, en contradiction avec leurs valeurs distinctes
+pour $!E$.
+
+\paragraph{Démonstration en distinguant la paire de modèles du rang.}
+Dans la dernière étape, le rang diminue de $n^*$ à $n^*-k$ alors que
+les deux domaines doivent rester ceux de la paire choisie en $n^*$.
+Le codage qui suit rend cette distinction explicite.
+
 \begin{proof}
 Par la dépendance finie, il
 suffit de traiter un énoncé
