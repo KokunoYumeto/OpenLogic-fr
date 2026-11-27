@@ -26,9 +26,9 @@
 \let\cleardoublepage\clearpage
 \pagestyle{plain}
 \setlength{\cftbeforechapterskip}{0.65em}
-\hypersetup{pdftitle={OpenLogic : édition française — Des ensembles à la logique du premier ordre},
-pdfauthor={Open Logic Project ; traduction française assistée par IA},
-pdfsubject={Ensembles, relations, fonctions, dénombrabilité, nombres, logique propositionnelle et logique du premier ordre, séquents, déduction naturelle, tableaux et déduction axiomatique},
+\hypersetup{pdftitle={OpenLogic : édition française — Des ensembles à la théorie des modèles},
+pdfauthor={Open Logic Project ; traduction française produite par IA},
+pdfsubject={Ensembles, relations, fonctions, dénombrabilité, nombres, logique propositionnelle et du premier ordre, systèmes de preuve, théorie des modèles, interpolation et théorème de Lindström},
 linkcolor=black,citecolor=black,urlcolor=blue}
 \begin{document}
 \frontmatter
@@ -39,37 +39,25 @@ linkcolor=black,citecolor=black,urlcolor=blue}
 \vspace{6mm}
 {\sffamily\LARGE Édition française\par}
 \vspace{14mm}
-{\sffamily\huge Des ensembles\\à la logique du premier ordre\par}
+{\sffamily\huge Des ensembles\\à la théorie des modèles\par}
 \vspace{5mm}
-{\large Relations, fonctions, dénombrabilité et nombres :\\
-syntaxe, sémantique et systèmes de preuve\par}
+{\large Relations, fonctions, nombres et logique :\\
+syntaxe, sémantique, preuves et modèles\par}
 \vfill
-{\large Onzième livraison : treize chapitres\par}
+{\large Quinzième livraison : vingt et un chapitres\par}
 \vspace{4mm}
-Cette livraison comprend quatre-vingt-dix-huit sections et leurs treize chapitres d’organisation,
-soit 111 des 722 unités de contenu prévues pour l’édition intégrale.
-Elle conserve les démonstrations, exemples, figures et exercices
-des chapitres originaux. Les précisions éditoriales sont signalées
-dans le texte. Les présentations alternatives de la dénombrabilité
-sont réunies dans un même chapitre, avec leurs conventions explicites.
-Les six premiers chapitres vont des ensembles aux nombres et à l’infini :
-coupures de Dedekind, suites de Cauchy, récurrence et théorème de
-Schröder--Bernstein. Le septième introduit la syntaxe et la sémantique
-propositionnelles. Le huitième introduit la logique du premier ordre :
-formules, structures, satisfaction, énoncés, substitution, modèles,
-correction et complétude. Le neuvième présente les systèmes de preuve,
-leur correction et leur complétude. Le dixième développe le calcul
-des séquents propositionnel. Le onzième expose la déduction naturelle :
-règles, décharge des hypothèses, construction de dérivations,
-cohérence et théorème de correction. Le douzième présente les tableaux
-analytiques signés : règles, construction, dérivabilité, cohérence et
-correction. Le treizième développe les dérivations axiomatiques :
-schémas d’axiomes, modus ponens, théorème de la déduction, cohérence
-et correction.
+Cette livraison réunit vingt et un chapitres, cent quarante-huit sections
+et une partie d'organisation : 170 des 722 unités prévues pour l'édition
+intégrale. Des ensembles et de l'infini, elle conduit à la logique
+propositionnelle et du premier ordre, aux systèmes de preuve puis à la
+théorie des modèles, jusqu'aux théorèmes de Craig, de Beth et de
+Lindström. Elle conserve démonstrations, exemples, figures et exercices;
+les précisions éditoriales et les conventions des présentations
+alternatives de la dénombrabilité sont signalées dans le texte.
 \vspace{7mm}
 \par\small
 Texte original : \href{https://openlogicproject.org/}{Open Logic Project}.
-Traduction française et révision éditoriale assistées par IA.
+Traduction française et révision éditoriale produites par IA.
 Aucune validation humaine indépendante n'est revendiquée.
 \par\medskip
 Texte original et traduction : licence
@@ -92,6 +80,9 @@ des traductions d'OpenLogic}
 \olimport[content/propositional-logic/syntax-and-semantics]{syntax-and-semantics}
 \tagtrue{FOL}
 \olimport[content/first-order-logic/introduction]{introduction}
+\olimport[content/first-order-logic/syntax-and-semantics]{syntax}
+\olimport[content/first-order-logic/syntax-and-semantics]{semantics}
+\olimport[content/first-order-logic/models-theories]{models-theories}
 \tagfalse{FOL}
 \olimport[content/first-order-logic/proof-systems]{proof-systems}
 \olimport[content/first-order-logic/sequent-calculus]{sequent-calculus}
@@ -101,9 +92,11 @@ des traductions d'OpenLogic}
 \olimport[content/first-order-logic/tableaux]{tableaux}
 \addtocontents{toc}{\protect\Needspace{4\baselineskip}}
 \olimport[content/first-order-logic/axiomatic-deduction]{axiomatic-deduction}
+\olimport[content/first-order-logic/beyond]{beyond}
+\olimport[content/model-theory]{model-theory}
 \backmatter
 % La notice Frege1884 cite elle-même cette traduction anglaise.
 \nocite{Frege1953}
 \bibliographystyle{plainnat}
-\bibliography{../../bib/open-logic}
+\bibliography{bib/open-logic}
 \end{document}
