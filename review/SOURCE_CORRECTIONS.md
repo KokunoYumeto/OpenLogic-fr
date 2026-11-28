@@ -1,3 +1,5 @@
+> **28 Nov 2026.** The complete list of corrections to the English source found by this translation (361 observations, checked against upstream master 2e19d095, with a branch of fixes) is in [SOURCE_CORRECTIONS_UPSTREAM.md](SOURCE_CORRECTIONS_UPSTREAM.md). La liste complète des corrections de la source anglaise relevées par cette traduction est dans ce fichier.
+
 # État de cette pièce dans la livraison 0.4
 
 Les observations datées ci-dessous conservent le contexte de leur rédaction. Les 37 unités sont désormais intégrées et le lecteur actuel est validé ; voir provenance/QA.json et review/RELEASE_REVIEW.md pour l’état final. Les mentions de brouillons ou de contrôles encore à venir décrivent les étapes antérieures, pas un travail suspendu. Les hashes intermédiaires sont historiques ; provenance/ALIGNMENT.jsonl contient les identités finales.
