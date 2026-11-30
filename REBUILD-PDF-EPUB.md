@@ -1,6 +1,6 @@
 # Reconstruire l’édition française d’OpenLogic
 
-Le fichier `fr/reader-full.tex` assemble le lecteur. Les 722 unités françaises éditables se trouvent dans `fr/content/`. Cinq pilotes de compilation alternatifs sont conservés dans les sources. Le lecteur charge les 717 autres unités. Les fichiers `provenance/SOURCE_MANIFEST.jsonl` et `provenance/FULL_READER_INPUTS.json` donnent la révision d’origine, les chemins et les empreintes utilisés pour vérifier les entrées.
+Le fichier `reader-full.tex` assemble le lecteur. Les 722 unités françaises éditables se trouvent dans `content/` (dans `fr/content/` jusqu’à la version 1.1.0 ; les relevés plus anciens du dépôt citent ces chemins). Cinq pilotes de compilation alternatifs sont conservés dans les sources. Le lecteur charge les 717 autres unités. Les fichiers `provenance/SOURCE_MANIFEST.jsonl` et `provenance/FULL_READER_INPUTS.json` donnent la révision d’origine, les chemins et les empreintes utilisés pour vérifier les entrées.
 
 ## Environnement
 

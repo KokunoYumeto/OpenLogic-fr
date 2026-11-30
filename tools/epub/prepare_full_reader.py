@@ -13,6 +13,20 @@ MANIFEST = ROOT / "provenance/SOURCE_MANIFEST.jsonl"
 GRAPH = ROOT / "provenance/FULL_READER_INPUTS.json"
 
 
+# The locale directory (locale/fr) is the root of this repository; these are the files the reader uses.
+LOCALE_FOLDERS = ("content", "bib")
+LOCALE_FILES = ("open-logic-config.sty", "open-logic-envs.sty", "open-logic-locale.sty", "reader.tex", "reader-full.tex",
+                "reader-cumulative.tex", "reader-partial-references.tex")
+
+
+def copy_locale(locale):
+    locale.mkdir(parents=True)
+    for name in LOCALE_FOLDERS:
+        shutil.copytree(ROOT / name, locale / name)
+    for name in LOCALE_FILES:
+        shutil.copyfile(ROOT / name, locale / name)
+
+
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
@@ -29,16 +43,16 @@ def main():
         declared = expected[relative]
         assert row["unit_id"] == declared["unit_id"]
         assert row["source_sha256"] == digest(ROOT / "upstream" / relative)
-        assert declared["french_sha256"] == digest(ROOT / "fr" / relative)
+        assert declared["french_sha256"] == digest(ROOT / relative)
     for path, expected_hash in graph["extra_french_source_sha256"].items():
-        assert digest(ROOT / "fr" / path) == expected_hash, path
-    reader = ROOT / "fr/reader-full.tex"
+        assert digest(ROOT / path) == expected_hash, path
+    reader = ROOT / "reader-full.tex"
     assert digest(reader) == graph["reader_source_sha256"]
     BUILD.mkdir()
     upstream = BUILD / "source"
     locale = upstream / "locale/fr"
     shutil.copytree(ROOT / "upstream", upstream)
-    shutil.copytree(ROOT / "fr", locale)
+    copy_locale(locale)
     shutil.copyfile(reader, locale / "reader.tex")
     scope = {
         "registered_source_units": 722,
