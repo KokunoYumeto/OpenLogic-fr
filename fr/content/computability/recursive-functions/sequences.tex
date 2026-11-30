@@ -124,6 +124,16 @@ $\tuple{s_0,\dots,s_k}$ pour
 Si la suite~$s$ a pour longueur~$k$, ses éléments sont
 $(s)_0,\dots,(s)_{k-1}$.
 
+Tous les entiers naturels ne codent pas une suite. Le prédicat récursif
+primitif $\fn{Seq}(s)$ permet de le vérifier :
+\[
+\fn{Seq}(s) \defiff s=0 \lor
+  s=\prod_{i<\len{s}} p_i^{(s)_i+1}.
+\]
+Le produit vide vaut $1$ : les deux codes de la suite vide sont donc
+admis. L'égalité exclut les facteurs premiers supplémentaires et les
+lacunes dans le segment initial des nombres premiers.
+
 \begin{prop}
   La fonction $\fn{concat}(s,t)$, qui concatène les
   deux suites codées par $s$ et~$t$, est récursive primitive.
@@ -168,7 +178,8 @@ Cette borne permet de définir de nouvelles fonctions
 par recherche bornée. Par exemple, on peut redéfinir
 $\fn{concat}$ : il suffit de donner une
 \emph{spécification} récursive primitive du code
-cherché et une borne de recherche. Pour les codes
+cherché et une borne de recherche. Si $\len{t}=0$, posons
+$\fn{concat}(s,t)=s$. Pour $\len{t}>0$, on utilise la recherche suivante. Pour les codes
 canoniques produits à partir de $\emptyseq=0$, on obtient le schéma ci-dessous. Il faut aussi exiger que le candidat $v$ soit un code de suite. Écrivons $\fn{SeqCode}(v)$ pour la relation $v\leq1\lor(v\geq2\land\bforall{i<v}{(p_{i+1}\mid v\lif p_i\mid v)})$. Cette relation récursive primitive exige une chaîne de facteurs premiers sans lacune :
 \begin{align*}
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
@@ -180,10 +191,8 @@ canoniques produits à partir de $\emptyseq=0$, on obtient le schéma ci-dessous
 Le code voulu est strictement sous cette borne : pour une
 suite non vide, chaque élément est strictement inférieur à $s+t$, donc chaque exposant est au plus $s+t$ ; le produit est strictement sous la borne.
 Pour deux suites vides, le code choisi est $0<1$.\footnote{Corrections éditoriales : les deux quantifications portant sur les segments forment deux conditions distinctes dans une conjonction ; dans la source, la seconde est placée sous la première et disparaît quand le premier segment est vide. Nous ajoutons aussi le test de code : sans lui, pour $s=t=2$, la recherche trouve $v=3$ au lieu du code $6$ de la suite $\tuple{0,0}$.}
-Si l'on emploie aussi~$1$ comme code de la suite vide,
-les deux procédés peuvent rendre respectivement $1$ et~$0$
-pour deux suites vides : ces codes représentent la même suite,
-mais les fonctions numériques ne coïncident alors pas partout.
+La clause $\len{t}=0$ conserve le code~$s$, même lorsque~$1$ est
+utilisé pour la suite vide ; les deux procédés coïncident donc aussi dans ce cas.
 
 \begin{prob}
 Montrer qu'il existe une fonction récursive primitive

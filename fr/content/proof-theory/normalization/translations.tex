@@ -59,7 +59,7 @@ La traduction de \Cut{} dans la
 \olref[nat][tgi]{prop:G2i-to-N2i} peut,
 en revanche, créer une coupure dans
 la preuve~$\delta$ de \Log{N2i}.
-Si une preuve de \Log{G2i} se termine par
+Si une preuve de $\Log{G2i}+\Cut$ se termine par
 une coupure dont les sous-preuves
 $\pi_1$ et~$\pi_2$ concluent
 $\Gamma_1 \Sequent !A$ et
@@ -78,7 +78,7 @@ Les étiquettes et les constantes propres
 sont préalablement rendues fraîches.
 
 Dans l'autre sens, la traduction générale
-de \Log{N2i} vers \Log{G2i} donnée dans la
+de \Log{N2i} vers $\Log{G2i}+\Cut$ donnée dans la
 \olref[nat][tni]{prop:N2-to-G2} emploie
 des coupures pour \Elim{\land},
 \Elim{\lif}, \Elim{\lnot} et
@@ -86,13 +86,13 @@ des coupures pour \Elim{\land},
 est normale, on peut les éviter.
 
 Une \emph{branche} d'une preuve~$\delta$
-de \Log{N2i} est une suite $S_1$, \dots,
+de \Log{N2i} est une suite maximale $S_1$, \dots,
 $S_n$ d'occurrences de séquents,
 commençant par un axiome, telle que
 chaque $S_i$, avant le dernier, est
 une prémisse majeure d'une inférence
 dont $S_{i+1}$ est la conclusion.
-La branche s'arrête lorsqu'elle atteint
+La branche s'arrête au séquent final ou lorsqu'elle atteint
 une prémisse mineure d'élimination.
 Elle est \emph{principale} si $S_n$
 est le séquent final.
@@ -101,12 +101,18 @@ une branche principale : chaque règle
 a une prémisse majeure, et seule
 \Intro{\land} en a deux.
 
+Pour \Log{N2c}, une preuve sans coupure de \Log{G2c} existe même sans
+hypothèse de normalité : on combine la \olref[nat][tni]{prop:N2-to-G2}
+avec l'élimination classique des coupures. Les simulations structurelles
+entre \Log{G2c} et \Log{G3c} permettent d'utiliser ce dernier théorème
+ici ; elles introduisent des affaiblissements et des contractions, mais
+aucune coupure. Donnons maintenant la construction directe pour les
+preuves normales intuitionnistes.
+
 \begin{prop}\ollabel{prop:normal-N2i-to-G2i}
 Si $\delta$ est une preuve normale
-de $\Log{N2c}$ ou de $\Log{N2i}$
-de~$\Gamma \Sequent !A$, il existe,
-respectivement, une preuve sans coupure
-de $\Log{G2c}$ ou de $\Log{G2i}$
+de $\Log{N2i}$ de~$\Gamma \Sequent !A$, il existe une preuve sans coupure
+de $\Log{G2i}$
 de~$\Gamma' \Sequent \Delta$.
 Le multiensemble~$\Gamma'$ est obtenu
 en effaçant les étiquettes de~$\Gamma$,
@@ -122,6 +128,14 @@ directe pour la version intuitionniste.
 La récurrence porte sur le nombre
 d'inférences de la preuve~$\delta$
 de~$\Gamma \Sequent !A$.
+Avant de remplacer une branche principale, attribuons des étiquettes
+fraîches distinctes aux occurrences séparées des hypothèses globalement
+ouvertes de~$\delta$, puis recalculons les contextes à partir des prémisses.
+Les occurrences déchargées et leurs lieurs restent inchangés. Cela ne
+change ni les formules ni le nombre d'inférences et préserve la normalité.
+À la fin, contractons les copies non étiquetées supplémentaires issues
+d'occurrences qui partageaient initialement une étiquette, pour rétablir
+exactement~$\Gamma'$.
 Sans inférence, celle-ci est un axiome
 $x:!A \Sequent !A$. Sa traduction~$\pi$
 est $!A \Sequent !A$, ou
@@ -166,7 +180,7 @@ soit une règle~$R$.
   finale. Les contextes communs sont
   contractés comme indiqué.
 
-  Si $R$ est une élimination, nous
+  \item Si $R$ est une élimination, nous
   utiliserons les observations suivantes.
   \begin{enumerate}
     \item Aucune branche principale
@@ -189,8 +203,8 @@ soit une règle~$R$.
     segment de coupure.
     \item Les éliminations autres que
     \Elim{\lor} et \Elim{\lexists}
-    ne déchargent aucune hypothèse.
-    Ces deux règles ne déchargent que
+    ne déchargent aucune hypothèse ; elles peuvent ajouter les
+    hypothèses ouvertes de leurs prémisses mineures. Ces deux règles ne déchargent que
     des classes de leurs prémisses
     mineures. Si~$S_i$ sur la branche
     principale a pour contexte~$\Gamma_1$,
@@ -477,7 +491,7 @@ contractés dans tous ces cas.
 Ces constructions n'emploient aucune
 coupure.
 
-La partie classique de l'énoncé ne
+Le résultat classique mentionné plus haut ne
 découle pas de cette analyse de branche,
 car~\FalseCl{} peut décharger une
 hypothèse sur la branche principale.
@@ -497,8 +511,10 @@ Dans une preuve normale de \Log{N1i} ou
 de \Log{N2i}, toute formule autre que
 $\lfalse$ est une sous-formule de la
 conclusion ou d'une hypothèse ouverte,
-au sens qui admet les instances de
-termes pour les sous-formules quantifiées.
+au sens qui admet les instances des matrices des sous-formules
+quantifiées, en laissant inchangés les paramètres libres déjà présents.
+La constante logique~$\lfalse$ est également autorisée. Dans \Log{N2i},
+le séquent final contient déjà les hypothèses ouvertes.
 \end{cor}
 
 \begin{proof}

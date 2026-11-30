@@ -85,18 +85,20 @@ les propriétés suivantes :
   $!E\in L(\Lang{L})$, il existe
   un sous-langage \emph{fini}
   $\Lang{L}'\subseteq\Lang{L}$
-  et un énoncé $!E'\in L(\Lang{L}')$
-  tels que, pour toute
+  tel que $!E\in L(\Lang{L}')$ et, pour toute
   $\Lang{L}$-structure $\Struct{M}$,
   \[
     \Struct{M}\models_L !E
     \quad\text{si et seulement si}\quad
-    \Struct{M}|_{\Lang{L}'}\models_L !E'.
+    \Struct{M}|_{\Lang{L}'}\models_L !E.
   \]
   Ainsi, deux
   structures ayant le même réduit
   à~$\Lang{L}'$ satisfont toutes
-  deux~$!E$ ou aucune ne le satisfait.\footnote{Complément éditorial : outre la dépendance de la vérité à un nombre fini de symboles, nous demandons un représentant dans ce sous-langage fini. La source ne formule que la dépendance, mais utilise ensuite un tel représentant dans les preuves.}
+  deux~$!E$ ou aucune ne le satisfait.\footnote{Complément éditorial : outre la dépendance de la vérité à un nombre fini de symboles, nous demandons que le même énoncé appartienne à la logique de ce sous-langage fini. La source antérieure ne formulait que la dépendance, mais les preuves utilisent un énoncé dans le sous-langage fini.}
+Plus généralement, si $!E\in L(\Lang{L}')$ et
+  $\Lang{L}'\subseteq\Lang{L}$, une $\Lang{L}$-!!{structure}
+  satisfait~$!E$ si et seulement si son réduit à~$\Lang{L}'$ satisfait~$!E$.
 \item (\emph{Invariance par
   isomorphisme}) Si
   $\Struct{M}\models_L !E$ et

@@ -9,28 +9,26 @@
 \olfileid[fr]{lam}{int}{pr}
 \olsection{Les fonctions \texorpdfstring{$\lambd$}{λ}-définissables et la récurrence primitive}
 
-Pour la récurrence primitive, un travail supplémentaire
-s'impose. Nous procéderons par étapes. Supposons donnés
-des termes $G'$ et~$H'$ qui définissent respectivement
-les fonctions $g$ et~$h$. Nous cherchons un terme~$F$
-qui définisse la fonction~$f$ donnée par
+Pour la récurrence primitive, un travail supplémentaire s'impose. Nous
+établissons d'abord la construction directe pour des composantes totales;
+le cas partiel général découlera de la fin de \olref[min]{sec}.
+Nous procéderons par étapes. Supposons donnés des termes $G'$ et~$H'$ qui
+définissent respectivement les fonctions $g$ et~$h$. Nous cherchons un
+terme~$F'$ qui définisse la fonction~$f$ donnée par
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
 f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
 \end{align*}
-Il suffit donc de construire~$F$ tel que, pour tout
-entier naturel~$n$,
+Nous cherchons donc~$F'$ tel que, pour tout entier naturel~$n$,
 \begin{align*}
-F(\num{0}, \vec z) & \equiv G'(\vec z) \\
-F(\num{n+1}, \vec z) & \equiv
-  H'(\num{n}, F(\num{n}, \vec z), \vec z).
+F'(\num{0}, \vec z) & \equiv G'(\vec z) \\
+F'(\num{n+1}, \vec z) & \equiv
+  H'(\num{n}, F'(\num{n}, \vec z), \vec z).
 \end{align*}
-Ici et dans la suite, $\equiv$ désigne
-l'équivalence~$\beta$. Lorsque nous remplaçons
-$\vec z$ par des numéraux $\num{\vec m}$, le fait
-que $G'$ et~$H'$ définissent $g$ et~$h$ donne alors
-la valeur attendue, pourvu que les calculs
-intermédiaires soient définis.
+Ici et dans la suite, $\equiv$ désigne l'équivalence~$\beta$.
+Pour $g$ et~$h$ totales, une récurrence sur~$n$ montre alors que remplacer
+$\vec z$ par des numéraux $\num{\vec m}$ fait normaliser
+$F'(\num{n},\num{\vec m})$ vers la valeur attendue.
 
 Nous pouvons absorber les paramètres supplémentaires
 $\vec z$ dans des abstractions. Posons
@@ -43,7 +41,7 @@ Il suffit alors de trouver~$F$ satisfaisant
 F(\num{0}) & \equiv G, \\
 F(\num{n+1}) & \equiv H(\num{n},F(\num{n}))
 \end{align*}
-pour tout~$n$. Cette curryfication nous dispense
+pour tout~$n$. Posons $F'(u,\vec z)=F(u)(\vec z)$. Cette curryfication nous dispense
 de manipuler explicitement les paramètres~$\vec z$
 à chaque étape.
 
@@ -85,13 +83,16 @@ projections gauche et droite. Nous noterons
 celles-ci $(P)_0$ et $(P)_1$.
 
 \begin{lem}
-Les fonctions totales $\lambd$-définissables sont
+Les fonctions partielles $\lambd$-définissables sont
 fermées par récurrence primitive.
 \end{lem}
 
 \begin{proof}
-Étant donnés des termes $G$ et~$H$, nous cherchons
-un terme~$F$ tel que
+Pour les composantes totales considérées, il suffit de construire
+l'itérateur suivant. Ses équations valent pour tous termes $G$ et~$H$,
+mais ne garantissent pas à elles seules l'indéfinition stricte : une étape
+qui ignore la valeur précédente peut effacer une base indéfinie.
+Nous cherchons un terme~$F$ tel que
 \begin{align*}
 F(\num{0}) & \equiv G, \\
 F(\num{n+1}) & \equiv H(\num{n},F(\num{n}))

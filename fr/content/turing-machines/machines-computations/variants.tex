@@ -59,13 +59,14 @@ lit la case la plus à gauche. Notre définition la laisse
 sur place au lieu de la faire « tomber » hors du ruban,
 mais on pourrait décider que la machine s'arrête alors.
 Cette convention est également équivalente. Une première
-idée, pour simuler une machine qui s'arrête lorsqu'elle
-tente de quitter la case~$0$ vers la gauche, serait de
+idée, pour simuler une machine qui préserve un marqueur de début du
+ruban propre à la case~$0$ et s'arrête lorsqu'elle tente de quitter
+cette case vers la gauche, serait de
 supprimer toute transition
 $\delta(q,\TMendtape)=
 \tuple{q',\sigma,\TMleft}$ : elle s'arrêterait alors
 au lieu de tenter ce déplacement sur~$\TMendtape$.\footnote{
-Précision éditoriale : nous explicitons aussi le cas où la case $0$ est écrasée, omis dans la réserve source. Cela ne suffit pas \emph{tout à fait} : rien n'interdit d'écrire
+Précision éditoriale : nous explicitons aussi le cas où la case $0$ est écrasée, omis dans la réserve source. Sans cette hypothèse sur le marqueur, cela ne suffit pas \emph{tout à fait} : rien n'interdit d'écrire
 puis de lire~$\TMendtape$ dans une case autre que~$0$
 (voir l'\olref[una]{ex:mover}), ni d'écraser le contenu
 de la case~$0$. Une simulation correcte peut réserver

@@ -80,16 +80,16 @@ conclure que $w \equiv u$ pour un certain $u \in V(p)$.
       $p \in \Gamma$ ; de $\mSat{M}{p}[v]$, il suit donc
       $\mSat{M}{\indfrm}[w]$.}
 
-    \tagitem{prvNot}{\iftag{probNot}{Exercice.}{\indcase{!A}{\lnot
-          !B}{$\mSat{M}{\indfrm}[w]$ si et seulement si
+    \tagitem{prvNot}{\indcase{!A}{\lnot
+          !B}{\iftag{probNot}{Exercice.}{$\mSat{M}{\indfrm}[w]$ si et seulement si
           $\mSat/{M}{!B}[w]$. Par hypothèse de récurrence,
           $\mSat/{M}{!B}[w]$ si et seulement si
           $\mSat/{M^*}{!B}[{[w]}]$. Enfin,
           $\mSat/{M^*}{!B}[{[w]}]$ si et seulement si
           $\mSat{M^*}{\indfrm}[{[w]}]$.}}}{}
 
-    \tagitem{prvAnd}{\iftag{probAnd}{Exercice.}{\indcase{!A}{(!B \land
-          !C)}{$\mSat{M}{\indfrm}[w]$ si et seulement si
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land
+          !C)}{\iftag{probAnd}{Exercice.}{$\mSat{M}{\indfrm}[w]$ si et seulement si
           $\mSat{M}{!B}[w]$ et $\mSat{M}{!C}[w]$. Par hypothèse de
           récurrence, $\mSat{M}{!B}[w]$ si et seulement si
           $\mSat{M^*}{!B}[{[w]}]$, et $\mSat{M}{!C}[w]$ si et
@@ -98,8 +98,8 @@ conclure que $w \equiv u$ pour un certain $u \in V(p)$.
           $\mSat{M^*}{!B}[{[w]}]$ et
           $\mSat{M^*}{!C}[{[w]}]$.}}}{}
 
-    \tagitem{prvOr}{\iftag{probOr}{Exercice.}{\indcase{!A}{(!B \lor
-          !C)}{$\mSat{M}{\indfrm}[w]$ si et seulement si
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor
+          !C)}{\iftag{probOr}{Exercice.}{$\mSat{M}{\indfrm}[w]$ si et seulement si
           $\mSat{M}{!B}[w]$ ou $\mSat{M}{!C}[w]$. Par hypothèse de
           récurrence, $\mSat{M}{!B}[w]$ si et seulement si
           $\mSat{M^*}{!B}[{[w]}]$, et $\mSat{M}{!C}[w]$ si et
@@ -108,8 +108,8 @@ conclure que $w \equiv u$ pour un certain $u \in V(p)$.
           $\mSat{M^*}{!B}[{[w]}]$ ou
           $\mSat{M^*}{!C}[{[w]}]$.}}}{}
 
-    \tagitem{prvIf}{\iftag{probIf}{Exercice.}{\indcase{!A}{(!B \lif
-          !C)}{$\mSat{M}{\indfrm}[w]$ si et seulement si
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif
+          !C)}{\iftag{probIf}{Exercice.}{$\mSat{M}{\indfrm}[w]$ si et seulement si
           $\mSat/{M}{!B}[w]$ ou $\mSat{M}{!C}[w]$. Par hypothèse de
           récurrence, $\mSat{M}{!B}[w]$ si et seulement si
           $\mSat{M^*}{!B}[{[w]}]$, et $\mSat{M}{!C}[w]$ si et
@@ -118,8 +118,8 @@ conclure que $w \equiv u$ pour un certain $u \in V(p)$.
           $\mSat/{M^*}{!B}[{[w]}]$ ou
           $\mSat{M^*}{!C}[{[w]}]$.}}}{}
 
-    \tagitem{prvIff}{\iftag{probIff}{Exercice.}{\indcase{!A}{(!B \liff
-          !C)}{$\mSat{M}{\indfrm}[w]$ si et seulement si
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff
+          !C)}{\iftag{probIff}{Exercice.}{$\mSat{M}{\indfrm}[w]$ si et seulement si
           $\mSat{M}{!B}[w]$ et $\mSat{M}{!C}[w]$, ou bien
           $\mSat/{M}{!B}[w]$ et $\mSat/{M}{!C}[w]$. Par hypothèse
           de récurrence, $\mSat{M}{!B}[w]$ si et seulement si
@@ -131,8 +131,8 @@ conclure que $w \equiv u$ pour un certain $u \in V(p)$.
           $\mSat/{M^*}{!B}[{[w]}]$ et
           $\mSat/{M^*}{!C}[{[w]}]$.}}}{}
 
-    \tagitem{prvBox}{\iftag{probBox}{Exercice.}{\indcase{!A}{\Box
-          !B}{Supposons $\mSat{M}{\indfrm}[w]$ ; pour montrer
+    \tagitem{prvBox}{\indcase{!A}{\Box
+          !B}{\iftag{probBox}{Exercice.}{Supposons $\mSat{M}{\indfrm}[w]$ ; pour montrer
           $\mSat{M^*}{\indfrm}[{[w]}]$, soit $v$ tel que
           $R^*[w][v]$. Par la
           \olref{defn:filtration}\olref{defn:filtration-R2},
@@ -148,8 +148,8 @@ conclure que $w \equiv u$ pour un certain $u \in V(p)$.
           de récurrence, $\mSat{M}{!B}[v]$. Puisque $v$ est
           arbitraire, $\mSat{M}{\indfrm}[w]$.}}}{}
 
-    \tagitem{prvDiamond}{\iftag{probDiamond}{Exercice.}{\indcase{!A}{\Diamond
-          !B}{Supposons $\mSat{M}{\indfrm}[w]$. Il existe alors
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond
+          !B}{\iftag{probDiamond}{Exercice.}{Supposons $\mSat{M}{\indfrm}[w]$. Il existe alors
           $v \in W$ tel que $Rwv$ et $\mSat{M}{!B}[v]$.
           L'hypothèse de récurrence donne
           $\mSat{M^*}{!B}[{[v]}]$, et la

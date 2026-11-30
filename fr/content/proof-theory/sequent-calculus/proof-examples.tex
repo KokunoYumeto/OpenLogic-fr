@@ -131,8 +131,8 @@ Dans \Log{G3c}, les axiomes d'identité ont la forme
 $!A, \Gamma \Sequent \Delta, !A$, avec $!A$ atomique.
 Le séquent $!D, !C \Sequent !E, !C$ ressemble donc
 à un tel axiome, avec $\Gamma = \{!D\}$ et
-$\Delta = \{!E\}$, mais il n'en est effectivement
-un que si $!C$ est atomique. Le fragment construit
+$\Delta = \{!E\}$ ; il en est certainement
+un si $!C$ est atomique. Le fragment construit
 plus haut est une preuve complète de \Log{G3c}
 si $!C$, $!D$ et $!E$ sont atomiques.
 
@@ -291,9 +291,11 @@ pu employer la preuve
 \DisplayProof
 \]
 Le calcul intuitionniste \Log{G1i} autorise au plus
-une formule dans le conséquent de chaque séquent.
-Dans le premier arbre, \LeftR{\lnot} précède \RightR{\lnot},
-et chaque séquent satisfait cette restriction. C'est donc
+une formule dans le conséquent de chaque séquent. Il remplace aussi la
+première prémisse de $\LeftR{\lif}$ par $\Gamma\Sequent !A$, sans
+conséquent latéral. Si chaque conséquent de la sous-preuve~$\pi_1$ contient
+au plus une formule, alors, dans le premier arbre, \LeftR{\lnot} précède
+\RightR{\lnot} et chaque séquent satisfait cette restriction. C'est donc
 aussi une preuve dans~\Log{G1i}. Dans le second arbre,
 le séquent intermédiaire contient à droite $!B$ et~$\lnot !B$.
 %
@@ -302,7 +304,7 @@ le séquent intermédiaire contient à droite $!B$ et~$\lnot !B$.
 
 Même dans \Log{G1c}, on ne peut pas intervertir
 les règles du cas $!A \ident \lforall[x][!B(x)]$.
-L'arbre suivant \emph{n'est pas} une preuve :
+L'arbre suivant \emph{n'est pas} une preuve lorsque $x$ est libre dans~$!B(x)$ :
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -313,7 +315,7 @@ L'arbre suivant \emph{n'est pas} une preuve :
   \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
   \DisplayProof
 \]
-En effet, la condition sur la constante propre
+En effet, dans ce cas, la condition sur la constante propre
 de~$\RightR{\lforall}$ n'est pas satisfaite :
 la constante choisie figure encore dans l'antécédent
 de la conclusion de cette inférence.

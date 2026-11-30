@@ -140,7 +140,11 @@ dans la plus grossière, autant que possible le sont.
   \end{figure}
 
   Soit maintenant $\Gamma$ l'ensemble des sous-!!{formula}s de~$\Box p \lif p$,
-  à savoir $\{p, \Box p, \Box p \lif p\}$. $p$ est vraie exactement
+  en développant d'abord les connecteurs définis. Si $\Box$ et $\lif$ sont
+  primitifs, il s'agit de $\{p, \Box p, \Box p \lif p\}$. Les sous-formules
+  supplémentaires des autres présentations dépendent des mêmes valeurs
+  de vérité de $p$ et de $\Box p$; les classes ci-dessous restent donc
+  inchangées. $p$ est vraie exactement
   aux nombres pairs, tandis que $\Box p$ est vraie exactement aux
   nombres impairs. Ainsi, $\Box p \lif p$ est vraie exactement aux
   nombres pairs. Autrement dit, tout nombre impair rend $\Box p$
@@ -159,7 +163,9 @@ dans la plus grossière, autant que possible le sont.
   peut pas contenir $\tuple{[1],[1]}$ : sinon, on aurait
   $R^*[1][1]$, $\mSat{M}{\Box p}[1]$ mais
   $\mSat/{M}{p}[1]$, en contradiction avec
-  \olref[fil]{defn:filtration-R2}. Rien n'impose ni n'interdit
+  \iftag{prvBox}{\olref[fil]{defn:filtration-R2}}{\olref[fil]{defn:filtration-R3}
+  appliquée à $\Diamond\lnot p$ : $\lnot p$ est vraie en~$1$, mais
+  $\Diamond\lnot p$ y est fausse}. Rien n'impose ni n'interdit
   $R^*[2][2]$. Il y a donc deux filtrations possibles de~$\mModel{M}$,
   correspondant aux deux relations d'accessibilité
   \[

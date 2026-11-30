@@ -30,10 +30,9 @@ $\tuple{L,\models_L}$ a la
 \emph{propriété de Löwenheim--Skolem
 descendante dénombrable} si, dans tout
 langage au plus dénombrable, chaque
-ensemble au plus dénombrable et
-satisfaisable d'énoncés de
+ensemble satisfaisable d'énoncés de
 $L(\Lang{L})$ possède un modèle
-au plus dénombrable.\footnote{Précision éditoriale : la source demande un modèle dénombrable pour tout ensemble satisfaisable, sans restriction de langage. Cette propriété est ici formulée pour les théories dénombrables en langage dénombrable, comme le requiert le codage utilisé. Elle porte sur une théorie entière, et non sur un seul énoncé ; certaines présentations nomment cette hypothèse « propriété de Skolem dénombrable ».}
+au plus dénombrable.\footnote{Précision éditoriale : la source demande un modèle dénombrable pour tout ensemble satisfaisable, sans restriction de langage. Cette propriété est ici formulée pour les théories en langage dénombrable, comme le requiert le codage utilisé. Elle porte sur une théorie entière, et non sur un seul énoncé ; certaines présentations nomment cette hypothèse « propriété de Skolem dénombrable ».}
 \end{defn}
 
 La notion d'isomorphisme partiel de la
@@ -87,7 +86,7 @@ domaines disjoints.\footnote{Compléments éditoriaux : la relativisation de $!E
 
 Formons un langage auxiliaire
 au plus dénombrable. Il contient
-deux copies des symboles du
+deux copies disjointes renommées des symboles du
 langage fini, deux !!{predicate}s
 unaires $U,V$ et, pour chaque
 $k\geq1$, un !!{predicate}~$I_k$
@@ -96,7 +95,9 @@ de ce langage, $U$ et~$V$
 découpent deux sous-structures
 $\Struct{M}_U$ et~$\Struct{N}_V$;
 les constantes de chaque copie
-appartiennent au côté correspondant.
+appartiennent au côté correspondant. Les structures des deux côtés
+sont prises dans les réduits aux copies respectives du langage,
+avec renommage inverse lors de leur comparaison.
 Par renommage et relativisation,
 on obtient des énoncés abstraits
 $!E_U$ et~$!E_V$ qui expriment

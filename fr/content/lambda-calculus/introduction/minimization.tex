@@ -10,7 +10,7 @@
 \olsection{Les fonctions \texorpdfstring{$\lambd$}{λ}-définissables et la minimisation}
 
 \begin{lem}
-Supposons que $f(x,y)$ soit totale et $\lambd$-définissable.
+Supposons que $f(x,y)$ soit $\lambd$-définissable.
 Soit $g$ la fonction donnée par
 \[
 g(x)\simeq\umin{y}{f(x,y)}.
@@ -19,6 +19,11 @@ Alors $g$ est $\lambd$-définissable.
 \end{lem}
 
 \begin{proof}
+Supposons d'abord que $f$ soit totale; le cas partiel arbitraire sera
+traité à la fin. Choisissons un représentant fermé, en remplaçant ses
+éventuelles variables libres par des termes fermés : puisque chaque entrée
+numérique se réduit à un numéral fermé, toutes les valeurs requises sont
+préservées.
 Voici l'idée. Étant donné~$x$, nous utiliserons
 un combinateur de point fixe~$Y$ pour définir
 une fonction $h_x(n)$ qui cherche un~$y$ à partir
@@ -70,13 +75,44 @@ $H(\fn{Succ}(\num{n}))$ lorsque
 $F(\num{m},\num{n})$ se réduit à un autre
 numéral.
 
-Enfin, posons $G\ident\lambd[x][H(\num{0})]$.
-Si la recherche trouve une première valeur nulle, $G(\num{m})$
-se réduit à $\num{g(m)}$. S'il n'y en a aucune, la réduction de
-tête enchaîne les tests sans atteindre une forme normale de tête.
-Pour justifier ce dernier point, on applique l'argument du
-\olref[lam][rep][par]{thm:partial-recursive-lambda} à la même
-sélection $D$ sur des numéraux issus d'un test total.
+Pour achever le cas du test total, posons $G\ident\lambd[x][H(\num{0})]$.
+Si la recherche réussit pour la première fois en~$n$, un nombre fini de
+dépliements donne $G(\num{m})\red\num{n}$. Si aucun candidat ne réussit,
+la réduction externe gauche évalue continuellement le test suivant et
+revient à l'appel récursif en position de tête. Elle n'atteint jamais de
+forme normale. Nous utilisons ici le théorème de normalisation : la
+réduction externe gauche atteint une forme normale~$\beta$ dès qu'il en
+existe une.\footnote{Pour une preuve, voir Andrew D. Ker,
+\emph{Lambda Calculus and Types} (2009), théorème 3.2.3, pp.~35--36.}
+Une recherche infructueuse n'a donc pas de forme normale. Exhiber une
+quelconque suite infinie de réductions ne suffirait pas.
+
+Nous pouvons maintenant achever \olref[lrp]{thm:computable-lambda} sans
+utiliser la fermeture par composition partielle arbitraire. Soient $r$ et~$u$
+les fonctions récursives primitives totales de son esquisse de preuve, et
+$R$ et~$U_0$ des termes fermés qui les représentent. Avec des variables
+fraîches, posons
+\[
+ Q=\lambd[h][\lambd[n][\lambd[\vec x][
+ D(U_0(n),h(\fn{Succ}(n),\vec x),R(\vec x,n))]]],
+ \qquad L=YQ.
+\]
+Alors $\lambd[\vec x][L(\num 0,\vec x)]$ représente~$f$. Si le premier
+test réussi est~$n$, la recherche sélectionne $U_0(\num{n})$, qui se
+réduit au numéral de~$u(n)$. Si aucun test ne réussit, le même argument
+par réduction externe gauche exclut toute forme normale. Le décodeur se
+trouve dans la branche de succès et ne peut donc effacer une recherche
+infructueuse.
+
+Enfin, des composantes partielles lambda-définissables arbitraires sont
+partielles calculables par \olref[cmp]{thm:lambda-computable}. La
+composition stricte calcule chaque valeur intérieure avant d'appliquer
+la fonction extérieure; la récurrence primitive stricte calcule la base
+et toutes les valeurs précédentes; la minimisation stricte teste les
+candidats dans l'ordre et reste indéfinie si un test requis est indéfini.
+Ces procédures sont partielles calculables; le théorème que nous venons
+d'achever fournit donc leurs représentants lambda. Cela établit les
+versions partielles générales des trois lemmes de fermeture.
 \end{proof}
 
 Avec un test partiel, l'expression $D(M,N,F(x,\num{n}))$ peut

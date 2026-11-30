@@ -11,8 +11,8 @@
 \olsection{Réduction}
 
 Dans une dérivation en déduction naturelle, une règle
-d'introduction immédiatement suivie de la règle
-d'élimination correspondante forme un détour que l'on
+d'introduction dont la conclusion sert immédiatement de prémisse majeure
+à la règle d'élimination correspondante forme un détour que l'on
 peut « réduire ». Par exemple, une \Intro{\land}
 suivie de $\Elim{\land}$ peut être supprimée :
 la conclusion de l'élimination est l'un des conjoints
@@ -47,7 +47,7 @@ est le terme de preuve de~$\delta_1$ et $N_2$
 celui de~$\delta_2$, le terme de la preuve de gauche
 se réduit en une étape au terme de la preuve de droite :
 \[
-  \proj{i}{\pair{N_1}{N_2}} \redone N_i
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
 \]
 Dans le lambda-calcul typé avec produits, c'est la
 règle de $\beta$-réduction du type produit.
@@ -67,6 +67,18 @@ et $\abort{!A}{N}$ ; elle possède les redex
 correspondant aux constructeurs et destructeurs
 ajoutés. Le type vide n'ajoute toutefois aucun
 redex introduction--élimination, faute de constructeur.
+
+Notons $\redone[\beta]$ la relation obtenue en autorisant dans tout
+sous-terme les trois contractions bêta principales : application d'une
+abstraction, projection d'un couple et analyse par cas d'une injection.
+Le constructeur d'absurdité n'a pas de contraction bêta à la racine.
+
+La relation sans indice~$\redone$ désigne la relation plus large
+transportée des conversions de preuves propositionnelles de \Log{N2i},
+permutations et conversions de l'absurde comprises. Chaque pas bêta est
+donc un pas de~$\redone$, mais la réciproque peut échouer. Toutes les
+substitutions et conversions évitent la capture, avec renommage des
+variables liées au besoin.
 
 La disjonction possède une réduction analogue :
 \begin{gather*}
@@ -97,7 +109,7 @@ La disjonction possède une réduction analogue :
 \end{gather*}
 Elle correspond à la réduction suivante des termes de preuve :
 \begin{gather*}
-  \dcase{\inj[!A_{3-i}]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+  \dcase{\inj[!A_{3-i}]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone[\beta] \Subst{N_i}{M}{x_i}
 \end{gather*}
 où $M$ est le terme de preuve de~$\delta$ et $N_i$
 celui de~$\delta_i$. C'est la règle de $\beta$-réduction
@@ -134,7 +146,7 @@ le détour $\Intro\lif$ suivi de $\Elim\lif$ :
 Sur les termes de preuve, c'est la $\beta$-réduction usuelle :
 \begin{gather*}
   (\lambd[\typeof{x}{!A}][N]M)
-  \redone \Subst{N}{M}{x}
+  \redone[\beta] \Subst{N}{M}{x}
 \end{gather*}
 
 Outre ces conversions qui suppriment un détour,
@@ -191,7 +203,8 @@ sont ceux des branches. La conversion sur les termes lambda est :
 
 Les détours peuvent se trouver à l'intérieur d'une preuve :
 on applique alors la conversion à la sous-preuve concernée.
-De même, une réduction élémentaire s'applique à un sous-terme.
+Chacune des relations de conversion déclarées permet de remplacer
+un sous-terme par son réduit.
 Si $N$ est un sous-terme de $M$ et $N \redone N'$,
 remplacer cette occurrence de $N$ dans~$M$ par $N'$
 produit un terme $M'$ tel que $M \redone M'$.
@@ -201,10 +214,11 @@ le cas $k=1$ désigne la suite vide et donc $M=M'$.
 Cette seconde relation est ainsi la clôture réflexive et
 transitive de~$\redone$.
 
-Une preuve à laquelle aucune conversion ne s'applique,
-ni dans une sous-preuve, est dite \emph{normale}.
-De même, un terme lambda dont aucun sous-terme
-n'admet de conversion est \emph{normal}.
-Un terme lambda normal est aussi une \emph{forme normale}.
+Notons $\red[\beta]$ la relation de zéro ou plusieurs pas bêta. Un terme
+est \emph{bêta-normal} si aucun pas~$\redone[\beta]$ ne s'y applique.
+Une preuve, ou son terme correspondant, est \emph{entièrement normale}
+si aucune des conversions complètes de preuves ne s'applique ; pour les
+termes, cela signifie qu'aucun pas~$\redone$ ne s'applique. Ces notions
+diffèrent en présence de permutations ou de conversions de l'absurde.
 
 \end{document}

@@ -51,12 +51,10 @@ Posons
 \end{align*}
 où~$Y$ est le combinateur de Turing
 de la \olref[fp]{defn:Turing-Y}.
-À partir de~$y$, le terme
-$\fn{Search}$ teste si
-$f(\vec x,y)=0$. Si oui, il renvoie~$y$;
-sinon, il reprend la recherche à
-$\fn{Succ}\,y$ en conservant le même
-terme~$f$. Ainsi,
+Le terme $\fn{Search}$ décrit une étape de recherche : à partir de~$y$,
+il teste si $f\,\vec x\,y$ est nul. Si oui, il renvoie~$y$; sinon, il
+appelle son paramètre~$g$ avec $f$, $\vec x$ et $\fn{Succ}\,y$.
+Le point fixe $Y\,\fn{Search}$ fournit la recherche récursive. Ainsi,
 $(Y\,\fn{Search})F\,
 \num{n_1}\dots\num{n_k}\,\num{0}$
 renvoie le plus petit~$m$ pour lequel

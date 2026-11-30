@@ -140,7 +140,7 @@ le sont.
 La \emph{traduction par double négation} établit un lien important
 entre les logiques classique et intuitionniste. On la définit par
 induction comme suit; $!A^N$ est la traduction « intuitionniste »
-de la !!{formula} classique~$!A$ :\footnote{Précision éditoriale : pour compléter les clauses affichées, on prend $\lfalse^N\ident\lfalse$ et $(\lnot !A)^N\ident\lnot !A^N$. Un biconditionnel est développé comme la conjonction des deux implications. La source laisse ces conventions implicites.}
+de la !!{formula} classique~$!A$ :\footnote{Précision éditoriale : pour compléter les clauses affichées, on prend $\lfalse^N\ident\lfalse$ et $(\lnot !A)^N\ident\lnot !A^N$. Un biconditionnel est développé comme la conjonction des deux implications. La version antérieure de la source laissait ces conventions implicites.}
 \begin{align*}
 !A^N & \ident \lnot\lnot !A \quad \text{si $!A$ est une !!{formula} atomique} \\
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
@@ -214,7 +214,9 @@ représentent des « mondes » ou des « états de connaissance »;
 un élément $v \geq u$ représente un « état futur possible »
 de~$u$, et les variables propositionnelles assignées à~$u$
 correspondent aux propositions connues comme vraies à l'état~$u$.
-La relation de forçage $\mSat{M}{!A}[w]$ étend alors cette
+Dans les clauses de forçage ci-dessous, lire $\lnot !A$ comme $!A\lif\lfalse$,
+$!A\liff !B$ comme $(!A\lif !B)\land(!B\lif !A)$ et $\ltrue$ comme
+$\lfalse\lif\lfalse$. La relation de forçage $\mSat{M}{!A}[w]$ étend alors cette
 interprétation à toutes les !!{formula}s du langage; on lit
 $\mSat{M}{!A}[w]$ : « $!A$ est vraie à l'état~$w$ ».
 On la définit par induction :

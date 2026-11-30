@@ -16,9 +16,10 @@ précédemment se définissent aussi directement dans
 Dans \Log{tN3i}, le type d'un terme lambda~$N$
 relativement au contexte~$\Gamma$ est la formule~$!A$
 pour laquelle $\Gamma \Sequent N : !A$ est prouvable.
-Les réductions des termes reflètent les conversions
-des preuves. Une étape de réduction conserve le type
-du terme lambda dans le même contexte~$\Gamma$.
+La relation déclarée de conversion des termes reflète les conversions
+correspondantes des preuves. Ces conversions préservent le type dans
+le même contexte~$\Gamma$, et leur sous-relation de réduction bêta le
+préserve en particulier.
 C'est la \emph{conservation des types}.
 
 \begin{prop}
@@ -100,11 +101,11 @@ Le terme de la preuve à droite est
 $\Subst{N}{M}{x}$, le réduit du terme de gauche.
 La sous-preuve~$\delta_2$ se transforme par le lemme
 de substitution : ses axiomes pour $x:!B_1$,
-de la forme $\Gamma' \Sequent x:!B_1$, sont remplacés
-par la preuve~$\delta_3$
-de $\Gamma \Sequent M:!B_1$, avec renommage
-des variables liées et maintien des hypothèses
-communes. Le résultat est une preuve de
+de la forme $\Gamma' \Sequent x:!B_1$, sont remplacés après avoir renommé
+la variable liée~$x$ et les lieurs intermédiaires pour les rendre frais
+pour~$\Gamma$ et~$M$. Chaque axiome reçoit une copie de~$\delta_3$,
+affaiblie de~$\Gamma$ à $\Gamma'\setminus\{x:!B_1\}$, et l'on supprime
+$x:!B_1$ de chaque contexte affecté. Le résultat est une preuve de
 $\Gamma \Sequent \Subst{N}{M}{x}:!B_2$.
 
 Les conversions de permutation conservent également

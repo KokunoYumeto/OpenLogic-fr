@@ -77,9 +77,11 @@ $\fn{Fac}'$ comme un terme qui reçoit
 un terme représentant une fonction et
 en renvoie un autre. Sur les numéraux,
 $\fn{Fac}'\,f$ et~$f$ donnent alors
-les mêmes valeurs factorielles. Un
-terme~$f$ tel que $\fn{Fac}'\,f\equal[\beta]f$ est
-un \emph{point fixe} de~$\fn{Fac}'$.
+les mêmes valeurs factorielles. Cet accord numérique ne suffit pas
+à entraîner l'équivalence~$\beta$ des termes. Un
+terme~$f$ satisfaisant l'équation plus forte $\fn{Fac}'\,f\equal[\beta]f$ est
+un \emph{point fixe} de~$\fn{Fac}'$. La construction ci-dessous fournit
+un tel point fixe et démontre qu'il représente la factorielle.
 
 Le lambda-calcul contient des termes
 qui produisent un point fixe à partir
@@ -198,7 +200,7 @@ récursive à $\beta$-équivalence près.
 
 Le combinateur~$Y$ de la
 \olref{defn:Turing-Y} est dû à
-Alan Turing. Alonzo Church avait proposé
+Alan Turing. Le combinateur paradoxal de Curry est
 une autre version, que nous noterons
 $Y_C$ :
 \[
@@ -206,7 +208,7 @@ $Y_C$ :
     (\lambd[x][g(xx)])
     (\lambd[x][g(xx)])].
 \]
-Le combinateur de Church donne une
+Le combinateur de Curry donne une
 propriété un peu plus faible :
 $Y_Cg\equal[\beta]g(Y_Cg)$, mais,
 pour un terme~$g$ arbitraire,

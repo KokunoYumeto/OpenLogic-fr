@@ -14,25 +14,20 @@
 \olsection{Propriétés de la \usetoken{s}{derivability}}
 
 \begin{editorial}
-Cette section présente une formulation plus ancienne du calcul
-axiomatique. Ses désignations \textbf{Ax0} à \textbf{Ax3} renvoient
-aux schémas suivants, ainsi qu'à leurs clôtures universelles :
-\textbf{Ax0}, les instances des tautologies propositionnelles ;
-\textbf{Ax1}, $\lforall[x][!B]\lif !B(t)$, lorsque $t$ est libre
-pour $x$ dans $!B$ ;
-\textbf{Ax2},
-$\lforall[x][(!B\lif !C)]\lif
-(\lforall[x][!B]\lif\lforall[x][!C])$ ;
-\textbf{Ax3}, $!B\lif\lforall[x][!B]$, lorsque $x$ n'est pas
-libre dans $!B$. La règle de construction des démonstrations est
-le modus ponens. Si le quantificateur existentiel est primitif,
-on suppose aussi le schéma dual
-$!B(t)\lif\lexists[x][!B]$, sous la même condition de
-substitution ; s'il est défini par la négation et le quantificateur
-universel, ce schéma en découle. Ces conventions explicitent
-les schémas invoqués
-par la source ; elles ne sont pas les règles de quantification
-présentées dans la formulation principale du chapitre.
+Cette section utilise une présentation axiomatique classique distincte.
+Ax0 comprend toutes les instances de tautologies propositionnelles.
+Ax1 comprend $\lforall[x][!A] \lif \Subst{!A}{t}{x}$, où $t$ est
+!!{free for} $x$; Ax2 est $\lforall[x][(!A \lif !B)] \lif
+(\lforall[x][!A] \lif \lforall[x][!B])$; Ax3 est
+$!A \lif \lforall[x][!A]$ lorsque $x$ n'est pas libre dans $!A$.
+Toutes les clôtures universelles finies de ces axiomes sont aussi des axiomes.
+Si le quantificateur existentiel est primitif, on inclut aussi toutes les
+clôtures universelles finies de $\lexists[x][!A] \liff \lnot\lforall[x][\lnot !A]$.
+La seule règle d'inférence est le modus ponens. Ici, $\mathsf{Thm}_\Gamma$
+est l'ensemble obtenu à partir des axiomes et de $\Gamma$ par cette règle;
+chaque !!{derivation} n'utilise donc qu'un nombre fini de prémisses.
+Les noms Ax0--Ax3 et les démonstrations qui suivent renvoient à cette
+présentation, et non aux règles de quantification de la \olref[qua]{sec}.
 \end{editorial}
 
 \begin{prop}[Monotonie]
@@ -52,7 +47,7 @@ $\Gamma \Proves !A$ si et seulement si
 $\Gamma\cup \{\lnot!A \}$ est incohérent.
 \end{prop}
 
-\begin{prop}
+\begin{prop}\ollabel{prop:provability-properties}
 \begin{enumerate}
 \item \ollabel{prop:provability-contr}
 Si $\Gamma \Proves !A$ et
@@ -179,8 +174,8 @@ l'édition française : la troisième ligne de la source conclut
 
 % prop:provability-mp
 \tagitem{defIf}{}{\iftag{probIf}{Exercice.}{
-Supposons que $\Gamma_0 \Proves !A$ et
-$\Gamma_0 \Proves !A \lif !B$.
+Choisissons une partie finie commune $\Gamma_0 \subseteq \Gamma$ telle que
+$\Gamma_0 \Proves !A$ et $\Gamma_0 \Proves !A \lif !B$.
 
 \begin{derivation}
 1. & $\Gamma_0 \Proves !A$ & hyp. \\
@@ -214,7 +209,7 @@ Le cas $\Gamma \Proves !B$ est analogue :
 
 \begin{probtag}{probOr,probAnd,probIf}
 Achever la démonstration de la
-\olref[fol][axd][pva]{prop:provability}.
+\olref[fol][axd][pva]{prop:provability-properties}.
 \end{probtag}
 
 \begin{thm}[Généralisation]\ollabel{thm:Generalization}

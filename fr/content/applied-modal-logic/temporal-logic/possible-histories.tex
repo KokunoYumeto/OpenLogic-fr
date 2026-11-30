@@ -1,4 +1,4 @@
-% Part: applied-modal-logics
+% Part: applied-modal-logic
 % Chapter: temporal-logic
 % Section: possible-histories
 
@@ -47,6 +47,13 @@ temps.
   $s_i \in V(p)$.
 \end{defn}
 
+Pour la sémantique principale ci-dessous, on suppose qu'aucune histoire
+de~$C$ ne contient deux fois le même état. L'indice d'une occurrence et
+son état se correspondent alors de façon unique dans chaque histoire;
+la notation par occurrences employée ici est donc équivalente à la
+notation par couples état--histoire. La clause atomique dépend seulement
+de l'état~$s_i$, et non du choix de l'histoire.
+
 Dans un modèle~$\mModel M$, la vérité d'!!a{formula} est
 maintenant évaluée à une occurrence~$i$ dans une histoire~$\sigma$.
 Les clauses pour les connecteurs vérifonctionnels gardent la forme
@@ -75,11 +82,13 @@ $\Diamond$ permet de choisir une histoire qui passe par le même état.
 Les autres opérateurs temporels et modaux peuvent être définis de
 façon analogue. Nous pouvons désormais représenter des énoncés qui
 combinent temps verbal et modalité. Par exemple, «~$p$~ne se produira
-pas, mais pourrait se produire~» peut être représenté par la formule
+pas dans cette histoire, mais pourrait se produire dans une autre histoire possible~» peut être représenté par la formule
 $\lnot \Ftemp p \land \Diamond \Ftemp p$. Cette formule est vraie à une occurrence après laquelle $p$ ne
 vaut jamais dans l'histoire choisie, s'il existe une occurrence
 du même état après laquelle $p$ vaut dans une histoire possible.
 
+En dehors de cette hypothèse d'absence de répétition, la convention
+par occurrences permet aussi de traiter des états répétés.
 Par exemple, prenons une histoire $(t,u,t)$, ses suffixes
 non vides et $V(p)=\{u\}$. Dans l'histoire $(t,u,t)$,
 $\Ftemp p$ est vrai à la première occurrence de~$t$ et faux

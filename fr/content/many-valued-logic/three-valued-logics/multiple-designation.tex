@@ -27,9 +27,8 @@ dans sa matrice.
 La \emph{logique du paradoxe}~$\LogLP$
 est définie par la matrice suivante :
 \begin{enumerate}
-  \item Le langage propositionnel usuel
-  $\Lang L_0$ avec $\lnot$, $\land$,
-  $\lor$ et $\lif$.
+  \item Le sous-langage de $\Lang L_0$ contenant seulement $\lnot$,
+  $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
   \item $\True$ et $\Undef$ sont
@@ -45,10 +44,8 @@ La \emph{logique du non-sens}
 de Halld\'en~$\LogHal$ est définie
 par la matrice suivante :
 \begin{enumerate}
-  \item Le langage propositionnel usuel
-  $\Lang L_0$ avec $\lnot$, $\land$,
-  $\lor$, $\lif$ et un connecteur
-  unaire~$+$.
+  \item Le sous-langage de $\Lang L_0$ contenant seulement $\lnot$,
+  $\land$, $\lor$, $\lif$, étendu par un connecteur unaire~$+$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
   \item $\True$ et $\Undef$ sont
@@ -261,12 +258,10 @@ $!B$ est une tautologie.
   \end{enumerate}
 \end{prob}
 
-Que se passe-t-il si l'on désigne
-également $\Undef$ dans~$\LogLuk[3]$?
+Une autre logique désigne à la fois $\True$ et $\Undef$ :
 
 \begin{defn}
-  La \emph{variante de \L ukasiewicz à deux valeurs
-  désignées}~$\LogLuk[3]^{+}$ est définie
+  La \emph{logique R-Mingle à trois valeurs}~$\LogRM[3]$ est définie
   par la matrice suivante :
   \begin{enumerate}
     \item Le langage propositionnel usuel
@@ -277,17 +272,24 @@ Que se passe-t-il si l'on désigne
     \item $\True$ et $\Undef$ sont
     désignées, c'est-à-dire
     $V^+=\{\True,\Undef\}$.
-    \item On prend
-    $\tf{\lfalse}=\False$; les
-    fonctions de vérité des autres
-    connecteurs sont celles de la
-    logique de \L ukasiewicz~$\LogLuk[3]$.
+    \item Le conditionnel a pour table de vérité :
+\[
+\begin{array}{c|ccc}
+\tf{\lif} & \True & \Undef & \False\\
+\hline
+\True & \True & \False & \False\\
+\Undef & \True & \Undef & \False\\
+\False & \True & \True & \True
+\end{array}
+\]
+    Les fonctions de vérité des autres connecteurs sont celles de la
+    logique de \L ukasiewicz~$\LogLuk[3]$, et $\tf{\lfalse}=\False$.
   \end{enumerate}
 \end{defn}
 
 \begin{prob}
   Parmi les relations suivantes,
-  lesquelles valent dans~$\LogLuk[3]^{+}$?
+  lesquelles valent dans~$\LogRM[3]$?
   \begin{enumerate}
     \item $p,p\lif q\Entails q$;
     \item $p\lor q,\lnot p\Entails q$;
@@ -361,12 +363,11 @@ deux implications conditionnelles
 Dans le cas de la conjonction,
 la source répète $!B$ là où elle
 doit aussi considérer~$!C$.
-La source appelle $\LogRM[3]$ cette variante,
-notée ici $\LogLuk[3]^{+}$; nous conservons ses tables
-et complétons sa constante absente de $\LogLuk[3]$ par $\tf{\lfalse}=\False$.
-Elle diffère de la logique usuelle R-Mingle~3 :
-pour $(\True,\Undef)$, $(\Undef,\False)$ et $(\Undef,\Undef)$,
-son conditionnel donne $\Undef$, $\Undef$ et $\True$ au lieu de $\False$, $\False$ et $\Undef$.
+La source antérieure donnait à $\LogRM[3]$ les tables de
+\L ukasiewicz avec deux valeurs désignées; cette variante était ici
+notée $\LogLuk[3]^{+}$. La définition emploie désormais le conditionnel
+usuel de R-Mingle~3 : pour $(\True,\Undef)$, $(\Undef,\False)$ et
+$(\Undef,\Undef)$, il donne $\False$, $\False$ et $\Undef$.
 Voir \href{https://cdn.aaai.org/ocs/15415/15415-68643-1-PB.pdf}{Sutcliffe, Pelletier et Hazen (2017), table~1}.
 \end{editorial}
 

@@ -50,7 +50,8 @@ ne part du nouvel état~$h$.\footnote{Précision éditoriale : les transitions s
 
 On peut aussi, bien que la preuve soit fastidieuse, transformer
 toute machine de Turing~$M$ en une machine disciplinée~$M'$
-qui s'arrête sur les mêmes entrées et produit les mêmes sorties.
+qui produit la même sortie chaque fois que~$M$ a une sortie, et
+qui ne s'arrête pas lorsque~$M$ ne s'arrête pas.
 Par exemple, si la machine s'arrête alors que sa tête ne lit
 pas la case~$1$, on peut ajouter des instructions qui ramènent
 la tête vers un marqueur réservé à la case~$0$, puis la
@@ -62,7 +63,7 @@ réfléchir au traitement des autres conditions.
 
 \begin{ex}
     La machine d'addition de l'\olref[una]{ex:adder} est
-    transformée ici en machine disciplinée. Le résultat apparaît
+    transformée ici en machine disciplinée sur les entrées numériques indiquées. Le résultat apparaît
     dans la \olref{fig:adder-disc}.\footnote{Correction éditoriale : comme dans le premier diagramme d'addition, la transition source de $q_0$ lisant un trait mène à $q_1$ ; nous la corrigeons en une boucle sur $q_0$.}
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -83,7 +84,7 @@ réfléchir au traitement des autres conditions.
         (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
         edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
 \end{tikzpicture}
-\]\caption{Machine d'addition disciplinée}
+\]\caption{Machine d'addition disciplinée sur les entrées numériques}
 \ollabel{fig:adder-disc}
 \end{figure}
 \end{ex}
@@ -105,7 +106,7 @@ Donnez une machine disciplinée qui calcule $f(x)=x+1$.
 \begin{prob}\label{tur:mac:dis:prob:copier}
 Trouvez une machine disciplinée qui, sur l'entrée
 $\TMstroke^n$, produit la sortie
-$\TMstroke^n \concat \TMblank \concat \TMstroke^n$.
+$\TMstroke^n \concat \TMblank \concat \TMstroke^n$ pour $n>0$, et une sortie vide pour $n=0$.
 \end{prob}
 
 \end{document}

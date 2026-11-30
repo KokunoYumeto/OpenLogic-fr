@@ -117,12 +117,12 @@ Prenons pour $\Domain{M}$ l'ensemble de tous les
 \emph{termes clos} du langage. Il existe alors une interprétation
 naturelle des symboles de fonction par des fonctions qui prennent des
 termes en arguments et produisent des termes en valeurs. Au symbole
-$\Obj f^n_i$, nous attribuons la fonction qui envoie les $n$ termes
+$\Obj f^n_i$, nous attribuons la fonction qui envoie les $n$ termes clos
 $t_1,\dots,t_n$ sur le terme $\Obj f^n_i(t_1,\dots,t_n)$.
 
 Reste à traiter~$\eq$. Ce !!{predicate} a une interprétation fixée :
 $\Sat{M}{\eq[t][t']}$ si et seulement si
-$\Value{t}{M}=\Value{t'}{M}$. Si la valeur de chaque terme~$t$ est
+$\Value{t}{M}=\Value{t'}{M}$. Si la valeur de chaque terme clos~$t$ est
 le terme~$t$ lui-même, la !!{structure} ne rendra vrai aucun
 !!{sentence} de la forme $\eq[t][t']$ à moins que $t$ et $t'$ ne
 soient un seul et même terme. Cela pose problème : presque toute
@@ -130,7 +130,7 @@ théorie intéressante dans un langage comportant des !!{function}s a
 des théorèmes de la forme $\eq[t][t']$ pour des termes distincts ;
 par exemple, en arithmétique, $\eq[(\Obj 0+\Obj 0)][\Obj 0]$.
 Nous modifions donc le domaine de~$\Struct M$ : ses objets seront
-des classes de termes plutôt que des termes isolés. Deux termes
+des classes de termes clos plutôt que des termes clos isolés. Deux termes
 appartiendront à la même classe lorsque les égalités de~$\Gamma^*$
 exigent qu'ils aient la même valeur. Si $\Gamma$ est une théorie
 arithmétique, l'une de ces classes contiendra par exemple

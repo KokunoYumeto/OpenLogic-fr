@@ -6,13 +6,13 @@ L’édition française de l’*Open Logic Text* présente la théorie des ensem
 
 [Retrouver les passages anglais et français et leurs références](maintenance/README.md).
 
-[Lire le volume en PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.0.0/openlogic-fr.pdf) · [Télécharger l’EPUB](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.0.0/openlogic-fr.epub) · [Télécharger les sources LaTeX](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.0.0/openlogic-fr-sources.zip).
+[Lire le volume en PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.pdf) · [Télécharger l’EPUB](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.epub) · [Télécharger les sources LaTeX](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr-sources.zip).
 
 Le texte comprend des définitions, des démonstrations, des exemples et des exercices. L’archive contient 722 unités françaises éditables et les fichiers de reconstruction. Le lecteur en assemble 717. Les cinq autres sont des fichiers d’assemblage alternatifs.
 
 ## Sources et attribution
 
-Le texte original est l’œuvre de l’Open Logic Project et de ses contributeurs. Les sources et le lecteur attribuent à Tim Button les chapitres tirés d’*Open Set Theory*. Ils créditent les notes de Jeremy Avigad et d’Aldo Antonelli, la révision des notes sur l’incomplétude par Richard Zach et les chapitres de Zesen Qian sur le lambda-calcul. La traduction française et la révision éditoriale ont été produites par IA à partir de la [révision anglaise 9620cc73](https://github.com/OpenLogicProject/OpenLogic/tree/9620cc73f9c8e0ad003c514a5d3748f29611c4c0). Les sources comprennent les crédits, les notices des composants et les références consultées pour l’édition française.
+Le texte original est l’œuvre de l’Open Logic Project et de ses contributeurs. Les sources et le lecteur attribuent à Tim Button les chapitres tirés d’*Open Set Theory*. Ils créditent les notes de Jeremy Avigad et d’Aldo Antonelli, la révision des notes sur l’incomplétude par Richard Zach et les chapitres de Zesen Qian sur le lambda-calcul. La traduction française et la révision éditoriale ont été produites par IA à partir de la [révision anglaise 9620cc73](https://github.com/OpenLogicProject/OpenLogic/tree/9620cc73f9c8e0ad003c514a5d3748f29611c4c0). La version 1.1.0 (30 novembre 2026) y reporte les modifications de l’anglais jusqu’à la [révision 2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d095) du 24 novembre 2026 et les 154 corrections du texte anglais proposées en amont le 29 novembre 2026. Ce report a aussi été produit par IA ; [son relevé](provenance/sync-20261130/README.md) donne chaque modification. Les sources comprennent les crédits, les notices des composants et les références consultées pour l’édition française.
 
 Le texte est diffusé sous [licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Les instructions de reconstruction figurent dans `REBUILD-PDF-EPUB.md` à la racine de l’archive.
 

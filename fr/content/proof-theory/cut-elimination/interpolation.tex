@@ -11,7 +11,7 @@
 \olsection{Lemme de Maehara et théorème d'interpolation de Craig}
 
 Le théorème d'interpolation, dû à William Craig, affirme que, si
-$!A \Entails !B$, il existe !!a{sentence}~$!C$, appelé
+$!A \Entails !B$, il existe !!a{formula}~$!C$, appelé
 \emph{interpolant}, telle que $!A \Entails !C$ et $!C \Entails !B$.
 De plus, on peut choisir l'interpolant~$!C$ de sorte que toutes les
 !!{constant}s et tous les !!{predicate}s qui y apparaissent figurent à la fois
@@ -550,7 +550,7 @@ finis suffisants pour cette preuve.
   \intertext{pour obtenir un interpolant. En remplaçant dans cet interpolant les constantes introduites par des variables fraîches, sans capture, nous obtenons une !!{formula}~$!A \ident !A(x_1, \dots, x_n)$ telle que}
     \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
     !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
-  \intertext{soient !!{provable}s. Le vocabulaire commun des deux parties ne contient ni~$R$ ni le nouveau prédicat. Après abstraction des constantes introduites, $\Lang L(!A) \subseteq \Lang L \setminus \{R\}$. Ainsi, $!A$ ne contient ni le prédicat défini ni son renommage. Remplaçons partout $R'$ par~$R$ dans la preuve du second séquent pour obtenir une preuve de}
+  \intertext{soient !!{provable}s. Le langage de l'interpolant $!A(c_1,\dots,c_n)$ est contenu dans $(\Lang L(\Gamma)\setminus\{R\})\cup\{c_1,\dots,c_n\}$. Le vocabulaire commun des deux parties ne contient ni~$R$ ni le nouveau prédicat. Après abstraction des constantes introduites, $\Lang L(!A) \subseteq \Lang L(\Gamma) \setminus \{R\}$. Ainsi, $!A$ ne contient ni le prédicat défini ni son renommage. Remplaçons partout $R'$ par~$R$ dans la preuve du second séquent pour obtenir une preuve de}
     !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
   \end{align*}
 Appliquons \RightR{\lif} aux deux séquents obtenus, puis la règle

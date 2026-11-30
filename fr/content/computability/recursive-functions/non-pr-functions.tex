@@ -51,8 +51,8 @@ d'elles : il suffit donc d'énumérer ces notations. À chaque
 notation~$F$, nous pouvons associer récursivement un entier
 naturel $\#(F)$ de la manière suivante :
 \begin{eqnarray*}
-\#(0) & = & \langle 0 \rangle \\
-\#(S) & = & \langle 1 \rangle \\
+\#(\Zero) & = & \langle 0 \rangle \\
+\#(\Succ) & = & \langle 1 \rangle \\
 \#(\Proj{n}{i}) & = & \langle 2, n, i \rangle \\
 \#(\fn{Comp}_{k,l}[H,G_0,\dots,G_{k-1}]) & = & \langle
 3,k,l,\#(H),\#(G_0),\dots,\#(G_{k-1}) \rangle \\
@@ -72,7 +72,8 @@ récursives primitives unaires.
 plusieurs fois dans cette liste. Cela ne tient pas seulement à
 notre codage : la fonction constante nulle possède elle-même
 plusieurs notations. Il existe pourtant des énumérations effectives
-sans répétition. En revanche, aucune fonction calculable
+sans répétition. En revanche, on ne peut pas décider de façon calculable quelles notations
+représentent la même fonction; en particulier, aucune fonction calculable
 ne décide si une notation donnée représente
 la fonction constante nulle.)\footnote{Correction éditoriale : l'impossibilité générale d'une énumération effective sans répétition, affirmée dans la source, est fausse. Voir Shih-Chao Liu, \emph{An enumeration of the primitive recursive functions without repetition}, \emph{Tohoku Mathematical Journal}, deuxième série, 12(3), 1960, p.~400–402, \href{https://doi.org/10.2748/tmj/1178244403}{doi:10.2748/tmj/1178244403}. Ce résultat ne fournit pas de décision d'égalité à la fonction nulle à partir d'une notation arbitraire.}
 

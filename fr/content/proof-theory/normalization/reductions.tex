@@ -66,9 +66,11 @@ Chaque inférence de décharge de~$\delta_2$
 conserve sa classe correspondante, et chaque
 copie d'une inférence de~$\delta_3$ décharge
 les copies des hypothèses qui lui appartiennent.
-Les constantes propres sont rendues fraîches
-avant greffage et renommées séparément dans
-chaque copie pour rétablir la régularité.
+Les constantes propres de la preuve receveuse sont renommées pour
+ne pas apparaître dans les hypothèses ouvertes insérées. Dans chaque
+copie, toutes les étiquettes déchargées internes et toutes les constantes
+propres sont renommées indépendamment, en conservant les étiquettes
+des hypothèses ouvertes, pour rétablir la régularité.
 
 La conclusion reste~$!C$. Les hypothèses
 ouvertes de la nouvelle preuve sont parmi
@@ -85,9 +87,10 @@ Les coupures entièrement à l'extérieur de
 $\delta_1$ ne sont pas modifiées, sauf celles
 qui traversent la frontière du remplacement,
 qu'il faut examiner séparément.
-À l'intérieur des sous-preuves conservées,
-chaque copie d'une coupure conserve ses
-formules, son rang et sa longueur.
+À l'intérieur des sous-preuves conservées, chaque copie survivante
+d'une coupure disjointe des frontières de greffage conserve ses
+formules, son rang et sa longueur. Les segments qui rencontrent ces
+frontières peuvent changer.
 Cela n'affirme pas que le \emph{nombre} de
 ces copies demeure le même.
 
@@ -98,16 +101,17 @@ Deux difficultés méritent un examen détaillé.
   les coupures de cette dernière. Si certaines
   sont maximales, la longueur de coupure
   de la nouvelle preuve peut augmenter.
-  On choisit donc une coupure maximale
-  supérieure et située le plus à droite,
-  dans le sens précisé par le théorème :
-  les sous-preuves susceptibles d'être
-  copiées ne doivent pas contenir de
-  coupure maximale, ni participer par
-  une prémisse voisine à un segment
-  maximal. Dans l'exemple d'implication,
-  l'argument~$\delta_3$ se trouve à
-  droite de la prémisse majeure.
+  Utilisons le même ordre de sélection que pour les permutations : parmi
+  les coupures maximales, choisissons celle dont la première occurrence
+  arrive le plus tôt dans le parcours postfixe, en visitant les
+  sous-preuves mineures avant la sous-preuve majeure à chaque élimination.
+  Dans cet exemple, toute la sous-preuve~$\delta_3$ est visitée avant la
+  conclusion de l'introduction choisie. Plus généralement, chaque
+  sous-preuve copiée par une réduction est au-dessus de cette conclusion
+  ou dans une prémisse mineure visitée auparavant. Aucune coupure maximale
+  ne commence donc dans une sous-preuve copiée, même si elle se terminait
+  à l'extérieur. Cela exclut uniformément leur duplication ; les nouvelles
+  coupures aux frontières examinées ensuite ont un rang inférieur.
 
   \item Le greffage peut créer une coupure
   sur~$!B$. Cela arrive si une hypothèse
@@ -158,7 +162,8 @@ la branche mineure, puis le greffage aux
 occurrences désignées de l'hypothèse ainsi
 instanciée. Les conditions de fraîcheur
 préservent les hypothèses restantes et
-la conclusion.
+la conclusion. Les conventions de greffage sans capture ci-dessus
+s'appliquent aux preuves obtenues et à chaque copie insérée.
 
 \begin{table}
 \begin{multline*}

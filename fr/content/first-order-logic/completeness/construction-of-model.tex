@@ -267,6 +267,20 @@ un opérateur logique de moins que l'énoncé quantifié.}{}
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}, cela équivaut à
     $(!B\lif !C)\in\Gamma^*$.}}}{}
 
+\tagitem{prvIff}{%
+\iftag{probIff}{%
+  \indcase!{!A}{!B \liff !C}{}}{%
+  \indcase{!A}{!B \liff !C}
+    {Par les règles propositionnelles et les
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}, ainsi que les
+    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} pour les deux implications,
+    $(!B\liff !C)\in\Gamma^*$ si et seulement si $!B$ et $!C$ appartiennent
+    tous deux à~$\Gamma^*$ ou si aucun des deux n'y appartient.
+    Par les hypothèses de récurrence, cela équivaut à ce que $!B$ et $!C$
+    aient la même valeur de vérité dans
+    \iftag{FOL}{$\Struct{M(\Gamma^*)}$}{$\pAssign{v(\Gamma^*)}$}, ce qui est
+    exactement la condition de satisfaction de $!B\liff !C$.}}}{}
+
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
@@ -295,7 +309,7 @@ un opérateur logique de moins que l'énoncé quantifié.}{}
 \end{enumerate}
 \end{proof}
 
-\tagprob[FOL]{probOr,probAnd,probIf,probEx,probAll}
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
 
 \begin{prob}
 Achever la démonstration du \olref[fol][com][mod]{lem:truth}.
@@ -303,7 +317,7 @@ Achever la démonstration du \olref[fol][com][mod]{lem:truth}.
 
 \tagendprob
 
-\tagprob[notFOL]{probOr,probAnd,probIf}
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
 
 \begin{prob}
 Achever la démonstration du \olref[pl][com][mod]{lem:truth}.

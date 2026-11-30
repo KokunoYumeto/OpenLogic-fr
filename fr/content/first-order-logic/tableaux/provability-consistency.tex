@@ -67,20 +67,16 @@ La suite du tableau donne alors un !!{tableau} fermé pour
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
 \]
 
-Réciproquement, partons d'un !!{tableau} fermé pour ce dernier
-ensemble. Remplaçons l'hypothèse $\sFmla{\True}{\lnot !A}$ par
-$\sFmla{\False}{!A}$. Supprimons ensuite les occurrences de
-$\sFmla{\False}{!A}$ obtenues de cette ancienne hypothèse par
-$\TRule{\True}{\lnot}$ et redirigeons vers la nouvelle hypothèse
-les renvois à ces occurrences. Les branches qui se fermaient avec
-une de ces occurrences de $\sFmla{\False}{!A}$ restent fermées.
-Si une branche de l'ancien tableau se
-%
-fermait parce qu'elle contenait à la fois l'hypothèse
-$\sFmla{\True}{\lnot !A}$ et $\sFmla{\False}{\lnot !A}$, appliquons
-$\TRule{\False}{\lnot}$ à cette dernière formule. Nous obtenons
-$\sFmla{\True}{!A}$, qui ferme la branche avec la nouvelle hypothèse
-$\sFmla{\False}{!A}$.
+Réciproquement, supposons que le dernier ensemble possède un !!{tableau}
+fermé. Partons des premières hypothèses et appliquons \Cut{} à $\lnot !A$.
+Sur la branche contenant $\sFmla{\True}{\lnot !A}$, toutes les hypothèses
+du tableau fermé donné sont disponibles. Greffons sa partie située sous ses
+hypothèses en conservant toutes ses !!{signed formula}s et toutes ses
+applications de règles; chaque branche obtenue se ferme. Sur la branche
+contenant $\sFmla{\False}{\lnot !A}$, appliquons $\TRule{\False}{\lnot}$
+pour obtenir $\sFmla{\True}{!A}$. Cette branche se ferme avec l'hypothèse
+initiale $\sFmla{\False}{!A}$. Le premier ensemble possède donc lui aussi
+un !!{tableau} fermé.
 \end{proof}
 
 \begin{prob}
@@ -144,25 +140,15 @@ $\Gamma \cup \{!A\}$ est incohérent.
   compris $\sFmla{\True}{!A}$, sont disponibles. Toutes les branches
   issues de $\sFmla{\True}{!A}$ se ferment donc.
   
-Sur la branche de droite, greffons la partie du second !!{tableau}
-située sous ses hypothèses. Supprimons les occurrences de
-$\sFmla{\False}{!A}$ obtenues en appliquant $\TRule{\True}{\lnot}$
-à l'ancienne hypothèse $\sFmla{\True}{\lnot !A}$.
-La conclusion droite de la règle \Cut{} est précisément
-$\sFmla{\False}{!A}$. Faisons pointer vers cette conclusion
-les renvois aux occurrences supprimées.
-
-  Si une branche du second tableau se fermait parce qu'elle contenait
-  l'hypothèse $\sFmla{\True}{\lnot !A}$, désormais absente du
-  !!{tableau} combiné, ainsi que $\sFmla{\False}{\lnot !A}$, appliquons
-  $\TRule{\False}{\lnot}$ à cette dernière formule. On obtient
-  $\sFmla{\True}{!A}$; la branche correspondante du !!{tableau}
-  combiné se ferme alors avec la conclusion droite de \Cut{},
-  $\sFmla{\False}{!A}$. Si une branche du second !!{tableau} se fermait
-  pour une autre raison, la branche correspondante du !!{tableau}
-  combiné se ferme elle aussi, puisque toutes les !!{signed formula}s
-  de l'ancienne branche autres que $\sFmla{\True}{\lnot !A}$ figurent
-  encore sur la branche correspondante du !!{tableau} combiné.
+Sur la branche de droite, où $\sFmla{\False}{!A}$ est disponible,
+appliquons \Cut{} à $\lnot !A$. Sur la branche $\sFmla{\True}{\lnot !A}$,
+toutes les hypothèses du second !!{tableau} sont disponibles. Greffons sa
+partie située sous ses hypothèses en conservant toutes les !!{signed formula}s
+et toutes les applications de règles; chaque branche obtenue se ferme.
+Sur la branche $\sFmla{\False}{\lnot !A}$, appliquons
+$\TRule{\False}{\lnot}$ pour obtenir $\sFmla{\True}{!A}$, qui ferme la
+branche avec $\sFmla{\False}{!A}$. Les deux côtés de la coupure initiale
+se ferment donc, ce qui montre que $\Gamma$ est incohérent.
   \end{proof}
 
 \end{document}

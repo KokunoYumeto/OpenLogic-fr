@@ -72,8 +72,9 @@ Les coupures qui se terminaient à la prémisse
 de \Elim{\land} au-dessous de \Elim{\lor}
 se terminent désormais à la prémisse d'une
 des deux projections situées au-dessus de
-ses prémisses mineures. Chacune perd une
-occurrence : sa longueur diminue de~$1$.
+ses prémisses mineures. Chaque segment correspondant perd une
+occurrence : sa longueur diminue de~$1$. Un segment réduit à une
+hypothèse isolée peut cesser d'être une coupure.
 
 Dans cet exemple de projection, les coupures
 entièrement contenues dans $\delta_2$,
@@ -91,16 +92,14 @@ contrôler les duplications dans les autres
 permutations, examinées plus loin.
 
 \begin{prob}
-Une permutation raccourcit d'au moins~$1$
-un des segments visés. Lorsque \Elim{\land}
-est permutée avec \Elim{\lor}, deux segments
-de coupure perdent une occurrence ; si leur
-rang est maximal et reste le rang de coupure
-de la preuve, la longueur de coupure diminue
-donc d'au moins~$2$. Une seule permutation
-de ce type peut-elle la diminuer de plus
-de~$2$ ? Peut-elle faire baisser le
-\emph{rang} de coupure ?
+Après une conversion par permutation, au moins un segment est raccourci
+de~$1$ et peut cesser d'être une coupure. Supposons que l'on permute
+\Elim{\land} avec \Elim{\lor} sur une coupure maximale et que le rang
+de coupure reste le même. Au moins deux segments maximaux sont
+raccourcis ou disparaissent ; la longueur de coupure diminue donc
+d'au moins~$2$. Peut-elle diminuer de plus de~$2$ dans cette situation ?
+Une telle permutation peut-elle plutôt faire baisser le \emph{rang}
+de coupure ?
 \end{prob}
 
 Déplacer une élimination au-dessus d'une
@@ -299,37 +298,6 @@ $\longrightarrow$\\[6ex]
 \AxiomC{$!D \lor !E$}
 \AxiomC{$\Discharge{!D}{x}$}
 \shortDeduce
-\DeduceC{$!B \lif !C$}
-\AxiomC{$\Discharge{!E}{y}$}
-\shortDeduce
-\DeduceC{$!B \lif !C$}
-\DischargeRule{\Elim{\lor}}{x\,y}
-\TrinaryInfC{$!B \lif !C$}
-\AxiomC{$!B$}
-\RightLabel{\Elim{\lif}}
-\BinaryInfC{$!C$}
-\DisplayProof
-$\longrightarrow$\\[6ex]
-\AxiomC{$!D \lor !E$}
-\AxiomC{$\Discharge{!D}{x}$}
-\shortDeduce
-\DeduceC{$!B \lif !C$}
-\AxiomC{$!B$}
-\RightLabel{\Elim{\lif}}
-\BinaryInfC{$!C$}
-\AxiomC{$\Discharge{!E}{y}$}
-\shortDeduce
-\DeduceC{$!B \lif !C$}
-\AxiomC{$!B$}
-\RightLabel{\Elim{\lif}}
-\BinaryInfC{$!C$}
-\DischargeRule{\Elim{\lor}}{x\,y}
-\TrinaryInfC{$!C$}
-\DisplayProof
-\\[10ex]
-\AxiomC{$!D \lor !E$}
-\AxiomC{$\Discharge{!D}{x}$}
-\shortDeduce
 \DeduceC{$\lforall[x][!B(x)]$}
 \AxiomC{$\Discharge{!E}{y}$}
 \shortDeduce
@@ -397,7 +365,9 @@ Considérons
 \BinaryInfC{$!C$}
 \DisplayProof
 \]
-Si nous remplaçons cet arbre par
+Avant le déplacement, renommons les étiquettes d'hypothèses déchargées
+pour les distinguer de toutes les étiquettes ouvertes qui entreront
+dans leur portée. Si nous remplaçons cet arbre par
 \[
 \AxiomC{}
 \RightLabel{$\delta_2$}
@@ -442,39 +412,39 @@ Ici, $c$ ne peut donc apparaître ni
 dans~$\delta_3$ ni dans~$\delta_4$,
 et en particulier pas dans les hypothèses
 temporaires des deux branches.
-Le dessin réutilise le même nom dans les
-deux copies. Pour rendre la preuve obtenue
-régulière, on renomme séparément les
-constantes propres de chaque copie, y
-compris celles d'éventuelles inférences
-intérieures. On renomme aussi les classes
-déchargées lorsque c'est nécessaire pour
-éviter toute capture d'une hypothèse
-ouverte par une autre règle.
+Le dessin est schématique : ses deux occurrences de~$\delta_5$ désignent
+des copies renommées indépendamment. Dans la première, remplaçons~$c$
+par une constante fraîche~$c_1$ et~$z$ par~$z_1$ ; dans la seconde,
+utilisons des noms frais distincts~$c_2,z_2$. Dans chaque copie, renommons
+aussi de manière cohérente toutes les constantes propres et toutes les
+étiquettes déchargées internes, tout en conservant les étiquettes des
+hypothèses ouvertes. Ces renommages rétablissent la régularité et
+empêchent toute capture.
 
-Cet exemple montre enfin une difficulté
-pour la mesure de la preuve. La nouvelle
-preuve contient deux copies de~$\delta_5$.
-Si celle-ci contient une coupure maximale,
-sa duplication peut empêcher la diminution
-de la longueur de coupure. Le choix de
-la coupure doit donc garantir qu'aucune
-coupure maximale n'est dupliquée.
+La nouvelle preuve contient deux copies de~$\delta_5$. Si une coupure
+maximale commence dans cette sous-preuve, même si elle se termine
+au-dessous, la duplication peut empêcher la diminution de la longueur
+de coupure. Nous choisissons donc les coupures d'après leurs premières
+occurrences, et pas seulement leurs extrémités.
 
-La stratégie de normalisation emploiera une
-coupure maximale \emph{supérieure et située
-le plus à droite}, avec les conditions
-précisées dans le théorème. Elles excluent
-les coupures maximales dans les sous-preuves
-dupliquées et les segments maximaux passant
-par une prémisse voisine de l'élimination
-déplacée. Sous ces conditions, la diminution
-des segments visés n'est compensée ni par
-une duplication ni par l'allongement d'un
-autre segment de rang maximal.
-La seule diminution locale dessinée ne
-suffirait pas à établir cette conclusion
-pour une permutation arbitraire.
+Ordonnons les occurrences de formules par le parcours postfixe suivant
+de l'arbre de preuve : visiter chaque sous-preuve immédiate avant sa
+conclusion ; à une élimination, visiter toutes les sous-preuves des
+prémisses mineures avant celle de la prémisse majeure ; fixer un ordre
+pour les autres prémisses. Parmi les coupures maximales, choisissons
+celle dont la première occurrence arrive le plus tôt dans cet ordre.
+
+Toute sous-preuve latérale copiée lors de la permutation est visitée
+avant cette première occurrence. Elle ne contient donc la première
+occurrence d'aucune coupure maximale, même d'une coupure qui se poursuit
+hors de cette sous-preuve. Les segments choisis sont raccourcis ou
+disparaissent. Un nouveau segment passant par la conclusion de
+l'élimination déplacée a un rang inférieur (composante ou instance de la
+matrice de la formule éliminée), ou bien, pour \Elim{\lor} et
+\Elim{\lexists}, commence dans une sous-preuve mineure copiée et ne peut
+donc être de rang maximal. Ainsi le rang de coupure diminue, ou reste
+inchangé tandis que la longueur de coupure diminue. Le même ordre de
+sélection sera utilisé pour les conversions par réduction.
 
 
 

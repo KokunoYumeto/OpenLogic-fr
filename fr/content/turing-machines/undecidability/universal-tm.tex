@@ -130,22 +130,23 @@ pas non plus et sa sortie n'est pas définie.\footnote{Précisions éditoriales 
 Supposons maintenant qu'à l'étape~\olref{find-inst}, la description
 de~$M_e$ ne contienne aucune instruction pour le couple
 « état »--« symbole » courant. La machine~$M_e$ s'arrêterait
-alors. $U$ efface la partie de son ruban située à gauche du
-« ruban » simulé. Pour en produire la sortie, elle écarte le
-code de la case~$0$, comme le fait la définition de la sortie
-de~$M_e$, et ignore les cases blanches finales.\footnote{Correction éditoriale : la source ne retire pas explicitement le code de la case $0$ ni les blancs finaux avant de tester les codes des traits. Sans ces retraits, elle traiterait le code du marqueur ou celui d'une case blanche finale comme une sortie non numérique.} Elle écrit à
-gauche sur son propre ruban un~$\TMstroke$ pour chaque bloc de
-trois symboles~$\TMstroke$ rencontré dans les autres cases
-pertinentes, en effaçant progressivement le « ruban » simulé.
-Si ces cases ne contiennent qu'un bloc de $m$ symboles
-$\TMstroke$ après décodage, le ruban de~$U$ porte finalement
-un seul bloc de longueur~$m$.
+alors. Pour déterminer sa sortie, $U$ écarte le code de la case~$0$,
+quel qu'en soit le contenu, conformément à la définition de la sortie
+de~$M_e$ dans la \cref{tur:mac:con:defn:run-output}, et ignore les
+cases blanches finales.\footnote{Correction éditoriale : la source ne retire pas explicitement le code de la case $0$ ni les blancs finaux avant de tester les codes des traits. Sans ces retraits, elle traiterait le code du marqueur ou celui d'une case blanche finale comme une sortie non numérique.}
+Elle vérifie si les cases restantes forment un bloc de $m$ symboles
+$\TMstroke$. Dans ce cas, elle efface ses données de travail en préservant
+son propre marqueur de début du ruban, écrit $m$ traits immédiatement
+à sa droite, puis s'arrête. Le cas $m=0$ donne une sortie vide.
 
-Si, parmi ces cases pertinentes, $U$ rencontre un code autre
-qu'un bloc de trois symboles~$\TMstroke$, elle inscrit $\TMendtape$ dans la case~$1$ de son propre ruban, puis s'arrête
-avec une sortie qui n'est pas un seul bloc de
-symboles~$\TMstroke$. Cette sortie ne représente donc pas un
-nombre naturel : dans ce cas, $f(e,n)$ n'est pas définie.
+Sinon, $U$ efface ses données de travail, préserve son propre marqueur,
+inscrit $\TMendtape$ dans la case~$1$ de son ruban, puis s'arrête.
+Cette sortie n'est pas un bloc de traits et ne représente aucun nombre
+naturel. Ainsi, $U$ s'arrête chaque fois que~$M_e$ s'arrête, et sa
+sortie numérique est définie exactement lorsque celle de~$M_e$ l'est,
+avec la même valeur. Cela reste vrai si~$M_e$ a écrasé sa case~$0$ :
+la définition locale de la sortie écarte cette case dans tous les cas.
+
 \end{proof}
 
 \end{document}

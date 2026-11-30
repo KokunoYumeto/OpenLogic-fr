@@ -122,17 +122,17 @@ comme dans la présentation suivante du chapitre.
 
 Voici un exemple :
 \begin{prooftree}
+  \Axiom$!B \fCenter !B$
+  \Axiom$!B \fCenter !B$
   \Axiom$!A \fCenter !A$
   \RightLabel{\Intro{\lor}[1]}
   \UnaryInf$!A \fCenter !A \lor (!A \lif \lfalse)$
-  \Axiom$!B \fCenter !B$
   \RightLabel{\Elim{\lif}}
   \BinaryInf$!A, !B \fCenter \lfalse$
   \RightLabel{\Intro{\lif}}
   \UnaryInf$!B \fCenter !A \lif \lfalse$
   \RightLabel{\Intro{\lor}[2]}
   \UnaryInf$!B \fCenter !A \lor (!A \lif \lfalse)$
-  \Axiom$!B \fCenter !B$
   \RightLabel{\Elim{\lif}}
   \BinaryInf$!B \fCenter \lfalse$
   \RightLabel{\Intro{\lif}}

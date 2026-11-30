@@ -1,4 +1,4 @@
-% Partie : logique intuitionniste
+% Partie : théorie de la démonstration
 % Chapitre : propositions comme types
 % Section : termes de preuve
 
@@ -10,10 +10,16 @@
 
 \olsection{Termes de preuve}
 
+La correspondance de ce chapitre se limite au fragment propositionnel
+avec $\lif$, $\land$, $\lor$ et $\lfalse$ ; la négation abrège
+$\lnot !A\equiv(!A\lif\lfalse)$. Les systèmes propositionnels étiquetés
+par des termes dans les tableaux sont \Log{tN2ip} et \Log{tN3ip}, abrégés
+\Log{tN2i} et \Log{tN3i} dans le texte.
+
 Dans \Log{N1i}, nous étiquetons les hypothèses par des variables,
 par exemple $!A^x$, pour indiquer leur décharge.
 Dans \Log{N2i}, le contexte~$\Gamma$ à gauche de chaque
-séquent $\Gamma \Sequent !A$ est constitué de couples
+séquent $\Gamma \Sequent !A$ est un ensemble compatible de couples
 variable--formule. Chaque séquent d'une preuve indique donc
 la formule déjà prouvée, $!A$, et les hypothèses ouvertes
 à ce stade, $\Gamma$.

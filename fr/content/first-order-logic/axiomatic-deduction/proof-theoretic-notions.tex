@@ -30,6 +30,12 @@ que l'on note $\Gamma \Proves !A$, s'il existe une !!{derivation} à
 partir de~$\Gamma$ qui se termine par~$!A$.
 \end{defn}
 
+\iftag{FOL}{Pour un ensemble de prémisses quelconque, $\Gamma \Proves !A$
+signifie qu'il existe une telle !!{derivation} à partir d'une partie finie
+$\Gamma_0 \subseteq \Gamma$. Les constantes fraîches peuvent être choisies
+dans une extension finie du langage; les conditions de fraîcheur des règles
+de quantification portent sur cet ensemble fini de prémisses choisi.}{}
+
 \begin{defn}[Théorèmes]
 !!^a{formula}~$!A$ est un \emph{théorème} s'il existe une
 !!{derivation} de~$!A$ à partir de l'ensemble vide. On écrit
@@ -60,10 +66,13 @@ $\Delta \Proves !A$.
 \end{prop}
 
 \begin{proof}
-Une !!{derivation} à partir de~$\Gamma$ reste une !!{derivation} à
+\iftag{FOL}{Une partie finie $\Gamma_0\subseteq\Gamma$ qui témoigne de
+$\Gamma\Proves !A$ est aussi une partie finie de~$\Delta$. La même
+!!{derivation} à partir de~$\Gamma_0$ témoigne donc de $\Delta\Proves !A$.}
+{Une !!{derivation} à partir de~$\Gamma$ reste une !!{derivation} à
 partir de~$\Delta$, puisque toutes les hypothèses qu'elle utilise
 appartiennent à~$\Delta$ et que les justifications des lignes sont
-inchangées.
+inchangées.}
 \end{proof}
 
 \iftag{FOL}{

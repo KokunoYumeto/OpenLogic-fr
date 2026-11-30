@@ -14,7 +14,9 @@ Pour une classe de modèles dont les modèles finis sont effectivement énuméra
 la propriété du modèle fini, avec une axiomatisation effective, la correction
 et la complétude, montre que le système est \emph{décidable} :
 il existe une procédure calculable qui détermine si une !!{formula}
-est !!{derivable} dans le système.
+est !!{derivable} dans le système. Ces conditions sont remplies pour
+$\Log{S5}$ : sa base axiomatique est finie et effective, et ses modèles
+universels finis sont effectivement énumérables.
 
 \begin{thm}
   \Log{S5} est décidable.
@@ -27,9 +29,10 @@ est !!{derivable} dans le système.
   attribuant des valeurs à $p_1$, \dots, $p_k$. Nous pouvons donc
   mener \emph{en parallèle} deux énumérations : celle de tous les
   théorèmes de \Log{S5}, en engendrant systématiquement les
-  démonstrations, et celle des modèles universels finis à $1$, $2$,
-  \dots{} mondes, en vérifiant si $!A$ est fausse dans l'un de leurs
-  mondes. L'un de ces deux procédés donnera nécessairement une réponse :
+  démonstrations, et celle des modèles universels sur $W=\{1,\dots,n\}$ pour
+  $n=1,2,\dots$, en attribuant à chacun des $p_1,\dots,p_k$ tous
+  les sous-ensembles possibles de~$W$, et l'ensemble vide aux autres
+  variables, puis en vérifiant si $!A$ est fausse dans l'un de leurs mondes. L'un de ces deux procédés donnera nécessairement une réponse :
   par le \olref[com][fra]{thm:generaldet} et le
   \olref[fmp]{cor:S5fmp}, soit $!A$ est !!{derivable}, soit elle est
   fausse dans un modèle universel fini.

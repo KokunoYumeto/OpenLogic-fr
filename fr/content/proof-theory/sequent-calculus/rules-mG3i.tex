@@ -61,7 +61,7 @@ $!C, \Gamma \Sequent \Delta, !C$ & $\lfalse, \Gamma \Sequent \Delta$
 &
 \Axiom$ \Gamma \fCenter !A(a) $
 \RightLabel{\RightR{\lforall}}
-\UnaryInf$ \Gamma \fCenter \lforall[x][!A(x)]$
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
 \DisplayProof
 \\[4ex]
 \Axiom$ !A(a), \Gamma \fCenter \Delta $
@@ -80,8 +80,10 @@ constante~$a$ doit être absente de la conclusion de l'inférence.
 $\Gamma$ et $\Delta$ sont des multiensembles finis de formules.
 Les termes d'instanciation sont clos.
 Dans les axiomes d'identité, la formule~$!C$ doit être atomique.
-Le texte original mentionne aussi \Log{mG1m}, obtenu à partir de
-\Log{mG1i} en retirant les axiomes $\lfalse, \Gamma \Sequent \Delta$.}
+\Log{mG3m} est le fragment de \Log{mG3i} dont les conséquents sont
+des multiensembles non vides. On y traite $\lnot !A$ comme une
+abréviation de $!A\lif\lfalse$ et l'on omet les règles primitives de
+négation ainsi que les axiomes $\lfalse,\Gamma\Sequent\Delta$.}
 %
 %
 \ollabel{tab:mG3i}

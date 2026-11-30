@@ -10,14 +10,15 @@
 
 \olsection{Normalisation}
 
-Nous allons montrer que toute dérivation bien formée
-peut être réduite à une dérivation normale : c'est la
-\emph{propriété de normalisation}. Par la correspondance
-entre propositions et types, il suffit d'étudier les
-termes de preuve bien typés. Il faut distinguer deux
-énoncés : l'existence d'une suite de réductions qui
-atteint une forme normale et la terminaison de
-\emph{toutes} les suites de réductions.
+Cette section concerne les termes bien typés du fragment propositionnel
+avec $\land$, $\lor$, $\lif$ et $\lfalse$. Distinguons la relation bêta
+principale~$\redone[\beta]$ de la relation complète de conversion des
+termes~$\redone$, qui représente aussi les permutations de preuves et
+les conversions de l'absurde. Examinons d'abord les rangs locaux des
+redex bêta. La normalisation faible complète découle du théorème de
+normalisation de la déduction naturelle établi auparavant et de la
+correspondance propositions--types. La normalisation bêta forte usuelle
+sera énoncée séparément dans la discussion du calcul et de la confluence.
 
 Commençons par des mesures de complexité. La
 \emph{longueur}~$\len{!A}$ d'une formule est définie par
@@ -70,7 +71,7 @@ de permutation.
     $\ore{x}{x_1}{P_1}{x_2}{P_2}$ et $N$
     est de la forme $\ori{i}{!A_{3-i}}{Q}$ ;
   \item $M$ est de la forme $x Q$ et $N$
-    est de la forme $\lambd[y][P]$.
+    est de la forme $\lambd[y][P]$, après avoir choisi son lieur frais au besoin.
   \end{enumerate}
   Dans les trois derniers cas,
   $\cutrank{\Subst{M}{N}{x}}=\len{!A}$.
@@ -134,66 +135,54 @@ de ce rang demanderait de maîtriser aussi les redex
 créés au-dessus du sous-terme réduit. Le résultat global
 s'obtient par le théorème suivant.
 
-\begin{thm}
-  Tout terme de preuve bien typé de ce calcul est
-  fortement normalisant pour les contractions principales
-  et la permutation d'une projection dans une analyse
-  par cas. Toute suite de réductions est finie.
-  Par conséquent, toute dérivation correspondante
-  se réduit à une dérivation normale.
+\begin{thm}[Normalisation faible complète]
+Tout terme de preuve bien typé du fragment propositionnel indiqué possède
+une forme normale complète. Toute déduction intuitionniste correspondante
+possède une forme normale pour l'ensemble des conversions de preuves.
 \end{thm}
 \begin{proof}
-  Les types et les constructeurs considérés ici sont
-  ceux du lambda-calcul simplement typé avec implication,
-  produit, somme et type vide. Le théorème de
-  \href{https://arxiv.org/abs/0804.2535}{Wojdyga,
-  \emph{Short proofs of strong normalization},
-  théorème~14, arXiv:0804.2535v1} s'applique à ce calcul.
-  Ses définitions~3 et~4 contiennent les contractions
-  principales et les deux instances de la permutation
-  d'une projection dans une analyse par cas. Une suite
-  infinie pour nos règles serait donc une suite infinie
-  dans le calcul de ce théorème, ce qu'il exclut.
-  Les conversions des dérivations sont reflétées par
-%
-%
-  celles des termes de preuve.
+Reconstruisons la déduction naturelle du terme à partir du contexte de ses
+variables libres. Appliquons le théorème de normalisation de \Log{N2i}
+établi auparavant, puis attribuons des termes aux déductions obtenues.
+Par définition des conversions complètes de termes, chaque conversion de
+preuve est représentée par la conversion de termes correspondante. La
+déduction finale et son terme sont entièrement normaux. Les conversions
+peuvent supprimer des hypothèses inutilisées ; un affaiblissement rétablit
+un contexte de typage ambiant plus grand. Cet argument utilise le
+théorème précédent de normalisation des preuves, et non le lemme local
+sur les rangs.
 \end{proof}
 
-En particulier, chaque terme bien typé
-\emph{possède} une forme normale. Si l'on interprète
-la réduction vers cette forme comme l'exécution d'un
-calcul, la normalisation forte dit davantage :
-quel que soit l'ordre des contractions autorisées,
-l'exécution termine. La conservation des types assure
-que le résultat garde le type annoncé. Ainsi, si
-$N$ a le type $!A \lif !B$ et $M$ le type~$!A$,
-toute réduction complète de l'application $(NM)$
-se termine en un terme $N'$ de type~$!B$.
-Dans cette analogie, « valeur » désigne une forme
-normale ; pour un terme ouvert, cette forme peut
-encore contenir des variables libres.
+Un terme typé est bêta-normalisable s'il \emph{possède} une forme
+bêta-normale. En interprétant la réduction bêta comme un calcul, cette
+normalisation faible signifie qu'il existe une exécution qui termine
+avec une valeur. La conservation des types assure que le résultat garde
+le type annoncé : si $N$ a le type $!A\lif !B$ et $M$ le type~$!A$,
+une exécution terminante de $(NM)$ donne un terme de type~$!B$.
+Pour un terme ouvert, cette valeur peut encore contenir des variables libres.
 
-La terminaison et la conservation des types ne suffisent
-pas à garantir que deux ordres de réduction donnent
-le \emph{même} résultat. Il faut aussi la
-\emph{confluence}, appelée propriété de
-Church--Rosser : si $N \red N_1$ et $N \red N_2$,
-il existe un terme~$N'$ tel que $N_1 \red N'$
-et $N_2 \red N'$. Comme $N \red N'$ admet aussi
-la suite vide, $\red$ est la clôture réflexive et
-transitive de~$\redone$. Si $N_1$ et $N_2$ sont
-normaux, leur seul réduit commun est eux-mêmes ;
-ils sont donc égaux à renommage des variables liées
-près.
+La normalisation bêta forte usuelle dit davantage : tout ordre de
+contractions bêta conduit à une forme bêta-normale. Pour cette propriété,
+voir aussi la référence déjà employée ici :
+\href{https://arxiv.org/abs/0804.2535}{Wojdyga,
+\emph{Short proofs of strong normalization}, théorème~14,
+arXiv:0804.2535v1}.
 
-\begin{prop}[Propriété locale de Church--Rosser]
-  Pour les trois contractions principales et la
-  conversion de permutation de la projection après
-  analyse par cas explicitées dans la section précédente,
-  si $N \redone N_1$ et $N \redone N_2$, alors
-  il existe $N'$ tel que $N_1 \red N'$ et
-  $N_2 \red N'$.
+Des calculs bêta différents issus du même terme bien typé donnent la
+même forme normale, à renommage des variables liées près. La relation en
+un pas~$\redone[\beta]$ est fortement normalisante, et sa clôture
+réflexive et transitive~$\red[\beta]$ est confluente : si
+$N\red[\beta]N_1$ et $N\red[\beta]N_2$, il existe~$N'$ tel que
+$N_1\red[\beta]N'$ et $N_2\red[\beta]N'$. Si les deux descendants
+sont bêta-normaux, ces dernières réductions ont zéro pas ; les formes
+normales sont donc égales à renommage des variables liées près.
+La terminaison concerne la réduction en un pas, non sa clôture réflexive.
+Nous ne prouvons ci-dessous la confluence que pour la réduction bêta ;
+aucune affirmation de confluence pour l'ensemble plus grand des
+conversions de preuves n'est nécessaire.
+
+\begin{prop}[Propriété locale de Church--Rosser pour la réduction bêta]
+Si $N\redone[\beta]N_1$ et $N\redone[\beta]N_2$, il existe~$N'$ tel que $N_1\red[\beta]N'$ et $N_2\red[\beta]N'$.
 \end{prop}
 \begin{proof}
   Deux redex situés dans des sous-termes disjoints
@@ -210,44 +199,30 @@ près.
   l'intérieur de~$O_2$ est effacée par la projection,
   et les deux chemins atteignent~$O_1$.
 
-  Il reste le chevauchement entre une analyse par cas
-  d'une injection et la projection extérieure qui
-  se permute avec cette analyse. Contracter d'abord
-  l'analyse, puis projeter, donne la projection de
-  la branche choisie après substitution. Permuter
-  d'abord la projection dans les deux branches, puis
-  contracter l'analyse, donne exactement ce même terme :
-  la substitution sans capture commute avec cette
-  projection. Les autres chevauchements des règles
-  énoncées sont des cas de réduction dans une
-  sous-expression ; l'argument des résidus les traite.
-  Pour une famille plus large de permutations, une
-  vérification distincte est nécessaire ; voir
-  \href{https://jssst.or.jp/files/user/taikai/2015/PPL/ppl4-3.pdf}
-  {Nakazawa et Fujita, \emph{Compositional Z:
-  Confluence Proofs for Permutative Conversion},
-  §\,3}.
+  Les autres cas des contractions bêta principales se traitent par le
+  même argument de résidus : on contracte toutes les copies conservées
+  du redex intérieur et aucune de ses copies effacées.
 \end{proof}
 
 \begin{lem}[Lemme de Newman]
-  Si $\redone$ est fortement normalisante et localement
-  confluente, sa clôture réflexive et transitive~$\red$
+  Si $\redone[\beta]$ est fortement normalisante et localement
+  confluente, sa clôture réflexive et transitive~$\red[\beta]$
   est confluente.
 \end{lem}
 \begin{proof}
   Procédons par récurrence bien fondée sur la relation
-  $\redone$, possible grâce à la normalisation forte.
+  $\redone[\beta]$, possible grâce à la normalisation forte.
   Soient deux suites issues de~$N$ :
   \begin{align*}
-    N &= N_0' \redone N_1' \redone \dots
-      \redone N_k',\\
-    N &= N_0'' \redone N_1'' \redone \dots
-      \redone N_l''.
+    N &= N_0' \redone[\beta] N_1' \redone[\beta] \dots
+      \redone[\beta] N_k',\\
+    N &= N_0'' \redone[\beta] N_1'' \redone[\beta] \dots
+      \redone[\beta] N_l''.
   \end{align*}
   Si l'une est vide, l'extrémité de l'autre
   est déjà un réduit commun.
   Sinon, leurs premiers pas
-  donnent $N\redone N_1$ et $N\redone N_2$.
+  donnent $N\redone[\beta] N_1$ et $N\redone[\beta] N_2$.
   Par confluence locale, $N_1$ et $N_2$ ont un réduit
   commun~$R$. L'hypothèse de récurrence appliquée
   à~$N_1$ et à~$N_2$ raccorde chaque suite initiale
@@ -257,8 +232,8 @@ près.
 \end{proof}
 
 Le théorème de normalisation forte et la propriété locale
-précédente donnent ainsi la confluence pour les conversions
-explicitement spécifiées. Chaque terme bien typé a une
+précédente donnent ainsi la confluence pour les contractions bêta
+principales. Chaque terme bien typé a une
 forme normale unique à renommage des variables liées près.
 Cette unicité concerne la relation de réduction fixée ;
 ajouter d'autres conversions requiert de vérifier de

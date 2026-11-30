@@ -81,8 +81,10 @@ $\Th{PA}$ ne démontre pas $!G_\Th{PA}$ lorsqu'elle
 est cohérente, elle ne démontre pas non plus
 $\OCon[\Th{PA}]$. Voici les étapes de la preuve,
 effectuées dans~$\Th{PA}$. Nous omettons les indices
-$\Th{PA}$ pour alléger les notations et écrivons
-$\OCon\ident\lnot\OProv(\gn{\lfalse})$.
+$\Th{PA}$ pour alléger les notations. Puisque $\Th{PA}$ démontre
+$\eq[0][1]\liff\lfalse$, les conditions P1 et P2 donnent l'équivalence
+correspondante des énoncés de démontrabilité. Ainsi, $\Th{PA}$ démontre
+$\OCon\liff\lnot\OProv(\gn{\lfalse})$.
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
 & \qquad\text{$!G$ est une phrase de Gödel}\notag \\
@@ -109,7 +111,8 @@ $\OCon\ident\lnot\OProv(\gn{\lfalse})$.
 & \OProv(\gn{!G}) \lif \OProv(\gn{\lfalse}) \ollabel{G2-8}\\
 & \qquad\text{par \olref{G2-6}, \olref{G2-7} et la logique}\notag\\
 & \OCon \lif \lnot \OProv(\gn{!G}) \ollabel{G2-9}\\
-& \qquad\text{par contraposition de \olref{G2-8}}\notag \\
+& \qquad\text{par contraposition de \olref{G2-8} et l'équivalence}\notag \\
+& \qquad\text{démontrable $\OCon\liff\lnot\OProv(\gn{\lfalse})$}\notag \\
 & \OCon \lif !G \notag\\
 & \qquad\text{par \olref{G2-1}, \olref{G2-9} et la logique}\notag
 \end{align}

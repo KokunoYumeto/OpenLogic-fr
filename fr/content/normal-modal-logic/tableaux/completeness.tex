@@ -64,7 +64,7 @@ $\sigma.n$ est déjà utilisé sur la branche.
 
 \begin{prop}\ollabel{prop:complete-tableau}
   Tout ensemble fini $\Gamma$ admet !!a{tableau} dont chaque branche
-  est complète.
+  est fermée ou complète.
 \end{prop}
 
 \begin{proof}
@@ -100,10 +100,15 @@ $\sigma.n$ est déjà utilisé sur la branche.
   qu'un nombre fini de préfixes sur une branche. Chaque
   prolongement ajoute au moins une formule signée à chacun de
   ses résultats, et il n'y a qu'un nombre fini de ces formules
-  à chaque préfixe. La construction se termine. À la fin, toute branche est
-  fermée ou satisfait les conditions (1)--(4) : elle est donc
-  complète.
+  à chaque préfixe. La construction se termine. À la fin, toute branche qui reste ouverte
+  satisfait les conditions (1)--(4) et est donc complète.
 \end{proof}
+
+Comme dans la \olref[rul]{sec}, toutes les hypothèses initiales portent
+le préfixe~$1$. Pour un ensemble quelconque~$\Gamma$ de ces hypothèses,
+un tableau fermé signifie un tableau fini fermé obtenu à partir d'une
+partie finie de~$\Gamma$; la fraîcheur est vérifiée sur la branche finie
+effectivement présente.
 
 \begin{thm}[Complétude]
   \ollabel{thm:tableau-completeness}
@@ -113,7 +118,7 @@ $\sigma.n$ est déjà utilisé sur la branche.
 
 \begin{proof}
 Si $\Gamma$ est vide, un modèle à un monde et l’interprétation vide le satisfont. Supposons donc $\Gamma$ fini et non vide. D'après la proposition, il admet
-!!a{tableau} dont chaque branche est complète. Puisqu'aucun
+!!a{tableau} dont chaque branche est fermée ou complète. Puisqu'aucun
 !!{tableau} pour~$\Gamma$ n'est fermé, il existe !!a{tableau} avec
 au moins une branche ouverte et complète. Soit $\Delta$ l'ensemble
 des !!{formula}s préfixées de cette branche, et $P(\Delta)$ l'ensemble

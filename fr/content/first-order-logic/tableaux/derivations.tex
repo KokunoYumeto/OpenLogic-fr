@@ -23,16 +23,22 @@ hypothèses, soit le résultat de l'application d'une règle d'inférence
 \begin{defn}[!!^{tableau}]
 !!^a{tableau} pour les hypothèses $\sFmla{S_1}{!A_1}$, \dots,
 $\sFmla{S_n}{!A_n}$, où chaque $S_i$ vaut $\True$ ou~$\False$, est un
-arbre fini de !!{signed formula}s qui vérifie les conditions suivantes :
+arbre fini obtenu à partir de la branche non vide de ces hypothèses par
+un nombre fini d'applications complètes de règles à des branches choisies.
+Une règle ramifiante ajoute les deux branches; une règle non ramifiante
+ajoute toutes ses conclusions. En particulier, les conditions suivantes sont vérifiées :
 \begin{enumerate}
 \item Les $n$ !!{signed formula}s placées tout en haut de l'arbre sont
   $\sFmla{S_i}{!A_i}$, l'une au-dessous de l'autre.
 \item Chaque prolongement d'une branche résulte d'une application
-  correcte d'une règle à une !!{signed formula} située plus haut
-  sur cette branche, ou d'une application de la règle de coupure.
+  correcte d'une règle en utilisant les !!{signed formula}s requises plus haut sur cette branche
+(aucune pour \Cut{}\iftag{FOL}{ ou la réflexivité de l'identité, et deux
+pour la substitution d'identité}{}).
 \end{enumerate}
 Une branche d'!!a{tableau} est \emph{fermée} si et seulement si elle
-contient à la fois $\sFmla{\True}{!A}$ et~$\sFmla{\False}{!A}$ ; elle
+contient à la fois $\sFmla{\True}{!A}$ et~$\sFmla{\False}{!A}$\iftag{prvTrue}{,
+ou contient $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{,
+ou contient $\sFmla{\True}{\lfalse}$}{} ; elle
 est \emph{ouverte} dans le cas contraire. !!^a{tableau} dont toutes les
 branches sont fermées est un \emph{!!{tableau} fermé} pour son ensemble
 d'hypothèses. Si !!a{tableau} n'est pas fermé, c'est-à-dire s'il contient
@@ -42,8 +48,8 @@ au moins une branche ouverte, il est \emph{ouvert}.
 \begin{ex}
   Une liste finie non vide d'hypothèses forme à elle seule
   !!a{tableau}. Celui-ci est fermé exactement lorsque les
-  hypothèses contiennent déjà $\sFmla{\True}{!A}$ et
-  $\sFmla{\False}{!A}$ pour un même énoncé~$!A$.
+  hypothèses contiennent déjà l'une des configurations de fermeture
+  qui viennent d'être précisées.
 
   On peut prolonger une branche d'!!a{tableau}, ouvert ou
   fermé, en appliquant une règle à une !!{signed formula} qui

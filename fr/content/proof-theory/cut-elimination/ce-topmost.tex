@@ -98,6 +98,9 @@ Dans cette dernière situation, sa hauteur de coupure peut
 être quelconque. Le cas $\cheight{\pi}=0$ est couvert
 par A et~B, et les cas $\cheight{\pi}>0$ par C--E.
 
+Les premières versions des cas A et B supposent des axiomes d'identité
+atomique ; les variantes ci-dessous couvrent aussi les axiomes de fausseté.
+
 \paragraph{Cas A.}
 Une formule $!B$ figure à la fois dans $\Gamma$ et dans~$\Delta$.
 Alors $\Gamma\Sequent\Delta$ est un axiome si $!B$ est atomique;
@@ -414,8 +417,9 @@ Les preuves $\pi_1$ et $\pi_2$ se terminent toutes deux
 par des inférences où $!A$ est principal.
 Il y a six cas, un pour chaque !!{main operator} possible.
 Dans chacun d'eux, on remplace la coupure sur~$!A$
-par une ou plusieurs coupures sur ses sous-!!{formula}s,
-qui sont les formules actives des inférences précédentes.
+par une ou plusieurs coupures sur ses sous-!!{formula}s propres ou
+sur des instances de sa matrice quantifiée, toutes de profondeur plus
+petite : ce sont les formules actives des inférences précédentes.
 On parle de \emph{réduction} ou de \emph{conversion}
 de l'inférence de coupure.
 
@@ -612,10 +616,10 @@ inférence universelle, et elle apparaît seulement
 au-dessus d'elle, donc dans~$\pi_1'$.
 Elle n'est la variable propre d'aucune inférence
 interne à cette sous-preuve.
-Puisque $c$ n'apparaît pas dans~$\pi_2$, elle ne figure
-pas dans~$t$. La régularité de toute la preuve garantit
-aussi que ce terme de la seconde branche ne contient
-aucune variable propre de la première.
+Si $x$ n'est pas libre dans~$!B(x)$, choisissons pour~$t$ une constante
+fraîche, ce qui ne change pas~$!B(t)$. Renommons en constantes fraîches
+les variables propres de~$\pi_1'$ qui figurent dans~$t$, sans changer
+le séquent final ni la hauteur.
 Par le \olref[seq][qua]{lem:subst-regular},
 $\Subst{\pi_1'}{t}{c}$ est une !!{proof} de
 $\Gamma\Sequent\Delta,!B(t)$.

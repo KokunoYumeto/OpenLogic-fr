@@ -199,7 +199,8 @@ Supposons que $!A$ soit atomique.
 Toutes les inférences \CutCS de~$\pi_1$ et $\pi_2$ doivent
 avoir un rang $<\depth{!A}=0$; ces deux preuves ne contiennent
 donc aucune coupure.
-Montrons par récurrence sur $\pheight{\pi_2}$ que
+Montrons par récurrence sur $\pheight{\pi_2}$, uniformément pour toutes
+les preuves de première prémisse et tous les contextes considérés, que
 $\Gamma\Sequent\Delta$ possède une preuve sans coupure.
 Si $\pheight{\pi_2}=0$, le séquent
 $!A,\Gamma\Sequent\Delta$ est un axiome.
@@ -337,7 +338,11 @@ du \olref[top]{lem:cut-adm-G3c}.
   régulière en renommant ses variables propres afin qu'elles
   n'apparaissent dans aucun terme ni contexte de l'autre preuve.
   Les substitutions et affaiblissements ci-dessous respectent
-  alors toutes les conditions de variables propres.
+  alors toutes les conditions de variables propres. Le terme~$t$ est clos.
+  La substitution uniforme et l'affaiblissement préservent les inférences
+  \CutCS{} et n'augmentent pas la profondeur des formules coupées ; leurs
+  arguments s'appliquent donc aussi aux preuves contenant des coupures
+  de rang inférieur.
 
   Examinons maintenant la !!{proof}~$\pi_2$, dont le séquent
   final est $\lforall[x][!B(x)],\Gamma\Sequent\Delta$.
@@ -356,9 +361,7 @@ du \olref[top]{lem:cut-adm-G3c}.
   Considérons toutes les occurrences ainsi marquées de
   $\lforall[x][!B(x)]$. Aucune n'est active pour une règle autre
   que \LeftR{\lforall}. Supprimons ces occurrences dans~$\pi_2$.
-  Si le résultat reste une !!{proof} correcte, ces occurrences
-  n'étaient jamais actives et provenaient directement des
-  axiomes. La preuve se termine alors par
+  Si le résultat reste une !!{proof} correcte, il se termine par
   $\Gamma\Sequent\Delta$; elle remplace $\pi$ et supprime
   la coupure de rang maximal.
 

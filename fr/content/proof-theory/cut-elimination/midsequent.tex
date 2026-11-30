@@ -56,11 +56,13 @@ $\lexists[x][!B(x)]$ possède une disjonction de Herbrand
 démontrable, cette formule existentielle est démontrable.
 La disjonction entraîne en effet $\lexists[x][!B(x)]$.
 Voici une preuve dans~$\Log{G3c}$ lorsque $n=2$ ;
-les deux séquents du haut sont dérivables par identité et
-affaiblissement :
+les deux sous-preuves du haut sont fournies par
+\olref[seq][ex]{prop:G3c-axioms} et affaiblissement :
 \[
-\Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
-\Axiom$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\AxiomC{}
+\Deduce$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
+\AxiomC{}
+\Deduce$!B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$!B(t_1) \lor !B(t_2) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
 \RightLabel{\RightR{\lexists}}

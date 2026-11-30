@@ -10,6 +10,11 @@
 
 \olsection{Introduction}
 
+Pour la recherche de preuves, développer récursivement $\ltrue$ en
+$\lnot\lfalse$ et $!A\liff!B$ en $(!A\lif!B)\land(!B\lif!A)$ avant
+d'appliquer l'algorithme ou ses mesures de complexité. Ces développements
+préservent la vérité ; les contre-modèles réfutent donc aussi l'entrée initiale.
+
 Les axiomes et les règles d'inférence de systèmes tels que
 \Log{G3c} ou \Log{N1i} déterminent quels arbres de séquents ou
 de formules constituent des preuves correctes. Lorsqu'un tel
@@ -106,7 +111,8 @@ seule ni l'efficacité ni un effort minimal.
 
 L'idée essentielle est de tirer du déroulement d'une recherche
 infructueuse un \emph{contre-modèle} du séquent initial.
-En logique classique du premier ordre, $\Gamma \Sequent \Delta$
+Dans ce chapitre, nous considérons des séquents finis de phrases du premier
+ordre sans égalité. Pour ceux-ci, $\Gamma \Sequent \Delta$
 est valide si, dans toute structure, au moins une formule
 de $\Gamma$ est fausse ou au moins une formule de~$\Delta$
 est vraie. Le calcul \Log{G3c} est \emph{correct} :

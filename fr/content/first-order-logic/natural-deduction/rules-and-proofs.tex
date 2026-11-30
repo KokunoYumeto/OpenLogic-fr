@@ -12,6 +12,10 @@
 
 \olsection{Règles et \usetoken{p}{derivation}}
 
+Dans ce chapitre, $\ltrue$ abrège $(\lfalse \lif \lfalse)$ et
+$(!A \liff !B)$ abrège $((!A \lif !B) \land (!B \lif !A))$.
+Développons récursivement ces abréviations avant d'appliquer les règles.
+
 \begin{explain}
 Les systèmes de déduction naturelle visent à reproduire au plus près
 le raisonnement informel des démonstrations mathématiques, d'où leur
@@ -26,12 +30,14 @@ de l'inférence l'étiquette de cette hypothèse.
 
 \begin{defn}[Hypothèse]
 Une \emph{hypothèse} est !!a{sentence} qui occupe la position
-la plus haute d'une branche de l'arbre.
+la plus haute d'une branche de l'arbre et qui n'est pas justifié
+par une inférence sans prémisses.
 \end{defn}
 
 Les !!{derivation}s en déduction naturelle sont certains arbres
-d'!!{sentence}s. Les !!{sentence}s situés tout en haut sont les
-hypothèses; si !!a{sentence} se trouve sous un, deux ou trois autres
+d'!!{sentence}s. Chaque !!{sentence} situé tout en haut est une
+hypothèse ou la conclusion d'une inférence sans prémisses;
+si !!a{sentence} se trouve sous un, deux ou trois autres
 !!{sentence}s, il doit en résulter par une application correcte d'une
 règle d'inférence. Les !!{sentence}s au-dessus du trait d'inférence
 sont les \emph{prémisses}, et l'!!{sentence} situé en dessous est la
@@ -45,8 +51,8 @@ la même étiquette à l'hypothèse, notée «~$\Discharge{!A}{n}$~», et à l'i
 
 % N'inclure cette phrase que si l'un des symboles land, lor, lif ou lnot est défini.
 
-\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}%
-    {On considère habituellement des règles pour tous les !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$ et $\lfalse$, même si certains d'entre eux sont définis à partir des autres.}
+\iftag{defNot,defAnd,defOr,defIf}%
+    {On considère habituellement des règles pour tous les !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$ et $\lfalse$, même si certains d'entre eux sont définis à partir des autres.}{}
 
 La section suivante présente les deux règles propres à $\lfalse$.
 %

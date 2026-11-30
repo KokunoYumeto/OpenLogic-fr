@@ -12,7 +12,7 @@
 
 Rappelons l'interprétation d'un séquent :
 $\Gamma \Sequent \Delta$ est vrai dans une
-structure~$\Struct{M}$ si au moins une formule
+structure~$\Struct{M}$ sous une assignation de variables fixée si au moins une formule
 $!A \in \Gamma$ est fausse ou si au moins une formule
 $!A \in \Delta$ est vraie.
 Les règles propositionnelles de~\Log{G3c}
@@ -34,10 +34,11 @@ exactement quand $\ \Sequent !A$ et
 $!B \Sequent \ $ sont tous deux vrais.
 La conclusion de \LeftR{\lif} est équivalente
 à la conjonction de ses prémisses.
-Cette équivalence rend ces règles correctes :
-si toutes les prémisses sont vraies, la conclusion
-est vraie. Elle intervient aussi dans la preuve
-de complétude du calcul.
+Cette équivalence garantit que les règles propositionnelles préservent
+la vérité dans chaque interprétation fixée et sont donc correctes.
+Les règles de quantification préservent la validité grâce à leurs conditions
+sur les constantes propres. La décomposition des conditions de vérité
+intervient aussi dans la preuve de complétude du calcul.
 
 Les conditions de vérité de tout connecteur
 défini par une fonction de vérité se décrivent de cette façon par
@@ -55,16 +56,17 @@ $(\lnot !A \lor !B) \land (!A \lor \lnot !B)$
 est vraie. On peut donc introduire les règles pour $\oplus$ :
 \begin{align*}
 &
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\LeftR{\oplus}}
+\BinaryInf$!A \oplus !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\\
+&
 \Axiom$\Gamma \fCenter \Delta, !A, !B$
 \Axiom$!A, !B, \Gamma \fCenter \Delta$
 \RightLabel{\RightR{\oplus}}
 \BinaryInf$\Gamma \fCenter \Delta, !A \oplus !B$
-\DisplayProof
-\\
-& \Axiom$!A, \Gamma \fCenter \Delta, !B$
-\Axiom$!B, \Gamma \fCenter \Delta, !A$
-\RightLabel{\LeftR{\oplus}}
-\BinaryInf$!A \oplus !B, \Gamma \fCenter \Delta$
 \DisplayProof
 \end{align*}
 qui donnent une présentation correcte et complète
@@ -84,8 +86,8 @@ $!A \downarrow !B$ est fausse :
 il donne la règle \LeftR{\downarrow}.
 \end{prob}
 
-Dans \Log{G3c}, chaque connecteur ou quantificateur
-a une règle gauche et une règle droite.
+Dans \Log{G3c}, chaque connecteur primitif non constant et chaque quantificateur
+a une règle gauche et une règle droite. L'absurde relève plutôt de son axiome.
 Dans \Log{G1c}, on a cependant deux règles
 \LeftR{\land} et deux règles \RightR{\lor}.
 Le système original de Gentzen, \Log{LK},
@@ -101,7 +103,8 @@ Gentzen a donc employé deux règles
 dans~\Log{LK}.
 De même, \Log{G1i} a au plus une formule
 dans chaque conséquent et adapte les règles
-de~\Log{G1c}, notamment l'implication gauche.
+de~\Log{G1c}, notamment l'implication gauche : sa première prémisse devient
+$\Gamma\Sequent !A$, sans conséquent latéral.
 La variante intuitionniste de \Log{G3c}
 modifie aussi certaines règles ; elle emploie
 elle aussi deux règles \RightR{\lor}.
@@ -118,8 +121,8 @@ La réciproque ne vaut pas : la conclusion
 peut être vraie seulement parce que $!A$
 est vraie, sans que la prémisse soit vraie.
 
-À quoi servent les règles structurelles ?
-La contraction, \RightR{\Contraction}
+À quoi servent les règles structurelles ? Pour un atome prédicatif~$!A$,
+la contraction, \RightR{\Contraction}
 ou \LeftR{\Contraction}, permet notamment
 de construire une preuve de
 $\ \Sequent !A \lor \lnot !A$.

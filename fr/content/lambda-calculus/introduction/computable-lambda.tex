@@ -16,12 +16,24 @@ $\lambd$-définissable.
 \end{thm}
 
 \begin{proof}
-Par l'équivalence des modèles de calcul, il suffit de traiter les
-fonctions récursives partielles. Le
-\olref[lam][rep][par]{thm:partial-recursive-lambda} les représente
-par des lambda-termes au moyen de la forme normale de Kleene.
-Les sections qui suivent donnent les constructions élémentaires
-utilisées pour les fonctions récursives primitives.
+Par le théorème de forme normale de Kleene, pour toute fonction partielle
+calculable~$f$, il existe des fonctions récursives primitives $r$ et~$u$
+telles que \[
+f(\vec x)\simeq u(\umin{t}{r(\vec x,t)})
+\]. Nous représentons
+d'abord les fonctions initiales, puis établissons la fermeture par
+composition et récurrence primitive pour les fonctions \emph{totales}.
+Nous obtenons ainsi des termes pour $r$ et~$u$. Nous construisons ensuite
+une recherche qui ne renvoie la valeur décodée~$u(t)$ que dans sa branche
+de succès; la construction à la fin de \olref[min]{sec} montre aussi
+qu'une recherche infructueuse n'a pas de forme normale. Cela démontre le
+théorème sans supposer que l'application lambda ordinaire préserve
+l'indéfinition.
+
+Après cette construction, les fermetures générales dans le cas partiel
+découlent de la calculabilité des fonctions lambda-définissables
+(\olref[cmp]{thm:lambda-computable}) et des opérations strictes
+correspondantes sur les fonctions partielles calculables.
 \end{proof}
 
 Nous emploierons désormais une notation plus

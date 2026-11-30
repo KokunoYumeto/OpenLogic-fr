@@ -43,22 +43,10 @@ Si la longueur de coupure est~$0$, la preuve
 n'a aucune coupure : elle est déjà normale.
 Supposons donc sa longueur de coupure~$>0$.
 
-Choisissons une coupure maximale telle
-qu'aucune autre coupure maximale ne se
-termine au-dessus de sa première occurrence,
-ni au-dessus d'une autre prémisse de
-l'élimination dont sa dernière occurrence
-est la prémisse majeure, et qu'aucune autre
-coupure maximale ne contienne une telle
-prémisse voisine.
-On obtient une telle coupure en choisissant, parmi les coupures
-maximales qui n'en ont aucune au-dessus, celle dont la première
-occurrence est le plus à droite, les prémisses majeures étant
-placées à gauche. Toute coupure maximale au-dessus d'une prémisse
-voisine, ou qui la contiendrait, commencerait dans une branche à
-droite. En remontant au besoin à une coupure maximale supérieure
-dans cette branche, on contredirait le choix le plus à droite.
-
+Choisissons une coupure maximale dont la première occurrence est la
+première rencontrée dans le parcours postfixe défini pour les conversions
+par permutation : à chaque élimination, toutes les prémisses mineures
+sont visitées avant la prémisse majeure.
 
 Si le segment choisi a une longueur~$>1$,
 on applique la conversion par permutation

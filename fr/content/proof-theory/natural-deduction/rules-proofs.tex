@@ -139,7 +139,7 @@ ainsi que de~$!B$ et de~$!A$. C'est la \emph{condition de
 la constante propre}.
 
 Les !!{proof}s de \Log{N1c} et de~\Log{N1i} sont des arbres
-finis de formules, construits inductivement à partir des
+finis d’occurrences de formules, construits inductivement à partir des
 hypothèses au moyen des règles d'inférence. Chaque feuille
 est une hypothèse, éventuellement munie d'une étiquette de
 décharge. Toute autre !!{formula} s'obtient par une règle du
@@ -204,7 +204,7 @@ comme suit.
   si elles sont ouvertes dans $\delta_1$, $\delta_2$
   ou~$\delta_3$, sauf celles que la règle décharge.
   Lorsque la règle porte l'étiquette~$x$ (ou $x\, y$),
-  \Intro{\lif}, \Intro{\lnot} et \FalseCl déchargent
+  \Intro{\lif}, \Intro{\lnot} et, dans \Log{N1c}, \FalseCl déchargent
   les hypothèses ouvertes de~$\delta_1$ étiquetées~$x$ ;
   \Elim{\lexists} décharge celles de~$\delta_2$
   étiquetées~$x$ ; \Elim{\lor} décharge celles
@@ -240,9 +240,8 @@ est définie inductivement comme suit.
   et~$\delta_3$, alors $\pheight{\delta} =
   \max(\pheight{\delta_1}, \pheight{\delta_2}, \pheight{\delta_3}) + 1$.
 \end{enumerate}
-Pour un séquent~$S$ exprimant la conclusion et les hypothèses
-ouvertes d'!!a{proof}, on écrit $\Proves[n] S$ lorsqu'il
-existe une telle !!{proof} de hauteur $\le n$.
+Si une !!{formula}~$S$ possède une !!{proof} de hauteur $\le n$,
+on écrit $\Proves[n] S$.
 \end{defn}
 
 \begin{ex}

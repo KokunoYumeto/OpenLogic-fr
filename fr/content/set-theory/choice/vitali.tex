@@ -37,8 +37,9 @@ essentielle est que Banach--Tarski
 considère une décomposition \emph{finie},
 tandis que le paradoxe de Vitali en
 considère une \emph{infinie dénombrable}.
-Comme le dit \citet{Weston2003},
-le paradoxe de Vitali est «~certainement
+Décrivant son exemple du cercle muni
+de rayons, \citet[p.~2]{Weston2003}
+observe qu'il est «~certainement
 loin d'être aussi frappant que celui
 de Banach--Tarski, mais il montre que
 des paradoxes géométriques peuvent
@@ -403,14 +404,15 @@ En appliquant notre partage de $F$, comme
 dans le \olref{pseudobanachtarski}, nous obtenons une décomposition
 paradoxale de la sphère privée des points
 fixes des rotations non triviales de $F$.
+C'est le paradoxe de Hausdorff \citep{Hausdorff1914}.
 Ces points sont dénombrables ; un argument d'absorption permet
 de les réintégrer et d'obtenir deux copies
 de la sphère entière.\footnote{Note de l'édition française : l'original transfère directement les quatre parties du groupe à toute la sphère. L'action n'est libre qu'après retrait des points fixes ; leur réintégration exige un argument supplémentaire et ne conserve pas automatiquement ce nombre de parties.}
-On obtient ainsi
-\citep{Hausdorff1914} :
+On obtient ainsi le résultat suivant
+\citep[Theorem 5.1]{Weston2003} :
 
-\begin{thm}[Paradoxe de Hausdorff
-(dans $\ZFC$)]
+\begin{thm}[Paradoxe de Banach--Tarski
+pour la sphère (dans $\ZFC$)]
 La surface de toute sphère
 peut être décomposée en un
 nombre fini de parties que
@@ -469,16 +471,15 @@ cela en exercice.
 
 Une dernière remarque. Dans la
 \olref[banach]{sec}, nous avons
-dit que les «~parties~» de la
-sphère obtenues dans la
-décomposition ne pouvaient
-pas être \emph{toutes mesurables},
-mais ressemblaient à des
-«~éparpillements infinis~»
-impossibles à représenter.
-Il en va de même pour les
-parties obtenues grâce au
-choix dans le \olref{pseudobanachtarski}.
+noté que les parties d'une décomposition
+paradoxale ne pouvaient pas être
+\emph{toutes mesurables}.
+Pour les parties particulières de la
+construction de Vitali utilisée dans le
+\olref{pseudobanachtarski}, on peut montrer
+que chacune est non mesurable relativement
+à la mesure de longueur normalisée et
+invariante par rotation sur le cercle.
 Expliquons pourquoi.
 
 Il nous faut encore esquisser
@@ -491,7 +492,7 @@ sur un ensemble $X$ associe
 à chaque $E$ d'une certaine
 «~$\sigma$-algèbre~» de
 parties de $X$ une valeur
-$\mu(E)\in\Real$.
+$\mu(E)\in\Real$, avec $\mu(E)\geq0$.
 Les détails importent peu ici,
 si ce n'est que $\mu$ doit
 être dénombrablement additive :
@@ -504,12 +505,11 @@ $\mu(\bigcup_{n<\omega}X_n)
 lorsque les $X_n$ sont
 deux à deux disjoints.
 Dire qu'un ensemble est
-«~non mesurable~» signifie
-ici qu'on ne peut le faire
-entrer dans le domaine de
-la mesure \emph{considérée}
-tout en conservant les
-propriétés requises.\footnote{
+«~non mesurable~» relativement
+à une mesure donnée signifie
+qu'il n'appartient pas au domaine
+des ensembles mesurables de
+cette mesure.\footnote{
 Note de l'édition française :
 le terme «~mesure~» suppose
 usuellement des valeurs non négatives.
@@ -532,8 +532,9 @@ parties de $\onesphere$
 stable sous les rotations,
 telle que
 $\mu(\onesphere)=1$ et
-$\mu(X)=\mu(Y)$ lorsque
-$X$ et $Y$ sont congruents.
+$\mu(\funimage{\rho}{X})=\mu(X)$
+pour toute partie mesurable $X$
+et toute rotation $\rho$.
 Alors $\funimage{\rho}{C}$
 n'est pas mesurable pour
 tout $\rho\in\rotationsgroup$.\footnote{

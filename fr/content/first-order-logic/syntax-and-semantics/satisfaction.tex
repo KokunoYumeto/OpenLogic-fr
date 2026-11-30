@@ -31,7 +31,7 @@ ou non, de ses !!{subformula}s immédiates.
 
 Le cas des quantificateurs est plus délicat : la !!{subformula}
 immédiate d'une !!{formula} quantifiée peut contenir une !!{variable}
-libre, dont la !!{value} n'est pas spécifiée par la !!{structure}.\footnote{Précision éditoriale : la source affirme la présence d'une variable libre. La quantification peut cependant être vacuante, puisque les règles de formation n'exigent pas que la variable quantifiée apparaisse dans la formule.}
+libre, dont la !!{value} n'est pas spécifiée par la !!{structure}.\footnote{Précision éditoriale : la version antérieure de la source affirmait la présence d'une variable libre. La quantification peut cependant être vacuante, puisque les règles de formation n'exigent pas que la variable quantifiée apparaisse dans la formule.}
 Pour traiter cette difficulté, nous introduisons des
 \emph{assignations de variables} et définissons la satisfaction
 relativement à la fois à !!a{structure} et à une assignation de
@@ -223,7 +223,7 @@ $\tuple{1, 3} \notin \Assign{R}{M}$.
 
 Pour déterminer si une !!{formula} non atomique~$!A$ est satisfaite,
 on applique la clause de la définition inductive correspondant à son
-connecteur principal. Par exemple, le connecteur principal de
+opérateur principal (connecteur ou quantificateur). Par exemple, le connecteur principal de
 $R(a, a) \lif (R(b, x) \lor R(x, b))$ est~$\lif$, d'où
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s]

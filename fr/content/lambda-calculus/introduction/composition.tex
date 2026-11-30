@@ -10,11 +10,14 @@
 \olsection{Les fonctions \texorpdfstring{$\lambd$}{λ}-définissables sont fermées par composition}
 
 \begin{lem}
-Les fonctions totales $\lambd$-définissables sont
+Les fonctions partielles $\lambd$-définissables sont
 fermées par composition.
 \end{lem}
 
 \begin{proof}
+Démontrons d'abord ce résultat pour des fonctions composantes totales.
+Le cas partiel général découlera de l'équivalence indépendante avec la
+calculabilité achevée dans \olref[min]{sec}.
 Supposons que $f$ soit définie par composition
 à partir de $h$, $g_0$, \dots,~$g_{k-1}$.
 Si $h$, $g_0$, \dots,~$g_{k-1}$ sont respectivement
@@ -28,7 +31,10 @@ F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
 Lorsque toutes les valeurs intermédiaires existent,
 ce terme donne bien la valeur de la composition.
 La notation du lambda-calcul se prête ainsi
-à la représentation de la composition.
+à la représentation de la composition de fonctions totales. Pour des
+composantes partielles, ce terme seul peut échouer : un terme extérieur
+constant nul peut effacer un terme intérieur sans forme normale, alors que
+la composition numérique stricte est indéfinie.
 \end{proof}
 
 Pour des fonctions partielles, la composition exige que tous les

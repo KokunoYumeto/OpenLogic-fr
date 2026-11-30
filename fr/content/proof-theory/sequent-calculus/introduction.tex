@@ -54,7 +54,7 @@ la conjonction vide valant~$\ltrue$, et soit
 $!D$ la disjonction des formules de~$\Delta$,
 la disjonction vide valant~$\lfalse$.
 Le séquent $\Gamma \Sequent \Delta$ est vrai
-dans une structure~$\Struct{M}$ si et seulement
+dans une structure~$\Struct{M}$ sous une assignation de variables fixée si et seulement
 si $!G \lif !D$ y est vrai. En logique classique,
 cela signifie qu'au moins une formule de~$\Gamma$
 est fausse ou qu'au moins une formule de~$\Delta$
@@ -106,9 +106,14 @@ la contraction, \LeftR{\Contraction}
 et \RightR{\Contraction}, et l'affaiblissement,
 \LeftR{\Weakening} et \RightR{\Weakening}.
 
+Dans ces calculs de théorie de la démonstration, $\ltrue$ abrège
+$\lnot\lfalse$ et $!A\liff!B$ abrège $(!A\lif!B)\land(!B\lif!A)$.
+Développer récursivement ces abréviations avant d'appliquer les règles ou
+de calculer les mesures syntaxiques et les sous-formules.
+
 Les systèmes \Log{G1c} et \Log{G3c} sont
-corrects et complets pour la logique classique :
-tout séquent qu'ils prouvent est vrai dans
+corrects et complets pour la logique classique du premier ordre sans égalité,
+restreinte aux séquents de phrases : tout tel séquent qu'ils prouvent est vrai dans
 toute structure, et tout séquent vrai dans
 toute structure possède une preuve.
 La question de l'existence d'une preuve

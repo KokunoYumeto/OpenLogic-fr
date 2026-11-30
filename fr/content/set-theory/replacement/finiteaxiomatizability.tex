@@ -25,28 +25,27 @@ pas d'une démonstration \emph{dans} $\ZF$, mais d'une démonstration
 	\olref[sth][replacement][ref]{reflectionschema}.
 	Puisque $\Th{T}$ est fini, nous pouvons en faire une
 	conjonction unique, $\theta$. En appliquant la réflexion
-	à cette formule,
-	$\Th{T} \Proves \exists \beta(\theta \liff
-	\theta^{V_\beta})$. Comme, trivialement,
+	à cette formule au-delà de l'étape~$0$,
+	$\Th{T} \Proves \exists \beta(\beta>0\land(\theta \liff
+	\theta^{V_\beta}))$. Comme, trivialement,
 	$\Th{T} \Proves \theta$, nous obtenons
-	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$.
+	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$.
 
 	Soit maintenant $\psi(X)$ l'abréviation de :
 	\[
-		\theta^X \land X\text{ est transitif} \land
-		(\forall Y \in X)(Y\text{ est transitif}
+		\theta^X \land X\ne\emptyset \land X\text{ est transitif} \land
+		(\forall Y \in X)((Y\ne\emptyset\land Y\text{ est transitif})
 		\lif \lnot \theta^{Y})
 	\]
 	En gros, cela signifie que $X$ est un modèle transitif
 	de $\theta$, minimal pour $\in$ parmi ces modèles.
-	Puisque $\Th{T} \Proves \exists \beta\
-	\theta^{V_\beta}$, les propriétés élémentaires des
+	Puisque $\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$, les propriétés élémentaires des
 	rangs dans $\ZF$, donc dans $\Th{T}$, donnent :
 	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M).
 		\tag{*}\label{Mpsi}
 	\end{equation}
-	Par le premier conjonctif de $\psi(X)$, chaque fois que
+	Par les deux premiers conjonctifs de $\psi(X)$, chaque fois que
 	$\Th{T} \Proves \sigma$, on a
 	$\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$.
 	Par conséquent, d'après \eqref{Mpsi} :
@@ -58,11 +57,11 @@ pas d'une démonstration \emph{dans} $\ZF$, mais d'une démonstration
 		\land (\exists N \psi(N))^M)
 		\intertext{Il s'ensuit en particulier que :}
 		\Th{T} &\Proves \exists M(\psi(M)
-		\land (\exists N \in M)((N\text{ est transitif})^M
+		\land (\exists N \in M)((N\ne\emptyset\land N\text{ est transitif})^M
 		\land (\theta^N)^M))
 		\intertext{Puis, par un raisonnement élémentaire sur la transitivité :}
 		\Th{T} &\Proves \exists M(\psi(M)
-		\land (\exists N \in M)(N\text{ est transitif}
+		\land (\exists N \in M)(N\ne\emptyset\land N\text{ est transitif}
 		\land \theta^N))
 	\end{align*}
 	$\Th{T}$ est donc incohérent.\footnote{Ce
@@ -153,6 +152,6 @@ au moins une instance du remplacement.
 	% Alors $S \in V_\alpha$, puisque
 	% $S \subseteq A \in V_\alpha$, et il est clair que
 	% $(\forall x \in V_\alpha)(x \in S \liff
-	% (\phi^{V_\alpha}(x) \land x \in A)$.
+	% (\phi^{V_\alpha}(x) \land x \in A))$.
 
 \end{document}

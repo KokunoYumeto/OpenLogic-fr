@@ -71,10 +71,11 @@ découlera : tout !!{tableau} fermé s'obtient en appliquant des règles
 d'inférence au !!{tableau} qui ne contient que les hypothèses de
 $\Gamma$. Si $\Gamma$ était satisfaisable, tout !!{tableau} pour
 $\Gamma$ le serait donc aussi. Or un !!{tableau} fermé ne peut être
-satisfaisable : chaque branche contient à la fois
-$\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$, et aucune
-\iftag{FOL}{structure}{valuation} ne peut à la fois satisfaire et ne
-pas satisfaire~$!A$.
+satisfaisable : aucune \iftag{FOL}{!!{structure}}{!!{valuation}} ne peut satisfaire
+à la fois $\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$.
+\iftag{prvTrue}{Elle ne peut pas non plus satisfaire $\sFmla{\False}{\ltrue}$.}{}
+\iftag{prvFalse}{Elle ne peut pas non plus satisfaire $\sFmla{\True}{\lfalse}$.}{}
+Toute branche fermée est donc insatisfaisable.
 
 Supposons donné un !!{tableau} satisfaisable, c'est-à-dire un
 !!{tableau} qui possède au moins une branche satisfaisable. L'application

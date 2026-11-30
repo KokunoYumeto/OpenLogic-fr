@@ -105,24 +105,38 @@ puis raccordées au bord du carré par des segments !!{colorC}s.
 	\end{scope}
 	\end{tikzpicture}
 \end{center}
-Le procédé général permettant de construire $h_{n+1}$ à partir
-de $h_n$ apparaît maintenant.
+Précisons la paramétrisation. Numérotons les $4^n$ cellules fermées
+selon l'ordre de parcours du dessin : $C_{n,0},\ldots,C_{n,4^n-1}$.
+Cet ordre se définit récursivement : partons du carré unité au niveau~$0$,
+puis, à chaque niveau, concaténons dans l'ordre les quatre images
+de la liste ordonnée précédente par les applications
+\begin{align*}
+ S_0(u,v)&=(v/2,u/2), & S_1(u,v)&=(u/2,(v+1)/2),\\
+ S_2(u,v)&=((u+1)/2,(v+1)/2), & S_3(u,v)&=(1-v/2,(1-u)/2).
+\end{align*}
+Les quatre cellules filles de chaque cellule se suivent donc, et deux
+cellules consécutives partagent une arête.
 
-Précisons comment ces dessins deviennent des applications définies
-sur le même segment $\unitline=[0,1]$. À l'étape $n$, le parcours
-visite successivement les $4^n$ cellules fermées de la grille
-$2^n \times 2^n$. Partageons $[0,1]$ en $4^n$ sous-intervalles
-égaux, dans cet ordre, et faisons parcourir de façon continue à
-$h_n$ la partie du tracé située dans la cellule correspondante
-pendant chacun de ces sous-intervalles. Les raccords entre
-cellules adjacentes assurent la continuité de $h_n$.
-Le raffinement partage ensuite chaque sous-intervalle en quatre
-et chacune des cellules correspondantes en quatre, selon les
-orientations indiquées par la construction. Ainsi, si $I$ est
-un sous-intervalle de l'étape $n$ associé à une cellule $Q$,
-toutes les étapes $m\geq n$ vérifient $h_m(I)\subseteq Q$.
-Aux extrémités communes des sous-intervalles, les raccords se
-trouvent sur les bords communs des cellules.
+Associons à $C_{n,j}$ l'intervalle fermé de paramètres
+$I_{n,j}=[j/4^n,(j+1)/4^n]$, et prenons pour
+$h_n((j+1/2)/4^n)$ le centre de cette cellule. Au paramètre~$0$,
+prenons $(2^{-(n+1)},0)$ si $n$ est impair et $(0,2^{-(n+1)})$
+si $n$ est pair ; au paramètre~$1$, prenons le symétrique de ce point
+par rapport à la médiane verticale du carré. Ce sont les extrémités
+extérieures des deux segments !!{colorC}s du dessin.
+Interpolons linéairement entre ces valeurs successives.
+Ces choix définissent des applications polygonales continues $h_n$
+dont les tracés sont exactement ceux des dessins.
+
+Pour tout $m\geq n$, on a $h_m(I_{n,j})\subseteq C_{n,j}$.
+En effet, les centres des cellules plus fines associés à cet intervalle
+appartiennent tous à $C_{n,j}$. À une extrémité commune avec l'intervalle
+suivant, le segment reliant les centres fins consécutifs rencontre leur
+arête commune en son milieu, situé sur le bord de $C_{n,j}$.
+En $0$ et en $1$, les extrémités !!{colorC}s appartiennent aux première
+et dernière cellules. La convexité des cellules fermées donne alors
+l'inclusion annoncée. Cela traite aussi les paramètres sur les bords
+des cellules.
 
 Par le théorème de Pythagore, le diamètre de chaque cellule vaut :
 \[
@@ -204,6 +218,10 @@ alors :
 \]
 C'est exactement la continuité de $h$ en~$x_0$. Le point
 $x_0$ étant arbitraire, $h$ est continue sur $\unitline$.
+Le voisinage est relatif à $\unitline$ : la même démonstration
+traite donc $x_0=0$ et $x_0=1$. Géométriquement, les deux erreurs
+uniformes viennent des petites cellules, tandis que la continuité
+d'une approximation polygonale contrôle l'erreur centrale.
 Nous avons donc construit une courbe qui remplit le carré unité.
 
 \end{document}

@@ -110,8 +110,10 @@ doit être absente de la conclusion de l'inférence. $\Gamma$
 est un multiensemble fini de formules. $\Delta$ est vide ou contient
 une seule formule. Les termes d'instanciation sont clos.
 Il n'y a pas de règle \RightR{\Contraction}.
-\Log{G1m} s'obtient en supprimant de \Log{G1i} la règle
-\RightR{\Weakening} et l'axiome de fausseté.
+\Log{G1m} utilise des conséquents non vides et traite $\lnot !A$ comme
+une abréviation de $!A\lif\lfalse$. On omet les règles primitives de
+négation ; les autres règles de \Log{G1i} sont conservées, à l'exception de
+\RightR{\Weakening} et de l'axiome $\lfalse\Sequent\quad$.
 Dans \Log{G1i}, la famille $\lfalse, \Gamma \Sequent \Delta$
 se déduit de cet axiome par affaiblissement.}
 \ollabel{tab:G1i}

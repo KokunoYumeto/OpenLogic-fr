@@ -2,6 +2,8 @@
 
 L’index met en correspondance les 722 unités anglaises et françaises de la version 1.0.0. Chacune des 2 182 entrées de segment situe un passage dans les deux fichiers. Selon l’unité, le découpage porte sur plusieurs paragraphes, une partie de ligne ou le fichier entier. Les empreintes permettent de retrouver le texte exact auquel se rapporte un choix de traduction. L’appréciation de ce choix demande de lire les deux passages et les références citées. [Index des passages](alignement-v1.0.0.jsonl) · [Sources de l’édition française](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.0.0/openlogic-fr-sources.zip)
 
+L’index décrit la version 1.0.0. La version 1.1.0 modifie 232 unités ; chaque modification figure dans [`provenance/sync-20261130/PROPAGATION.tsv`](../provenance/sync-20261130/PROPAGATION.tsv).
+
 Depuis la racine du dépôt, avec Python 3.11 ou une version ultérieure et l’archive téléchargée dans ce répertoire :
 
 ```sh

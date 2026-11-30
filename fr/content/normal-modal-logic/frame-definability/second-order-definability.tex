@@ -1,6 +1,6 @@
 % Part: normal-modal-logic
-% Chapter: frame-correspondence
-% Section: standard-translation
+% Chapter: frame-definability
+% Section: second-order-definability
 
 \documentclass[../../../include/open-logic-section]{subfiles}
 
@@ -38,7 +38,7 @@ présente dans~$!A$.
   \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
       \lif \ST_x(!C))$.}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
-      \liff \ST_x(!C))}$.}{}
+      \liff \ST_x(!C))$.}}{}
   \tagitem{prvBox}{\indcase{!A}{\Box !B}{$\ST_x(\indfrm) =
       \lforall[y][(\Atom{Q}{x,y} \lif \ST_y(!B))]$.}}{}
   \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{$\ST_x(\indfrm) =
@@ -138,7 +138,7 @@ Supposons d'abord que l'énoncé du second ordre soit vrai dans une
 quantifiés, la suite vaut pour tout $x \in W$ et tout ensemble
 $X \subseteq W$, notamment pour $\Setabs{z}{Rxz}$, où
 $R = \Assign{Q}{M}$. Pour toute affectation~$s$ telle que
-$s(x) \in W$ et $s(X) = \Setabs{z}{Rxz}$, nous avons donc
+$s(x) \in W$ et $s(X) = \Setabs{z}{R s(x) z}$, nous avons donc
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
     \Atom{X}{y})] \lif \Atom{X}{x}}[s]$. Par le choix de $s(X)$,
 cela revient à

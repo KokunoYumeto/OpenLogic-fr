@@ -38,8 +38,8 @@ G\"odel $\Gn{\pi}$ est défini comme suit :
     \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
   \]
 \item Si $\pi$ se termine par une inférence à une ou deux prémisses,
-  de conclusion $\Gamma \Sequent \Delta$, et si $\pi_1$ et $\pi_2$
-  désignent les sous-dérivations immédiates aboutissant aux prémisses
+  de conclusion $\Gamma \Sequent \Delta$, et si $\pi_1$ (et $\pi_2$ dans le cas
+  de deux prémisses) désignent les sous-dérivations immédiates aboutissant aux prémisses respectives
   de cette dernière inférence, alors $\Gn{\pi}$ vaut respectivement
   \begin{align*}
     & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ ou}\\
@@ -113,6 +113,18 @@ Notre objectif est de montrer que la relation « $\pi$ est
 primitive sur les numéros de G\"odel de $\pi$ et de~$!A$.
 \end{explain}
 
+Ici, $\fn{SentSeq}(u)$ abrège
+$\fn{Seq}(u)\land\bforall{i<\len{u}}{\fn{Sent}((u)_i)}$.
+Nous utiliserons aussi le prédicat récursif primitif $\fn{Node}(p)$ :
+\begin{multline*}
+\fn{Seq}(p)\land\fn{Sequent}(\fn{EndSequent}(p))\land{}\\
+[((p)_0=0\land\len{p}=2)\lor
+ ((p)_0=1\land\len{p}=4)\lor{}\\
+ ((p)_0=2\land\len{p}=5)].
+\end{multline*}
+Il vérifie la forme prescrite du tuple et le séquent final; la correction
+de l'inférence et celle de ses sous-dérivations sont vérifiées séparément.
+
 \begin{prop}\ollabel{prop:followsby}
   La propriété $\fn{Correct}(p)$, vraie si et seulement si la
   dernière inférence de la !!{derivation}~$\pi$ de numéro de
@@ -130,8 +142,14 @@ primitive sur les numéros de G\"odel de $\pi$ et de~$!A$.
   s = \tuple{\tuple{x},\tuple{x}})
   \lor {}\\
   \bexists{t<s}{} (\fn{ClTerm}(t) & \land
-  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}})
+  \iftag{prvTrue}{\\
+  {}\lor s &= \tuple{0,\tuple{\Gn{\ltrue}}}}{}
+  \iftag{prvFalse}{\\
+  {}\lor s &= \tuple{\tuple{\Gn{\lfalse}},0}}{}.
   \end{align*}
+  \iftag{prvTrue}{Le séquent initial du vrai est également inclus.}{}
+  \iftag{prvFalse}{Le séquent initial du faux est également inclus.}{}
 
   Il faut encore montrer que, pour chaque règle d'inférence~$R$,
   la relation $\fn{FollowsBy}_R(p)$ est récursive primitive. Elle
@@ -167,6 +185,9 @@ primitive sur les numéros de G\"odel de $\pi$ et de~$!A$.
   $\fn{FollowsBy}_{\RightR{\land}}(p)$ est vraie si et seulement si
 \begin{align*}
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
+& \fn{Node}(p)\land\fn{Node}((p)_1)\land\fn{Node}((p)_2)\land{}\\
+& \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land
+  \fn{Sent}(a)\land\fn{Sent}(b)\land{}\\
 & \qquad \fn{EndSequent}(p) =
   \tuple{g, d \concat
     \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
@@ -186,7 +207,7 @@ $\RightR\land$, codée par~$10$.
 
 La dernière inférence de~$\pi$ est une application correcte de
 $\RightR\lexists$ s'il existe des suites $\Gamma$ et $\Delta$,
-!!a{formula}~$!A$, une variable~$x$ et un terme~$t$, tels que
+!!a{formula}~$!A$, une variable~$x$ et un terme clos~$t$, tels que
 le séquent final de $\pi$ soit
 $\Gamma \Sequent \Delta, \lexists[x][!A]$ et celui de $\pi_1$
 soit $\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$. En numéros de
@@ -194,6 +215,8 @@ G\"odel, $\fn{FollowsBy}_{\RightR\lexists}(p)$ est donc vraie si et
 seulement si
 \begin{align*}
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
+  & \fn{Node}(p)\land\fn{Node}((p)_1)\land{}\\
+  & \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land{}\\
   & \qquad \fn{EndSequent}(p) =
   \tuple{
     g,

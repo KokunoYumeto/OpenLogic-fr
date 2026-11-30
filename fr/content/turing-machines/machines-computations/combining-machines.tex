@@ -159,10 +159,11 @@ Le diagramme complet est donné dans la
 Le bloc doublé est précédé de cases blanches : comme pour la première machine doubleuse, cet exemple ne fournit pas encore la sortie unaire $2(m+n)$ au sens strict. On peut ensuite lui adjoindre le déplacement du bloc vers la gauche. \end{ex}
 
 \begin{prop}
-    Si~$M$ et~$M'$ sont disciplinées, ont le même alphabet de ruban et calculent respectivement
+    Si~$M$ et~$M'$ sont disciplinées et calculent respectivement
     $f\colon\Nat^k\to\Nat$ et
     $f'\colon\Nat\to\Nat$, alors $M\frown M'$
-    est disciplinée et calcule~$\comp{f}{f'}$.\footnote{Précision éditoriale : la source omet l'hypothèse d'alphabet commun. Pour appliquer le résultat à des alphabets différents, on peut d'abord les étendre à leur réunion : dans chaque état non final, les nouveaux symboles donnent une boucle qui laisse le ruban et la tête inchangés. Les états finaux restent sans instruction. Le comportement sur les entrées initialement admissibles est conservé.}
+    calcule~$\comp{f}{f'}$. Si les deux machines ont le même alphabet
+    de ruban, $M\frown M'$ est aussi disciplinée.\footnote{Précision éditoriale : la source omet l'hypothèse d'alphabet commun. Pour appliquer le résultat à des alphabets différents, on peut d'abord les étendre à leur réunion : dans chaque état non final, les nouveaux symboles donnent une boucle qui laisse le ruban et la tête inchangés. Les états finaux restent sans instruction. Le comportement sur les entrées initialement admissibles est conservé.}
 \end{prop}
 
 \begin{proof}
@@ -171,7 +172,7 @@ Le bloc doublé est précédé de cases blanches : comme pour la première machi
     la case~$1$. Si l'on passe alors à l'état initial
     de~$M'$, la machine s'arrête avec la sortie
     $f'(m)$, de nouveau sur la case~$1$.
-    Les autres conditions de la
+    Si les alphabets de ruban coïncident, les autres conditions de la
     \olref[dis]{defn:disciplined} sont également satisfaites.
 \end{proof}
 

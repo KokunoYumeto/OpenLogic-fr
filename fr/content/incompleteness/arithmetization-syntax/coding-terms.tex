@@ -92,9 +92,10 @@ primitive.
 
 Il nous reste à nous assurer qu'il existe une borne récursive
 primitive pour~$y$. Si $x$ est le numéro de G\"odel d'un terme,
-celui-ci possède une suite de formation d'au plus $\len{x}$ termes :
-chaque terme de cette suite doit commencer à une certaine place
-dans~$s$, et deux sous-termes ne peuvent commencer à la même place.
+choisissons une suite de formation constituée de sous-termes de~$s$,
+ordonnés de sorte que chacun suive ses sous-termes immédiats. Cette suite
+a au plus $\len{x}$ entrées, car chaque occurrence de sous-terme
+commence à une place différente dans~$s$.
 Le numéro de G\"odel de chaque sous-terme de~$s$ est bien sûr
 $\le x$. Il existe donc toujours une suite de formation dont le code
 est $\le p_{k-1}^{k(x+1)}$, où $k=\len{x}$.

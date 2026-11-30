@@ -33,7 +33,9 @@ Intuitivement, $\sFmla{\True}{!A}$ signifie que $!A$ pourrait
 
 Chaque !!{signed formula} de l'arbre est soit une \emph{hypothèse}
 (les hypothèses sont placées tout en haut de l'arbre), soit obtenue
-d'!!a{signed formula} située plus haut par l'une des règles d'inférence.
+par une règle d'inférence en utilisant les !!{signed formula}s requises plus haut sur cette branche
+(aucune pour \Cut{}\iftag{FOL}{ ou la réflexivité de l'identité, et deux
+pour la substitution d'identité}{}).
 Pour chaque !!{main operator} traité par ces règles de
 décomposition, il y a une règle pour le signe~$\True$ et une pour
 le signe~$\False$. Certaines règles ramifient l'arbre. D'autres
@@ -43,7 +45,9 @@ n'importe où sur cette branche entre la racine et le point
 d'application.
 
 Une branche est \emph{fermée} lorsqu'elle contient à la fois
-$\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$. Un !!{tableau} est fermé
+$\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$\iftag{prvTrue}{, ou contient
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, ou contient
+$\sFmla{\True}{\lfalse}$}{}. Un !!{tableau} est fermé
 lorsque toutes ses branches le sont. Selon l'interprétation intuitive,
 chaque branche décrit une possibilité conjointe, mais
 $\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$ y sont incompatibles.

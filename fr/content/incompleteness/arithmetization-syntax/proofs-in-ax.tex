@@ -91,7 +91,7 @@ récursives primitives.
   sous-!!{formula}s de~$!A$. Nous définissons donc
   \begin{multline*}
   \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
-    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
+    \bexists{c < n}{(\fn{Frm}(b) \land \fn{Frm}(c) \land {}}}\\ n =
   \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
   \Gn{\lif} \concat b \concat \Gn{))}).
   \end{multline*}
@@ -115,9 +115,8 @@ récursives primitives.
   porte $!B \lif !A(c)$ pour une !!{constant}~$c$ et si $c$
   n'apparaît ni dans~$!B$ ni dans~$!A(x)$. Cela revient aux conditions suivantes :
   \begin{enumerate}
-  \item il existe !!a{sentence}~$!B$ et
-  \item !!a{formula}~$!A(x)$ dont $x$ est la seule variable
-    éventuellement libre, tels que
+  \item il existe !!a{formula}~$!B$ et
+  \item !!a{formula}~$!A(x)$ et une variable~$x$, tels que
   \item la ligne~$i$ porte $!B \lif \lforall[x][!A(x)]$,
   \item une ligne~$j<i$ porte $!B \lif \Subst{!A}{c}{x}$ pour une
     constante~$c$,
@@ -136,24 +135,23 @@ récursives primitives.
   constante convenable, si elle existe, a un code inférieur à $K(d,j)$.
   On obtient
   \begin{multline*}
-    \fn{QR}_1(d, i) \defiff \bexists{j < i}{\bexists{b < (d)_i}{\bexists{x <
-        (d)_i}{\bexists{a < (d)_i}{\bexists{c < K(d,j)}{(}}}}}
-    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \fn{QR}_1(d, i) \defiff \bexists{j < i}{}\bexists{b < (d)_i}{}\bexists{x <
+        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < K(d,j)}{(}
+    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
     \concat \Gn{)} \land {}\\
     (d)_j = \Gn{(} \concat b \concat
-    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Sent}(b)
-    \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {} \bforall{k <
+    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Frm}(b)
+    \land {} \bforall{k <
       \len{b}}{(b)_k \neq (c)_0}\land{}\\ \fn{Frm}(a)\land\bforall{k<\len{a}}{(a)_k\neq(c)_0})
   \end{multline*}
   Nous supposons ici que $c$ et $x$ sont les numéros de G\"odel
   de la constante et de la variable considérées comme des termes,
-  et non les codes de leurs seuls symboles. Pour vérifier que $x$
-  est la seule variable qui puisse être libre dans~$!A(x)$, nous
-  testons si $\Subst{!A(x)}{c}{x}$ est !!a{sentence}; nous imposons
-  aussi que le code de chaque symbole de~$!B$ diffère du code
-  $(c)_0$ du symbole de~$c$.
+  et non les codes de leurs seuls symboles. Nous vérifions que $!B$
+  et $!A(x)$ sont des formules et que chaque symbole des deux formules
+  diffère du symbole de code~$(c)_0$, ce qui garantit que~$c$
+  n'apparaît dans aucune d'elles.
 
   Nous laissons en exercice l'autre version de~\QR.
 \item $d$ est le numéro de G\"odel d'!!a{derivation} correcte si et
@@ -161,7 +159,7 @@ récursives primitives.
   par modus ponens ou par~\QR. Ainsi,
   \begin{multline*}
   \fn{Deriv}(d) \defiff \fn{SeqCode}(d)\land0<\len{d}\land{}\\
-  \bforall{i<\len{d}}{\bigl(\fn{Sent}((d)_i)\land
+  \bforall{i<\len{d}}{\bigl(\fn{Frm}((d)_i)\land
     (\fn{IsAx}((d)_i)\lor\fn{MP}(d,i)\lor\fn{QR}(d,i))\bigr)}
   \end{multline*}
 \end{enumerate}
@@ -180,8 +178,9 @@ Définissez les relations suivantes sur le modèle de la
 \begin{prop}
 Supposons que $\Gamma$ soit un ensemble récursif primitif
 d'!!{sentence}s. Alors la relation $\Prf[\Gamma](x, y)$, qui
-exprime « $x$ est le code d'!!a{derivation}~$\delta$ de~$!A$ à
-partir de~$\Gamma$ et $y$ est le numéro de G\"odel de~$!A$ »,
+exprime « $x$ est le code d'!!a{derivation}~$\delta$, sans hypothèses,
+d'un conditionnel emboîté dont les antécédents appartiennent à~$\Gamma$
+et dont le conséquent est~$!A$, et $y$ est le numéro de G\"odel de~$!A$ »,
 est récursive primitive.
 \end{prop}
 
@@ -189,11 +188,15 @@ est récursive primitive.
 Supposons que l'appartenance $y \in \Gamma$ soit exprimée par le
 prédicat récursif primitif~$R_\Gamma(y)$. Nous devons montrer que
 $\Prf[\Gamma](x, y)$ est récursive primitive, avec $y$ numéro de
-G\"odel d'!!a{sentence}~$!A$ et $x$ code d'!!a{derivation}
-de~$!A$ à partir de~$\Gamma$.
+G\"odel d'!!a{sentence}~$!A$ et $x$ code d'une !!{derivation} sans
+hypothèses d'un conditionnel emboîté dont les antécédents sont dans
+$\Gamma$ et le conséquent est~$!A$. Le test de correction sans hypothèses
+et le test borné des antécédents donnent ce prédicat, comme le détaille
+la construction ci-dessous.
 
-Exigeons que $y$ code un énoncé et que $x$ code une suite
-non vide d'énoncés dont le dernier a pour code~$y$. On cherche
+On peut aussi tester directement les dérivations à partir d'un support
+fini d'hypothèses. Pour ce test distinct, exigeons que $y$ code un énoncé
+et que $x$ code une suite non vide de formules dont la dernière a pour code~$y$. On cherche
 un ensemble $I$ de positions dans cette suite. Les ensembles
 possibles se codent par les masques binaires inférieurs à
 $2^{\len{x}}$. Pour $i\in I$, on vérifie $R_\Gamma((x)_i)$.
@@ -204,7 +207,7 @@ la constante témoin d'être absente de toutes les lignes
 dont la position appartient à~$I$. Le même $I$ sert à toutes
 les vérifications. Les recherches bornées et les tests
 récursifs primitifs de la proposition précédente donnent ainsi
-un test récursif primitif de $\Prf[\Gamma](x,y)$.
+un test récursif primitif des dérivations directes utilisant ce support fini.
 \end{proof}
 
 \begin{explain}
@@ -217,7 +220,7 @@ déduction, cela équivaut à
 $\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$.
 On peut vérifier par un test récursif primitif si un énoncé de
 numéro de G\"odel~$z$ possède cette forme. Dans
-$\fn{Cert}_{\Gamma}(x,y)$, $x$ est le code d'une !!{derivation}
+$\Prf[\Gamma](x,y)$, $x$ est le code d'une !!{derivation}
 du conditionnel emboîté à partir de~$\emptyset$ et $y$ est
 le code de son conséquent final.
 
@@ -231,7 +234,7 @@ antécédents :
   \concat \fn{hCond}(s, y, n) \concat \Gn{)}\\
   \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
   \intertext{La récurrence place les antécédents dans l'ordre inverse de la liste. On pose}
-  \fn{Cert}_{\Gamma}(x,y) & \defiff \fn{Sent}(y)\land\fn{Deriv}(x)\land{} \\
+  \Prf[\Gamma](x,y) & \defiff \fn{Sent}(y)\land\fn{Deriv}(x)\land{} \\
   &\quad\bexists{s < \fn{sequenceBound}(x,x)}{(} \\
   &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
   &\qquad\fn{SeqCode}(s)\land\bforall{i<\len{s}}{R_\Gamma((s)_i)}).
@@ -246,7 +249,7 @@ codée par~$x$. On peut donc prendre $\fn{sequenceBound}(x,x)$
 comme borne stricte : les codes des antécédents sont inférieurs
 à~$x$ et leur nombre est inférieur à~$x$.
 Si $y=\Gn{!A}$ pour un énoncé~$!A$, l'existence d'un
-$x$ satisfaisant $\fn{Cert}_{\Gamma}(x,y)$ équivaut à
+$x$ satisfaisant $\Prf[\Gamma](x,y)$ équivaut à
 $\Gamma \Proves !A$. Dans un sens, on applique le modus ponens
 successivement avec les antécédents appartenant à~$\Gamma$.
 Dans l'autre, on applique le théorème de la déduction aux

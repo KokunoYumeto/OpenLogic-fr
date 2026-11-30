@@ -23,7 +23,7 @@ une machine qui le résout. Nous pourrions alors résoudre le problème
 de l'arrêt comme suit. Construisons une machine de Turing~$E$ qui,
 recevant l'indice~$e$ de la machine~$M_e$ et l'entrée~$w$, calcule
 l'!!{sentence} correspondant $!T(M_e,w) \lif !E(M_e,w)$, puis s'arrête,
-sa tête lisant la première case du ruban.\footnote{Correction éditoriale : la source fait revenir la tête sur la case la plus à gauche, d'indice $0$. Pour lancer $D$ sur l'énoncé codé, elle doit lire la case $1$, à droite du marqueur. Les alphabets du codeur et du décideur sont rendus communs comme pour le raccordement précédent.} Lancée sur~$e$ et~$w$,
+sa tête lisant la case~$1$, première case de sa sortie.\footnote{Correction éditoriale : la source fait revenir la tête sur la case la plus à gauche, d'indice $0$. Pour lancer $D$ sur l'énoncé codé, elle doit lire la case $1$, à droite du marqueur. Les alphabets du codeur et du décideur sont rendus communs comme pour le raccordement précédent.} Lancée sur~$e$ et~$w$,
 la machine raccordée $E \concat D$ calcule d'abord
 $!T(M_e,w) \lif !E(M_e,w)$, puis soumet cet énoncé à~$D$.
 Cette dernière s'arrête avec la sortie~$1$ si et seulement si

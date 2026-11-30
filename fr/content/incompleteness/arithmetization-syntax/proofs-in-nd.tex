@@ -22,8 +22,13 @@ inférence et un nombre indiquant le type de cette dernière.
 \end{explain}
 
 \begin{defn}
-  Si $\delta$ est !!a{derivation} en déduction naturelle, son numéro
-  de G\"odel $\Gn{\delta}$ est défini inductivement comme suit :
+  Avant de coder une !!{derivation} en déduction naturelle, renommons
+  les étiquettes numériques positives de sorte que deux inférences de
+  décharge distinctes portent des étiquettes distinctes. Une étiquette
+  d'hypothèse renvoie à cette inférence et ne figure que dans les
+  prémisses où cette règle autorise une décharge. Ce renommage ne change
+  aucune formule ni aucune relation de décharge. Le numéro de G\"odel
+  $\Gn{\delta}$ est alors défini inductivement comme suit :
   \begin{enumerate}
   \item Si $\delta$ ne comporte que l'hypothèse~$!A$, alors
     $\Gn{\delta}$ vaut $\tuple{0, \Gn{!A}, n}$. Le nombre~$n$ vaut
@@ -100,6 +105,17 @@ de~$\Gamma$ » est récursive primitive sur les numéros de G\"odel
 de $\delta$ et de~$!A$.
 \end{explain}
 
+Soit $\fn{Node}(d)$ le prédicat récursif primitif
+\[
+\fn{Seq}(d)\land
+[((d)_0=0\land\len{d}=3)\lor
+ ((d)_0\leq3\land\len{d}=(d)_0+4)].
+\]
+Il vérifie la forme exacte du tuple pour une hypothèse ou une inférence.
+Chaque test de règle ci-dessous exige aussi $\fn{Node}(d)$ et
+$\fn{Node}((d)_i)$ pour toute sous-dérivation immédiate,
+$1\leq i\leq(d)_0$.
+
 \begin{prop}
   Les relations suivantes sont récursives primitives :
   \begin{enumerate}
@@ -126,10 +142,11 @@ de $\delta$ et de~$!A$.
     $\fn{SubtreeSeq}(d)$ donne donc une suite, éventuellement répétitive,
     des numéros de G\"odel de toutes les sous-!!{derivation}s
     de celle codée par~$d$. Nous pouvons alors définir
-    \[
-    \fn{Assum}(x, d, n) \defiff \bexists{i<\len{\fn{SubtreeSeq}(d)}}{(\fn{SubtreeSeq}(d))_i =
+    \begin{multline*}
+    \fn{Assum}(x, d, n) \defiff {}\\
+    \bexists{i<\len{\fn{SubtreeSeq}(d)}}{(\fn{SubtreeSeq}(d))_i =
       \tuple{0, x, n}}.
-    \]
+    \end{multline*}
   \item Montrons que $\fn{Discharge}(x, d, n)$, vraie si toutes les
     hypothèses de la !!{derivation} de numéro de G\"odel~$d$ portant
     l'étiquette~$n$ sont la !!{formula} de numéro de G\"odel~$x$,
@@ -187,7 +204,7 @@ de $\delta$ et de~$!A$.
   un terme clos~$t$. On obtient ainsi la définition récursive
   primitive
   \begin{multline*}
-    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land {}\\
+    (d)_0 = 0 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d)=15 \land {}\\
     \bexists{t<d}{(\fn{ClTerm}(t) \land
       \fn{EndFmla}(d) = {}\\
       \Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)})}.
@@ -196,12 +213,16 @@ de $\delta$ et de~$!A$.
   Pour un cas plus complexe, $\fn{FollowsBy}_{\Intro{\lif}}(d)$
   est vraie si et seulement si la !!{formula} finale de~$\delta$
   est de la forme $(!A \lif !B)$, si la !!{formula} finale de
-  $\delta_1$ est~$!B$ et si toute hypothèse de~$\delta_1$ portant
-  l'étiquette~$n$ est de la forme~$!A$. Nous pouvons l'exprimer
+  $\delta_1$ est~$!B$ et si, lorsque l'étiquette de décharge~$n$ est
+  positive, au moins une hypothèse de~$\delta_1$ porte cette étiquette
+  et toutes celles qui la portent sont de la forme~$!A$. Nous pouvons l'exprimer
   au moyen de la relation récursive primitive suivante :
   \begin{multline*}
-    (d)_0 = 1 \land {}\\
-    \bexists{a<d}{((\fn{DischargeLabel}(d)=0\lor\fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d))) \land {}}\\
+    (d)_0 = 1 \land \fn{LastRule}(d)=5 \land {}\\
+    \bexists{a<d}{((\fn{DischargeLabel}(d)=0 \lor
+      \fn{Discharge}(a, (d)_1, \fn{DischargeLabel}(d))) \land {}}\\
+      (\fn{DischargeLabel}(d)=0 \lor
+      \fn{Assum}(a,(d)_1,\fn{DischargeLabel}(d))) \land {}\\
       \fn{EndFmla}(d) = (\Gn{(} \concat a \concat \Gn{\lif}
       \concat \fn{EndFmla}((d)_1) \concat \Gn{)}))
   \end{multline*}
@@ -214,7 +235,7 @@ de $\delta$ et de~$!A$.
   et $\lexists[x][!A]$ la conclusion de cette inférence. Ainsi,
   $\fn{FollowsBy}_{\Intro{\lexists}}(d)$ est vraie si et seulement si
   \begin{multline*}
-    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land {} \\
+    (d)_0 = 1 \land \fn{DischargeLabel}(d) = 0 \land \fn{LastRule}(d)=13 \land {} \\
     \bexists{a < d}{\bexists{x<d}{\bexists{t<d}{
           (\fn{ClTerm}(t) \land \fn{Var}(x)  \land {}}}}\\
     \fn{Subst}(a,t,x) = \fn{EndFmla}((d)_1) \land
@@ -257,7 +278,7 @@ de $\delta$ et de~$!A$.
 
 \begin{prop}
   \ollabel{prop:deriv}
-  La relation $\fn{Deriv}(d)$, vraie si $d$ est le numéro de G\"odel
+  La relation $\fn{Deriv}(d)$, vraie si et seulement si $d$ est le numéro de G\"odel
   d'!!a{derivation} correcte~$\delta$, est récursive primitive.
 \end{prop}
 
@@ -267,13 +288,29 @@ de $\delta$ et de~$!A$.
   chacune de ses sous-!!{derivation}s se termine par une inférence
   correcte. Ainsi, $\fn{Deriv}(d)$ est vraie si et seulement si
   \[
-  \bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
+  \fn{Labels}(d)\land\bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
   \]
+
+  Ici, $\fn{Labels}(d)$ vérifie la convention d'étiquetage de la
+  définition du codage. Les étiquettes positives d'inférence ne figurent
+  que sur des règles de décharge, et chacune appartient à une seule
+  occurrence d'inférence. Toute hypothèse portant cette étiquette doit
+  se trouver au-dessus de cette inférence, dans une prémisse où la règle
+  autorise la décharge : les deuxième et troisième prémisses pour
+  $\Elim{\lor}$, la deuxième pour $\Elim{\lexists}$. Une hypothèse
+  d'étiquette positive sans inférence correspondante dans l'arbre reste
+  ouverte dans cette sous-dérivation.
+  Ce test est récursif primitif : on énumère les occurrences de nœuds par
+  des chemins d'indices de fils de longueur au plus~$d$, puis on compare
+  les étiquettes et les chemins des ancêtres. Les codes des fils véritables
+  sont inférieurs aux codes des parents; cette borne couvre donc chaque
+  occurrence. À la différence de la liste cumulative des sous-arbres, ces
+  chemins distinguent les copies séparées d'un même sous-arbre.
 \end{proof}
 
 \begin{prop}
   \ollabel{prop:openassum}
-  La relation $\fn{OpenAssum}(z, d)$, vraie si $z$ est le numéro de
+  La relation $\fn{OpenAssum}(z, d)$, vraie si et seulement si $z$ est le numéro de
   G\"odel d'une hypothèse !!{undischarged}~$!A$ de la
   !!{derivation}~$\delta$
   de numéro de G\"odel~$d$, est récursive primitive.
@@ -281,7 +318,7 @@ de $\delta$ et de~$!A$.
 
 \begin{proof}
   Une occurrence d'hypothèse est !!{discharged} si elle porte
-  l'étiquette~$n$ dans une sous-!!{derivation} de~$\delta$ qui se
+  une étiquette positive~$n$ dans une sous-!!{derivation} de~$\delta$ qui se
   termine par une règle portant cette même étiquette de décharge.
   Ainsi, $!A$ est une hypothèse !!{undischarged} de~$\delta$
   lorsqu'au moins une de ses occurrences n'est pas déchargée.
@@ -294,7 +331,7 @@ de $\delta$ et de~$!A$.
   $\delta_{i+1}$ soit une sous-!!{derivation} immédiate de
   $\delta_i$. S'il existe une telle suite sans qu'aucune des
   $\delta_i$ se termine par une inférence d'étiquette de
-  décharge~$n$, alors $!A$ est une hypothèse !!{undischarged}
+  décharge positive~$n$, alors $!A$ est une hypothèse !!{undischarged}
   de~$\delta$.
 
   La fonction récursive primitive $\fn{SubtreeSeq}(d)$ fournit
@@ -303,7 +340,7 @@ de $\delta$ et de~$!A$.
   sous-!!{derivation}s suivant un chemin de la racine à une
   hypothèse en est une sous-suite. Pour ce qui suit, il suffit
   d'utiliser la condition récursive primitive
-  $\fn{Subseq}(s, s')$ qui exige que chaque terme de~$s$ figure
+  $\fn{AllIn}(s, s')$ qui exige que chaque terme de~$s$ figure
   dans~$s'$ :
   $\bforall{i<\len{s}}{\lexists[j<\len{s'}][(s)_i = (s')_j]}$.
   Toute sous-suite vérifie cette condition; la condition de chemin
@@ -313,7 +350,7 @@ de $\delta$ et de~$!A$.
   $\bexists{j<(d')_0}{d = (d')_{j+1}}$.
   Nous pouvons donc définir $\fn{OpenAssum}(z, d)$ par
   \begin{multline*}
-    \bexists{s<\fn{sequenceBound}(d+1,d+1)}{(\fn{SeqCode}(s)\land0<\len{s}\land{}\\ \fn{Subseq}(s, \fn{SubtreeSeq}(d))
+    \bexists{s<\fn{sequenceBound}(d+1,d+1)}{(\fn{SeqCode}(s)\land0<\len{s}\land{}\\ \fn{AllIn}(s, \fn{SubtreeSeq}(d))
       \land (s)_0 = d \land {}} \\
     \bexists{n<d}{((s)_{\len{s} \tsub 1} = \tuple{0, z, n} \land {}}\\
       \bforall{i<(\len{s} \tsub 1)}{(\fn{Subderiv}((s)_{i+1}, (s)_i) \land {}}\\

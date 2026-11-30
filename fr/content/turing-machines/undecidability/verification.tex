@@ -66,7 +66,7 @@ et $k$ est le plus grand des deux indices suivants :
 $\len{w}$, indice de la dernière case explicitement spécifiée
 par l'entrée initiale (ou du marqueur si $w$ est vide), et
 l'indice de la case la plus à droite que la tête a visitée
-jusqu'à l'instant~$n$.
+jusqu'à l'instant~$n$, y compris sa position initiale~$1$.
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -118,7 +118,9 @@ l'entrée est vide, la tête lit néanmoins la case~$1$ : sa
 blancheur découle de l'axiome de blancheur et de
 $\num{0}<\num{1}$. On obtient ainsi tous les conjoints de
 $!C(M,w,0)$, y compris l'énoncé de blancheur à droite de la
-borne~$k$ choisie dans sa définition.
+borne~$k$ choisie dans sa définition. Dans le cas vide, $k=1$;
+la transitivité donne $\num{1}<x\lif\num{0}<x$, puis l'axiome
+de blancheur donne le conjoint de queue au-delà de~$\num{1}$.
 
 Supposons que $!T(M,w)\Entails !C(M,w,n)$ et que la configuration
 après $n$ étapes ne soit pas terminale. Nous devons montrer que
@@ -254,7 +256,8 @@ Complétez le cas~\olref[tur][und][ver]{stay} dans la preuve du
 Donnez !!a{derivation} de
 $\Obj S_{\sigma_i}(\num{i},\num{n}')$ à partir de
 $\Obj S_{\sigma_i}(\num{i},\num{n})$ et de~$!A(\num{m},\num{n})$,
-en supposant $i\ne m$, c'est-à-dire $i<m$ ou $m<i$.
+ainsi que des axiomes de croissance du successeur et de transitivité
+de~$<$ dans~$!T(M,w)$, en supposant $i\ne m$, c'est-à-dire $i<m$ ou $m<i$.
 \end{prob}
 
 \begin{prob}

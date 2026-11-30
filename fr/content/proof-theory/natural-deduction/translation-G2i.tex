@@ -175,6 +175,10 @@ séquent~$\Gamma' \Sequent !C$ convenable.
   et, dans les contextes qui dépendent de cet axiome,
   chaque occurrence de $x:!B$ par la classe
   $x:!A \lif !B$ et le contexte de sa prémisse mineure.
+  Avant la greffe, on renomme les constantes propres de~$\delta_2$
+  pour qu'elles n'apparaissent pas dans les hypothèses ouvertes insérées.
+  On donne aux copies insérées des étiquettes de décharge internes et des
+  constantes propres fraîches, tout en conservant leurs étiquettes ouvertes.
   La greffe donne ainsi la !!{proof}
   $\Subst{\delta_2}{\delta_3}{x:!B}$ de
   $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$.
@@ -279,6 +283,9 @@ de la formule principale à la place des axiomes de
 l'instance active ; le terme d'instanciation reste clos.
 Dans chaque cas à gauche, une classe active inutilisée
 peut simplement être ignorée.
+Avant chaque greffe, on renomme les constantes propres internes pour
+qu'elles évitent les hypothèses insérées, en respectant la convention
+sur les étiquettes indiquée plus haut.
 Les contextes restants correspondent aux multiensembles
 d'origine, puisque leurs unions ajoutent les nombres
 de classes issues de branches aux étiquettes disjointes.

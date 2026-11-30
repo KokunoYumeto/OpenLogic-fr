@@ -144,14 +144,20 @@ n'est pas libre dans $a(bf)$ :
   \lambd[ab][\lambd[f][a (b f)]].
 \]
 
+\begin{prop}\ollabel{prop:mult-exp-ld}
+La multiplication et l'exponentiation peuvent être $\lambda$-définies par les termes
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ et}\\
+  \fn{Exp}' & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+Exercice.
+\end{proof}
+
 \begin{prob}
-La multiplication peut aussi être
-$\lambda$-définie par
-\[
-  \fn{Mult}' \ident
-  \lambd[ab][a (\fn{Add}\, b) \num{0}].
-\]
-Expliquer pourquoi ce terme convient.
+Expliquer pourquoi les définitions de la multiplication et de l'exponentiation données dans la \olref{prop:mult-exp-ld} conviennent.
 \end{prob}
 
 Une vérification de l'arité consiste à comparer
@@ -160,6 +166,7 @@ $\fn{Mult}'\,\num{2}\,\num{4}$.
 Le deuxième argument fixe l'addend et le premier
 fixe le nombre d'additions.
 
+\begin{editorial}
 La définition de l'exponentiation par
 un lambda-terme est étonnamment simple :
 \[
@@ -174,17 +181,16 @@ Au départ, il effectue une application de $f$. À chaque étape,
 le nombre d'applications est multiplié par $n$.
 Ainsi, avec $e=\num{k}$, le terme $e b f x$ se réduit
 à $f^{n^k}(x)$ et $\fn{Exp}\,b\,e$ se réduit au numéral
-$\num{n^k}$. On peut aussi définir l'exponentiation
-par des multiplications répétées :
-\[
-  \fn{Exp}' \ident
-  \lambd[be][e (\fn{Mult}\, b) \num{1}].
-\]
+$\num{n^k}$.
 Pour un exposant nul, $\num{0}bfx$ se réduit à $fx$.
 On obtient ainsi $\fn{Exp}\,b\,\num{0}\red\num{1}$,
 même si $b=\num{0}$. Dans la deuxième définition,
 l'itération comporte zéro multiplication et laisse
 la valeur initiale $\num{1}$.
+La forme abrégée $\lambd[be][e b]$ ne convient toutefois pas
+pour l'exposant~$0$ sans réduction~$\eta$; la forme développée
+ci-dessus conserve les arguments $f$ et $x$.
+\end{editorial}
 Le prédécesseur et la soustraction sont
 moins faciles à représenter avec les
 numéraux de Church : ils demandent un

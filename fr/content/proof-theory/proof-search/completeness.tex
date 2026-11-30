@@ -21,7 +21,7 @@ et toutes celles de~$\Delta$ fausses : le séquent
 $\Gamma \Sequent \Delta$ est invalide. Par correction
 de \Log{G3c}, $\Gamma \Sequent \Delta$ n'a alors
 aucune preuve. Nous conservons les conventions
-du chapitre : formules closes et absence d'égalité logique.
+du chapitre : séquents finis de formules closes et absence d'égalité logique.
 
 La structure $\Struct{M}$ est définie à partir de
 deux ensembles de formules $\Theta, \Xi$ et d'un
@@ -31,7 +31,7 @@ Il s'agit d'une suite de séquents
 $\Pi_n \Sequent \Lambda_n$, munis d'ensembles de
 constantes~$C_n$, qui commence par le séquent final
 $\Pi_0 \Sequent \Lambda_0$, égal à $\Gamma \Sequent \Delta$.
-Chaque séquent $\Pi_{n+1} \Sequent \Lambda_{n+1}$
+À chaque position non terminale, le séquent $\Pi_{n+1} \Sequent \Lambda_{n+1}$
 est une prémisse de $\Pi_n \Sequent \Lambda_n$
 engendrée à l'étape~$n+1$, et aucun séquent
 de la branche n'est une feuille de clôture.
@@ -153,7 +153,10 @@ puis on la réduit à l'étape $n+1$.
 Ainsi, si $!A \in \Theta$, il existe un stade $n$
 où $\Pi_n = \Pi_n', !A^i$ et où cette occurrence
 est choisie ; si $!A \in \Xi$, il existe de même
-un stade avec $\Lambda_n = \Lambda_n', !A^i$.
+un stade avec $\Lambda_n = \Lambda_n', !A^i$. Une branche d'échec finie
+ne peut se terminer tant qu'une occurrence non atomique subsiste. Dans les
+cas ci-dessous, $k$ désigne le premier indice neuf, soit l'indice maximal
+juste avant la réduction augmenté de un.
 
 \begin{enumerate}
   \item Supposons $!A \in \Theta$ et

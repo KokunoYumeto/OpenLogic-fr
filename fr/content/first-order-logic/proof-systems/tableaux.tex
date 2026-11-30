@@ -21,9 +21,11 @@ signe de valeur de vérité ($\True$ ou $\False$) et d'un !!{sentence} :
 \]
 Un !!{tableau} est constitué de !!{signed formula}s disposées dans un
 arbre qui se ramifie vers le bas. Il commence par un certain nombre
-d'\emph{hypothèses}, puis se poursuit par des !!{signed formula}s
-obtenues à partir de l'une des !!{signed formula}s situées au-dessus,
-par application d'une règle d'inférence. Chaque règle permet d'ajouter
+d'\emph{hypothèses}, puis se poursuit par des applications complètes des
+règles d'inférence à une branche, à partir des !!{signed formula}s
+requises déjà présentes sur cette branche (aucune pour \Cut{}\iftag{FOL}{
+ou pour la réflexivité de l'!!{identity}, et deux pour la substitution
+d'identité}{}). Chaque règle permet d'ajouter
 une ou plusieurs !!{signed formula}s à l'extrémité d'une branche,
 ou deux !!{signed formula}s côte à côte. Dans ce dernier cas, la branche
 se divise en deux, et les deux formules ajoutées constituent les
@@ -31,7 +33,9 @@ extrémités des deux nouvelles branches.
 
 Les règles de décomposition propositionnelles, appliquées à une
 !!{signed formula} complexe, ajoutent des !!{signed formula}s dont les
-formules sont des sous-!!{formula}s immédiates. Elles vont par paires,
+formules sont des sous-!!{formula}s immédiates.
+\iftag{FOL}{Les règles des quantificateurs ajoutent des instances de
+substitution appropriées de leurs matrices. }{}Elles vont par paires,
 une règle pour chacun des deux signes. Par exemple, la règle
 $\TRule{\True}{\land}$ s'applique à $\sFmla{\True}{!A \land !B}$ et
 permet d'ajouter les deux !!{signed formula}s $\sFmla{\True}{!A}$

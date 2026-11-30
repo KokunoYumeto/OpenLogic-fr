@@ -10,7 +10,8 @@
 
 \olsection{Algorithme de recherche pour \Log{G3c}}
 
-Nous décrivons un algorithme de recherche pour \Log{G3c}.
+Nous décrivons un algorithme de recherche pour \Log{G3c}, sur les séquents
+finis de phrases du premier ordre sans égalité.
 Ce n'est ni le seul possible ni le plus efficace. Il est
 cependant complet : si $\Gamma \Sequent \Delta$ possède
 une preuve, il finit par la trouver et s'arrête.
@@ -18,12 +19,10 @@ S'il s'arrête sans succès, ou ne s'arrête jamais, alors
 $\Gamma \Sequent \Delta$ est invalide. Ce dernier résultat
 sera établi dans la section suivante.
 
-L'algorithme doit garantir que toute formule non atomique
-de $\Gamma \Sequent \Delta$, ou d'un séquent produit au
-cours de la recherche, soit \emph{réduite} : elle doit
-devenir la formule principale d'une règle appliquée
-à rebours, autant de fois que nécessaire. Cette exigence
-est celle de l'\emph{équité}.
+L'algorithme doit garantir que toute occurrence non atomique admissible
+sur une branche ouverte qui continue soit finalement \emph{réduite} :
+elle doit devenir la formule principale d'une règle appliquée à rebours,
+autant de fois que nécessaire. Cette exigence est celle de l'\emph{équité}.
 
 La recherche procède par étapes. Chaque étape produit
 un arbre de séquents. À l'étape suivante, on réduit une

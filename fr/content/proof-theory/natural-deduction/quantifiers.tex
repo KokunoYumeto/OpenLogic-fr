@@ -156,15 +156,23 @@ pas introduite par~$t$.
 Si $\delta$ est une preuve dans \Log{N1c} ou \Log{N1i},
 il existe une preuve régulière~$\delta'$ de même structure,
 donc de même hauteur, qui ne diffère de $\delta$
-que par le remplacement de constantes propres.
+que par le remplacement de constantes propres et le renommage cohérent
+des étiquettes des hypothèses déchargées.
 \end{prop}
 
 \begin{proof}
+Renommons d'abord les étiquettes des hypothèses déchargées, de façon
+qu'aucune étiquette de décharge ne soit réutilisée en dehors des hypothèses
+que son inférence décharge. Cela préserve les hypothèses ouvertes et la
+structure, et empêche les substitutions locales ultérieures de produire
+des formules incompatibles portant une même étiquette.
+
 Pour cette preuve seulement, disons qu'une inférence à constante
 propre de~$\delta$ est \emph{propre} si sa constante n'est
 la constante propre d'aucune autre inférence et n'apparaît
-ailleurs dans~$\delta$ que dans la sous-preuve immédiate
-autorisée par la définition de régularité.
+ailleurs dans~$\delta$ que dans la sous-preuve immédiate de
+\Intro{\lforall}, ou dans celle qui conduit à la prémisse mineure de
+\Elim{\lexists}, respectivement.
 Dans le cas contraire, disons qu'elle est \emph{sale}.
 
 Soit $n$ le nombre d'inférences sales de~$\delta$.
