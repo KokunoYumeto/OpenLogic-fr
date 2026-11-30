@@ -116,7 +116,7 @@
 % \end{prob}
 }
 
-\Writetofile{\jobname}{\string\Needspace{8\string\baselineskip}}
+\ifdefined\Writetofile\Writetofile{\jobname}{\string\Needspace{8\string\baselineskip}}\fi
 \begin{prob}
   Donnez des démonstrations en calcul des séquents dans~$\Log{K}$
   des !!{formula}s suivantes :
