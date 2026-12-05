@@ -26,39 +26,33 @@
 \setlocalecaption{french}{instigator}{Initiative du projet}
 \setlocalecaption{french}{editorialboard}{Comité éditorial}
 \setlocalecaption{french}{contributors}{Contributions}
-\addto\extrasfrench{%
-\crefname{section}{section}{sections}%
-\crefname{chapter}{chapitre}{chapitres}%
-\crefname{part}{partie}{parties}%
-\crefname{thm}{théorème}{théorèmes}%
-\crefname{ex}{exemple}{exemples}%
-\crefname{defn}{définition}{définitions}%
-\crefname{lem}{lemme}{lemmes}%
-\crefname{prop}{proposition}{propositions}%
-\crefname{prob}{exercice}{exercices}%
-\crefname{probd}{exercice}{exercices}%
-\crefname{rem}{remarque}{remarques}%
-\crefname{figure}{figure}{figures}%
-\crefname{table}{tableau}{tableaux}%
-\crefname{equation}{équation}{équations}%
-\Crefname{page}{p.}{p.}%
-\Crefname{part}{Partie}{Parties}%
-\Crefname{thm}{Théorème}{Théorèmes}%
-\Crefname{ex}{Exemple}{Exemples}%
-\Crefname{defn}{Définition}{Définitions}%
-\Crefname{lem}{Lemme}{Lemmes}%
-\Crefname{prop}{Proposition}{Propositions}%
-\Crefname{prob}{Exercice}{Exercices}%
-\Crefname{probd}{Exercice}{Exercices}%
-\Crefname{rem}{Remarque}{Remarques}%
-\Crefname{cor}{Corollaire}{Corollaires}%
-\Crefname{axiom}{Axiome}{Axiomes}%
-\Crefname{note}{Note}{Notes}%
-\Crefname{case}{Cas}{Cas}%
-\Crefname{conv}{Convention}{Conventions}%
-\Crefname{figure}{Figure}{Figures}%
-\Crefname{table}{Tableau}{Tableaux}%
-\Crefname{equation}{Équation}{Équations}%
+% Noms des renvois (zref-clever). Les types que le fichier français de zref-clever connaît (théorème, lemme,
+% définition, ...) viennent de lui ; ici seulement ceux qui lui manquent ou que l'Open Logic français nomme autrement.
+% Dans la phrase, le nom prend une minuscule (« la définition 3.2 ») ; \zcref[S] met la majuscule en tête de phrase.
+% Le fichier anglais, chargé avant celui-ci, met l'option générale cap ; le français la retire ici (une option de
+% langue ne la reprendrait pas). Le compteur probd y est déjà rattaché au type problem.
+\zcsetup{cap=false}
+\zcLanguageSetup{french}{
+  type = problem ,
+    gender = m ,
+    Name-sg = Exercice , name-sg = exercice ,
+    Name-pl = Exercices , name-pl = exercices ,
+  type = axiom ,
+    gender = m ,
+    Name-sg = Axiome , name-sg = axiome ,
+    Name-pl = Axiomes , name-pl = axiomes ,
+  type = case ,
+    gender = m ,
+    Name-sg = Cas , name-sg = cas ,
+    Name-pl = Cas , name-pl = cas ,
+  type = conv ,
+    gender = f ,
+    Name-sg = Convention , name-sg = convention ,
+    Name-pl = Conventions , name-pl = conventions ,
+  type = page ,
+    gender = f ,
+    Name-sg = p. , name-sg = p. ,
+    Name-pl = p. , name-pl = p. ,
 }
 \renewcommand*{\ollicensetext}[3]{\textit{#1}, par #2, est diffusé sous #3.}
 \renewcommand*{\oluselicensetext}{Cette édition est fondée sur

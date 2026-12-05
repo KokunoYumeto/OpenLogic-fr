@@ -121,7 +121,7 @@
         {\IfNoValueTF{#3}{\theolpart:#1:#2}{#1:#2:#3}}}:#4}%
   \@ifundefined{r@\FRrefkey}
     {\ifcsdef{FRexternal@\FRrefkey}
-      {\csuse{FRexternal@\FRrefkey}}{\cref{\FRrefkey}}}
-    {\cref{\FRrefkey}}%
+      {\csuse{FRexternal@\FRrefkey}}{\zcref{\FRrefkey}}}
+    {\zcref{\FRrefkey}}%
   \endgroup}
 \makeatother
