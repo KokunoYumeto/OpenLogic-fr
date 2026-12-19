@@ -1,0 +1,38 @@
+Le \frterme{completeness-theorem}{théorème de complétude} est la
+réciproque du \emph{théorème de correction}. Sous une première forme,
+il affirme que si $\Gamma\Entails !A$, alors $\Gamma\Proves !A$.
+Sous une seconde forme, il affirme que tout ensemble cohérent
+$\Gamma$ est satisfaisable. Nous avons démontré la seconde forme,
+puis en avons déduit la première. La démonstration est complexe et
+comporte plusieurs étapes. On part d'un ensemble cohérent $\Gamma$.
+On ajoute d'abord une infinité de nouvelles constantes $c_i$ ainsi que
+des formules de la forme $\lexists[x][!A(x)]\lif !A(c)$. On associe
+ainsi à chaque formule $!A(x)$ du langage élargi ayant $x$ pour seule
+variable libre une des nouvelles constantes, choisie fraîche à l'étape
+correspondante. On obtient un ensemble \emph{saturé} d'énoncés qui
+contient $\Gamma$ et reste cohérent. On l'étend ensuite en un
+\frterme{mcs}{ensemble cohérent et complet}. Un tel ensemble a cette
+propriété utile que, pour tout énoncé $!A$, il contient soit $!A$,
+soit $\lnot !A$, mais jamais les deux. Comme l'ensemble de départ
+de cette extension était saturé, on dispose maintenant d'un ensemble
+d'énoncés $\Gamma^*$ saturé, complet et cohérent qui contient $\Gamma$.
+On peut alors définir à partir de cet ensemble une structure
+$\Struct{M}(\Gamma^*)$ telle que $\Sat{M(\Gamma^*)}{!A}$ si et seulement
+si $!A\in\Gamma^*$. En particulier, $\Sat{M(\Gamma^*)}{\Gamma}$,
+autrement dit $\Gamma$ est satisfaisable. En présence du symbole $=$,
+la construction est un peu plus complexe.
+
+Le théorème de complétude a deux corollaires importants. Le
+\frterme{compactness theorem}{théorème de compacité} affirme que
+$\Gamma\Entails !A$ si et seulement si $\Gamma_0\Entails !A$ pour
+une partie finie $\Gamma_0\subseteq\Gamma$. De manière équivalente,
+$\Gamma$ est satisfaisable si et seulement si chacune de ses parties
+finies $\Gamma_0$ est satisfaisable. Le théorème de compacité sert à
+établir l'existence de structures ayant certaines propriétés. Ainsi,
+toute théorie qui admet des modèles finis arbitrairement grands admet
+aussi un modèle infini. En particulier, la finitude ne s'exprime pas
+en logique du premier ordre. Le second corollaire, le
+\frterme{ls}{théorème de Löwenheim--Skolem}, affirme que, dans un
+langage au plus dénombrable, tout ensemble satisfaisable $\Gamma$
+admet un modèle au plus dénombrable. Il en résulte à son tour que la
+non-dénombrabilité ne s'exprime pas en logique du premier ordre.

@@ -58,3 +58,23 @@
 \renewcommand*{\oluselicensetext}{Cette édition est fondée sur
 \textit{The Open Logic Text}, de l'Open Logic Project, utilisé sous
 licence Creative Commons Attribution 4.0 International.}
+
+% Restore this locale's declared reference-name paradigms after upstream's
+% nameless equation setup and keytheorems' singular heading-name defaults.
+% Bare public keys remove only name overrides; language forms, gender/case
+% and the existing reference bounds remain active.
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+
+\renewcommand*{\olshortlicensetext}[1]{%
+  \href{\OLTlinkname}{Open Logic en français} par #1,
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\renewcommand*{\olshortuselicensetext}[2]{%
+  \textit{#1} par #2, d'après le
+  \href{https://openlogicproject.org/}{projet Open Logic},
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}

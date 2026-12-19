@@ -206,11 +206,11 @@ On a alors
 \Value{f(a,b)}{M}[s] & = \Assign{f}{M}(1, 2) = 1+2 = 3.
 \intertext{Pour calculer la valeur de $f(f(a,b),a)$, nous considérons}
 \Value{f(f(a,b),a)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
-\Value{a}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\Value{a}{M}[s]) \\ & = \Assign{f}{M}(3, 1) = 3,
 \intertext{car $3+1 > 3$. Comme $s(x) = 1$ et $\Value{x}{M}[s] =
   s(x)$, nous avons aussi}
 \Value{f(f(a,b),x)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
-\Value{x}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
+\Value{x}{M}[s]) \\ & = \Assign{f}{M}(3, 1) = 3,
 \end{align*}
 
 Une !!{formula} atomique~$R(t_1, t_2)$ est satisfaite si le couple

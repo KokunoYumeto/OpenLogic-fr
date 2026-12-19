@@ -1,6 +1,11 @@
 \documentclass[openany]{memoir}
 
 \usepackage{subfiles}
+\usepackage{mathpazo}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
 
 % Open Logic main path is 3 directories up for chapters; they live in
 % content/*/*
@@ -18,15 +23,21 @@
 
 \input{\olpath/sty/open-logic.sty}
 \input{\olpath/sty/open-logic-debug.sty}
+\input{\olpath/locale/fr/include/fr-biblio.tex}
 
 \def\thechapter{\theolchapter}
 
 \pagestyle{openlogic}
 
+\usepackage{zref-xr}
+\IfFileExists{\jobname-renvois.aux}{%
+  \zexternaldocument{\jobname-renvois}[\olpath/locale/fr/open-logic-complete-fr.pdf]%
+}{}
+
 \begin{document}
 
-This file should not be compiled on its own. It is merely a template to
-compile chapters by themselves.
+Ce modèle sert à compiler un extrait. Compilez directement le fichier
+de contenu voulu.
 
 \end{document}
 

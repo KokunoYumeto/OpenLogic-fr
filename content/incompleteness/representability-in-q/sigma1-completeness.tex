@@ -83,7 +83,7 @@ donnent d'abord
 $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1}+t_2]$,
 puis
 $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1}+\num{n_2}]$.
-Or \olref[inc][req][bre]{lem:q-proves-add} donne
+Or le \olref[inc][req][bre]{lem:q-proves-add} donne
 $\Th{Q}\Proves
 \eq[\num{n_1}+\num{n_2}][\num{n_1+n_2}]$.
 La transitivité de l'égalité conclut.
@@ -123,7 +123,7 @@ $\Th{Q}\Proves\eq[t_1][\num n]$ et
 $\Th{Q}\Proves\eq[t_2][\num m]$.
 Si $n=m$, la réflexivité et la transitivité de l'égalité
 fournissent $\Th{Q}\Proves\eq[t_1][t_2]$.
-Si $n\neq m$, \olref[inc][req][bre]{lem:q-proves-neq}
+Si $n\neq m$, le \olref[inc][req][bre]{lem:q-proves-neq}
 donne $\Th{Q}\Proves\eq/[\num n][\num m]$;
 la substitution des égaux fournit
 $\Th{Q}\Proves\eq/[t_1][t_2]$.
@@ -141,7 +141,7 @@ L'introduction de l'existentiel et le sens droit-gauche
 de~$!Q_8$ donnent $\Th{Q}\Proves t_1<t_2$.
 
 Supposons maintenant $m\leq n$. Si $m=0$,
-\olref[inc][req][min]{lem:less-zero} donne
+le \olref[inc][req][min]{lem:less-zero} donne
 $\Th{Q}\Proves\lnot(t_1<\num 0)$, et
 $\eq[t_2][\num 0]$ permet de remplacer la borne par~$t_2$.
 Si $m>0$, écrivons $m=r+1$. D'après le
@@ -149,7 +149,7 @@ Si $m>0$, écrivons $m=r+1$. D'après le
 $t_1<t_2$ impliquerait
 $\eq[t_1][\Obj 0]\lor\dots\lor\eq[t_1][\num r]$.
 Or, pour chaque $j\leq r$, nous avons $j<n$ et
-\olref[inc][req][bre]{lem:q-proves-neq} donne
+le \olref[inc][req][bre]{lem:q-proves-neq} donne
 $\Th{Q}\Proves\eq/[\num n][\num j]$.
 Comme $\Th{Q}\Proves\eq[t_1][\num n]$, aucun des
 membres de la disjonction n'est possible. Ainsi
@@ -185,7 +185,7 @@ Supposons donc $\Value{t}{N}=k+1$. D'après le
 la borne~$t$ par~$\num{k+1}$ dans~$\Th{Q}$.
 Si $\Th{Q}\Proves\bforall{x<\num{k+1}}{!A(x)}$,
 alors, pour chaque $n\leq k$,
-\olref{lem:atomic-completeness} donne
+le \olref{lem:atomic-completeness} donne
 $\Th{Q}\Proves\num n<\num{k+1}$.
 La logique fournit donc
 $\Th{Q}\Proves !A(\num n)$; en réunissant les

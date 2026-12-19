@@ -1,0 +1,29 @@
+La \emph{sémantique} d'un langage du premier ordre fait intervenir une
+\frterme{structure}{structure} pour ce langage. Celle-ci comporte un
+\frterme{sdomain}{domaine}. À chaque constante on associe un élément
+de ce domaine. Les symboles de fonction s'interprètent par des
+fonctions et les symboles de relation par des relations sur le domaine.
+Une fonction de l'ensemble des variables dans le domaine est une
+\frterme{variable assignment}{assignation de variables}. La relation
+de \emph{satisfaction} met en rapport les structures, les assignations
+de variables et les formules. On définit $\Sat{M}{!A}[s]$ par induction
+sur la structure de $!A$. La \frterme{sat-extensionality}{satisfaction}
+ne dépend, pour un domaine fixé, que de l'interprétation des symboles
+qui figurent effectivement dans $!A$ et des valeurs que $s$ donne à
+ses variables libres. En particulier, si $!A$ ne contient aucune
+variable libre, elle ne dépend pas de $s$. Ainsi, pour un énoncé $!A$,
+on a $\Sat{M}{!A}$ si et seulement si $\Sat{M}{!A}[s]$ pour une
+assignation $s$ quelconque (ou, ce qui revient au même, pour toutes).
+
+La relation de satisfaction fonde toutes les notions sémantiques.
+Un énoncé $!A$ est \frterme{valid}{valide}, ce qu'on écrit
+$\Sat{{}}{!A}$, s'il est satisfait dans toute structure. L'énoncé
+$!A$ est \frterme{entailment}{conséquence logique} d'un ensemble
+d'énoncés $\Gamma$, ce qu'on écrit $\Gamma\Entails !A$, si et
+seulement si $\Sat{M}{!A}$ pour toute structure $\Struct{M}$ qui
+satisfait chacun des énoncés de $\Gamma$. Un ensemble $\Gamma$ est
+\frterme{satisfiable}{satisfaisable} si et seulement s'il existe une
+structure qui satisfait tous ses énoncés. Sinon, il est
+\emph{insatisfaisable}. Ces notions sont liées. Par exemple,
+$\Gamma\Entails !A$ si et seulement si $\Gamma\cup\{\lnot !A\}$ est
+insatisfaisable.

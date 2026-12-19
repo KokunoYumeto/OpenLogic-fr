@@ -146,6 +146,7 @@ instancier $x$ par la !!{constant}~$a$ et obtenir
 $!B(a) \lif !C(a, b)$. Nous avons alors à la fois
 $!B(a) \lif !C(a,b)$ et $!B(a)$. L'étape suivante est une
 application directe de \Elim{\lif}.
+\begingroup\small
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
@@ -161,9 +162,10 @@ application directe de \Elim{\lif}.
 \DischargeRule{\Elim{\lexists}}{1}
 \insertBetweenHyps{\hspace{-5em}}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
-\end{prooftree}
+\end{prooftree}\endgroup
 Il ne reste qu'une application de \Intro{\lexists} pour atteindre
 notre but.
+\begingroup\small
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
@@ -180,7 +182,7 @@ notre but.
 \DischargeRule{\Elim{\lexists}}{1}
 \insertBetweenHyps{\hspace{-5em}}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
-\end{prooftree}
+\end{prooftree}\endgroup
 L'inférence \Elim{\lexists} décharge l'hypothèse étiquetée~$1$. La constante~$a$ est
 absente de la prémisse existentielle, de la conclusion et des deux hypothèses ouvertes.
 \end{ex}

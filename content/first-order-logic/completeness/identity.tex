@@ -41,10 +41,10 @@ La relation $\approx$ possède les propriétés suivantes :
 \item $\approx$ est transitive.
 \item Si $t\approx t'$, si $f$ est !!a{function} et si $t_1$, \dots,
   $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ sont des termes clos, alors
-\[
+\begingroup\thinmuskip=2mu\[
 \Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}\approx
 \Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}.
-\]
+\]\endgroup
 \item Si $t\approx t'$, si $R$ est !!a{predicate} et si $t_1$, \dots,
   $t_{i-1}$, $t_{i+1}$, \dots, $t_n$ sont des termes clos, alors
 \begin{multline*}
@@ -70,11 +70,11 @@ la réciproque s'obtient en échangeant $t$ et~$t'$ par symétrie.
   $\Gamma^*\Proves\eq[t'][t'']$, alors
   $\Gamma^*\Proves\eq[t][t'']$.
 \item Si $\Gamma^*\Proves\eq[t][t']$, alors
-\[
+\begingroup\small\thinmuskip=2mu\thickmuskip=3mu\[
 \Gamma^*\Proves
 \eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}]
    [\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
-\]
+\]\endgroup
 pour tout !!{function} $n$-aire~$f$ et tous termes clos $t_1$, \dots,
 $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
 \item Si $\Gamma^*\Proves\eq[t][t']$ et
@@ -216,11 +216,11 @@ Reste le cas de l'égalité, où $!A\ident\eq[t][t']$.
 \begin{align*}
 \Sat{\equivclass{M}{\approx}}{\eq[t][t']}
 &\Longleftrightarrow \equivrep{t}{\approx}=\equivrep{t'}{\approx}
-  &&\text{(par le \olref{lem:val-in-termmodel-factored})}\\
+  \\ &\quad\text{(par le \olref{lem:val-in-termmodel-factored})}\\
 &\Longleftrightarrow t\approx t'
-  &&\text{(par définition des classes d'équivalence)}\\
+  \\ &\quad\text{(par définition des classes d'équivalence)}\\
 &\Longleftrightarrow \eq[t][t']\in\Gamma^*
-  &&\text{(par définition de $\approx$).}
+  \\ &\quad\text{(par définition de $\approx$).}
 \end{align*}
 \end{proof}
 

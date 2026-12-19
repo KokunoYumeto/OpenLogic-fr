@@ -36,10 +36,10 @@ relation binaire « forme un couple marié multinational » dont le
 premier argument est de la première sorte et le second de la seconde.
 Si les variables $a$, $b$, $c$ parcourent les citoyens français et
 $x$, $y$, $z$ les citoyens allemands, alors
-\[
+\begingroup\small\[
 \lforall[a][\lforall[x][(\Atom{\Obj{MarriedTo}}{a,x} \lif
 (\Atom{\Obj{DrinksWine}}{a} \lor \lnot \Atom{\Obj{EatsWurst}}{x}))]]
-\]
+\]\endgroup
 affirme que, si une personne française est mariée à une personne
 allemande, alors la première boit du vin ou la seconde ne mange pas
 de saucisse.\footnote{Correction éditoriale : nous rétablissons dans l'affichage les arguments du quantificateur intérieur, mal délimités dans la source, ainsi que la parenthèse extérieure omise. Pour obtenir des sortes disjointes, on distingue ici les objets par leur étiquette de sorte ; une même personne ayant les deux nationalités peut ainsi avoir une copie dans chaque sorte.}

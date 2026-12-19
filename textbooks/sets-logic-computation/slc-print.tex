@@ -1,0 +1,33 @@
+\input{../polices}
+\documentclass[print]{../../../../sty/open-logic-book}
+\newcommand*{\olpath}{../../../..}
+\newcommand*{\ollangid}{fr}
+\newcommand*{\ollanguage}{french}
+\def\oljobname{slc}
+\input{\olpath/sty/open-logic.sty}
+\input{slc-metadata}
+\usepackage[toc,nopostdot,style=index]{glossaries}
+\makeglossaries
+\newcommand*{\frterme}[2]{\glslink[format=frretour]{#1}{\emph{#2}}\glsunset{#1}}
+% Les pages liminaires ont leur propre numérotation. Les ancres page.N
+% de hyperref suivent les feuilles physiques. Préférer ici les folios.
+\newcommand*{\frretour}[1]{\hyperlink{fr.resume.#1}{#1}}
+\newcommand*{\frFolios}{%
+  \AddToHook{shipout/foreground}{\put(0,0){\hypertarget{fr.resume.\thepage}{}}}}
+\loadglsentries{include/glossary}
+\input{\olpath/sty/open-logic-defer.sty}
+\input{../manuel}
+\excludeenv{editorial}
+\OLPbookformat{9.69in}{7.44in}{90pt}{1.3}
+% Intérieur sans fond perdu. Le format fini coïncide avec celui de la page.
+\makeatletter
+\def\pdfx@everypage@xetex{%
+ /MediaBox[0 0 535.68 697.68] /BleedBox[0 0 535.68 697.68]
+ /CropBox[0 0 535.68 697.68] /TrimBox[0 0 535.68 697.68]}
+\makeatother
+
+\begin{document}
+\input{slc}
+
+\cleardoublepage
+\end{document}

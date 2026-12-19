@@ -44,10 +44,10 @@ $\eq[(a'+\Obj 0)][(a+\Obj 0)']$. Or
   \ollabel{step1}\\
   \Th{Q} & \Proves  \eq[(a + \Obj 0)][a] \quad \text{par l'axiome $Q_4$}
   \ollabel{step2} \\
-  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{d'après \olref{step2}}
+  \Th{Q} & \Proves \eq[(a + \Obj 0)'][a'] \quad \text{d'après l'\olref{step2}}
   \ollabel{step3} \\
   \Th{Q} & \Proves \eq[(a' + \Obj 0)][(a + \Obj 0)'] \quad
-  \text{d'après \olref{step1} et \olref{step3}}\notag
+  \text{d'après l'\olref{step1} et l'\olref{step3}}\notag
 \end{align}
 Supposons maintenant
 $\Th{Q}\Proves\eq[(a'+\num n)][(a+\num n)']$ et
@@ -60,7 +60,7 @@ puisque $\num{n+1}=\num n'$. Nous obtenons
   \Th{Q} & \Proves \eq[(a' + \num n)'][(a + \num n')'] \quad
   \text{par récurrence, substitution et $!Q_5$} \ollabel{step6}\\
   \Th{Q} & \Proves \eq[(a' + \num n')][(a + \num n')'] \quad
-  \text{d'après \olref{step5} et \olref{step6}.} \notag
+  \text{d'après l'\olref{step5} et l'\olref{step6}.} \notag
 \end{align}
 Pour la deuxième ligne, on applique le successeur à l'égalité
 de l'hypothèse de récurrence, puis $!Q_5$ à
@@ -124,7 +124,7 @@ rien à faire, soit $\eq[a][c']$ pour un certain~$c$. Dans ce
 dernier cas, $\eq[(b'+c')][\Obj 0']$. D'après $!Q_5$,
 $\eq[(b'+c)'][\Obj 0']$, puis $!Q_1$ donne
 $\eq[(b'+c)][\Obj 0]$. L'axiome~$!Q_8$ entraîne alors
-$c<\Obj 0$, en contradiction avec \olref{lem:less-zero}.
+$c<\Obj 0$, en contradiction avec le \olref{lem:less-zero}.
 
 Pour l'étape de récurrence, supposons établi le cas~$n$ et
 montrons le cas~$n+1$. Si $a<\num{n+2}$, $!Q_3$ fournit
@@ -144,7 +144,7 @@ $\eq[a][\num 1]\lor\dots\lor\eq[a][\num{n+1}]$.
 On peut aussi établir la réciproque. Pour chaque entier fixé $j$ avec
 $0\leq j\leq n$, posons $d=n-j$. Le
 \olref{lem:succ}, puis le lemme d'addition
-\olref[inc][req][bre]{lem:q-proves-add}, donnent
+(\olref[inc][req][bre]{lem:q-proves-add}), donnent
 $\Th{Q}\Proves\eq[(\num d'+\num j)][\num{n+1}]$.
 L'axiome~$!Q_8$ fournit donc
 $\Th{Q}\Proves\num j<\num{n+1}$.
@@ -271,7 +271,7 @@ Mais $m=f(n)$ implique $g(m,n)=0$ et, comme $!A_g$
 représente~$g$, nous avons
 $\Th{Q}\Proves !A_g(\num m,\num n,\Obj 0)$ : contradiction.
 
-Si $b<\num m$, la ligne \olref{rep-less} donne
+Si $b<\num m$, l'\olref{rep-less} donne
 $\lnot !A_g(b,\num n,\Obj 0)$, en contradiction avec~(a).
 Il reste donc $\eq[b][\num m]$, comme voulu.
 \end{proof}

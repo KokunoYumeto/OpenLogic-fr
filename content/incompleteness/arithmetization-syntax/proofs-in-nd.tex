@@ -288,7 +288,7 @@ $1\leq i\leq(d)_0$.
   chacune de ses sous-!!{derivation}s se termine par une inférence
   correcte. Ainsi, $\fn{Deriv}(d)$ est vraie si et seulement si
   \[
-  \fn{Labels}(d)\land\bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}
+  \fn{Labels}(d)\land\bforall{i<\len{\fn{SubtreeSeq}(d)}}{\fn{Correct}((\fn{SubtreeSeq}(d))_i)}.
   \]
 
   Ici, $\fn{Labels}(d)$ vérifie la convention d'étiquetage de la
@@ -381,7 +381,6 @@ $1\leq i\leq(d)_0$.
   correcte~$\delta$ en déduction naturelle, est récursive
   primitive. Nous pouvons donc définir $\Prf[\Gamma](x, y)$ par
   \begin{align*}
-    \Prf[\Gamma](x, y) \defiff {}
     & \fn{Deriv}(x) \land \fn{EndFmla}(x) = y \land {} \\
     & \bforall{z < x}{(\fn{OpenAssum}(z, x) \lif R_\Gamma(z))}.
   \end{align*}

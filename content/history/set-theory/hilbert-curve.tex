@@ -111,8 +111,8 @@ Cet ordre se définit récursivement : partons du carré unité au niveau~$0$,
 puis, à chaque niveau, concaténons dans l'ordre les quatre images
 de la liste ordonnée précédente par les applications
 \begin{align*}
- S_0(u,v)&=(v/2,u/2), & S_1(u,v)&=(u/2,(v+1)/2),\\
- S_2(u,v)&=((u+1)/2,(v+1)/2), & S_3(u,v)&=(1-v/2,(1-u)/2).
+ S_0(u,v)&=(v/2,u/2),\\ S_1(u,v)&=(u/2,(v+1)/2),\\
+ S_2(u,v)&=((u+1)/2,(v+1)/2),\\ S_3(u,v)&=(1-v/2,(1-u)/2).
 \end{align*}
 Les quatre cellules filles de chaque cellule se suivent donc, et deux
 cellules consécutives partagent une arête.
@@ -210,11 +210,11 @@ $|x-x_0|<\delta$ implique
 $\|h_n(x)-h_n(x_0)\|<\epsilon/3$. L'estimation uniforme donne
 alors :
 \[
-\|h(x)-h(x_0)\|
+\begin{aligned}\|h(x)-h(x_0)\| &
 \leq \|h(x)-h_n(x)\|
 +\|h_n(x)-h_n(x_0)\|
-+\|h_n(x_0)-h(x_0)\|
-<\epsilon.
+\\ &\quad {}+\|h_n(x_0)-h(x_0)\|
+<\epsilon.\end{aligned}
 \]
 C'est exactement la continuité de $h$ en~$x_0$. Le point
 $x_0$ étant arbitraire, $h$ est continue sur $\unitline$.

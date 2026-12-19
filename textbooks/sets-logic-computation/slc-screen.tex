@@ -1,0 +1,46 @@
+\input{../polices}
+\documentclass[screen]{../../../../sty/open-logic-book}
+\newcommand*{\olpath}{../../../..}
+\newcommand*{\ollangid}{fr}
+\newcommand*{\ollanguage}{french}
+\def\oljobname{slc}
+\definecolor{OLPcolor}{RGB}{178,88,0}
+\definecolor{OLPdkcolor}{RGB}{104,65,6}
+\definecolor{OLPltcolor}{RGB}{248,203,137}
+\input{\olpath/sty/open-logic.sty}
+\input{slc-metadata}
+\usepackage[toc,nopostdot,style=index]{glossaries}
+\makeglossaries
+\newcommand*{\frterme}[2]{\glslink[format=frretour]{#1}{\emph{#2}}\glsunset{#1}}
+% Les pages liminaires ont leur propre numérotation. Les ancres page.N
+% de hyperref suivent les feuilles physiques. Préférer ici les folios.
+\newcommand*{\frretour}[1]{\hyperlink{fr.resume.#1}{#1}}
+\newcommand*{\frFolios}{%
+  \AddToHook{shipout/foreground}{\put(0,0){\hypertarget{fr.resume.\thepage}{}}}}
+\loadglsentries{include/glossary}
+\input{\olpath/sty/open-logic-defer.sty}
+\input{../manuel}
+\excludeenv{editorial}
+\renewcommand*{\OLPtitlecoverfont}{\fontsize{34pt}{40pt}\sffamily\bfseries}
+\renewcommand*{\OLPsubtitlecoverfont}{\fontsize{17pt}{22pt}\sffamily}
+\AddToHook{begindocument/end}{\hypersetup{colorlinks,allcolors=OLPdkcolor}}
+
+\begin{document}
+\raggedbottom
+
+\OLPscreencover{\hfill\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/cantor-circle.pdf}\hfill{}
+
+\hfill{}
+\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/goedel-circle.pdf}
+\hfil\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/turing-circle.pdf}\hfil{}
+\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/skolem-circle.pdf}
+\hfill{}
+
+\hfill{}
+\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/noether-circle.pdf}\hfill{}
+}
+
+
+\input{slc}
+
+\end{document}
