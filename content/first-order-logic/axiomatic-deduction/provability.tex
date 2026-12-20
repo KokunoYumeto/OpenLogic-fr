@@ -13,23 +13,6 @@
 
 \olsection{Propriétés de la \usetoken{s}{derivability}}
 
-\begin{editorial}
-Cette section utilise une présentation axiomatique classique distincte.
-Ax0 comprend toutes les instances de tautologies propositionnelles.
-Ax1 comprend $\lforall[x][!A] \lif \Subst{!A}{t}{x}$, où $t$ est
-!!{free for} $x$; Ax2 est $\lforall[x][(!A \lif !B)] \lif
-(\lforall[x][!A] \lif \lforall[x][!B])$; Ax3 est
-$!A \lif \lforall[x][!A]$ lorsque $x$ n'est pas libre dans $!A$.
-Toutes les clôtures universelles finies de ces axiomes sont aussi des axiomes.
-Si le quantificateur existentiel est primitif, on inclut aussi toutes les
-clôtures universelles finies de $\lexists[x][!A] \liff \lnot\lforall[x][\lnot !A]$.
-La seule règle d'inférence est le modus ponens. Ici, $\mathsf{Thm}_\Gamma$
-est l'ensemble obtenu à partir des axiomes et de $\Gamma$ par cette règle;
-chaque !!{derivation} n'utilise donc qu'un nombre fini de prémisses.
-Les noms Ax0--Ax3 et les démonstrations qui suivent renvoient à cette
-présentation, et non aux règles de quantification de la \olref[qua]{sec}.
-\end{editorial}
-
 \begin{prop}[Monotonie]
 Si $\Gamma \subseteq \Delta$ et $\Gamma \Proves !A$, alors
 $\Delta \Proves !A$.
@@ -394,16 +377,5 @@ $\Gamma_0\Proves\lforall[x][!A(x)]$.
 La monotonie permet de conclure pour~$\Gamma$.}{}
 \end{tagenumerate}
 \end{proof}
-
-
-
-
-
-
-
-
-
-
-
 
 \end{document}
