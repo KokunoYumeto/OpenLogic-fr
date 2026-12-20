@@ -6,9 +6,9 @@ L’édition française de l’*Open Logic Text* présente la théorie des ensem
 
 | | Écran | Impression | Sources |
 |---|---|---|---|
-| *Théorie des ensembles*, Tim Button | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-screen-fr.pdf) | [intérieur](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-print-fr.pdf), [couverture](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-print-cover-fr.pdf) | [textbooks/set-theory](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/set-theory) |
-| *Ensembles, logique et calcul*, Richard Zach | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-screen-fr.pdf) | [intérieur](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-print-fr.pdf), [couverture](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-print-cover-fr.pdf) | [textbooks/sets-logic-computation](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/sets-logic-computation) |
-| Texte intégral | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/open-logic-complete-fr.pdf) | | [content](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/content) |
+| *Théorie des ensembles*, Tim Button | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-screen-fr.pdf) | [intérieur](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-print-fr.pdf), [couverture](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-print-cover-fr.pdf) | [textbooks/set-theory](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/set-theory) |
+| *Ensembles, logique et calcul*, Richard Zach | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-screen-fr.pdf) | [intérieur](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-print-fr.pdf), [couverture](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-print-cover-fr.pdf) | [textbooks/sets-logic-computation](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/sets-logic-computation) |
+| Texte intégral | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/open-logic-complete-fr.pdf) | | [content](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/content) |
 
 ## Compiler les sources
 

@@ -1,6 +1,6 @@
 # Théorie des ensembles
 
-[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-screen-fr.pdf)
+[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-screen-fr.pdf)
 
 _Théorie des ensembles. Une introduction libre_ est la traduction française de _[Set Theory: An Open Introduction](https://st.openlogicproject.org/)_, de [Tim Button](https://www.nottub.com/). Le livre donne un premier aperçu de la philosophie de la théorie des ensembles. Il s’adresse aux étudiants qui ont quelques notions de logique et des connaissances en mathématiques du niveau du lycée. Il pose les questions suivantes :
 
@@ -12,9 +12,9 @@ _Théorie des ensembles. Une introduction libre_ est la traduction française de
 
 Télécharger les PDF :
 
-- [Version pour l’écran](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-screen-fr.pdf)
-- [Version pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-print-fr.pdf)
-- [Couverture pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-print-cover-fr.pdf)
+- [Version pour l’écran](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-screen-fr.pdf)
+- [Version pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-print-fr.pdf)
+- [Couverture pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/settheory-print-cover-fr.pdf)
 
 ## Compiler le livre
 

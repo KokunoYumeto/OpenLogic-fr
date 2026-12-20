@@ -1,14 +1,14 @@
 # Ensembles, logique et calcul
 
-[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-screen-fr.pdf)
+[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-screen-fr.pdf)
 
 _Ensembles, logique et calcul. Introduction libre à la métalogique_ est la traduction française de _[Sets, Logic, Computation](https://slc.openlogicproject.org/)_, de [Richard Zach](https://richardzach.org/). Le livre traite de la théorie naïve des ensembles, de la logique du premier ordre, du calcul des séquents et de la déduction naturelle, des théorèmes de complétude, de compacité et de Löwenheim–Skolem, des machines de Turing, et de l’indécidabilité du problème de l’arrêt et de la logique du premier ordre. Il s’adresse aux étudiants qui ont déjà des notions de logique formelle, par exemple celles de _[forall x](https://forallx.openlogicproject.org)_.
 
 Télécharger les PDF :
 
-- [Version pour l’écran](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-screen-fr.pdf)
-- [Version pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-print-fr.pdf)
-- [Couverture pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-print-cover-fr.pdf)
+- [Version pour l’écran](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-screen-fr.pdf)
+- [Version pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-print-fr.pdf)
+- [Couverture pour l’impression](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/slc-print-cover-fr.pdf)
 
 ## Compiler le livre
 
