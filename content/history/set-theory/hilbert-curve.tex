@@ -16,13 +16,7 @@ construire la courbe de Hilbert, avec une petite modification.\footnote{
 Pour une explication plus rigoureuse, voir \cite{Rose2010}. La
 modification consiste à ajouter les parties rouges des courbes
 ci-dessous, ce qui facilite un peu la vérification de leur
-continuité.}\footnote{Corrections mathématiques de l'édition
-française : la source donne à la variable de la limite le carré
-pour domaine, alors qu'il faut le segment. Elle ne précise pas
-la paramétrisation commune des approximations et son argument
-final ne démontre pas la continuité en chaque point du domaine.
-Nous rendons ici explicites la paramétrisation, la convergence
-uniforme et l'argument de surjectivité.}
+continuité.}
 
 Nous devons définir une application $h$ comme limite d'une suite
 d'applications $h_1$, $h_2$, $h_3$, \dots\@ Nous décrirons d'abord
@@ -138,49 +132,41 @@ et dernière cellules. La convexité des cellules fermées donne alors
 l'inclusion annoncée. Cela traite aussi les paramètres sur les bords
 des cellules.
 
-Par le théorème de Pythagore, le diamètre de chaque cellule vaut :
+Par conséquent, pour tous $x\in\unitline$ et $m\geq n$,
 \[
-\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}.
+ \|h_m(x)-h_n(x)\|\leq\sqrt{2}\,2^{-n}.
 \]
-Pour un même $x\in\unitline$, les points $h_m(x)$ et $h_k(x)$
-appartiennent donc à une même cellule de l'étape $n$ dès que
-$m,k\geq n$. Leur distance est au plus
-$2^{(\frac{1}{2}-n)}$, indépendamment de~$x$. Les suites
-$h_n(x)$ sont ainsi de Cauchy, uniformément en~$x$, et convergent
-dans le carré fermé. Nous pouvons enfin définir la courbe
-\emph{elle-même}, pour chaque $x \in \unitline$, par :
-\begin{align*}
-	h(x) &= \lim_{n \rightarrow \infty} h_n(x).
-\end{align*}
-La même estimation donne
-$\|h(x)-h_n(x)\|\leq 2^{(\frac{1}{2}-n)}$ pour tout~$x$.
-La convergence est donc uniforme.
+La suite est uniformément de Cauchy ; la complétude de~$\Real^2$ donne donc
+une limite $h(x)=\lim_n h_n(x)$, avec
+$\sup_x\|h(x)-h_n(x)\|\leq\sqrt{2}\,2^{-n}$. La limite existe donc et la
+convergence est uniforme.
 
-Montrons que l'image de $h$ est tout le carré. Chaque tracé
-$h_n$ traverse toutes les cellules de la grille ; tout point du
-carré se trouve donc à une distance \emph{au plus} égale à
-$2^{(\frac{1}{2}-n)}$ d'un point de ce tracé. Fixons une cellule
-$Q$ de l'étape~$n$ et le sous-intervalle~$I$ qui lui correspond.
-Comme $Q$ est fermé, $h(I)\subseteq Q$. Montrons l'inclusion inverse.
-Pour tout point $p\in Q$, choisissons
-une suite de cellules fermées emboîtées $Q_k$ contenant~$p$,
-en commençant par $Q_n=Q$ et en prenant à chaque étape une
-des quatre sous-cellules. Les sous-intervalles fermés
-correspondants $I_k$ sont emboîtés, avec $I_n=I$, et ont pour
-longueurs $4^{-k}$. Leur intersection contient un unique
-point~$x$. Pour tout $k\geq n$, toutes les approximations
-d'ordre $m\geq k$ envoient $x$ dans $Q_k$, qui contient
-donc aussi leur limite $h(x)$. Comme le diamètre de $Q_k$
-tend vers zéro, $h(x)=p$. Ainsi, $h(I)=Q$ et chaque point du carré
-se trouve bien \emph{sur} la courbe. La distance maximale des
-points du carré à l'image de $h$ est donc nulle, conformément à :
+Montrons maintenant que cette courbe remplit l'espace. Lorsque nous traçons
+la courbe~$h_n$, nous superposons à~$\unitsquare$ une grille
+$2^n \times 2^n$. D'après le théorème de Pythagore, la diagonale de chaque
+cellule de la grille a pour longueur :
 \[
-\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
 \]
-La courbe $h$ remplit le carré !
+et $h_n$ passe par le centre de chaque cellule. Étant donné
+$p\in\unitsquare$, choisissons une cellule qui le contient et soit $x_n$ le
+paramètre du centre de cette cellule. Alors
+$\|h_n(x_n)-p\|\leq\sqrt{2}\,2^{-n}$. L'argument de continuité donné plus
+bas montre que $h$ est continue. Par compacité de~$\unitline$, une
+sous-suite~$x_{n_k}$ tend vers un $x\in\unitline$. Par conséquent,
+\[
+\begin{aligned}
+ \|h(x)-p\|&\leq \|h(x)-h(x_{n_k})\|+
+ \|h(x_{n_k})-h_{n_k}(x_{n_k})\|\\
+ &\quad{}+\|h_{n_k}(x_{n_k})-p\|\longrightarrow0.
+\end{aligned}
+\]
+Le premier terme tend vers zéro par continuité, et les deux autres d'après
+la borne uniforme et celle de la grille. Donc $h(x)=p$, et chaque point du
+carré a un antécédent : $h$ remplit l'espace.
 
-Il reste à vérifier que $h$ est bien une \emph{courbe}, au sens
-précis de ce mot. La définition moderne s'appuie sur celle donnée
+Il reste à vérifier que $h$ est bien une \emph{courbe}. Pour cela,
+nous devons définir cette notion. La définition moderne s'appuie sur celle donnée
 par Jordan en 1887, quelques années seulement avant la première
 courbe remplissant l'espace :
 
@@ -189,39 +175,28 @@ Une courbe est une application continue de $\unitline$ dans
 $\Real^2$.
 \end{defn}
 
-Intuitivement, une courbe décrit un parcours continu dans le plan,
-paramétré par un segment. La continuité ne signifie pas que le
-parcours est lisse ou dérivable. Notre application $h$ a déjà
-pour domaine $\unitline$ et pour codomaine $\Real^2$ ; il reste
-à établir sa continuité.
+C'est assez intuitif : une courbe est une application continue de
+l'intervalle unité dans le plan~$\Real^2$. Notre application~$h$ est bien
+une application de~$\unitline$ dans~$\Real^2$. Il suffit donc de montrer
+que $h$ est continue. Nous avons défini la continuité dans la
+\olref[limits]{sec} à l'aide de la notation $\epsilon$/$\delta$. Dans le
+langage courant : fixons un point $x_0\in\unitline$ quelconque et posons
+$p=h(x_0)$. Pour tout $\epsilon>0$, il faut trouver $\delta>0$ tel que
+tout $x\in\unitline$ avec $|x-x_0|<\delta$ vérifie $\|h(x)-p\|<\epsilon$.
 
-Nous avons défini la continuité dans la \olref[limits]{sec} à l'aide
-de la notation $\epsilon$/$\delta$. Fixons donc un point
-$x_0\in\unitline$ et une précision $\epsilon>0$, et posons
-$p=h(x_0)$. Il faut trouver $\delta>0$ tel que tous les
-$x\in\unitline$ satisfaisant $|x-x_0|<\delta$ aient leur image
-dans le disque de centre $p$ et de rayon $\epsilon$. Le disque
-peut déborder du carré sans que cela pose de problème.
-
-Choisissons $n$ assez grand pour que
-$2^{(\frac{1}{2}-n)}<\epsilon/3$. Puisque $h_n$ est continue,
-il existe $\delta>0$ tel que, pour tout $x\in\unitline$,
-$|x-x_0|<\delta$ implique
-$\|h_n(x)-h_n(x_0)\|<\epsilon/3$. L'estimation uniforme donne
-alors :
+Choisissons $n$ assez grand pour que $\sqrt{2}\,2^{-n}<\epsilon/3$.
+Puisque l'application polygonale~$h_n$ est continue, choisissons
+$\delta>0$ tel que $|x-x_0|<\delta$ implique
+$\|h_n(x)-h_n(x_0)\|<\epsilon/3$. La borne uniforme donne alors
 \[
-\begin{aligned}\|h(x)-h(x_0)\| &
-\leq \|h(x)-h_n(x)\|
-+\|h_n(x)-h_n(x_0)\|
-\\ &\quad {}+\|h_n(x_0)-h(x_0)\|
-<\epsilon.\end{aligned}
+\begin{aligned}\|h(x)-h(x_0)\| & \leq \|h(x)-h_n(x)\|
+  +\|h_n(x)-h_n(x_0)\| \\
+  &\quad {}+\|h_n(x_0)-h(x_0)\| <\epsilon.\end{aligned}
 \]
-C'est exactement la continuité de $h$ en~$x_0$. Le point
-$x_0$ étant arbitraire, $h$ est continue sur $\unitline$.
-Le voisinage est relatif à $\unitline$ : la même démonstration
-traite donc $x_0=0$ et $x_0=1$. Géométriquement, les deux erreurs
-uniformes viennent des petites cellules, tandis que la continuité
-d'une approximation polygonale contrôle l'erreur centrale.
-Nous avons donc construit une courbe qui remplit le carré unité.
+Le voisinage est pris dans~$\unitline$ : la même démonstration traite
+donc $x_0=0$ et $x_0=1$. Géométriquement, les deux erreurs uniformes
+viennent des petites cellules de la grille, et la continuité d'une seule
+approximation polygonale contrôle l'erreur centrale. Ainsi, $h$ est une
+courbe continue.
 
 \end{document}

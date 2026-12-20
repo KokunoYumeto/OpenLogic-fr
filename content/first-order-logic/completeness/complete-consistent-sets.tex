@@ -29,15 +29,8 @@ on a $!A\in\Gamma$ ou $\lnot !A\in\Gamma$.
 
 \begin{explain}
 Les ensembles !!{complete}s \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} ne laissent aucune
-question en suspens : pour chaque \iftag{FOL}{!!{sentence}}{!!{formula}}~$!A$, $\Gamma$
-« affirme » $!A$ ou sa négation. Si l'on exige aussi la cohérence, il
-ne peut pas affirmer les deux. L'intérêt des ensembles !!{complete}s
-dépasse la démonstration du théorème de complétude. Par exemple, une
-théorie cohérente, complète et effectivement axiomatisable est
-décidable. On énumère les théorèmes à partir de l'axiomatisation
-effective jusqu'à rencontrer $!A$ ou $\lnot !A$. La complétude
-garantit que l'énumération atteindra l'un des deux, et la cohérence
-garantit l'unicité de la réponse.
+question en suspens : pour chaque \iftag{FOL}{!!{sentence}}{!!{formula}}~$!A$, $\Gamma$ « dit » si $!A$ est \iftag{FOL}{vrai ou faux}{vraie ou fausse}. L'intérêt des ensembles !!{complete}s
+dépasse la démonstration du théorème de complétude. Par exemple, une théorie complète et axiomatisable est toujours décidable.
 \end{explain}
 
 \begin{explain}
@@ -71,9 +64,7 @@ réflexivité, la monotonie et la transitivité de~$\Proves$ (voir les
 
 \begin{prop}
 \ollabel{prop:ccs}
-Supposons $\Gamma$ cohérent et !!{complete}. Pour
-\iftag{FOL}{des !!{sentence}s}{des !!{formula}s} $!A$ et~$!B$,
-on a les propriétés suivantes.
+Supposons $\Gamma$ cohérent et !!{complete}. Alors :
 \begin{enumerate}
 \item \ollabel{prop:ccs-prov-in} Si $\Gamma\Proves !A$, alors
   $!A\in\Gamma$.
@@ -179,10 +170,8 @@ $\Gamma\Proves !A\lor !B$. La
 \tagitem{defIf}{}{%
 \iftag{probIf}{Exercice.}{%
 Pour le sens direct, supposons $!A\lif !B\in\Gamma$, puis,
-par l'absurde, $!A\in\Gamma$ et $!B\notin\Gamma$. Les deux
-premières appartenances donnent
-$\Gamma\Proves !A\lif !B$ et $\Gamma\Proves !A$ par
-réflexivité. D'après les
+par l'absurde, $!A\in\Gamma$ et $!B\notin\Gamma$. Sous ces
+hypothèses, $!A\lif !B\in\Gamma$ et $!A\in\Gamma$. D'après les
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
     prfND/{fol:ntd:ppr:prop:provability-lif},

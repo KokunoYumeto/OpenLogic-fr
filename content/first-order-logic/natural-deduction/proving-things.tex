@@ -178,17 +178,17 @@ Dans la !!{derivation} achevée, l'inférence \Intro{\lif} la plus
 
 \begin{ex}
 Jusqu'ici, nous n'avons pas eu besoin de la règle \FalseCl{}.
-Cette règle permet de décharger la négation de sa conclusion,
-qui n'est pas une sous-!!{formula} de celle-ci. Avec une décharge
-vide, \FalseCl{} se réduit à \FalseInt{}. De ces deux règles,
-seule \FalseInt{} est admise en logique intuitionniste.
-On recourt à \FalseCl{} lorsque les autres tentatives échouent.
+Elle a ceci de particulier qu'elle permet de décharger une hypothèse
+qui n'est pas une sous-!!{formula} de la conclusion de la règle. Elle
+est étroitement liée à la règle \FalseInt{}, qui en est même un cas
+particulier : il existe une logique, appelée « logique
+intuitionniste », où seule \FalseInt{} est admise. La règle
+\FalseCl{} est un dernier recours, quand rien d'autre ne fonctionne.
 Supposons par exemple que nous voulions !!{derive} $!A \lor \lnot !A$.
 Notre stratégie habituelle consisterait à essayer de !!{derive}
-$!A \lor \lnot !A$ par $\Intro{\lor}$. Il faudrait alors !!{derive}
-soit $!A$, soit $\lnot !A$, sans aucune hypothèse. Cette méthode
-ne donne pas de dérivation pour un énoncé~$!A$ arbitraire.
-Essayons la règle \FalseCl{}.
+$!A \lor \lnot !A$ par $\Intro{\lor}$. Mais il faudrait alors !!{derive}
+soit $!A$, soit $\lnot !A$, sans aucune hypothèse, et cela n'est pas
+possible. La règle \FalseCl{} vient à notre secours !
 %
 \begin{prooftree}
   \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
@@ -308,8 +308,7 @@ Donner des !!{derivation}s établissant les résultats suivants :
 \item $(!A \lif !B) \lif !A \Proves !A$.
 \item $\Proves (!A \lif !B) \lor (!B \lif !C)$.
 \end{enumerate}
-(Dans ce système, une dérivation uniforme de chacun de ces
-schémas exige la règle~$\FalseCl$.)
+(Toutes ces !!{derivation}s exigent la règle~$\FalseCl$.)
 \end{prob}
 %
 %

@@ -44,26 +44,16 @@ $B \subseteq A$ ; de plus,
 $\gamma = \ordtype{B_b, R_b}$ pour un
 $b \in B$ par le
 \olref[ordinals][iso]{wellordinitialsegment},
-si bien que $\gamma \in \alpha$.\footnote{
-Note de l'édition française : l'original
-écrit ici $B\subseteq R$, alors que
-la définition de $C$ impose $B\subseteq A$.}
+si bien que $\gamma \in \alpha$.
 
 Pour raisonner par l'absurde, supposons
 qu'il existe !!a{injection}
 $f \colon \alpha \to A$. Posons :
 \begin{align*}
 	B &= \ran{f}\\
-	R &= \Setabs{\tuple{f(\xi), f(\eta)}}
-	{\xi,\eta\in\alpha \text{ et } \xi \in \eta}.
+	R &= \Setabs{\tuple{f(\gamma), f(\delta)} \in A \times A}
+	{\gamma \in \delta}.
 \end{align*}
-\footnote{Note de l'édition française :
-l'original réutilise $\alpha$ dans la
-définition de $R$, alors que cette lettre
-désigne aussi le domaine de $f$.
-Nous explicitons les indices liés
-$\xi,\eta\in\alpha$ pour lever l'ambiguïté
-et transportons leur ordre par $f$.}
 Il est clair que
 $\alpha = \ordtype{B, R}$ et que
 $\tuple{B, R} \in C$. Donc
@@ -126,18 +116,10 @@ l'arithmétique cardinale transfinie
 se complique. Par exemple, nous devons
 abandonner l'idée que, si $A$ et $B$
 sont infinis, alors
-$\cardeq{A \disjointsum B}{M}$
-et $\cardeq{A \times B}{M}$,
+$\cardeq{\cardeq{A \disjointsum B}{A \times B}}{M}$,
 où $M$ est le plus grand des deux
 ensembles $A$ et $B$
-(voir le \olref[card-arithmetic][simp]{cardplustimesmax}).\footnote{
-Note de l'édition française : la formule
-de l'original contient une expression
-$\cardeq{\cardeq{A \disjointsum B}{A \times B}}{M}$
-mal formée : elle traite une assertion
-d'équipotence comme un ensemble.
-Nous formulons séparément les deux égalités
-de taille visées par le résultat cité.}
+(voir le \olref[card-arithmetic][simp]{cardplustimesmax}).
 Le problème est simple : si nous ne pouvons
 pas \emph{comparer} la taille de $A$ et de $B$,
 demander lequel est le plus grand n'a pas

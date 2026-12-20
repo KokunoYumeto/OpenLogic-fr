@@ -43,7 +43,7 @@ $\TMstroke$ de longueurs $n$ et~$m$ sur le ruban, puis s'arrêter
 avec un seul bloc de $n+m$ symboles $\TMstroke$. Les deux blocs
 de l'entrée sont séparés par un~$\TMblank$ : une méthode consiste
 à écrire un trait dans cette case, puis à effacer le dernier
-symbole~$\TMstroke$.\footnote{Correction éditoriale : dans le diagramme source, la lecture d'un trait dans $q_0$ mène à $q_1$. Elle doit rester dans $q_0$ pour atteindre et remplacer le séparateur ; nous corrigeons cette boucle.}
+symbole~$\TMstroke$.
 \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -191,14 +191,14 @@ l'entrée~$x=0$. Nous en faisons un exercice.
 
 \begin{prob}
 Dans l'\olref[tur][mac][una]{ex:mover}, nous avons décrit une
-machine obtenue en combinant la machine doubleuse de la
-\olref[tur][mac][rep]{fig:doubler} avec la machine qui
+machine obtenue en combinant la machine doubleuse de
+l'\olref[tur][mac][rep]{ex:doubler} avec la machine qui
 déplace les traits de la \olref[tur][mac][una]{fig:mover}.
 Que se passe-t-il si cette machine combinée reçoit
 l'entrée~$x=0$, c'est-à-dire un ruban vide ? Comment la
 modifier pour qu'elle s'arrête alors avec la sortie~$2x=0$ ?
-Vous pouvez le faire en ajoutant un état et
-une transition, et en modifiant la transition qui appelle la machine de déplacement.\footnote{Corrections éditoriales : l'exercice source renvoie à la doubleuse déjà normalisée, plutôt qu'à la première doubleuse, et annonce seulement des ajouts. Le renvoi est rétabli ; une transition existante peut aussi être modifiée pour distinguer l'entrée vide avant le déplacement.}
+Vous devriez pouvoir le faire en ajoutant un état et
+une transition.
 \end{prob}
 
 \begin{prob}
@@ -247,6 +247,6 @@ $\TMstroke^{n_1}\concat\TMblank\concat
   sans produire une sortie constituée d'un seul bloc de
   symboles $\TMstroke$.
 \end{enumerate}
-La chaîne vide représente le bloc de zéro traits : une sortie vide signifie donc la valeur $0$, et ne peut servir de marqueur pour une valeur indéfinie. \end{defn}
+ \end{defn}
 
 \end{document}

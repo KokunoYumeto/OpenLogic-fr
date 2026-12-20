@@ -67,9 +67,7 @@ a^b = \sqrt{3}^{\log_3 4} = 3^{1/2 \cdot \log_3 4} = (3^{\log_3
   4})^{1/2} = 4^{1/2}= 2,
 \]
 puisque $3^{\log_3 x} = x$.
-De plus, $b$ est irrationnel : si $\log_3 4 = m/n$ pour des
-entiers $m,n>0$, alors $3^m = 4^n$, ce que contredit l'unicité de
-la décomposition en facteurs premiers.\footnote{Complément éditorial : la source donne le couple explicite sans démontrer l'irrationalité de $b$ ; nous ajoutons cette vérification.}
+
 
 La logique intuitionniste vise à représenter un raisonnement où
 des démarches comme celle de la première preuve ne sont pas admises.
@@ -140,12 +138,14 @@ le sont.
 La \emph{traduction par double négation} établit un lien important
 entre les logiques classique et intuitionniste. On la définit par
 induction comme suit; $!A^N$ est la traduction « intuitionniste »
-de la !!{formula} classique~$!A$ :\footnote{Précision éditoriale : pour compléter les clauses affichées, on prend $\lfalse^N\ident\lfalse$ et $(\lnot !A)^N\ident\lnot !A^N$. Un biconditionnel est développé comme la conjonction des deux implications. La version antérieure de la source laissait ces conventions implicites.}
+de la !!{formula} classique~$!A$ :
 \begin{align*}
 !A^N & \ident \lnot\lnot !A \quad \text{si $!A$ est une !!{formula} atomique} \\
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -209,7 +209,7 @@ Pour un langage propositionnel, !!a{structure} de Kripke
 $\mModel M = \tuple{W, R, V}$ comprend un ensemble~$W$, un ordre
 partiel~$R$ sur~$W$ possédant un plus petit !!{element}, ainsi
 qu'une assignation « monotone » des variables propositionnelles
-aux !!{element}s de~$W$ : si $u\le v$, alors $V(u)\subseteq V(v)$. Intuitivement, les !!{element}s de $W$
+aux !!{element}s de~$W$. Intuitivement, les !!{element}s de $W$
 représentent des « mondes » ou des « états de connaissance »;
 un élément $v \geq u$ représente un « état futur possible »
 de~$u$, et les variables propositionnelles assignées à~$u$

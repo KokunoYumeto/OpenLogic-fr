@@ -27,14 +27,15 @@ le début est :
 \[
 1{,}41421356237\ldots
 \]
-On peut représenter les chiffres après la virgule par une fonction
-$d \colon \Nat \to \{0,\ldots,9\}$, où $d(n)$ est le chiffre décimal de rang $n$.
-Pour représenter tous les réels, il faut aussi coder le signe et la partie
-entière. Dans l'exemple précédent, la partie entière vaut $1$.
-Une relation d'équivalence permet ensuite d'identifier les deux
-écritures éventuelles d'un même nombre, comme $0{,}999\ldots=1$.
-On obtient ainsi, dans l'esprit de Stevin, une construction rigoureuse
-des réels en théorie des ensembles.
+Il est très facile de modéliser les développements décimaux en
+théorie des ensembles : il suffit de les considérer comme des
+fonctions $d \colon \Nat \to \Nat$, où $d(n)$ est la $n$-ième
+décimale qui nous intéresse. Il faudra ensuite une légère adaptation
+pour traiter la partie du nombre réel qui précède la virgule (ici,
+simplement~$1$), et une autre (une relation d'équivalence) pour
+garantir que, par exemple, $0{,}999\ldots = 1$. Mais il n'est pas
+difficile de donner ainsi, à la manière de Stevin, une construction
+parfaitement rigoureuse des nombres réels en théorie des ensembles.
 %
 %
 %
@@ -87,8 +88,7 @@ celle de limite permet de procéder autrement.
 \begin{defn}\ollabel{def:CauchySequence}
 Une fonction $f:\Nat\to\Rat$ est une \emph{suite de Cauchy} si et
 seulement si, pour tout $\epsilon\in\Rat$ strictement positif,
-$(\exists\ell\in\Nat)(\forall m,n>\ell)|f(m)-f(n)|<\epsilon$,
-où $m$ et $n$ parcourent les naturels.
+$(\exists\ell\in\Nat)(\forall m,n>\ell)|f(m)-f(n)|<\epsilon$.
 \end{defn}
 
 L'idée reste celle d'une précision prescrite : pour un degré de
@@ -98,11 +98,7 @@ Notre suite $(1\,;\,1{,}4\,;\,1{,}414\,;\,1{,}4142\,;\,1{,}41421\,;\,\ldots)$
 illustre cette idée : pour approcher $\sqrt{2}$ avec une erreur
 inférieure à $\nicefrac{1}{10^n}$, il suffit de considérer les termes
 situés après celui de rang $n$.
-On utilise ici $\sqrt{2}$ tel qu'il a été construit par coupures
-pour motiver la définition. Le critère de Cauchy compare deux termes
-de la suite et s'exprime dans $\Rat$. Pour passer de ces approximations
-au critère de Cauchy, on prend chaque erreur inférieure à
-$\epsilon/2$ et on applique l'inégalité triangulaire.
+
 %
 %
 %
@@ -123,7 +119,7 @@ sur les suites de Cauchy et identifier les réels à des classes
 d'équivalence. Définissons d'abord ce que signifie tendre vers $0$.
 Pour une fonction $h:\Nat\to\Rat$, on dit que \emph{$h$ tend vers $0$}
 si et seulement si, pour tout $\epsilon\in\Rat$ strictement positif,
-$(\exists\ell\in\Nat)(\forall n>\ell)|h(n)|<\epsilon$, où $n\in\Nat$.
+$(\exists\ell\in\Nat)(\forall n>\ell)|h(n)|<\epsilon$.
 \footnote{Comparer avec la définition de
 $\lim_{x\mathord{\rightarrow}\infty}f(x)=0$ dans la
 \olref[his][set][limits]{sec}.}
@@ -135,8 +131,7 @@ f\Realequiv g\quad\text{si et seulement si }(f-g)\text{ tend vers }0.
 Il faut vérifier que $\Realequiv$ est une relation d'équivalence ;
 c'est bien le cas. On peut alors définir les réels comme les classes,
 pour $\Realequiv$, de toutes les suites de Cauchy de $\Nat$ dans $\Rat$.
-Une suite représentante et sa classe jouent des rôles différents.
-Les classes sont les éléments du corps ordonné que nous allons construire.
+
 %
 %
 %
@@ -163,10 +158,7 @@ où $(f+g)(n)=f(n)+g(n)$ et $(f\times g)(n)=f(n)\times g(n)$.
 Il faut bien sûr vérifier que $(f+g)$, $(f-g)$ et $(f\times g)$ sont
 des suites de Cauchy lorsque $f$ et $g$ en sont ; c'est effectivement
 le cas, et nous vous laissons cette vérification.
-Il faut également vérifier que les opérations sur les classes ne
-dépendent pas des représentants choisis. Il s'agit de montrer que
-le résultat obtenu appartient à la même classe après tout changement
-de représentants.
+
 %
 
 Définissons enfin l'ordre. La classe $\equivrep{f}{}$ est
@@ -184,24 +176,8 @@ dans chaque classe d'équivalence.
 %\equivrep{f}{}\leq\equivrep{g}{}\text{ ssi }&\equivrep{f}{}=\equivrep{g}{}\text{ ou }\\
 %&( \exists \ell\in\Nat)(\forall n\in\Nat)(\ell<n\lif f(n)\leq g(n))
 %\end{align*}
-La condition que la classe soit non nulle est essentielle : une suite
-peut être strictement positive à chaque rang et tendre vers zéro.
-Pour justifier l'ordre et les inverses, considérons une suite de Cauchy
-$u$ qui ne tend pas vers zéro. Il existe un rationnel $\epsilon_0>0$
-tel que des termes arbitrairement tardifs vérifient
-$|u(n)|\geq\epsilon_0$. Posons $\delta=\epsilon_0/2$ et choisissons
-un rang après lequel les écarts entre termes sont inférieurs à $\delta$.
-Choisissons ensuite un indice $k$ strictement après ce rang, avec
-$|u(k)|\geq\epsilon_0$. Tout terme de cette queue a donc le signe
-de $u(k)$ et une valeur absolue strictement supérieure à $\delta$.
-Si l’on remplace $u$ par une suite équivalente, l’écart entre les
-deux suites finit par être inférieur à $\delta/2$. Le signe reste
-donc le même. On peut prendre comme représentante de l'inverse la
-suite égale à $1/u(n)$ à partir de ce rang, et à $1$ avant celui-ci.
-C'est une suite de Cauchy puisque, pour $m,n$ assez grands,
-$|1/u(m)-1/u(n)|\leq |u(m)-u(n)|/\delta^2$.
-Le produit avec $u$ est finalement égal à $1$, donc sa classe est $1_\Real$.
-Ces observations permettent d'établir le résultat suivant.
+Une fois cela fait, il est assez facile de montrer que ces définitions
+donnent les propriétés algébriques voulues :
 %
 %
 %
@@ -223,21 +199,14 @@ La propriété de la borne supérieure est plus difficile à établir pour
 les réels ainsi construits ; nous allons donc en donner la démonstration.
 
 \begin{thm}
-Tout ensemble non vide et majoré de classes d'équivalence de suites
-de Cauchy admet une borne supérieure.
+Tout ensemble non vide et majoré de suites de Cauchy admet une borne
+supérieure.
 \end{thm}
 
 \begin{proof}[Esquisse de démonstration]
-Soit $\mathcal A$ un ensemble non vide et majoré de classes de suites
-de Cauchy. Pour conserver les notations de la construction ci-dessous,
-notons $S$ l'ensemble de toutes les suites $h$ telles que
-$\equivrep{h}{}\in\mathcal A$. Les éléments de $S$ sont donc des suites,
-et ceux de $\mathcal A$ des classes. Il existe $p\in\Rat$ tel que
-$p_\Real$ majore $\mathcal A$. Choisissons $r\in S$ ; il existe
-$q\in\Rat$ tel que $q_\Real<\equivrep{r}{}$. Ces bornes rationnelles
-existent parce que toute suite de Cauchy rationnelle est bornée :
-on applique cette observation à une représentante d'un majorant
-de $\mathcal A$, puis à $r$. Si la borne supérieure de $\mathcal A$
+Soit $S$ un ensemble non vide et majoré de suites de Cauchy. Il existe donc
+$p\in\Rat$ tel que $p_\Real$ majore~$S$. Soit $r\in S$ ; il existe alors
+$q\in\Rat$ tel que $q_\Real<\equivrep{r}{}$. Si une borne supérieure de~$S$
 existe, elle se trouve donc entre $q_\Real$ et $p_\Real$, bornes comprises.
 
 Nous allons nous rapprocher de cette borne supérieure simultanément
@@ -261,26 +230,12 @@ a_n &\text{si }(\exists h\in S)\equivrep{h}{}\geq(a_n)_\Real\\
 g(n)&\text{sinon}
 \end{cases}
 \end{align*}
-Les suites $f$ et $g$ sont de Cauchy. On peut le vérifier assez
-facilement ; nous laissons le détail de cette vérification en exercice.
-Voici les observations utiles : $f$ est décroissante, $g$ est
-croissante, les intervalles $[g(n),f(n)]$ sont emboîtés et
-\[
-0\leq f(n+1)-g(n+1)\leq\frac{f(n)-g(n)}2.
-\]
-Leur longueur est donc au plus $(p-q)/2^n$. Deux termes suffisamment
-tardifs de l'une ou l'autre suite appartiennent au même intervalle,
-aussi petit que voulu. En particulier, $(f-g)$ tend vers $0$,
-d'où $\equivrep{f}{}=\equivrep{g}{}$.
-À chaque étape, au moins une borne est remplacée par le milieu.
-Les deux premières branches peuvent s'appliquer simultanément si
-le milieu est un maximum de $\mathcal A$. L'écart devient alors nul.
-L'inégalité ci-dessus couvre aussi ce cas.
-Par construction, pour
-chaque $n$, $(f(n))_\Real$ majore $\mathcal A$, et il existe
-$h\in S$ tel que $(g(n))_\Real\leq\equivrep{h}{}$.
+Les suites $f$ et $g$ sont toutes deux de Cauchy. (On peut le vérifier assez
+facilement ; nous le laissons en exercice.) Remarquons que la fonction
+$(f-g)$ tend vers~$0$, puisque l'écart entre $f$ et $g$ est au moins divisé
+par deux à chaque étape. Donc $\equivrep{f}{}=\equivrep{g}{}$.
 
-Montrons d'abord que $\equivrep{f}{}$ majore $\mathcal A$,
+Montrons d'abord que $\equivrep{f}{}$ majore~$S$,
 c'est-à-dire que
 $(\forall h\in S)\equivrep{h}{}\leq\equivrep{f}{}$.
 Nous utiliserons le \olref{thm:cauchyorderedfield} au cours du raisonnement.
@@ -289,12 +244,7 @@ $\equivrep{f}{}<\equivrep{h}{}$, donc que
 $0_\Real<\equivrep{(h-f)}{}$. La suite $f$ étant de Cauchy et
 décroissante, il existe $n\in\Nat$ tel que
 $\equivrep{(c_{f(n)}-f)}{}<\equivrep{(h-f)}{}$.
-En effet, la positivité de la classe de $h-f$ donne un écart rationnel
-$\delta>0$ tel que $h(m)-f(m)>\delta$ à partir d'un certain rang ;
-on choisit $n$ assez grand pour que, pour tout $m$ assez grand,
-$|f(n)-f(m)|<\delta/2$. La suite
-$(h-f)-(c_{f(n)}-f)$ est alors, à partir d'un certain rang,
-strictement supérieure à $\delta/2$.
+
 Ainsi :
 \[
 (f(n))_\Real=\equivrep{c_{f(n)}}{}
@@ -302,17 +252,13 @@ Ainsi :
 \]
 ce qui contredit $\equivrep{h}{}\leq(f(n))_\Real$, vraie par construction.
 
-Montrons enfin que $\equivrep{f}{}=\equivrep{g}{}$ est le
-\emph{plus petit} majorant de $\mathcal A$. Soit $j$ une suite de
+Montrons enfin que $\equivrep{f}{}=\equivrep{g}{}$ est le \emph{plus petit} majorant de~$S$. Soit $j$ une suite de
 Cauchy telle que $\equivrep{j}{}<\equivrep{g}{}$.
 Comme ci-dessus, en utilisant cette fois la croissance de $g$,
-il existe $n\in\Nat$ tel que $\equivrep{j}{}<(g(n))_\Real$ :
-on prend un écart strictement positif pour $g-j$, puis un rang
-où les écarts entre termes de $g$ lui sont inférieurs de moitié.
+il existe $n\in\Nat$ tel que $\equivrep{j}{}<(g(n))_\Real$.
 Or, par construction, il existe $h\in S$ tel que
 $(g(n))_\Real\leq\equivrep{h}{}$. On a donc
-$\equivrep{j}{}<\equivrep{h}{}$, et $\equivrep{j}{}$ ne majore pas
-$\mathcal A$.
+$\equivrep{j}{}<\equivrep{h}{}$, et $\equivrep{j}{}$ ne majore pas~$S$.
 \end{proof}
 
 \end{document}

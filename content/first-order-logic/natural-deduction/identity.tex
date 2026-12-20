@@ -64,7 +64,7 @@ Nous allons !!{derive} l'!!{sentence}
 & \lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
 \end{align*}
 Choisissons des constantes $a$, $b$ et $c$ deux à deux distinctes
-qui ne figurent pas dans cette hypothèse, puis construisons la
+qui ne figurent ni dans cette hypothèse ni dans~$!A(x)$, puis construisons la
 !!{derivation} en remontant depuis sa conclusion :
 \begin{prooftree}
 \AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
@@ -77,9 +77,9 @@ qui ne figurent pas dans cette hypothèse, puis construisons la
 \RightLabel{\Intro{\lforall}}
 \UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
 \end{prooftree}
-Appliquons \Elim{\lexists} à l'hypothèse principale pour
-!!{derive} la conclusion intermédiaire $\eq[a][b]$. La constante
-$c$ est absente de cette conclusion et des autres hypothèses ouvertes.
+Il faut maintenant utiliser l'hypothèse principale : comme c'est une
+!!{formula} existentielle, nous appliquons \Elim{\lexists} pour
+!!{derive} la conclusion intermédiaire $\eq[a][b]$.
 \begin{prooftree}
 \AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]$}
 \AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c])]}{2}$}
@@ -110,8 +110,7 @@ est la suivante :
 \BinaryInfC{$\eq[a][c]$}
 \end{prooftree}
 À partir de $\eq[a][c]$ et $\eq[b][c]$, on !!{derive}
-$\eq[a][b]$ par \Elim{\eq}, avec la formule $a = x$.
-L'inférence remplace $c$ par $b$ dans $a = c$.
+$\eq[a][b]$ par \Elim{\eq}.
 \end{ex}
 
 \begin{prob}

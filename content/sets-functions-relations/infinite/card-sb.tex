@@ -31,8 +31,7 @@ $f\colon U\to U$ et une partie $B\subseteq U$,
 \text{ et }X\text{ est stable par }f}.
 \]
 Ainsi définie, $\Closureofunder{f}{B}$ est la plus petite partie de $U$
-stable par $f$ qui contient $B$. La famille dont on prend l'intersection
-est non vide, y compris lorsque $B$ est vide, car elle contient $U$.
+stable par $f$ qui contient $B$. 
 Le lemme suivant précise cette caractérisation.
 %
 %
@@ -61,9 +60,7 @@ $\cardeq{A}{B}$ et~$\cardeq{B}{C}$.
 \end{prop}
 
 \begin{proof}
-Étant donnée !!a{bijection} $f\colon C\to A$, considérons-la aussi
-comme une application de $C$ dans $C$, puisque $A\subseteq C$.
-Posons $F=\Closureofunder{f}{C\setminus B}$ et définissons une
+Étant donnée !!a{bijection} $f\colon C\to A$, posons $F=\Closureofunder{f}{C\setminus B}$ et définissons une
 fonction $g$ de domaine $C$ par
 \[
 	g(x) =
@@ -88,24 +85,18 @@ $f(x)=g(x)=g(y)=f(y)$ ; ainsi, $x=y$, puisque $f$ est !!a{bijection}.
 Si $x,y\notin F$, alors $x=g(x)=g(y)=y$. Dans les deux cas, $x=y$ :
 $g$ est donc !!a{injection}.
 
-Il reste à montrer que $\ran{g}=B$. Vérifions d'abord que
-$\ran{g}\subseteq B$ : si $z\in F$, alors $g(z)=f(z)\in A\subseteq B$ ;
-si $z\in C\setminus F$, alors $z\notin C\setminus B$, puisque
-$C\setminus B\subseteq F$, donc $g(z)=z\in B$.
+
 %
 %
-Fixons maintenant $x\in B\subseteq C$. Si $x\notin F$, alors $g(x)=x$.
-Si $x\in F$, il existe $y\in F$ tel que $x=f(y)$ : sinon
-$F\setminus\{x\}$ serait stable par $f$ et contiendrait $C\setminus B$.
-En effet, l'image de chacun de ses éléments serait dans $F$ par stabilité,
-et serait différente de $x$ par l'absence supposée d'antécédent dans $F$ ;
-de plus, retirer $x\in B$ ne retire aucun élément de $C\setminus B$.
-Cela contredirait la minimalité donnée par le \olref{Closureprops}.
-Nous avons donc $g(y)=f(y)=x$, ce qui prouve l'inclusion réciproque.
+Il reste à montrer que $\ran{g}=B$. Fixons donc $x\in B\subseteq C$. Si
+$x\notin F$, alors $g(x)=x$. Si $x\in F$, alors $x=f(y)$ pour un certain
+$y\in F$, car sinon $F\setminus\{x\}$ serait stable par $f$ et contiendrait
+$C\setminus B$, ce qui est impossible d'après le \olref{Closureprops} ; on a
+alors $g(y)=f(y)=x$.
 \end{proof}
 
 Voici enfin la preuve du résultat principal. Rappelons que, pour une
-fonction $h$ et un ensemble $D$ inclus dans son domaine, on définit
+fonction $h$ et un ensemble $D$, on définit
 $\funimage{h}{D}=\Setabs{h(x)}{x\in D}$.
 
 \begin{proof}[Preuve du théorème de Schröder--Bernstein]

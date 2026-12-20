@@ -14,12 +14,12 @@
 
 \begin{explain}
 Un système de !!{derivation}, tel que le calcul des séquents, est
-\emph{correct} si les conclusions qu'il permet de !!{derive} sont
-des conséquences logiques de leurs hypothèses. La correction constitue
+\emph{correct} s'il ne permet pas de !!{derive} ce qui n'est pas
+effectivement vrai. La correction constitue
 ainsi une garantie pour un système de !!{derivation}. Selon la notion syntaxique
 considérée, nous souhaitons notamment savoir que :
 \begin{enumerate}
-\item tout énoncé~$!A$ !!{derivable} sans hypothèses est
+\item tout énoncé~$!A$ !!{derivable} est
   \iftag{FOL}{valide}{une tautologie} ;
 \item si !!a{sentence} est !!{derivable} à partir d'autres énoncés,
   il en est aussi une conséquence logique ;
@@ -64,10 +64,7 @@ Tout séquent initial $!A \Sequent !A$ est valide : pour toute
 \iftag{FOL}{$\Struct M$}{$\pAssign{v}$}, on a soit
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, soit
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
-\iftag{prvTrue}{Le séquent initial $\quad \Sequent \ltrue$ est
-également valide, puisque $\ltrue$ est toujours vrai.}{}
-\iftag{prvFalse}{De même, $\lfalse \Sequent \quad$ est valide,
-puisque $\lfalse$ est toujours faux.}{}
+
 %
 %
 %
@@ -78,11 +75,7 @@ selon la dernière inférence. Par hypothèse de récurrence, ses prémisses
 sont valides, car la !!{derivation} de chacune d'elles contient
 strictement moins de $n$ inférences.
 
-Considérons d'abord les inférences à une seule prémisse. Un échange
-ne modifie que l'ordre des énoncés ; une contraction ne modifie que
-le nombre d'occurrences d'un même énoncé. Dans les deux cas, les
-conditions de satisfaction de la prémisse et de la conclusion sont
-équivalentes. La validité est donc préservée.
+Considérons d'abord les inférences possibles à une seule prémisse.
 \begin{enumerate}
 \item La dernière inférence est un affaiblissement. Alors
   $\Theta \Sequent \Xi$ est soit $!A, \Gamma \Sequent \Delta$
@@ -106,13 +99,13 @@ conditions de satisfaction de la prémisse et de la conclusion sont
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, soit $!C \in \Delta$
   tel que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.
 
-  Dans le premier cas, $!C \in \Theta$ aussi : l'affaiblissement
-  à gauche ajoute un énoncé à $\Gamma$, tandis que l'affaiblissement
-  à droite conserve cet antécédent. Dans le second cas, $!C \in \Xi$
-  aussi : l'affaiblissement à droite ajoute un énoncé à $\Delta$,
-  tandis que l'affaiblissement à gauche conserve ce conséquent.
-  Nous avons donc soit $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$
-  pour un certain $!C \in \Theta$, soit
+  Si $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ pour un certain
+  $!C \in \Gamma$, alors $!C \in \Theta$ aussi, puisque
+  $\Theta = !A, \Gamma$ pour l'affaiblissement à gauche et
+  $\Theta = \Gamma$ pour l'affaiblissement à droite ; donc
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ pour un certain
+  $!C \in \Theta$. De même, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$
+  pour un certain $!C \in \Delta$, alors, comme $!C \in \Xi$, on a
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ pour un certain $!C \in \Xi$.
   Ainsi, $\Theta \Sequent \Xi$ est valide.
 %

@@ -19,7 +19,7 @@ effectivement des hypothèses. La correction garantit ainsi la
 fiabilité du système. Selon la propriété de théorie de la
 démonstration considérée, nous voulons par exemple savoir que :
 \begin{enumerate}
-\item tout !!{sentence} !!{derivable} sans hypothèses est
+\item tout !!{sentence} !!{derivable} est
   \iftag{FOL}{valide}{une tautologie};
 \item tout !!{sentence} !!{derivable} à partir d'autres est
   aussi une conséquence de ceux-ci;
@@ -38,8 +38,8 @@ Si $!A$ est !!{derivable} à partir d'hypothèses
 \end{thm}
 
 \begin{proof}
-Soit $\delta$ une !!{derivation} de $!A$ dont les hypothèses ouvertes
-sont parmi $\Gamma$. Raisonnons par récurrence sur son nombre d'inférences.
+Soit $\delta$ une !!{derivation} de $!A$. Raisonnons par récurrence
+sur le nombre d'inférences de~$\delta$.
 
 Pour le cas de base, supposons ce nombre égal à~$0$. La
 !!{derivation}~$\delta$ se réduit alors à un seul !!{sentence}~$!A$,
@@ -148,11 +148,11 @@ Par hypothèse de récurrence, $!A$ est une conséquence des
     \UnaryInfC{$!A \lif !B$}
   \end{prooftree}
 Par hypothèse de récurrence, $!B$ est une conséquence des
-  hypothèses !!{undischarged}s de~$\delta_1$, qui appartiennent à
-  $\Gamma \cup \{!A\}$. On a donc $\Gamma \cup \{!A\} \Entails !B$.
-  Les occurrences indiquées de~$!A$ étant déchargées par la
-  dernière inférence, les hypothèses !!{undischarged}s de~$\delta$
-  sont parmi les éléments de~$\Gamma$. Montrons que
+  hypothèses !!{undischarged}s de~$\delta_1$, c'est-à-dire que
+  $\Gamma \cup \{!A\} \Entails !B$.
+  Les hypothèses !!{undischarged}s de~$\delta$ sont simplement
+  celles de~$\Gamma$, puisque $!A$ est déchargée à la dernière
+  inférence. Montrons que
   $\Gamma \Entails !A \lif !B$.
   Supposons par l'absurde qu'il existe
   \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
@@ -206,19 +206,19 @@ Par hypothèse de récurrence, la prémisse $!A(a)$ est une
   à montrer que $\Sat{M}{!A(x)}[s]$ pour toute assignation de
   variables~$s$ (\olref[syn][ass]{prop:sat-quant}).
   Fixons $s$. Les éléments de $\Gamma$ étant des énoncés, on a
-  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$. La \olref[syn][ass]{defn:sat} et la \olref[syn][ass]{defn:satisfaction} donnent la
-  notation $\Sat{M}{!B}[s]$ pour la satisfaction relative à~$s$.
+  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$, d'après la \olref[syn][ass]{defn:sat} et la
+\olref[syn][ass]{defn:satisfaction}.
   Soit $\Struct{M'}$ la structure qui ne diffère de $\Struct{M}$
   que par l'interprétation de $a$, avec $\Assign{a}{M'} = s(x)$.
   Puisque $a$ ne figure pas dans~$\Gamma$, on a
   $\Sat{M'}{\Gamma}$ par le
   \olref[syn][ext]{cor:extensionality-sent}.
   Comme $\Gamma \Entails !A(a)$, il vient $\Sat{M'}{!A(a)}$.
-  Pour cet énoncé, la \olref[syn][ass]{prop:sentence-sat-true}
-  donne $\Sat{M'}{!A(a)}[s]$. Or $!A(a)$ abrège $\Subst{!A(x)}{a}{x}$
-  et $\Value{a}{M'}[s] = s(x)$. Affecter cette valeur à $x$ laisse
-  donc $s$ inchangée. La \olref[syn][ext]{prop:ext-formulas}
-  donne ainsi $\Sat{M'}{!A(x)}[s]$.
+  Puisque $!A(a)$ est !!a{sentence}, la
+\olref[syn][ass]{prop:sentence-sat-true} donne $\Sat{M'}{!A(a)}[s]$.
+D'après la \olref[syn][ext]{prop:ext-formulas}, $\Sat{M'}{!A(x)}[s]$ si et
+seulement si $\Sat{M'}{!A(a)}$ (rappelons que $!A(a)$ n'est autre que
+$\Subst{!A(x)}{a}{x}$). On a donc $\Sat{M'}{!A(x)}[s]$.
   Puisque $a$ ne figure pas dans~$!A(x)$,
   la \olref[syn][ext]{prop:extensionality} donne $\Sat{M}{!A(x)}[s]$.
   L'assignation~$s$ étant arbitraire, on obtient

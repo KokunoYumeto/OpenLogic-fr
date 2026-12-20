@@ -16,7 +16,7 @@ Dans d'autres présentations usuelles des machines de Turing,
 on distingue un \emph{état d'arrêt}~$h$, avec $h\in Q$.
 
 L'idée est simple : lorsque la machine a terminé son travail
-(elle a décidé d'accepter l'entrée ou fini d'écrire la sortie),
+(elle est prête à accepter l'entrée, ou elle a fini d'écrire la sortie),
 elle passe dans l'état~$h$, où elle s'arrête. Certaines machines
 possèdent deux états d'arrêt, l'un pour accepter l'entrée et
 l'autre pour la rejeter.
@@ -47,7 +47,7 @@ Poussons l'exemple plus loin. Quand la machine constate que
 l'entrée est impaire, elle ne s'arrête jamais. On peut la
 modifier pour y ajouter un état de \emph{rejet}~$r$ : il suffit
 de remplacer l'instruction qui la fait boucler par une
-instruction qui la conduit dans cet état. Dans cette présentation à deux états d'arrêt, le rejet est distingué de l'acceptation par l'état final ; dans notre convention initiale, rejeter signifie ne pas s'arrêter.
+instruction qui la conduit dans cet état. 
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -70,8 +70,8 @@ instruction qui la conduit dans cet état. Dans cette présentation à deux éta
 Un état d'arrêt désigné peut être utile dans un cas comme
 celui-ci : il rend explicite l'acceptation ou le rejet de
 certaines entrées. Il ne donne cependant aucune puissance
-de calcul supplémentaire. Notre convention d'arrêt, moins
-chargée en états particuliers, a elle aussi des avantages.
+de calcul supplémentaire. De même, une notion d'arrêt moins
+formelle a ses propres avantages.
 La définition employée jusqu'ici dans ce chapitre rend
 la démonstration de l'indécidabilité du \emph{problème de l'arrêt} intuitive
 et facile à suivre. Nous la conserverons donc.

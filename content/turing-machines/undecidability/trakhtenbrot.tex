@@ -28,44 +28,42 @@ facile de décider si !!a{sentence} est satisfaisable dans une
 finies. En adaptant la réduction précédente, nous allons montrer
 que ce n'est pas le cas.
 
-Revenons à la preuve du \olref[ver]{lem:halt-if-valid}.
-Nous y avons construit un modèle~$\Struct M$ de~$!T(M,w)$
-décrivant exactement l'exécution de~$M$ sur~$w$. Son domaine,
-$\Nat$, était infini. Si~$M$ s'arrête après $k$ étapes, nous
-pouvons construire de la même manière un modèle fini
-$\Struct{M'}$. Prenons
-$\Domain{M'}=\{0,\dots,N\}$ avec
-$N=\len{w}+k+2$.\footnote{Correction éditoriale : la borne source $\max(k,\len{w})$ peut confondre le dernier instant ou une case visitée avec le bord où le successeur boucle. Nous plaçons ce bord strictement au-delà de l'entrée, de toutes les positions visitées et de l'arrêt ; la même correction est utilisée pour $!T'(M,w)$.} Interprétons $\prime$ par la fonction successeur
-jusqu'à~$N$, puis par une boucle en~$N$ :
+Revenons d'abord à la preuve du \olref[ver]{lem:halt-if-valid}. Nous y
+avons construit un modèle~$\Struct M$ de~$!T(M,w)$ qui décrit exactement
+ce que fait la machine~$M$ lorsqu'on la lance sur l'entrée~$w$. Le domaine
+de ce modèle était~$\Nat$, donc infini. Mais si~$M$ s'arrête effectivement
+sur l'entrée~$w$, nous pouvons construire de la même manière un modèle
+fini~$\Struct{M'}$. Supposons que~$M$, lancée sur l'entrée~$w$, s'arrête
+après~$k$ étapes. Prenons pour domaine~$\Domain{M'}$ l'ensemble
+$\{0,\dots,n\}$, où $n$ est le plus grand des deux nombres $k$ et
+longueur de~$w$, augmenté de~$1$, et posons
 \[
 \Assign{\prime}{M'}(x)=
 \begin{cases}
-  x+1 &\text{si $x<N$,}\\
-  N &\text{si $x=N$.}
+  x+1 &\text{si $x<n$,}\\
+  n &\text{sinon,}
 \end{cases}
 \]
-Interprétons~$<$ par l'ordre usuel auquel nous ajoutons
-$N<N$. Les prédicats d'état et de ruban décrivent la véritable
-exécution jusqu'à l'arrêt; ils sont faux aux instants ultérieurs.
-La borne~$N$ est strictement supérieure au dernier instant~$k$,
-à la dernière case de l'entrée et à toute case que la tête a pu
-visiter avant l'arrêt. La boucle en~$N$ satisfait l'axiome
-$\lforall[x][x<x']$ au bord du domaine, mais aucune transition
-réelle n'atteint ce bord. Ainsi, comme dans la preuve du
-\olref[ver]{lem:halt-if-valid},
-$\Sat{M'}{!T(M,w)}$ et, puisque~$M$ s'arrête sur~$w$,
-$\Sat{M'}{!E(M,w)}$. La structure~$\Struct{M'}$ est donc un
-modèle fini de $!T(M,w)\land !E(M,w)$ : l'implication a été
-remplacée ici par une conjonction.
+et $\tuple{x,y}\in\Assign{<}{M'}$ si et seulement si $x<y$ ou $x=y=n$.
+Pour le reste, $\Struct{M'}$ est définie exactement comme~$\Struct{M}$.
+Par la définition de~$\Struct{M'}$, et comme dans la preuve du
+\olref[ver]{lem:halt-if-valid}, $\Sat{M'}{!T(M,w)}$. Et puisque nous avons
+supposé que~$M$ s'arrête sur l'entrée~$w$, $\Sat{M'}{!E(M,w)}$. Ainsi,
+$\Struct{M'}$ est un modèle fini de~$!T(M,w)\land !E(M,w)$ (remarquons
+que nous avons remplacé $\lif$ par~$\land$).
 
 Nous avons établi une moitié du résultat : si~$M$ s'arrête sur~$w$,
-alors $!T(M,w)\land !E(M,w)$ possède un modèle fini. La réciproque
-est fausse. Considérons, par exemple, la machine~$M$ dont l'unique
+alors $!T(M,w)\land !E(M,w)$ possède un modèle fini.
+Malheureusement, la réciproque est fausse : il existe des machines
+de Turing qui ne s'arrêtent pas sur une certaine entrée~$w$, alors que
+$!T(M,w)\land !E(M,w)$ possède quand même un modèle fini.
+Considérons, par exemple, la machine~$M$ dont l'unique
 état est~$q_0$ et dont l'unique instruction est
 $\delta(q_0,\TMblank)=\tuple{q_0,\TMblank,\TMstay}$.
 Sur l'entrée vide~$w=\emptyseq$, elle ne s'arrête jamais : elle
 reste dans une boucle sans changer le ruban ni déplacer sa tête.
-Toutes les configurations sont identiques. Pourtant, on peut
+Toutes les configurations sont identiques (même état, même position
+de la tête, même contenu du ruban). Pourtant, on peut
 construire une !!{structure} finie~$\Struct{M''}$ qui satisfait
 $!T(M,\emptyseq)\land !E(M,\emptyseq)$ (exercice).
 Nous allons modifier~$!T(M,w)$ pour exclure ce type de
@@ -77,7 +75,7 @@ et pour seule instruction
 $\delta(q_0,\TMblank)=\tuple{q_0,\TMblank,\TMstay}$.
 Prenez $\Domain{M''}=\{0,1,2\}$,
 $\Assign{\prime}{M''}(0)=\Assign{\prime}{M''}(1)=1$,
-$\Assign{\prime}{M''}(2)=2$, et\footnote{Corrections éditoriales : l'état cible de l'unique instruction est $q_0$, comme dans l'exemple précédent, et les deux affectations du successeur concernent $\Struct{M''}$ ; la source y écrit respectivement $q$ et $\Struct{M'}$.}
+$\Assign{\prime}{M''}(2)=2$, et
 $\Assign{<}{M''}=\{\tuple{0,1},\tuple{1,1},\tuple{2,2}\}$.
 Définissez les interprétations de~$\Obj Q_{q_0}$,
 $\Obj S_{\TMblank}$ et~$\Obj S_{\TMendtape}$ de façon à rendre
@@ -111,7 +109,7 @@ Gardons la définition précédente de~$!A(x,y)$ et posons
 \[
 !B(y)\ident\lforall[x][(x<y\lif\eq/[x][y])].
 \]
-Ici $\eq/[x][y]$ signifie que $x$ est \emph{distinct} de~$y$.
+
 \begin{enumerate}
 \item \ollabel{rep-right} Pour chaque instruction
   $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMright}$,
@@ -149,7 +147,7 @@ Ici $\eq/[x][y]$ signifie que $x$ est \emph{distinct} de~$y$.
 \end{align*}
 \end{enumerate}
 Ces !!{sentence}s reprennent les clauses de transition de~$!T(M,w)$
-en leur ajoutant $!B(y')$.\footnote{Corrections éditoriales : dans le premier cas du déplacement gauche, la source emploie le terme de conservation $!A(x,y)$ et omet $!B(y')$. Nous écrivons $!A(x',y)$, qui exclut la case écrite, et ajoutons la condition de fraîcheur à ce cas aussi.} Cette dernière formule assure que
+en leur ajoutant $!B(y')$. Cette dernière formule assure que
 l'instant~$y'$ de la nouvelle configuration diffère de tous les
 instants précédents~$\Obj 0$, $\Obj 0'$, \dots{}.
 % Conditions de cohérence proposées dans la source, mais inactives :
@@ -184,45 +182,27 @@ $!T'(M,w)\land !E(M,w)$ possède un modèle fini.
 \end{lem}
 
 \begin{proof}
-Supposons que~$M$ s'arrête pour la première fois après $k$ étapes.
-Construisons $\Struct{M'}$ comme la structure de la preuve du
-\olref[ver]{lem:halt-if-valid}, sauf que son domaine est fini :
+Soit $\Struct{M'}$ comme dans la preuve du
+\olref[ver]{lem:halt-if-valid}, sauf que
 \begin{align*}
-\Domain{M'}&=\{0,\dots,N\},\\
+\Domain{M'}&=\{0,\dots,n\},\\
 \Assign{\prime}{M'}(x)&=
 \begin{cases}
-  x+1 &\text{si $x<N$,}\\
-  N &\text{si $x=N$,}
+  x+1 &\text{si $x<n$,}\\
+  n &\text{sinon,}
 \end{cases}\\
 \tuple{x,y}\in\Assign{<}{M'}
-&\text{ si et seulement si $x<y$ ou $x=y=N$,}
+&\text{ si et seulement si $x<y$ ou $x=y=n$,}
 \end{align*}
-où $N=\len{w}+k+2$. Les autres symboles sont interprétés
-comme dans la structure décrivant l'exécution réelle de~$M$
-jusqu'à son arrêt; au-delà, les relations d'état et de ruban
-sont vides.
-
-Vérifions les points propres au domaine fini. L'axiome
-$\lforall[x][x<x']$ est satisfait, y compris pour $x=N$
-grâce à~$N<N$; la relation~$<$ reste transitive.
-La case~$N$ n'est jamais lue par la tête et l'instant~$N$
-n'est pas atteint avant l'arrêt. Ainsi, la boucle du
-successeur n'altère aucune transition réelle ni la conservation
-des symboles dans~$!A$. Pour chaque transition exécutée à
-l'instant~$y<k$, le nouvel instant~$y+1$ est inférieur à~$N$;
-la relation~$<$ est l'ordre usuel en deçà de~$N$, de sorte que
-$!B(y')$ est vrai. Les axiomes de la configuration initiale et
-les autres clauses de transition sont satisfaits comme dans
-$\Struct M$. Enfin, la configuration terminale satisfait
-$!E(M,w)$. Nous avons donc
+où $n=\max(k,\len{w})+1$ et où $k$~est le plus petit nombre tel que~$M$,
+lancée sur l'entrée~$w$, se soit arrêtée après~$k$ étapes. Nous laissons
+en exercice la vérification de
 $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
 \end{proof}
 
 \begin{prob}
-Complétez la preuve du \olref[tur][und][tra]{lem:halts-sat}
-en vérifiant directement
-$\Sat{M'}{!T'(M,w)\land !E(M,w)}$, notamment la clause
-$!B(y')$ pour chaque transition effectivement exécutée.\footnote{Correction éditoriale : l'exercice source demande seulement $!T(M,w)\land !E(M,w)$. Le lemme porte sur $!T'(M,w)\land !E(M,w)$ ; la condition de fraîcheur doit donc aussi être vérifiée.}
+Complétez la preuve du \olref[tur][und][tra]{lem:halts-sat} en montrant
+que $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -232,33 +212,30 @@ s'arrête sur l'entrée~$w$.
 
 \begin{proof}
 Raisonnons par contraposition. Supposons que~$M$ ne s'arrête pas
-sur~$w$. Montrons qu'aucun modèle de
-$!T'(M,w)\land !E(M,w)$ ne peut être fini. Soit~$\Struct M$
-un tel modèle, s'il en existe un.
+sur~$w$. Si $!T'(M,w)\land !E(M,w)$ n'a aucun modèle, il n'y a rien
+à démontrer. Supposons donc que~$\Struct M$ soit un modèle
+de~$!T'(M,w)\land !E(M,w)$. Nous devons montrer qu'il ne peut pas
+être fini.
 
-Comme dans la preuve du \olref[ver]{lem:config}, les clauses
-initiales et de transition entraînent
-$!T'(M,w)\Entails !C(M,w,n)$ pour tout~$n\in\Nat$.
-L'exécution ne s'arrêtant jamais, la transition de l'instant
-$n-1$ fournit en outre
-$!T'(M,w)\Entails !B(\num{n})$ pour chaque~$n\ge1$.
-D'après la \olref[rep]{prop:mlessk}, les axiomes d'ordre donnent
-$!T'(M,w)\Entails\num{k}<\num{n}$ pour tout $k<n$.
-Or $!B(\num{n})$ entraîne
-$\num{k}<\num{n}\lif\eq/[\num{k}][\num{n}]$.
-Par conséquent,
-$\Sat{M}{\eq/[\num{k}][\num{n}]}$ dès que $k<n$ :
-les termes $\num{0},\num{1},\dots$ prennent des valeurs
-deux à deux distinctes dans~$\Struct M$. Son domaine est donc
-infini. Aucun modèle fini de
-$!T'(M,w)\land !E(M,w)$ n'existe.
+On peut montrer, exactement comme pour le \olref[ver]{lem:config}, que
+si~$M$, lancée sur l'entrée~$w$, ne s'est pas arrêtée après~$n$ étapes,
+alors $!T'(M,w)\Entails !C(M,w,n)$, et aussi
+$!T'(M,w)\Entails !B(\num{n})$ si $n>0$. Puisque~$M$ ne s'arrête pas sur
+l'entrée~$w$, $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$ pour
+tout~$n>0$. Remarquons que, d'après la \olref[rep]{prop:mlessk},
+$!T'(M,w)\Entails\num{k}<\num{n}$ pour tout~$k<n$. De plus,
+$!B(\num{n})\Entails\num{k}<\num{n}\lif\eq/[\num{k}][\num{n}]$. On a donc
+$\Sat{M}{\eq/[\num{k}][\num{n}]}$ pour tout~$k<n$ : les termes~$\num{k}$,
+en nombre infini, doivent tous avoir des valeurs différentes
+dans~$\Struct{M}$. Or cela exige que $\Domain{M}$ soit infini, et
+$\Struct{M}$ ne peut donc pas être un modèle fini
+de~$!T'(M,w)\land !E(M,w)$.
 \end{proof}
 
 \begin{prob}
-Complétez la preuve du \olref[tur][und][tra]{lem:sat-halts}
-en montrant que, si~$M$ ne s'arrête pas sur~$w$,
-$!T'(M,w)\Entails !B(\num{n})$ pour tout~$n\ge1$.
-Expliquez pourquoi le cas $n=0$ n'est pas nécessaire.\footnote{Correction éditoriale : $!B(\num{n})$ vient de la transition précédente ; la source l'affirme aussi pour $n=0$, alors qu'aucune condition de ce genre n'est imposée avant le premier pas. Pour distinguer $\num{k}$ et $\num{n}$ avec $k<n$, on a toujours $n\ge1$.}
+Complétez la preuve du \olref[tur][und][tra]{lem:sat-halts} en montrant
+que, si~$M$, lancée sur l'entrée~$w$, ne s'est pas arrêtée après~$n$
+étapes et si $n>0$, alors $!T'(M,w)\Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Théorème de Trakhtenbrot]
@@ -280,13 +257,11 @@ La machine~$F$ permettrait donc de résoudre le problème de l'arrêt,
 ce qui est impossible.
 \end{proof}
 
-\begin{cor}\ollabel{cor:fproof-incomp}%
-Il n'existe aucun système de !!{derivation} dont les
-!!{derivation}s soient effectivement énumérables et qui soit
-à la fois correct et complet pour la \emph{validité finie}.\footnote{Précision éditoriale : l'exclusion concerne les systèmes effectifs. Sans énumérabilité effective des dérivations, l'ensemble de tous les énoncés valides dans les structures finies pourrait lui-même être pris pour ensemble d'axiomes.}
-Un tel système vérifierait, pour tout énoncé~$!B$,
-$\Proves !B$ si et seulement si
-$\Sat{M}{!B}$ pour toute !!{structure} finie~$\Struct M$.
+\begin{cor}\ollabel{cor:fproof-incomp}
+Il ne peut y avoir aucun système de !!{derivation} correct et complet pour
+la \emph{validité finie}, c'est-à-dire aucun système de !!{derivation}
+dans lequel $\Proves !B$ si et seulement si $\Sat{M}{!B}$ pour toute
+!!{structure} finie~$\Struct{M}$.
 \end{cor}
 
 \begin{proof}
@@ -298,11 +273,8 @@ Démontrez le \olref[tur][und][tra]{cor:fproof-incomp}.
 Remarquez que~$!B$ est vrai dans toute !!{structure} finie
 si et seulement si~$\lnot !B$ n'est pas finiment satisfaisable.
 Expliquez pourquoi la satisfaisabilité finie est semi-décidable
-au sens du \olref[tur][und][uns]{thm:valid-ce}, en énumérant
-les interprétations finies pertinentes. Montrez ensuite que,
-si les !!{derivation}s d'un système correct et complet pour
-la validité finie étaient effectivement énumérables, la
-satisfaisabilité finie serait décidable.
+au sens du \olref[tur][und][uns]{thm:valid-ce}. Déduisez-en que, s'il existait un système de !!{derivation} pour la
+validité finie, la satisfaisabilité finie serait décidable.
 \end{prob}
 
 \end{document}

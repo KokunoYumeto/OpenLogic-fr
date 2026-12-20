@@ -25,14 +25,15 @@ pas des hypothèses.
 Selon la seconde formulation, le théorème affirme l'existence de
 modèles : tout ensemble cohérent \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} est satisfaisable.
 La cohérence est une notion de théorie de la démonstration.
-Elle signifie que l'absurde ne se dérive pas à partir de~$\Gamma$.
-Pourquoi cette propriété garantirait-elle qu'il existe
+Elle dit que notre système de !!{derivation} est incapable de produire
+certaines !!{derivation}s. Mais qui nous dit que la simple absence de
+!!{derivation}s d'une certaine sorte à partir de~$\Gamma$ garantit qu'il
+existe
 \iftag{FOL}{!!a{structure}~$\Struct{M}$ telle que
 $\Sat{M}{\Gamma}$}{!!a{valuation}~$\pAssign{v}$ telle que
 $\pSat{v}{\Gamma}$} ? Avant la première démonstration du théorème
 de complétude, et même avant l'apparition des systèmes de
-!!{derivation}s que nous utilisons aujourd'hui, le mathématicien
-allemand David Hilbert défendait l'idée que la cohérence des théories
+!!{derivation}s que nous utilisons aujourd'hui, le grand mathématicien allemand David Hilbert défendait l'idée que la cohérence des théories
 mathématiques garantit l'existence des objets dont elles parlent.
 Dans une lettre à Gottlob Frege, il l'exprima ainsi :
 \begin{quote}
@@ -54,9 +55,8 @@ $\Gamma\Proves !A$ n'utilise qu'un nombre fini \iftag{FOL}{d'!!{sentence}s}{de !
 de~$\Gamma$. Par complétude, puis par correction,
 si $!A$ est une conséquence de~$\Gamma$, elle est déjà une
 conséquence d'un sous-ensemble fini de~$\Gamma$. C'est la
-\emph{compacité}. Grâce à l'équivalence entre cohérence et
-satisfaisabilité, on peut aussi dire que $\Gamma$ est cohérent
-dès que tous ses sous-ensembles finis le sont.
+\emph{compacité}. De manière équivalente, si tout sous-ensemble
+fini de~$\Gamma$ est cohérent, alors $\Gamma$ lui-même est cohérent.
 
 Bien que le théorème de compacité découle ainsi de la complétude par
 l'intermédiaire des !!{derivation}s, on peut aussi l'établir
@@ -68,8 +68,7 @@ Presque la même construction établit directement la compacité en
 partant d'un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} \emph{finiment satisfaisable}.
 \iftag{FOL}{La construction a d'autres conséquences. Elle montre par
 exemple que tout ensemble satisfaisable d'!!{sentence}s possède un
-modèle fini ou infini dénombrable dans le langage au plus dénombrable
-fixé ici. Ce résultat est appelé le théorème de
+modèle fini ou infini dénombrable. Ce résultat est appelé le théorème de
 L\"owenheim--Skolem. Plus généralement, construire des
 !!{structure}s à partir d'ensembles d'!!{sentence}s est une méthode
 fréquente en logique et parfois même en philosophie.}{}

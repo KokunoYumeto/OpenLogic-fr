@@ -12,11 +12,11 @@
 \begin{explain}
 Supposons fixée une énumération des descriptions de machines de
 Turing. Chaque machine reçoit ainsi un \emph{indice}, sa position
-dans l'énumération $M_0$, $M_1$, $M_2$, \dots{} des descriptions.\footnote{Précision éditoriale : nous conservons ici l'indexation à partir de $0$ adoptée pour la machine universelle, afin que chaque entier naturel désigne une machine. La dénombrabilité des machines s'entend à renommage des états et des symboles près.}
+dans l'énumération $M_1$, $M_2$, $M_3$, \dots{} des descriptions.
 
 Nous savons qu'il existe des fonctions non calculables par machine
 de Turing : l'ensemble des descriptions de telles machines ---
-et donc, à renommage près, celui des machines --- est
+et donc celui des machines --- est
 !!{enumerable}, tandis que l'ensemble de toutes les fonctions
 de $\Nat$ vers~$\Nat$ ne l'est pas. Nous pouvons aussi donner
 des exemples particuliers de fonctions non calculables.
@@ -68,7 +68,7 @@ La fonction~$s$ n'est pas calculable par machine de Turing.
 Supposons au contraire que~$s$ soit calculable par une machine
 de Turing~$S$. Nous pouvons supposer sans perte de généralité
 que~$S$ est disciplinée. En particulier, à l'arrêt, sa tête lit
-la case~$1$. Raccordons~$S$ à une machine~$J$, sur un alphabet commun, qui s'arrête si elle
+la case~$1$. Raccordons~$S$ à une machine~$J$ qui s'arrête si elle
 reçoit l'entrée~$0$, c'est-à-dire si, dans son état initial,
 elle lit~$\TMblank$ dans la case située immédiatement à droite
 du marqueur de début. Sur toute autre entrée, $J$ avance sans
@@ -76,7 +76,8 @@ fin vers la droite et ne s'arrête jamais. La machine raccordée
 $S \concat J$ est une machine de Turing; elle apparaît donc dans
 l'énumération sous un certain indice~$e$ : c'est~$M_e$.
 Lançons~$M_e$ sur une entrée de~$e$ symboles $\TMstroke$.
-Deux cas sont possibles.
+Deux cas sont possibles : ou bien~$M_e$ s'arrête, ou bien
+elle ne s'arrête pas.
 \begin{enumerate}
 \item Supposons que~$M_e$ s'arrête sur cette entrée. Alors
   $s(e)=1$. Lancée sur~$e$, la machine~$S$ s'arrête donc avec
@@ -85,7 +86,7 @@ Deux cas sont possibles.
   est précisément $S \concat J$ : elle devrait exécuter~$S$,
   puis~$J$, et donc avancer indéfiniment vers la droite. Elle
   ne peut donc pas s'arrêter sur l'entrée de~$e$ symboles
-  $\TMstroke$, contrairement à notre supposition.
+  $\TMstroke$.
 
 \item Supposons maintenant que~$M_e$ ne s'arrête pas sur cette
   entrée. Alors $s(e)=0$ et~$S$, lancée sur~$e$, s'arrête avec
@@ -94,8 +95,9 @@ Deux cas sont possibles.
   aussi s'arrêter sur l'entrée de~$e$ symboles $\TMstroke$,
   ce qui contredit à nouveau notre supposition.
 \end{enumerate}
-Les deux cas sont impossibles. Aucune machine~$S$ ne calcule
-donc~$s$.
+Dans les deux cas, nous aboutissons à une contradiction avec
+notre hypothèse. Il ne peut donc pas exister de telle machine~$S$ :
+la fonction~$s$ n'est pas calculable par machine de Turing.
 \end{proof}
 
 \begin{thm}[Insolubilité du problème de l'arrêt]

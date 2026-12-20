@@ -31,19 +31,21 @@ a-t-il entre $!A(x)$ et~$!A(t)$ ? Cette opération est-elle toujours
 licite ?
 
 Pour rendre cette idée précise, nous définissons l'opération de
-\emph{substitution}. Elle remplace les occurrences libres de~$x$
-dans~$!A$. Pour pouvoir y substituer le terme~$t$, il faut en outre
-qu'aucune !!{variable} de~$t$ ne devienne liée par ce remplacement.
-Des définitions inductives préciseront ces conditions et permettront
-de formuler la règle « inférer $!A(t)$ de $\lforall[x][!A(x)]$ ».
-Nous montrerons aussi que cette règle est correcte, au sens où
-$\lforall[x][!A(x)]$ entraîne~$!A(t)$ lorsque la substitution est
-permise. Pour le démontrer, on établira d'abord une propriété dont
-l'utilité peut sembler obscure au premier abord. Soit $m$ la valeur
-du terme~$t$ dans~$\Struct{M}$ sous l'assignation~$s$. Alors
+\emph{substitution}. Elle est en fait délicate : on ne peut pas
+simplement remplacer tous les~$x$ de~$!A$ par~$t$, et tout~$t$ ne peut pas
+être substitué à n'importe quel~$x$. Là encore, nous procéderons par
+définitions inductives. Cela fait, énoncer une règle d'inférence sous la
+forme « inférer $!A(t)$ de $\lforall[x][!A(x)]$ » devient une définition
+précise. Nous pourrons en outre montrer que c'est une bonne règle
+d'inférence, au sens où $\lforall[x][!A(x)]$ entraîne~$!A(t)$. Mais, pour
+le démontrer, il faut de nouveau établir une propriété qui peut d'abord
+vous faire demander : « pourquoi faisons-nous cela ? » Que
+$\lforall[x][!A(x)]$ entraîne~$!A(t)$ repose sur le fait que
+$\Sat{M}{!A(t)}$ ne dépend que de la valeur du terme~$t$ : si $m$ est
+l'!!{element} de~$\Domain{M}$ que désigne~$t$, alors
 $\Sat{M}{!A(t)}[s]$ si et seulement si
-$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$. Cette équivalence vaut également
-pour un terme~$t$ qui contient des !!{variable}s, sous la même
-condition de substitution.
+$\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$. Cela vaut même lorsque $t$ contient
+des !!{variable}s, mais il faudra prendre garde à la manière exacte
+d'énoncer le résultat.
 
 \end{document}

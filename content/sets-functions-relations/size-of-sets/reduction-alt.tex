@@ -37,10 +37,7 @@ de transformer une énumération de~$A$ en une énumération de~$B$.
 Le plus simple est de définir une !!{surjection} $f\colon A \to B$.
 Si $x_1$, $x_2$, \dots{} énumèrent~$A$, la liste $f(x_1)$,
 $f(x_2)$, \dots{} parcourt tout~$B$ ; en retirant les répétitions,
-on obtient une énumération de~$B$. On conserve chaque valeur
-à sa première apparition, puis on réindexe la liste obtenue par
-$\Nat$ ou par un segment initial si elle est finie et non vide.
-Si la liste est vide, $B$ est vide.
+on obtient une énumération de~$B$. 
 %
 %
 Dans notre cas, nous cherchons une !!{surjection}
@@ -56,10 +53,7 @@ de~$A$ en une énumération de~$B$.
 \begin{proof}[Démonstration du {\olref[nen-alt]{thm:nonenum-pownat}} par réduction]
 Supposons que $\Pow{\Nat}$ soit !!{enumerable}, et soit
 $N_{1}$, $N_{2}$, $N_{3}$, \dots{} une énumération de ses
-éléments. L'ensemble $\Pow{\Nat}$ est infini, puisqu'il
-contient tous les singletons d'entiers naturels. La liste est
-donc infinie. Numéroter les termes à partir de $1$ revient à
-décaler d'une unité les indices de~$\Nat$.
+éléments. 
 
 Définissons $f \colon \Pow{\Nat} \to \Bin^\omega$ en associant
 à $N$ la suite $s$ telle que $s(n) = 1$ si et seulement si
@@ -82,9 +76,7 @@ définissons $N \subseteq \Nat$ par
 N = \Setabs{n \in \Nat}{s(n) = 1}
 \]
 Alors $f(N) = s$, comme on le vérifie à partir de la définition
-de~$f$. De plus, $f$ est injective : deux parties distinctes de
-$\Nat$ diffèrent par l'appartenance d'au moins un entier, et
-leurs suites diffèrent donc au terme de cet indice.
+de~$f$. 
 %
 %
 %
@@ -94,10 +86,7 @@ Considérons maintenant la liste
 f(N_1), f(N_2), f(N_3), \dots
 \]
 Puisque $f$ est !!{surjective}, chaque élément de $\Bin^\omega$
-est une valeur de~$f$ et figure donc dans cette liste. Puisque
-$f$ est aussi injective et que les $N_i$ sont distincts, la
-liste ne contient aucune répétition. Elle énumère donc
-tout~$\Bin^\omega$ au sens bijectif.
+est une valeur de~$f$ et figure donc dans cette liste. Cette liste doit donc énumérer tout~$\Bin^\omega$.
 
 Si $\Pow{\Nat}$ était !!{enumerable}, $\Bin^\omega$ le serait
 donc aussi. Or $\Bin^\omega$ est !!{nonenumerable}

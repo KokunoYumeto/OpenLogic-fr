@@ -36,7 +36,8 @@ le principe implicite d’extensionnalité des fonctions : deux fonctions
 $f$ et~$g$ de mêmes domaine et ensemble d’arrivée sont identiques si
 elles prennent les mêmes valeurs en chaque point de leur domaine.
 
-Une relation « fonctionnelle » sur $A$ doit en outre être définie en tout point de $A$ pour être le graphe d’une fonction de domaine $A$.
+De même, si une relation est « fonctionnelle », elle est le graphe d’une
+fonction.
 \end{explain}
 
 \begin{prop}\ollabel{prop:graph-function}
@@ -51,21 +52,20 @@ $f(x) = y$ si et seulement si $Rxy$.
 \end{prop}
 
 \begin{proof}
-Supposons qu’il existe $y$ tel que $Rxy$. S’il existait aussi $z \neq y$
-tel que $Rxz$, la première condition sur~$R$ serait violée. Ainsi, un tel
-$y$, lorsqu’il existe, est unique. La seconde condition en assure
-l’existence pour chaque $x \in A$ ; la fonction $f$ est donc bien définie.
-On a manifestement $R_f = R$.
+Supposons qu’il existe $y$ tel que $Rxy$. S’il existait aussi
+$z \neq y$ tel que $Rxz$, la condition sur~$R$ serait violée. Ainsi,
+s’il existe $y$ tel que $Rxy$, ce $y$ est unique, et $f$ est donc bien
+définie. On a manifestement $R_f = R$.
 \end{proof}
 
 \begin{explain}
-Toute fonction $f\colon A \to B$ possède un graphe : une relation
-incluse dans $A \times B$, définie par $f(x) = y$. Réciproquement, toute
+Toute fonction $f\colon A \to B$ possède un graphe, c’est-à-dire une relation entre $A$ et~$B$ définie par $f(x) = y$. Réciproquement, toute
 relation~$R \subseteq A \times B$ qui possède les propriétés de la
 \olref{prop:graph-function} est le graphe d’une fonction~$f\colon A \to B$.
-Lorsque $A$ et $B$ sont fixés, on peut identifier une fonction à son
-graphe, donc à un ensemble de couples. Le graphe détermine le domaine
-et les valeurs. L’ensemble d’arrivée $B$ est donné séparément.
+En raison de ce lien étroit entre les fonctions et leurs graphes, on
+peut concevoir une fonction simplement comme son graphe. Autrement dit,
+on peut identifier les fonctions à certaines relations, c’est-à-dire à
+certains ensembles de couples.
 \oliflabeldef{sfr:rel:ref:sec}{Il faut toutefois comprendre cette
 « identification » dans l’esprit de la \olref[sfr][rel][ref]{sec} :
 il ne s’agit pas d’une affirmation sur la métaphysique des fonctions,
@@ -95,14 +95,8 @@ Ces définitions donnent $\ran{f} = \funimage{f}{\dom{f}}$ pour toute
 fonction~$f$.
 \oliflabeldef{sfr:rel:ops:sec}{La notion d’image concorde avec celle
 de la \olref[sfr][rel][ops]{sec} lorsqu’on identifie les fonctions à
-leurs graphes. Pour la restriction, il faut distinguer les deux
-conventions. La restriction d’une fonction à $C$ ne
-restreint que la première coordonnée. La restriction d’une relation
-à $C$ intersecte son graphe avec $C^2$.
-Ainsi, pour $f(n)=n+1$ sur $\Nat$ et $C=\{0\}$, la restriction
-fonctionnelle a pour graphe $\{\tuple{0,1}\}$, alors que la restriction
-relationnelle à $C$ est vide. Les deux coïncident exactement lorsque
-$\funimage{f}{C}\subseteq C$.
+leurs graphes. La restriction de~$f$ à~$C$, en revanche, ne restreint que la première
+coordonnée ; ce n’est donc pas en général $R_f \cap C^2$.
 %
 Deux autres opérations, l’inversion et le produit relatif, demandent
 quelques précisions supplémentaires. Nous les donnerons dans la

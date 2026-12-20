@@ -56,12 +56,9 @@ La relation $\approx$ possède les propriétés suivantes :
 \end{prop}
 
 \begin{proof}
-Puisque $\Gamma^*$ est cohérent et !!{complete},
-$\eq[t][t']\in\Gamma^*$ si et seulement si
-$\Gamma^*\Proves\eq[t][t']$, par réflexivité et par la
-\olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}.
-Il suffit donc d'établir les faits suivants. Dans le dernier point,
-la réciproque s'obtient en échangeant $t$ et~$t'$ par symétrie.
+Puisque $\Gamma^*$ est cohérent et !!{complete}, $\eq[t][t']\in\Gamma^*$
+si et seulement si $\Gamma^*\Proves\eq[t][t']$. Il suffit donc d'établir
+les faits suivants :
 \begin{enumerate}
 \item $\Gamma^*\Proves\eq[t][t]$ pour tout terme clos~$t$.
 \item Si $\Gamma^*\Proves\eq[t][t']$, alors
@@ -93,16 +90,13 @@ Complétez la démonstration de la~\olref[fol][com][ide]{prop:approx-equiv}.
 \begin{defn}
 Supposons que $\Gamma^*$ soit un ensemble cohérent et !!{complete} dans
 le langage~$\Lang L$, que $t$ soit un terme clos et que $\approx$ soit
-la relation définie ci-dessus. Posons
-$T_L=\Setabs{u}{u\in\Trm[L]\text{ et }u\text{ est clos}}$.
-Alors :
+la relation définie ci-dessus. Soit $T_0$ l'ensemble des termes clos de~$\Lang L$. Alors :
 \[
 \equivrep{t}{\approx}=
-\Setabs{t'}{t'\in T_L,\ t\approx t'}
+\Setabs{t'}{t'\in T_0,\ t\approx t'}
 \]
 et
-$\equivclass{T_L}{\approx}=
-\Setabs{\equivrep{t}{\approx}}{t\in T_L}$.
+$\equivclass{T_0}{\approx}= \Setabs{\equivrep{t}{\approx}}{t\in T_0}$.
 \end{defn}
 
 \begin{defn}
@@ -112,7 +106,7 @@ $\Gamma^*$ dans la~\olref[mod]{defn:termmodel}. Alors
 $\Struct{\equivclass{M}{\approx}}$ est la !!{structure} suivante :
 \begin{enumerate}
 \item $\Domain{\equivclass{M}{\approx}}=
-  \equivclass{T_L}{\approx}$.
+  \equivclass{T_0}{\approx}$.
 \item $\Assign{c}{\equivclass{M}{\approx}}=
   \equivrep{c}{\approx}$.
 \item $\Assign{f}{\equivclass{M}{\approx}}
@@ -128,7 +122,7 @@ $\Struct{\equivclass{M}{\approx}}$ est la !!{structure} suivante :
 \begin{explain}
 Pour définir $\Assign{f}{\equivclass{M}{\approx}}$ et
 $\Assign{R}{\equivclass{M}{\approx}}$ sur les éléments de
-$\equivclass{T_L}{\approx}$, nous avons désigné ces éléments sous la
+$\equivclass{T_0}{\approx}$, nous avons désigné ces éléments sous la
 forme $\equivrep{t}{\approx}$, c'est-à-dire au moyen de
 \emph{représentants}~$t\in\equivrep{t}{\approx}$. Il faut vérifier
 que les définitions ne dépendent pas du choix de ces représentants :
@@ -172,10 +166,7 @@ alors :
 \end{prop}
 
 \begin{proof}
-La \olref{prop:approx-equiv} s'applique successivement
-aux $n$ coordonnées, en remplaçant chaque $t_i$ par~$t_i'$. La
-transitivité de~$\approx$ relie les termes obtenus aux deux extrémités,
-et l'équivalence d'appartenance se transmet à chaque remplacement.
+Cela découle de la \olref{prop:approx-equiv} par récurrence sur~$n$.
 \end{proof}
 
 Comme dans le cas du modèle des termes, nous avons besoin du lemme
@@ -183,7 +174,7 @@ suivant avant de démontrer le lemme de vérité.
 
 \begin{lem}
 \ollabel{lem:val-in-termmodel-factored}
-Soit $\Struct M=\Struct M(\Gamma^*)$. Pour tout terme clos~$t$,
+Soit $\Struct M=\Struct M(\Gamma^*)$. Alors
 $\Value{t}{\equivclass{M}{\approx}}=\equivrep{t}{\approx}$.
 \end{lem}
 \begin{proof}
@@ -198,25 +189,18 @@ Complétez la démonstration du
 
 \begin{lem}
 \ollabel{lem:truth}
-Soit $\Gamma^*$ un ensemble cohérent, !!{complete} et saturé
-comme dans la définition du modèle des termes.
-Pour tout énoncé~$!A$,
-$\Sat{\equivclass{M}{\approx}}{!A}$ si et seulement si
-$!A\in\Gamma^*$.
+Pour tout énoncé~$!A$, $\Sat{\equivclass{M}{\approx}}{!A}$ si et
+seulement si $!A\in\Gamma^*$.
 \end{lem}
 
 \begin{proof}
-Raisonnons par récurrence sur le nombre de connecteurs et de
-quantificateurs de~$!A$, comme dans la démonstration du
-\olref[mod]{lem:truth}. Pour les atomes relationnels, la définition du
-quotient et le lemme sur la valeur des termes donnent l'équivalence.
-Les cas quantifiés utilisent les instances closes, puisque chaque
-élément du quotient est désigné par l'un de ses représentants.
-Reste le cas de l'égalité, où $!A\ident\eq[t][t']$.
+Raisonnons par récurrence sur~$!A$, exactement comme dans la
+démonstration du \olref[mod]{lem:truth}. Le seul cas qui demande une
+attention supplémentaire est celui où $!A\ident\eq[t][t']$.
 \begin{align*}
 \Sat{\equivclass{M}{\approx}}{\eq[t][t']}
 &\Longleftrightarrow \equivrep{t}{\approx}=\equivrep{t'}{\approx}
-  \\ &\quad\text{(par le \olref{lem:val-in-termmodel-factored})}\\
+  \\ &\quad\text{(par définition de $\Struct{\equivclass{M}{\approx}}$)}\\
 &\Longleftrightarrow t\approx t'
   \\ &\quad\text{(par définition des classes d'équivalence)}\\
 &\Longleftrightarrow \eq[t][t']\in\Gamma^*
@@ -225,10 +209,10 @@ Reste le cas de l'égalité, où $!A\ident\eq[t][t']$.
 \end{proof}
 
 \begin{digress}
-Dans le langage enrichi de l'expansion de Henkin, le modèle des
-termes $\Struct{M(\Gamma^*)}$ est infini dénombrable. Son quotient
-$\Struct{\equivclass{M}{\approx}}$ peut être fini s'il n'existe
-qu'un nombre fini de classes~$\equivrep{t}{\approx}$. C'est
+Remarquons que, si $\Struct{M(\Gamma^*)}$ est toujours infini
+dénombrable, $\Struct{\equivclass{M}{\approx}}$ peut être fini, car
+il peut arriver qu'il n'y ait qu'un nombre fini de
+classes~$\equivrep{t}{\approx}$. C'est
 prévisible : $\Gamma$ peut contenir des !!{sentence}s qui imposent
 que toute !!{structure} les satisfaisant soit finie. Par exemple,
 $\lforall[x][\lforall[y][x=y]]$ est un !!{sentence} cohérent.

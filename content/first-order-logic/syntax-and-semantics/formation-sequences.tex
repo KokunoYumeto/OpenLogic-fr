@@ -43,7 +43,7 @@ d'un terme~$t$ si $t \ident t_n$ et si, pour tout $i \leq n$, soit
 $t_i$ est !!a{variable} ou !!a{constant}, soit $\Lang L$ contient
 un !!{function}~$f$ à $k$ places et il existe des indices
 $m_1,\dotsc,m_k < i$ tels que
-$t_i \ident f(t_{m_1},\dotsc,t_{m_k})$.\footnote{Précision éditoriale : la source numérote ici les arguments de zéro à k, ce qui en donne k plus un pour un symbole de fonction à k places. Nous les numérotons de un à k pour conserver l'arité annoncée.} Au besoin, nous parlerons
+$t_i \ident f(t_{m_1},\dotsc,t_{m_k})$. Au besoin, nous parlerons
 de \emph{séquence de formation d'un terme} pour distinguer ce cas.
 \end{defn}
 
@@ -183,10 +183,10 @@ démontrons l'inclusion réciproque.
 
 Supposons que $!A$ possède une séquence de formation
 $\tuple{!A_0,\dotsc,!A_n}$. Nous montrons que $!A \in \Frm[L]$
-par induction forte sur~$n$.\footnote{Précision éditoriale : dans cette preuve, la source confond longueur et dernier indice de la séquence, mentionne un langage non défini et emploie une notation d'équivalence au lieu de l'identité syntaxique. Nous rétablissons le dernier indice, le langage fixé dans l'énoncé et l'identité syntaxique.} Notre hypothèse d'induction affirme
-que toute chaîne ayant une séquence de formation dont le dernier
-indice est $m < n$ appartient à~$\Frm[L]$.
-Par définition, soit $!A \ident !A_n$ est atomique, soit il existe
+par induction forte sur~$n$. Notre hypothèse d'induction affirme
+que toute chaîne de symboles ayant une séquence de formation de longueur
+$m \leq n$ appartient à~$\Frm[L]$. Par la définition d'une séquence de
+formation, soit $!A \ident !A_n$ est atomique, soit il existe
 $j,k < n$ tels que l'un des cas suivants se présente :
 \begin{enumerate}
     \tagitem{prvNot}{$!A \ident \lnot !A_j$.}{}%
@@ -202,10 +202,10 @@ $!A_n \in \Frm[L]$. Supposons plutôt que
 $!A \ident (!A_j \land !A_k)$. D'après le
 \olref[fol][syn][fseq]{lem:fseq-init},
 $\tuple{!A_0,\dotsc,!A_j}$ et $\tuple{!A_0,\dotsc,!A_k}$
-sont des séquences de formation de $!A_j$ et~$!A_k$. Leurs indices
-terminaux étant inférieurs à~$n$, l'hypothèse d'induction donne
-$!A_j,!A_k \in \Frm[L]$ ; la définition des !!{formula}s donne
-alors $(!A_j \land !A_k) \in \Frm[L]$. Les autres cas se traitent
+sont des séquences de formation de $!A_j$ et~$!A_k$. Comme ce sont des sous-suites initiales propres de la séquence de
+formation de~$!A$, chacune est de longueur au plus~$n$. Par l'hypothèse
+d'induction, $!A_j$ et~$!A_k$ appartiennent donc à~$\Frm[L]$ et, par la
+définition des !!{formula}s, $(!A_j \land !A_k)$ aussi. Les autres cas se traitent
 de la même façon.
 \end{proof}
 

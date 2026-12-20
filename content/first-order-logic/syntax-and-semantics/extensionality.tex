@@ -15,7 +15,7 @@ L'extensionalité, parfois appelée pertinence, s'exprime
 informellement ainsi : les seuls facteurs qui influent sur la
 satisfaction d'!!a{formula}~$!A$ dans !!a{structure}~$\Struct M$
 relativement à une assignation de variables~$s$ sont le
-!!{domain}\footnote{Précision éditoriale : la version antérieure de la source disait « taille du domaine ». Le résultat énoncé ci-dessous compare des structures ayant le même domaine, ce qui est plus précis que l'égalité de leurs cardinalités.} et les valeurs que~$\Struct M$ et~$s$ attribuent aux
+!!{domain} et les valeurs que~$\Struct M$ et~$s$ attribuent aux
 éléments du langage qui apparaissent effectivement dans~$!A$.
 
 Il en résulte immédiatement que si deux !!{structure}s~$\Struct M$
@@ -111,8 +111,8 @@ Procédons par induction sur~$t$.
 
 \begin{prop}\ollabel{prop:ext-formulas} Soient $\Struct M$
 !!a{structure}, $!A$ !!a{formula}, $t'$~un terme et $s$~une
-assignation de variables. Si $t'$ est !!{free for} $x$ dans~$!A$,
-alors $\Sat{M}{\Subst{!A}{t'}{x}}[s]$ si et seulement si
+assignation de variables. Alors
+$\Sat{M}{\Subst{!A}{t'}{x}}[s]$ si et seulement si
 $\Sat{M}{!A}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
 \end{prop}
 
@@ -128,7 +128,7 @@ Démontrer la \olref[fol][syn][ext]{prop:ext-formulas}.
   Voici la portée des
   \zcref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}.
   Supposons donnés un terme~$t$ ou !!a{formula}~$!A$, ainsi qu'un
-  terme~$t'$, supposé !!{free for}~$x$ dans~$!A$ dans le cas d'une formule. Nous voulons connaître la valeur de
+  terme~$t'$. Nous voulons connaître la valeur de
   $\Subst{t}{t'}{x}$ ou savoir si $\Subst{!A}{t'}{x}$ est satisfaite
   dans !!a{structure}~$\Struct M$ relativement à une assignation
   de variables~$s$. Nous pouvons d'abord effectuer la substitution,

@@ -29,8 +29,7 @@ propriétés suivantes :
 \end{enumerate}
 Les deux premières conditions s'expriment aisément en logique du premier
 ordre, comme on vient de le voir. Mais la condition
-\olref{repeatedapplication} ne peut pas s'exprimer à l'aide de la seule
-logique du premier ordre dans ce langage arithmétique. L'avancée décisive
+\olref{repeatedapplication} ne peut pas s'exprimer à l'aide de la seule logique du premier ordre. L'avancée décisive
 de Dedekind consiste à reformuler la condition
 \olref{repeatedapplication} en termes ensemblistes, de la manière suivante :
 \begin{enumerate}
@@ -39,11 +38,7 @@ de Dedekind consiste à reformuler la condition
 	appliquer $s$ à un !!{element} de cet ensemble donne encore
 	un !!{element} de l'ensemble.
 \end{enumerate}
-La condition que l'ensemble contienne $0$ écarte l'ensemble vide,
-qui est lui aussi stable par le successeur. Dans le langage ensembliste,
-on peut énoncer cette condition de minimalité au premier ordre en
-quantifiant sur les parties du domaine. Il reste à expliciter cette
-idée pas à pas.
+Mais il nous faut expliciter cela pas à pas.
 %
 
 \begin{defn}\ollabel{Closure}
@@ -54,9 +49,7 @@ idée pas à pas.
 	$$\closureofunder{f}{o} = \bigcap\Setabs{X\subseteq A}{o \in X\text{ et }X
 \text{ est stable par }f}.$$
 \end{defn}
-Les parties de $A$ stables par $f$ qui contiennent $o$ forment
-un ensemble non vide de parties de $A$, puisqu'elles comprennent $A$
-lui-même. On peut donc prendre leur intersection.
+
 %
 
 Ainsi, $\closureofunder{f}{o}$ est l'intersection de toutes les parties
@@ -77,7 +70,6 @@ Le résultat suivant donne un sens précis à cette intuition.
 \begin{proof}
 Il existe au moins une partie de $A$ stable par $f$ qui contient $o$
 comme !!{element}, à savoir $\ran{f}\cup\{o\}$.
-En effet, $f$ envoie chacun de ses éléments dans $\ran{f}$.
 L'intersection $\closureofunder{f}{o}$ de \emph{toutes} ces parties
 existe donc. Il reste à vérifier les points
 \olref{closurehaselem}--\olref{closuresmallest}.
@@ -87,8 +79,7 @@ $o \in \closureofunder{f}{o}$, car il s'agit de l'intersection
 d'ensembles qui contiennent tous $o$ comme !!{element}.
 
 Pour le point \olref{closureclosed}, supposons que
-$x \in \closureofunder{f}{o}$. Si $X\subseteq A$ contient $o$
-et est stable par $f$, alors $x \in X$ ; on a donc aussi $f(x) \in X$,
+$x \in \closureofunder{f}{o}$. Si $o \in X$ et si $X$ est stable par $f$, alors $x \in X$ ; on a donc aussi $f(x) \in X$,
 puisque $X$ est stable par $f$. Ainsi,
 $f(x) \in \closureofunder{f}{o}$.
 
@@ -113,9 +104,8 @@ $A$ est la plus petite partie stable par $f$ qui contient $o$ comme
 !!{element}. Une algèbre de Dedekind est manifestement infinie au sens
 de Dedekind : il suffit de regarder les conditions \olref{ded:proper}
 et \olref{ded:injection} de la définition. Mais le fait le plus
-remarquable est que tout ensemble infini au sens de Dedekind contient
-une partie qui, munie d'une application et d'un élément distingué,
-forme une algèbre de Dedekind.
+remarquable est que tout ensemble infini au sens de Dedekind peut être transformé en une algèbre
+de Dedekind.
 %
 %
 %
@@ -130,8 +120,7 @@ Soit $D$ un ensemble infini au sens de Dedekind. Il existe donc une
 injection $g\colon D\to D$ et un élément $o\in D\setminus\ran{g}$.
 Posons $A = \closureofunder{g}{o}$ ; d'après le
 \olref{closureproperties}, $A$ existe et $o \in A$.
-Posons $f = \funrestrictionto{g}{A}$. Comme $A$ est stable par $g$,
-$f$ est une application de $A$ dans $A$. Montrons que le triplet
+Posons $f = \funrestrictionto{g}{A}$.  Montrons que le triplet
 $A,f,o$ est une algèbre de Dedekind.
 
 Pour la condition \olref{ded:proper}, on a $o \notin \ran{g}$ et
@@ -143,12 +132,11 @@ sa restriction $f \subseteq g$ est donc elle aussi injective.
 Pour la condition \olref{ded:closure}, le
 \olref{closureproperties} assure que $A$ est stable par $g$, donc
 aussi par $f$. Ainsi, $\closureofunder{f}{o}\subseteq A$, d'après le
-\olref{closureproperties}. De plus, $\closureofunder{f}{o}$ est stable
-par $f$ ; comme c'est une partie de $A$ et que
-$f = \funrestrictionto{g}{A}$, elle est également stable par $g$.
-Puisqu'elle contient $o$, le \olref{closureproperties} donne
-$A\subseteq\closureofunder{f}{o}$. Les deux inclusions établissent
-l'égalité voulue.
+\olref{closureproperties}. Comme $\closureofunder{f}{o}$ est aussi
+stable par $f$ et que $f = \funrestrictionto{g}{A}$, il s'ensuit que
+$\closureofunder{f}{o}$ est stable par $g$. Donc
+$A\subseteq\closureofunder{f}{o}$, d'après le
+\olref{closureproperties}. 
 \end{proof}
 
 \end{document}

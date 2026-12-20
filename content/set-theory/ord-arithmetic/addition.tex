@@ -59,7 +59,7 @@ $\alpha \ordplus \beta =
 Notons que nous avons ici légèrement abusé de la notation :
 en toute rigueur, il faudrait écrire
 «~$\Setabs{\tuple{x,y}\in (\alpha\disjointsum\beta)\times(\alpha\disjointsum\beta)}
-{x \rlexless y}$~» à la place de «~$\rlexless$~».\footnote{Note de l'édition française : une relation sur la somme disjointe est un ensemble de paires de ses éléments ; le produit cartésien manque dans la borne source et est rétabli.}
+{x \rlexless y}$~» à la place de «~$\rlexless$~».
 Pour alléger l'écriture, nous continuerons d'employer
 cette notation dans la suite.
 
@@ -102,10 +102,7 @@ $\alpha\disjointsum1 = (\alpha \times \{0\})
 \cup (\{0\} \times \{1\})$, défini par
 $f(\gamma) = \tuple{\gamma, 0}$ pour
 $\gamma \in \alpha$, et
-$f(\alpha) = \tuple{0, 1}$.\footnote{Note de l'édition
-française : l'original met une seconde somme disjointe
-entre les deux ensembles de paires dans cette égalité ;
-la définition de $\alpha\disjointsum1$ exige leur union.}
+$f(\alpha) = \tuple{0, 1}$.
 \end{proof}
 \noindent
 Il est également facile de montrer que l'addition
@@ -129,8 +126,7 @@ Vérifions les différents cas. D'abord :
 	\alpha \ordplus  0
 	& = \ordtype{(\alpha \times \{0\})
 	\cup (0 \times \{1\}), \rlexless} \\
-	&= \ordtype{(\alpha \times \{0\})
-	\cup \emptyset, \rlexless}\\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
 	&= \alpha\\
 	\alpha \ordplus (\beta \ordplus  1)
 	%&= \ordtype{(\alpha\times \{0\}) \cup (\ordtype{\beta \ordplus  1}\times \{1\}), \rlexless} \\
@@ -140,9 +136,6 @@ Vérifions les différents cas. D'abord :
 	\cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
 	&= (\alpha \ordplus  \beta) \ordplus  1
 \end{align*}
-\footnote{Note de l'édition française : l'original remplace
-à tort $0\times\{1\}=\emptyset$ par $\{0\}$ à la
-deuxième ligne ; l'ensemble vide est rétabli ici.}
 Soit maintenant $\beta \neq \emptyset$ un ordinal limite.
 Si $\delta < \beta$, alors
 $\delta\ordplus 1 < \beta$ aussi ; ainsi,
@@ -173,15 +166,9 @@ sur les ordinaux. Nous pouvons les définir
 un ensemble bien ordonné et en prenant son type d'ordre.
 Ou bien nous pouvons les définir \emph{récursivement},
 en posant les équations de récursion. Si nous procédons
-correctement, le résultat est identique :
-Le \olref[ordinals][ordtype]{thmOrdinalRepresentation}
-garantit que la construction synthétique donne un
-ordinal, tandis que le théorème de récursion transfinie
-garantit que les équations déterminent des ordinaux
-\emph{uniques}.\footnote{Note de l'édition française :
-l'original attribue l'unicité des solutions des équations
-au théorème de représentation des ordinaux ; elle relève
-du théorème de récursion transfinie.}
+correctement, le résultat est toutefois identique, car une simple
+induction transfinie montre que ces équations de récursion
+déterminent des ordinaux \emph{uniques}.
 
 À bien des égards, l'arithmétique ordinale ressemble
 à l'addition des nombres naturels. Nous pouvons,

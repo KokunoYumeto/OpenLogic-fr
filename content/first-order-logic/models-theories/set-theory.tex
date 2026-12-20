@@ -62,7 +62,7 @@ exprimer « $x$ est vide » par $\lnot \lexists[y][y \in x]$.
 « $\emptyset$ existe » devient alors l'!!{sentence}
 $\lexists[x][\lnot \lexists[y][y \in x]]$. C'est un autre axiome
 de~$\Log{ZFC}$. (Notons que l'axiome d'extensionnalité implique
-que l'ensemble vide, s'il existe, est unique.)\footnote{Précision éditoriale : l'extensionnalité seule garantit l'unicité éventuelle, et non l'existence.} Lorsque nous voulons
+qu'il n'y a qu'un seul ensemble vide.) Lorsque nous voulons
 parler de~$\emptyset$ dans le langage de la théorie des ensembles,
 nous écrivons plutôt « il existe un ensemble vide tel que… ».
 Par exemple, pour exprimer le fait que $\emptyset$ est un
@@ -91,10 +91,9 @@ s'agissait de termes : nous ne pouvons utiliser que les !!{formula}s
 entières qui définissent les relations $X \cup Y = Z$ et
 $\Pow{X} = Y$. En fait, ces définitions seules ne nous disent pas encore si ces relations
 ont une sortie satisfaisante pour chaque entrée, autrement dit si les réunions et les
-ensembles des parties existent toujours. Par exemple, en employant
-l'abréviation qui vient d'être définie, l'!!{sentence}
-$\lforall[x][\lexists[y][\Pow{x} = y]]$ énonce un autre axiome
-de~$\Log{ZFC}$ : l'axiome de l'ensemble des parties.
+ensembles des parties existent toujours. Par exemple, l'!!{sentence}
+$\lforall[x][\lexists[y][\Pow{x} = y]]$ est un autre axiome
+de~$\Log{ZFC}$ (l'axiome de l'ensemble des parties).
 
 Qu'en est-il des couples ordonnés et des fonctions ? Nous devons
 ici expliquer comment les considérer comme des types particuliers
@@ -136,7 +135,7 @@ fonction de~$X$ dans~$Y$ » peut s'écrire :
     \mathrm{maps}(f, x, y')) \lif y = y')]])))
 \end{align*}
 où $\mathrm{maps}(f, x, y)$ abrège $\lexists[v][(v \in f \land
-  \tuple{x, y} = v)]$ (cette !!{formula} exprime « $f(x) = y$ »).\footnote{Correction éditoriale : nous fermons la parenthèse extérieure de la condition de totalité et d'unicité, omise dans l'affichage de la source.}
+  \tuple{x, y} = v)]$ (cette !!{formula} exprime « $f(x) = y$ »).
 
 Il n'est pas non plus difficile d'exprimer que $f\colon X \to Y$
 est !!{injective}, par exemple :
@@ -178,13 +177,13 @@ alors
 c'est-à-dire l'existence de l'ensemble de tous les ensembles qui ne
 sont pas !!{element}s d'eux-mêmes. Aucun tel ensemble ne peut
 exister : c'est le paradoxe de Russell. $\Log{ZFC}$ contient en
-revanche une version restreinte de ce principe, le schéma de
-séparation :
+fait une version restreinte, et cohérente, de ce principe, le schéma
+de séparation :
 \[
 \lforall[z][\lexists[y][\lforall[x][(x \in y \liff (x \in z \land
       !A(x)))]]].
 \]
-Cette restriction ne conduit pas au paradoxe de Russell.\footnote{Précisions éditoriales : nous rétablissons dans l'affichage la parenthèse extérieure omise dans la source. Dans les schémas de compréhension et de séparation, la variable qui désigne l'ensemble à obtenir ne doit pas apparaître libre dans la formule qui définit ses éléments. Les autres variables libres éventuelles sont des paramètres dont on prend la clôture universelle ; les variables liées auxiliaires sont renommées au besoin.}
+
 
 \begin{prob}
 Montrer que le principe de compréhension est contradictoire en

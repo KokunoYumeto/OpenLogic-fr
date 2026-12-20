@@ -15,13 +15,13 @@ La déduction naturelle munie des règles pour $\eq$ est correcte.
 \end{prop}
 
 \begin{proof}
-Reprenons la récurrence du \olref[fol][ntd][sou]{thm:soundness}.
-Toute !!{formula} $\eq[t][t]$ obtenue par \Intro{\eq} est valide.
-Pour toute !!{structure}~$\Struct M$, on a $\Sat{M}{\eq[t][t]}$.
-Le terme clos $t$ ne contient aucune variable.
+Toute !!{formula} de la forme $\eq[t][t]$ est valide, car, pour toute
+!!{structure}~$\Struct M$, on a $\Sat{M}{\eq[t][t]}$. (Remarquons que
+nous supposons le terme~$t$ clos : il ne contient aucune variable, et
+les assignations de variables ne jouent donc aucun rôle.)
 
 Supposons que la dernière inférence d'une !!{derivation} soit
-\Elim{\eq}. Considérons d'abord l'orientation suivante :
+\Elim{\eq}, c'est-à-dire que la !!{derivation} ait la forme suivante :
 \begin{prooftree}
   \AxiomC{$\Gamma_1$}
   \RightLabel{$\delta_1$}
@@ -47,12 +47,9 @@ Par la \olref[fol][syn][ext]{prop:ext-formulas},
 $\Sat{M}{!A(t_1)}[s]$ si et seulement si
 $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$, si et seulement si
 $\Sat{M}{!A(t_2)}[s]$.
-Comme $!A(t_1)$ est un énoncé, $\Sat{M}{!A(t_1)}$ donne
-$\Sat{M}{!A(t_1)}[s]$ pour toute assignation~$s$. On obtient donc
-$\Sat{M}{!A(t_2)}[s]$ pour toute assignation, d'où $\Sat{M}{!A(t_2)}$.
-L'autre orientation de \Elim{\eq} s'obtient en échangeant les
-rôles de $t_1$ et $t_2$ dans la substitution. L'égalité de leurs
-dénotations est symétrique.
+Puisque $\Sat{M}{!A(t_1)}$, on a $\Sat{M}{!A(t_2)}$. L'autre règle
+d'élimination de l'égalité est correcte en vertu de la même
+équivalence, les rôles de $t_1$ et~$t_2$ étant échangés.
 \end{proof}
 %
 %

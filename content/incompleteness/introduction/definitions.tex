@@ -87,7 +87,7 @@ d'énoncés~$\Gamma_0$. $\Gamma$ est alors la « clôture » de~$\Gamma_0$
 par conséquence logique. Cette présentation n'est intéressante que
 si~$\Gamma_0$ est donné explicitement, par exemple par une liste ou
 un schéma d'axiomes. Pour les axiomatisations effectives étudiées ici, nous demandons que~$\Gamma_0$ soit
-décidable\footnote{Précision éditoriale : la source présente cette exigence comme une condition de toute axiomatisation. La définition abstraite qui suit n'impose aucune effectivité à~$\Gamma_0$ ; celle-ci intervient dans la notion d'axiomatisabilité retenue plus bas.} : il doit exister un test calculable permettant de savoir
+décidable : il doit exister un test calculable permettant de savoir
 si un !!{sentence} appartient à~$\Gamma_0$. Les !!{sentence}s
 de~$\Gamma_0$ sont appelés \emph{axiomes} de~$\Gamma$, et l'on dit
 que~$\Gamma$ est \emph{axiomatisée} par~$\Gamma_0$.
@@ -268,7 +268,7 @@ de~$\Lang{L_A}$ telle que $\Th{Q}\Proves
 !A_f(\num{n_1},\num{n_2},\num{m})$ dès que $f(n_1,n_2)=m$.
 Ainsi, $\Th{Q}$ démontre que la valeur de~$f$ en $n_1,n_2$
 est~$m$. Nous exigerons en réalité davantage : que la théorie
-démontre qu'aucun autre nombre n'est cette valeur.\footnote{Il s'agit ici de fonctions totales. La représentation exige ces preuves pour chaque tuple fixé de numéraux ; elle n'exige pas une preuve unique, dans la théorie, de la totalité de la fonction pour tous les arguments.} Il en va de
+démontre qu'aucun autre nombre n'est cette valeur. Il en va de
 même des relations !!{decidable}s. Les deux définitions suivantes
 précisent ces exigences.
 
@@ -285,7 +285,7 @@ y) \lif y = \num{m})$.
 
 \begin{defn}
 Une !!{formula}~$!A(x_1,\dots,x_k)$ \emph{!!{represents}} la
-relation $R\subseteq\Nat^k$ \emph{dans~$\Gamma$} si et seulement si\footnote{Précision éditoriale : la source sous-entend ici~$\Gamma$ ; nous rappelons explicitement que la représentation est relative à la théorie.} :
+relation $R\subseteq\Nat^k$ \emph{dans~$\Gamma$} si et seulement si :
 \begin{enumerate}
 \item si $R(n_1,\dots,n_k)$, alors $\Gamma \Proves !A(\num{n_1},
 \dots, \num{n_k})$;
@@ -309,6 +309,6 @@ elle aussi toutes les fonctions calculables et les relations
 ainsi les hypothèses des théorèmes d'incomplétude. En particulier,
 toute théorie censée formaliser « toutes les mathématiques » doit
 rendre compte des calculs élémentaires ; nous demanderons ici qu'elle
-étende~$\Th{Q}$, en plus des autres hypothèses des théorèmes.\footnote{Précision éditoriale : démontrer des calculs sur des numéraux ne suffit pas, à lui seul, à déduire tous les axiomes universels de~$\Th{Q}$. Pour une théorie formulée dans un autre langage, le critère analogue passe par une interprétation de l'arithmétique requise ; les hypothèses des théorèmes doivent alors être vérifiées dans ce cadre.}
+étende~$\Th{Q}$, en plus des autres hypothèses des théorèmes.
 
 \end{document}

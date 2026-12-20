@@ -71,13 +71,10 @@ $\Nat \times \Nat$ est !!{enumerable}.
 \end{prop}
 
 \begin{proof}
-Soit $f \colon \Nat \to \Nat\times\Nat$ la fonction qui associe
-à chaque $k \in \Nat$ le couple dont la case porte le numéro~$k$.
-La diagonale $n+m=s$ compte $s+1$ cases et commence au numéro
-$s(s+1)/2$, qui est le nombre de cases des diagonales précédentes.
-Les diagonales successives couvrent ainsi chaque numéro exactement
-une fois. Chaque couple est atteint sur la diagonale de ses indices.
-La fonction $f$ est donc surjective.
+Soit $f \colon \Nat \to \Nat\times\Nat$ la fonction qui associe à chaque
+$k \in \Nat$ le couple $\tuple{n,m} \in \Nat \times \Nat$ tel que $k$
+soit la valeur située à la $n$-ième ligne et à la $m$-ième colonne du
+tableau en zigzag de Cantor.
 \end{proof}
 
 \begin{explain}
@@ -87,8 +84,7 @@ l’utiliser pour énumérer l’ensemble des triplets d’entiers naturels :
 \Nat \times \Nat \times \Nat = \Setabs{\tuple{n,m,k}}{n,m,k \in \Nat}
 \]
 On considère $\Nat \times \Nat \times \Nat$ comme le produit
-cartésien de $\Nat \times \Nat$ par $\Nat$, conformément au codage
-des triplets par des couples emboîtés :
+cartésien de $\Nat \times \Nat$ par $\Nat$, c'est-à-dire :
 \[
 \Nat^3 = (\Nat \times \Nat) \times \Nat =
 \Setabs{\tuple{\tuple{n,m},k}}{n, m, k
@@ -112,11 +108,8 @@ un axe suit l’énumération de $\Nat$ et l’autre celle de $\Nat^2$ :
 \end{array}
 \]
 En parcourant ce tableau par la méthode en zigzag de Cantor,
-on obtient une énumération de~$\Nat^3$. Par récurrence, une fois
-$\Nat^n$ énuméré, on procède de même avec le produit de $\Nat^n$
-par $\Nat$ pour énumérer $\Nat^{n+1}$. Pour $n=0$, on adopte
-la convention selon laquelle $\Nat^0$ contient exactement
-la suite vide, l’unique suite de longueur nulle.
+on obtient une énumération de~$\Nat^3$. On peut continuer ainsi et obtenir des énumérations de $\Nat^n$ pour
+tout entier naturel $n$.
 %
 %
 On a ainsi le résultat suivant.

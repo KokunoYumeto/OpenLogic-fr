@@ -62,14 +62,17 @@ seulement si $\Atom{\Obj P}{\Obj v_0}$ est satisfaite. » Mais la
 !!{variable}s. Ce que nous voulons réellement dire, c'est que
 $\Atom{\Obj P}{\Obj v_0}$ est satisfaite \emph{pour une certaine valeur
 de~$\Obj v_0$}. Pour rendre cette idée précise, il nous faut un moyen
-d'associer un !!{element} de~$\Domain{M}$ à la !!{variable}~$\Obj v_0$.
-La valeur de la constante~$\Obj a$, elle, est déjà fixée par
-$\Struct{M}$. Une \emph{assignation de !!{variable}s} est une
-fonction~$s$ qui associe à chaque !!{variable} un !!{element}
-de~$\Domain{M}$, soit ici l'un des éléments $0$, $1$ ou~$2$. Pour que
-la même assignation puisse servir quelle que soit la !!{formula}, nous
-la définissons sur \emph{toutes} les !!{variable}s
-$\Obj v_0$, $\Obj v_1$, \dots\@
+d'associer des !!{element}s de~$\Domain{M}$ non seulement à~$\Obj a$,
+mais aussi à~$\Obj v_0$. Nous introduisons à cette fin les
+\emph{assignations} de !!{variable}s. Une assignation de
+!!{variable}s est simplement une fonction~$s$ qui associe à chaque
+!!{variable} un !!{element} de~$\Domain{M}$, donc, dans notre exemple,
+l'un des éléments $0$, $1$ ou~$2$. Comme nous ne savons pas à l'avance
+quelles !!{variable}s pourront figurer dans !!a{formula}, nous ne
+pouvons pas restreindre les !!{variable}s auxquelles $s$ attribue une
+valeur. La solution la plus simple consiste à exiger que $s$ attribue
+une valeur à \emph{toutes} les !!{variable}s $\Obj v_0$, $\Obj v_1$,
+\dots\@; nous n'utiliserons que celles dont nous avons besoin.
 
 Au lieu de définir la satisfaction des !!{formula}s relativement à une
 seule !!{structure}, nous la définirons relativement à

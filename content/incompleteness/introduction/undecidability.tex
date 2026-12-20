@@ -30,7 +30,7 @@ incohérente.
 Les propriétés décidables (relations unaires) sont représentées
 par des !!{formula}s ayant pour seule variable libre~$x$. Soit
 $!A_0(x)$, $!A_1(x)$, \dots, une énumération calculable de toutes
-les !!{formula}s de ce langage ayant cette variable libre, qu'elles représentent ou non une propriété !!{decidable}.\footnote{Précision éditoriale : l'énumération porte sur la syntaxe des formules, dont la reconnaissance est effective, et non sur la classe sémantique des seules représentations de propriétés décidables.} Considérons alors l'ensemble $D\subseteq\Nat$ :
+les !!{formula}s de ce langage ayant cette variable libre, qu'elles représentent ou non une propriété !!{decidable}. Considérons alors l'ensemble $D\subseteq\Nat$ :
 \[
 D = \Setabs{n}{\Gamma \Proves \lnot !A_n(\num{n})}
 \]
@@ -38,7 +38,7 @@ $D$ est !!{decidable} : pour savoir si $n\in D$, nous calculons
 d'abord $!A_n(x)$, puis $\lnot !A_n(\num{n})$. La substitution du
 terme $\num{n}$ à chaque occurrence libre de~$x$ dans $!A_n(x)$,
 puis l'ajout de $\lnot$ devant $!A_n(\num{n})$, sont des opérations
-mécaniques.\footnote{Correction éditoriale : dans deux occurrences du calcul source, $!A$ doit rester $!A_n$ ; l'indice est conservé dans toute la substitution et le test d'appartenance.} Par hypothèse, $\Gamma$ est !!{decidable} : nous pouvons
+mécaniques. Par hypothèse, $\Gamma$ est !!{decidable} : nous pouvons
 donc déterminer si $\lnot !A_n(\num{n})\in\Gamma$. Si oui,
 $n\in D$; sinon, $n\notin D$. Ainsi, $D$ est !!{decidable}.
 
@@ -62,7 +62,7 @@ Ce théorème montre qu'aucune théorie cohérente représentant toutes
 les relations !!{decidable}s ne peut être !!{decidable}. Nous
 montrerons que $\Th{Q}$ !!{represents} effectivement toutes ces
 relations ; toute extension de~$\Th{Q}$ les représente donc aussi.
-Toute extension \emph{cohérente} de~$\Th{Q}$ est ainsi indécidable.\footnote{Précision éditoriale : la source ne précise pas ici la cohérence et semble attribuer un modèle standard à toutes les extensions. La vérité dans le modèle standard concerne les trois théories citées ; une extension arbitraire de~$\Th{Q}$ peut être incohérente et donc décidable.}
+Toute extension \emph{cohérente} de~$\Th{Q}$ est ainsi indécidable.
 En particulier, tous les énoncés de $\Th{Q}$, $\Th{PA}$ et $\Th{TA}$ sont vrais
 dans le modèle standard ; ces trois théories sont donc cohérentes et indécidables.
 

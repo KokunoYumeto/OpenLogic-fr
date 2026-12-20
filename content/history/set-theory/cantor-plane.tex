@@ -23,17 +23,11 @@ $\cardeq{\unitline}{\unitsquare}$
 \end{thm}
 
 \begin{proof}[Première partie de la démonstration]
-Fixons $a, b \in \unitline$ et écrivons-les en notation binaire.
-Pour tout nombre strictement inférieur à~$1$, choisissons le
-développement qui n'est pas ultimement constitué uniquement de~$1$ ;
-en particulier, choisissons le développement terminé par des~$0$
-lorsqu'il existe. Écrivons $1$ sous la forme $0.111\ldots$.\footnote{
-Précision de l'édition française : la source anglaise ne fixe pas
-la convention de développement binaire. La convention donnée ici
-définit l'application sur tout le segment $[0,1]$ et permet de
-justifier son injectivité.}
-Nous obtenons ainsi des suites infinies de~$0$ et de~$1$,
-$a_1$, $a_2$, \dots, et $b_1$, $b_2$, \dots, telles que :
+Fixons $a,b\in\unitline$. Pour chaque $x<1$, choisissons le développement
+binaire de~$x$ qui n'est pas ultimement constitué uniquement de~$1$ ; pour
+$x=1$, prenons $0.111\ldots$. Ces choix donnent des suites infinies,
+déterminées de manière unique, de~$0$ et de~$1$, $a_1$, $a_2$, \dots, et
+$b_1$, $b_2$, \dots, telles que :
 \begin{align*}
 a &= 0.a_1a_2a_3a_4\dots\\
 b &= 0.b_1b_2b_3b_4\dots
@@ -49,26 +43,16 @@ $n\geq1$, d'où $a = c$ et $b = d$.
 \end{proof}
 
 Malheureusement, cette injection ne suffit pas à
-répondre à la question initiale. Avec la convention ci-dessus,
-considérons $y=0.00010101010\ldots$.\footnote{
-Correction mathématique de l'édition française : l'exemple de la
-source, $0.\dot{1}\dot{0}$, est bien l'image de $(1,0)$ lorsque
-$1$ est représenté par $0.111\ldots$, comme l'exige notre convention.
-Nous utilisons donc un autre développement pour montrer le défaut
-de surjectivité.}
-Pour avoir $f(a,b)=y$, il faudrait que les chiffres binaires
-de $a$ et de $b$ soient respectivement :
-\begin{align*}
-a&=0.000000\ldots=0,\\
-b&=0.011111\ldots=\tfrac{1}{2}.
-\end{align*}
-Mais le développement choisi pour $\tfrac{1}{2}$ est
-$0.100000\ldots$, et non $0.011111\ldots$. Ainsi,
-$f(0,\tfrac{1}{2})=0.010000\ldots$, et aucun couple
-$\tuple{a,b}$ n'a pour image~$y$. Le choix entre les deux
-développements possibles est essentiel : pour que $f$ soit une
-\emph{fonction}, il faut n'en utiliser qu'\emph{un} pour chaque
-nombre.
+répondre à la question initiale. Les développements binaires doivent être choisis de manière cohérente, y
+compris aux extrémités : la notation fractionnaire employée ci-dessus exige
+$1=0.111\ldots$, et non $1.000\ldots$. En particulier, $0.101010\ldots$ est
+atteint, puisque c'est $f(1,0)$.
+
+Il y a néanmoins des valeurs manquantes. Considérons $0.00101010\ldots$.
+Ses chiffres de rang impair sont $0,1,1,1,\ldots$ et ses chiffres de rang
+pair sont tous~$0$. Tout antécédent exigerait donc le développement
+$0.01111\ldots$ pour $a=1/2$. Or notre développement canonique de~$1/2$ est
+$0.10000\ldots$ : un tel antécédent n'existe pas.
 
 Le problème signalé par Dedekind tient aux deux développements
 possibles d'un même nombre dyadique : l'application $f$

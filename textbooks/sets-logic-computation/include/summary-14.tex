@@ -3,7 +3,7 @@ Elle comporte un \emph{ruban} infini dans un seul sens, divisé en
 cases. Chacune peut contenir un \emph{symbole} d'un alphabet fixé à
 l'avance. La machine fait avancer ou reculer une \emph{tête de
 lecture-écriture} le long du ruban. À chaque instant, elle se trouve
-dans l'un des \emph{états} prévus, en nombre fini. Un ensemble
+dans l'un des \emph{états} prévus, dont le nombre est fixé à l'avance. Un ensemble
 d'instructions détermine les actions de la tête. Chaque instruction
 s'applique lorsque la machine se trouve dans un état donné et lit
 un symbole donné. Elle précise quel symbole écrire sur la case
@@ -11,8 +11,7 @@ courante, s'il faut déplacer la tête d'une case vers la gauche ou
 vers la droite ou la laisser sur place, et dans quel état passer.
 Supposons que le ruban porte une \emph{entrée}, représentée par une
 suite de symboles. On place la machine dans l'état initial prévu,
-la tête sur la première case réservée à l'entrée, juste à droite du
-marqueur. Les instructions déterminent alors, étape par étape, une
+la tête sur la case la plus à gauche de l'entrée. Les instructions déterminent alors, étape par étape, une
 suite de \emph{configurations}. Chacune est donnée par le contenu du
 ruban, la position de la tête et l'état de la machine. Si la machine
 atteint une configuration pour laquelle aucune instruction ne correspond

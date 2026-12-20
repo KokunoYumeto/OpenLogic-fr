@@ -82,14 +82,13 @@ de~$\RightR{\lforall}$.
 \end{explain}
 
 \begin{explain}
-Dans \RightR{\lexists} et \LeftR{\lforall}, $t$ est un terme clos
-quelconque. Dans \LeftR{\lexists} et \RightR{\lforall}, la
-!!{constant}~$a$ doit être absente de tout le séquent inférieur.
-Elle ne peut donc apparaître, dans le séquent supérieur, que
-dans l'instance $!A(a)$, à la place des occurrences libres de~$x$.
-Cette condition est indispensable à la correction du système.
-Sans elle, on pourrait dériver des séquents qui ne sont pas valides,
-comme le montrent les deux arbres suivants :
+Dans \RightR{\lexists} et \LeftR{\lforall}, le terme~$t$ n'est soumis à
+aucune restriction. En revanche, dans les règles \LeftR{\lexists} et
+\RightR{\lforall}, la condition sur l'eigenvariable exige que la
+!!{constant}~$a$ n'apparaisse nulle part en dehors de~$!A(a)$ dans le
+séquent supérieur. Elle est nécessaire à la correction du système : il ne
+doit permettre d'obtenir que des séquents valides. Sans cette condition,
+on pourrait écrire :
 \begin{prooftree}
   \Axiom$!A(a) \fCenter !A(a)$
   \RightLabel{*\LeftR{\lexists}}
@@ -104,11 +103,7 @@ comme le montrent les deux arbres suivants :
   \RightLabel{\LeftR{\lexists}}
   \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
 \end{prooftree}
-Or le schéma de séquent
-$\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ n'est pas valide
-en général. Prenons pour $!A(x)$ la formule $\Atom{\Obj P}{x}$.
-Sur un domaine de deux éléments, interprétons $\Obj P$ par un
-singleton. L'antécédent est alors vrai et le conséquent faux.
+Or $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ n'est pas valide.
 %
 %
 %

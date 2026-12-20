@@ -118,7 +118,6 @@ Notons $P(n)$ l'énoncé :
 on peut obtenir
 tout entier compris
 entre $n$ et~$6n$.~»
-Le cas sans dé a été établi ci-dessus.
 Pour démontrer cet énoncé
 par récurrence, établissons :
 %
@@ -245,10 +244,9 @@ que $s_n=n(n+1)/2$.
   Que vaut $s_{k+1}$ ?
   Par définition,
   $s_{k+1}=s_k+(k+1)$.
-  En substituant
-  $s_k=k(k+1)/2$
-  et en calculant,
-  nous obtenons :
+  Par hypothèse de récurrence, $s_k=k(k+1)/2$. Nous pouvons substituer cette
+valeur dans l'égalité précédente ; il ne reste alors qu'un petit calcul
+sur les fractions :
   \begin{align*}
     s_{k+1}
       & = \frac{k(k+1)}{2}+(k+1)\\

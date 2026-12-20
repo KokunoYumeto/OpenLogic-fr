@@ -76,8 +76,7 @@ avoir la forme suivante :
 
 En déplaçant $\lnot !A \lor !B$ à l'extrémité gauche de l'antécédent,
 nous pouvons appliquer \LeftR{\lor}. Le schéma de cette règle nous
-conduit aux deux prémisses suivantes. L'échange se fait dans
-l'antécédent, de sorte que l'arbre emploie $\LeftR{\Exchange}$ :
+conduit aux deux prémisses suivantes :
 %
 %
 \begin{prooftree}
@@ -211,14 +210,11 @@ une difficulté :
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
-Pour deux atomes $!A$ et $!B$ auxquels on peut donner
-respectivement les valeurs vrai et faux, le séquent au sommet
-de la branche de droite n'est pas valide. Aucune règle logique
-ne le réduit et des inférences structurelles ne suffisent pas à
-l'obtenir à partir d'un séquent initial. Si $!A$ et $!B$ sont
-identiques, il est déjà initial. La recherche échoue donc pour
-le schéma général. Revenons avant \LeftR{\land} et appliquons
-plutôt \LeftR{\lor} :
+Le sommet de la branche de droite ne peut plus être réduit, et des
+inférences structurelles ne permettent pas de le ramener à un séquent
+initial : ce n'est donc pas la bonne voie. C'était manifestement une
+erreur d'appliquer la règle \LeftR{\land} ci-dessus. Revenons à
+l'étape précédente et appliquons plutôt la règle \LeftR{\lor} :
 \begin{prooftree}
 \AxiomC{}
 \UnaryInf$\lnot !A, !A \land !B \fCenter $
@@ -254,9 +250,9 @@ En achevant chaque branche comme précédemment, nous obtenons :
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
 \end{prooftree}
-(On peut aussi placer les règles pour $\land$ plus bas que celles
-pour $\lnot$, en effectuant les échanges à gauche nécessaires pour
-placer la formule principale à l'extrémité de l'antécédent.)
+(Nous aurions pu, dans ces étapes, placer les règles pour $\land$
+plus bas que celles pour $\lnot$ et obtenir tout de même une
+!!{derivation} correcte.)
 \end{ex}
 
 \begin{ex}
@@ -278,7 +274,7 @@ de !!{derivation} suivantes :
 \RightLabel{\RightR{\lor}}
 \UnaryInf$ \fCenter !A \lor \lnot !A$
 \end{prooftree}
-Aucune de ces deux tentatives n'aboutit, en général, à un séquent
+Aucune de ces deux tentatives n'aboutit, bien sûr, à un séquent
 initial. L'idée est d'utiliser la contraction, qui réunit deux
 occurrences d'!!a{sentence} en une seule. Lors de la recherche d'une
 preuve, c'est-à-dire en allant du bas vers le haut, nous pouvons donc

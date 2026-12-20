@@ -34,10 +34,11 @@ modèles de ces axiomes.
 
 Prenons comme exemple très simple les préordres. Un préordre est une
 relation~$R$ sur un ensemble~$A$ qui est à la fois réflexive et
-transitive. Prenons un ensemble non vide $A$ et une relation binaire
-$R \subseteq A \times A$. Ces données définissent !!a{structure}
-du langage du premier ordre qui a pour seul symbole de relation
-le prédicat binaire~$\Obj P$. Nous posons $\Domain{M} = A$
+transitive. Dans cet exemple, nous nous limitons aux préordres sur des
+ensembles non vides. Un ensemble non vide~$A$ muni d'une relation binaire
+$R \subseteq A \times A$ est exactement ce qu'il faut pour donner
+!!a{structure} d'un langage du premier ordre qui a pour seul symbole de
+relation le prédicat binaire~$\Obj P$. Nous posons $\Domain{M} = A$
 et $\Assign{\Obj P}{M} = R$. Puisque $R$ est un
 préordre, elle est réflexive et transitive, et nous pouvons trouver un
 ensemble~$\Gamma$ d'!!{sentence}s de la logique du premier ordre qui
@@ -55,29 +56,25 @@ transitive). Nous voyons qu'!!a{structure}~$\Struct{M}$ est un modèle
 de ces deux !!{sentence}s~$\Gamma$ si et seulement si $R$, c'est-à-dire
 $\Assign{\Obj P}{M}$, est un préordre sur~$A$, c'est-à-dire sur
 $\Domain{M}$. Autrement dit, les modèles de~$\Gamma$ sont exactement
-les préordres sur des ensembles non vides. Un !!{sentence} du langage
-dont~$\Obj P$ est le seul !!{predicate} est vrai dans tous ces
-préordres si et seulement s'il
-est une conséquence logique de~$\Gamma$. Les deux axiomes de
-réflexivité et de transitivité en sont des exemples. Tout résultat
-démontré au sujet des modèles de~$\Gamma$ vaut donc pour tous ces
-préordres.
+les préordres. Toute propriété commune à tous les préordres qui peut
+s'exprimer dans le langage du premier ordre dont~$\Obj P$ est le seul
+!!{predicate} (comme la réflexivité et la transitivité ci-dessus) est
+une conséquence logique des deux !!{sentence}s de~$\Gamma$, et
+réciproquement. Tout ce que nous pouvons démontrer au sujet des modèles
+de~$\Gamma$, nous l'avons donc démontré pour tous les préordres.
 
-Pour chaque théorie et chaque classe de modèles particulières, comme
-$\Gamma$ et la classe des préordres sur des ensembles non vides,
-des questions intéressantes
+Pour chaque théorie et chaque classe de modèles particulières (comme
+$\Gamma$ et tous les préordres), des questions intéressantes
 se posent sur ce qui peut et ne peut pas s'exprimer dans le langage du
 premier ordre correspondant. Certaines propriétés des !!{structure}s
 présentent un intérêt pour tous les langages et toutes les classes de
-modèles, notamment celles qui concernent la taille du !!{domain}.
-Dans un langage avec l'égalité, pour tout~$n \in \PosInt$, un
-!!{sentence} peut imposer que le !!{domain} contienne exactement
-$n$~!!{element}s. Un ensemble infini d'!!{sentence}s peut imposer
-que le !!{domain} soit infini. Le théorème de compacité exclut en
-revanche qu'un ensemble d'!!{sentence}s ait pour modèles exactement
-les structures de domaine fini. Dans un langage au plus dénombrable,
-le théorème de L\"owenheim--Skolem descendant exclut de même qu'un
-ensemble d'!!{sentence}s ait pour modèles exactement les structures
-de domaine !!{nonenumerable}.
+modèles : ce sont celles qui concernent la taille du !!{domain}.
+On peut toujours exprimer, par exemple, que le !!{domain} contient
+exactement $n$~!!{element}s, pour tout~$n \in \PosInt$. On peut aussi
+exprimer, au moyen d'un ensemble infini d'!!{sentence}s, que le
+!!{domain} est infini. Mais on ne peut pas exprimer que le !!{domain}
+est fini, ni qu'il est !!{nonenumerable}. Ces résultats sur les limites
+des langages du premier ordre sont des conséquences des théorèmes de
+compacité et de L\"owenheim--Skolem.
 
 \end{document}
