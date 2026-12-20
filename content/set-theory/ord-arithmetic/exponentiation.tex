@@ -11,28 +11,19 @@ synthétique \emph{simple}.
 
 Il existe certes des définitions synthétiques
 \emph{explicites}. En voici une. Soit
-$\text{finfun}(\alpha,\beta)$ l'ensemble des
-fonctions $f \colon \beta \to \alpha$
-pour lesquelles
-$\Setabs{\gamma \in \beta}{f(\gamma) \neq 0}$
-est équipotent à un nombre naturel.\footnote{Note
-de l'édition française : l'original inverse ici
-le domaine et le codomaine. Pour représenter
-$\ordexpo{\alpha}{\beta}$, il faut des fonctions
-de $\beta$ vers $\alpha$, dont le support est
-un sous-ensemble fini de $\beta$.}
+$\text{finfun}(\alpha,\beta)$ l'ensemble des fonctions $f \colon \alpha \to \beta$ pour lesquelles
+$\Setabs{\gamma \in \alpha}{f(\gamma) \neq 0}$
+est équipotent à un nombre naturel.
 Définissons un bon ordre sur
 $\text{finfun}(\alpha,\beta)$ en posant
 $f \sqsubset g$ si et seulement si
 $f \neq g$ et
 $f(\gamma_0) < g(\gamma_0)$, où
-$\gamma_0 =
-\text{max}\Setabs{\gamma \in \beta}
-{f(\gamma) \neq g(\gamma)}$.
+$\gamma_0 = \text{max}\Setabs{\gamma \in \alpha}
+  {f(\gamma) \neq g(\gamma)}$.
 Nous pouvons alors définir
 $\ordexpo{\alpha}{\beta}$ comme
-$\ordtype{\text{finfun}(\alpha, \beta),
-\sqsubset}$. Potter emploie cette définition
+$\ordtype{\text{finfun}(\beta, \alpha), \sqsubset}$. Potter emploie cette définition
 explicite, puis explique aussitôt :
 \begin{quote}
 	Le choix de cet ordre est entièrement déterminé
@@ -48,31 +39,21 @@ En effet. Nous avons expliqué l'addition comme
 $\beta$~», et la multiplication comme
 «~une suite de $\beta$ copies de $\alpha$~».
 Mais nous n'avons rien d'aussi concis à dire sur
-$\text{finfun}(\alpha, \gamma)$. Nous définirons
-donc l'exponentiation ordinale \emph{par}
+$\text{finfun}(\alpha, \gamma)$. Nous définirons donc l'exponentiation ordinale simplement \emph{par}
 récursion transfinie :
 
 \begin{defn}\ollabel{ordexporecursion}
-Pour $\alpha>0$, posons :
 \begin{align*}
-	\ordexpo{\alpha}{0} &= 1\\
-	\ordexpo{\alpha}{\beta\ordplus 1}
-	&= \ordexpo{\alpha}{\beta} \ordtimes \alpha\\
-	\ordexpo{\alpha}{\beta}
-	&= \bigcup_{\delta < \beta}
-	\ordexpo{\alpha}{\delta}
-	&& \text{si $\beta$ est un ordinal limite}
+\ordexpo{\alpha}{0} &= 1\\
+\ordexpo{\alpha}{\beta\ordplus 1} &=
+  \ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+\ordexpo{\alpha}{\beta} &=
+  \bigcup_{\delta < \beta} \ordexpo{\alpha}{\delta}
+  && \text{si $\beta$ est un ordinal limite et $\alpha \neq 0$}\\
+\ordexpo{0}{\beta} &= 0
+  && \text{si $\beta$ est un ordinal limite}
 \end{align*}
-Pour la base nulle, posons
-$\ordexpo{0}{0}=1$ et
-$\ordexpo{0}{\beta}=0$ si $\beta>0$.
-\footnote{Note de l'édition française : la règle
-pour les exposants limites, appliquée dans
-l'original sans restriction à la base $0$,
-donnerait $\ordexpo{0}{\omega}=1$ à cause du
-terme d'exposant $0$. La restriction et le cas
-de base nulle rétablissent la convention
-ordinale usuelle.}
+
 \end{defn}
 
 Si nous travaillions \emph{en tant que} théoriciens
@@ -94,8 +75,7 @@ $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$.
 À l'aide de la récurrence transfinie, démontrez
 que, si nous définissons
 $\ordexpo{\alpha}{\beta} =
-\ordtype{\text{finfun}(\alpha, \beta),
-\sqsubset}$, nous obtenons les équations
+\ordtype{\text{finfun}(\beta, \alpha), \sqsubset}$, nous obtenons les équations
 de récursion de la
 \olref[sth][ord-arithmetic][expo]{ordexporecursion}.
 \end{prob}

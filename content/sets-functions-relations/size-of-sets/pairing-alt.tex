@@ -25,7 +25,7 @@ place, et ainsi de suite.
 %
 %
 Le début, encore incomplet, de l’énumération est alors :
-{\small\[
+{\small\setlength{\arraycolsep}{2.8pt}\[
 \begin{array}{@{}c c c c c c c c c c c@{}}
 \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
 \tuple{0,0} &  & \tuple{0,1} &  & \tuple{0,2} &  & \tuple{0,3} & & \tuple{0,4} &  & \dots \\
@@ -33,7 +33,7 @@ Le début, encore incomplet, de l’énumération est alors :
 \]}
 Recommençons avec les couples $\tuple{1,m}$ aux places encore
 vides, en laissant de nouveau une place vide sur deux :
-{\small\[
+{\small\setlength{\arraycolsep}{2.8pt}\[
 \begin{array}{@{}c c c c c c c c c c c@{}}
 \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
 \tuple{0,0} & \tuple{1,0} & \tuple{0,1} &  & \tuple{0,2} & \tuple{1,1} &
@@ -44,7 +44,7 @@ Insérons de même les couples $\tuple{2,m}$, puis $\tuple{3,m}$,
 et ainsi de suite.
 %
 L’énumération complète commence ainsi :
-{\small\[
+{\small\setlength{\arraycolsep}{2.8pt}\[
 \begin{array}{@{}cc c c c c c c c c c@{}}
 \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 & \mathbf 5 & \mathbf 6 & \mathbf 7 & \mathbf 8 & \mathbf 9 & \mathbf{10} & \dots \\ \\
 \tuple{0,0} & \tuple{1,0} & \tuple{0,1} & \tuple{2,0}  & \tuple{0,2} &
@@ -95,8 +95,8 @@ La fonction $h\colon \Nat^2 \to \Nat$ définie par
 \[
 h(n,m) = 2^n (2m+1) - 1
 \]
-est une fonction de couplage. Pour tout $k \in \Nat$, l’unique
-décomposition $k+1=2^n(2m+1)$ montre que $h$ est bijective.
+est une fonction de couplage pour l’ensemble~$\Nat^2$ des couples
+d’entiers naturels.
 \end{ex}
 
 \begin{explain}
@@ -107,19 +107,16 @@ le couple $\tuple{1,2}$ a pour code $2^{1} \cdot (2 \cdot 2 + 1) - 1 = 2
 $2^{2} \cdot (2 \cdot 6 + 1) - 1 = 51$.
 \end{explain}
 
-Il suffit parfois de coder les couples d’entiers naturels~$\Nat^2$
-sans exiger que le codage soit surjectif. L’inverse d’un tel codage,
-considéré sur l’ensemble d’arrivée entier, est alors une fonction
-partielle, définie seulement sur les codes effectivement utilisés.
+Il suffit parfois de coder les couples d’entiers naturels~$\Nat^2$ sans
+exiger que le codage soit surjectif. De tels codages ont des inverses qui
+ne sont que des fonctions partielles.
 
 \begin{ex}
 La fonction $j\colon \Nat^2 \to \Nat^+$ définie par
 \[
 j(n,m) = 2^n3^m
 \]
-est injective. En considérant ses valeurs comme des éléments de
-$\Nat$, on obtient donc aussi une fonction !!{injective}
-$\Nat^2 \to \Nat$.
+est une fonction !!{injective} $\Nat^2 \to \Nat$.
 \end{ex}
 
 \end{document}

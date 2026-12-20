@@ -10,7 +10,7 @@
 \olsection{Énumération des machines de Turing}
 
 \begin{explain}
-Nous pouvons montrer que l'ensemble des machines de Turing, à renommage près, est
+Nous pouvons montrer que l'ensemble des machines de Turing est
 !!{enumerable}. Chaque machine possède en effet une description
 finie. Son ensemble d'états et son alphabet de ruban sont finis.
 La fonction de transition est une fonction partielle de
@@ -22,10 +22,8 @@ couples d'arguments, en nombre fini, où elle est définie.
 Une subtilité demeure. Notre définition ne restreint pas les
 !!{element}s qui peuvent constituer les états ou l'alphabet du
 ruban : techniquement, pour chaque nombre réel, il existe par
-exemple une machine qui l'emploie comme état. Pris à la lettre,
-l'ensemble des machines munies de telles étiquettes arbitraires
-ne serait donc pas dénombrable.\footnote{Précision éditoriale : la première affirmation source doit être comprise à renommage des états et symboles près. Les étiquettes réelles fournissent déjà une famille non dénombrable de tuples littéralement distincts.} Mais le \emph{comportement} d'une
-machine ne dépend pas des objets choisis pour nommer ses états
+exemple une machine qui l'emploie comme état. Mais le
+\emph{comportement} d'une machine ne dépend pas des objets choisis pour nommer ses états
 et ses symboles. Considérons les deux machines représentées en
 \olref{fig:variants}.
 \begin{figure}
@@ -130,21 +128,21 @@ pas calculables par machine de Turing.
 
 \begin{proof}
 L'ensemble $(\PosInt)^*$ des suites finies d'entiers positifs
-est !!{enumerable} (\cref{sfr:siz:zigzag:prob:posint-star}).
+est !!{enumerable} (\zcref{sfr:siz:zigzag:prob:posint-star}).
 L'ensemble des descriptions de machines standard, qui est une
 partie de~$(\PosInt)^*$, est donc lui aussi dénombrable. Toute fonction
 calculable par machine de Turing de $\Nat$ vers~$\Nat$ est
 calculée par au moins une machine de Turing, et même par
 plusieurs. En renommant ses états et ses symboles par des
 entiers positifs --- notamment $\TMendtape$ par~$1$,
-$\TMblank$ par~$2$ et $\TMstroke$ par~$3$ ---, nous obtenons
-une machine standard qui calcule la même fonction sous ce
-codage. L'ensemble des fonctions de $\Nat$ vers~$\Nat$
+$\TMblank$ par~$2$ et $\TMstroke$ par~$3$ ---, nous voyons que
+toute fonction calculable par machine de Turing est calculée par
+une machine standard. L'ensemble des fonctions de $\Nat$ vers~$\Nat$
 calculables par machine de Turing est donc dénombrable.
 
 En revanche, l'ensemble de \emph{toutes} les fonctions de
 $\Nat$ vers~$\Nat$ n'est pas !!{enumerable}
-(\cref{sfr:siz:red:prob:nat-nat}). Si chacune de ces fonctions
+(\zcref{sfr:siz:red:prob:nat-nat}). Si chacune de ces fonctions
 était calculée par une machine de Turing, les descriptions
 des machines qui les calculent permettraient de les énumérer
 toutes. Certaines fonctions ne sont donc pas calculables par

@@ -58,21 +58,16 @@ littéralement : déplacer sa tête vers la gauche alors qu'elle
 lit la case la plus à gauche. Notre définition la laisse
 sur place au lieu de la faire « tomber » hors du ruban,
 mais on pourrait décider que la machine s'arrête alors.
-Cette convention est également équivalente. Une première
-idée, pour simuler une machine qui préserve un marqueur de début du
-ruban propre à la case~$0$ et s'arrête lorsqu'elle tente de quitter
-cette case vers la gauche, serait de
-supprimer toute transition
-$\delta(q,\TMendtape)=
-\tuple{q',\sigma,\TMleft}$ : elle s'arrêterait alors
-au lieu de tenter ce déplacement sur~$\TMendtape$.\footnote{
-Précision éditoriale : nous explicitons aussi le cas où la case $0$ est écrasée, omis dans la réserve source. Sans cette hypothèse sur le marqueur, cela ne suffit pas \emph{tout à fait} : rien n'interdit d'écrire
-puis de lire~$\TMendtape$ dans une case autre que~$0$
-(voir l'\olref[una]{ex:mover}), ni d'écraser le contenu
-de la case~$0$. Une simulation correcte peut réserver
-un marqueur distinct~$\TMendtape'$ à la case~$0$,
-coder séparément le contenu de cette case et utiliser
-un autre symbole pour les autres occurrences du marqueur.}
+Cette convention est également équivalente : on peut simuler une
+machine qui préserve un marqueur de début du ruban propre à la
+case~$0$ et s'arrête lorsqu'elle tente de se déplacer vers la gauche
+depuis la case~$0$, en supprimant toute transition
+$\delta(q,\TMendtape)=\tuple{q',\sigma,\TMleft}$. Au lieu de tenter ce
+déplacement sur~$\TMendtape$, la machine s'arrête alors.\footnote{Cela
+ne fonctionne pas \emph{tout à fait}, car rien n'empêche d'écrire et
+de lire~$\TMendtape$ dans d'autres cases que la case~$0$ (voir
+l'\olref[una]{ex:mover}). On peut contourner la difficulté en
+ajoutant un second symbole~$\TMendtape'$ à employer à cette fin.}
 
 Les nombres, et donc les entrées et sorties des fonctions
 calculées, peuvent aussi être représentés de différentes
@@ -82,13 +77,13 @@ deux symboles en plus de~$\TMblank$ et de~$\TMendtape$.
 
 Voici le fait remarquable : aucune de ces variantes
 ne change l'ensemble des fonctions calculables par une
-machine de Turing ; les ressources de temps ou d'espace peuvent, elles, changer. \emph{Une fonction calculable selon
-l'une de ces définitions l'est aussi selon toutes les autres.}\footnote{Pour la variante non déterministe, on retient une valeur lorsqu'une branche finie la produit, et toutes les branches produisant une valeur doivent s'accorder sur celle-ci. L'exploration en largeur des branches finies retrouve cette valeur dès qu'elle existe ; l'existence de choix ne fournit pas un oracle.}
+machine de Turing. \emph{Une fonction calculable selon
+l'une de ces définitions l'est aussi selon toutes les autres.}
 
-Nous ne démontrerons pas ce résultat en détail. Considérons
-simplement les rubans infinis dans les deux directions ou
-les machines à plusieurs rubans : ces variantes n'ajoutent
-aucune puissance de calcul. En effet, une machine à un seul
+Nous ne démontrerons pas ce résultat en détail. En voici un seul
+exemple : autoriser un ruban infini dans les deux directions, ou
+plusieurs rubans, n'ajoute aucune puissance de calcul. La raison
+en est, en gros, qu'une machine à un seul
 ruban infini dans une direction peut les simuler. À l'aide
 d'états et d'instructions supplémentaires, on peut, par
 exemple, traduire le programme d'une machine à plusieurs

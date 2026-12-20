@@ -118,9 +118,9 @@ Si $\gamma$ est infini, on obtient :
 	\precsim ((\gamma \ordplus 1)
 	\ordtimes (\gamma \ordplus 1))\\
 	&\approx (\gamma \ordtimes \gamma)
-	\text{, par le
+	\text{, voir
 	\olref[ord-arithmetic][using-addition]{ordinfinitycharacter}
-	et la \olref{simplecardproduct}}\\
+	et \olref{simplecardproduct}}\\
 	&\approx \gamma
 	\text{, par l'hypothèse de minimalité}\\
 	& \prec \alpha
@@ -142,25 +142,29 @@ Nous obtenons enfin le résultat qui simplifie
 les opérations :
 
 \begin{thm}\ollabel{cardplustimesmax}
-Si $\cardfont{a}, \cardfont{b}$ sont des
-cardinaux infinis, alors :
+Si $\cardfont{a}$ et $\cardfont{b}$ sont deux cardinaux non nuls
+dont l'un au moins est infini, alors
 \[
-	\cardfont{a}
-\cardtimes \cardfont{b}
-= \cardfont{a} \cardplus \cardfont{b}
-= \text{max}(\cardfont{a}, \cardfont{b}).
+  \cardfont{a}\cardtimes\cardfont{b}
+  = \cardfont{a}\cardplus\cardfont{b}
+  = \max(\cardfont{a},\cardfont{b}).
 \]
 \end{thm}
 
 \begin{proof}
-Sans perte de généralité, supposons que
-$\cardfont{a} = \max(\cardfont{a}, \cardfont{b})$.
-Alors, par le \olref{alphatimesalpha},
-$\cardfont{a}\cardtimes\cardfont{a}
-= \cardfont{a}
-\leq \cardfont{a}\cardplus \cardfont{b}
-\leq \cardfont{a} \cardplus \cardfont{a}
-\leq \cardfont{a} \cardtimes\cardfont{a}$.
+Par commutativité, quitte à échanger les deux cardinaux, supposons que
+$\cardfont{a}=\max(\cardfont{a},\cardfont{b})$.
+Alors $\cardfont{a}$ est infini et
+$1\leq\cardfont{b}\leq\cardfont{a}$. La \olref[opps]{cardopsmonotone}
+et le \olref{alphatimesalpha} donnent
+\begin{align*}
+\cardfont{a}&\leq \cardfont{a}\cardplus\cardfont{b}
+ \leq\cardfont{a}\cardplus\cardfont{a}
+ \leq\cardfont{a}\cardtimes\cardfont{a}=\cardfont{a},\\
+\cardfont{a}&=\cardfont{a}\cardtimes 1
+ \leq\cardfont{a}\cardtimes\cardfont{b}
+ \leq\cardfont{a}\cardtimes\cardfont{a}=\cardfont{a}.
+\end{align*}
 \end{proof}
 \noindent
 De même, si $\cardfont{a}$ est infini,

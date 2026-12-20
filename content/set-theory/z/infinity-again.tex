@@ -46,23 +46,13 @@ $x \cup \{x\} \in I$ chaque fois que $x \in I$.
 \end{align*}
 \end{axiom}
 
-L'ensemble $I$ fourni par l'axiome de l'infini est infini au sens de
-Dedekind. Soit $s(x)=x\cup\{x\}$ et soit $\omega$ la plus petite partie
-de $I$ qui contient $\emptyset$ et qui est stable par $s$.
-L'ensemble vide est transitif. Si $x$ est transitif, tout élément de
-$s(x)$ est inclus dans $x$, puisqu'il appartient à $x$ ou est égal à
-$x$. Donc $s(x)$ est transitif et, par récurrence, tout élément de
-$\omega$ l'est. Pour $x\in\omega$, on a $\bigcup s(x)=x$ puisque
-$\bigcup x\subseteq x$. Ainsi $s$ est injective sur $\omega$. De plus,
-$x\in s(x)$, donc son image omet $\emptyset$.
-L'application égale à $s$ sur $\omega$ et à l'identité sur
-$I\setminus\omega$ est alors une injection de $I$ dans lui-même dont
-l'image omet $\emptyset$.
-
-Le \olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra} donne alors une algèbre de Dedekind.
-Nous prenons pour ensemble des nombres naturels $\omega$, avec
-$\emptyset$ comme élément initial et la restriction de $s$ comme
-successeur.
+On voit facilement que l'ensemble $I$ fourni par l'axiome de l'infini est
+infini au sens de Dedekind. Son élément distingué est~$\emptyset$, et
+l'injection sur~$I$ est donnée par $s(x)=x\cup\{x\}$. Or le
+\olref[sfr][infinite][dedekind]{thm:DedekindInfiniteAlgebra} a montré
+comment extraire une algèbre de Dedekind d'un ensemble infini au sens de
+Dedekind ; nous la prendrons pour ensemble des nombres naturels. Plus
+précisément :
 \begin{defn}\ollabel{defnomega}
 Soit $I$ un ensemble quelconque fourni par l'axiome de l'infini. Soit
 $s$ la fonction $s(x) = x \cup \{x\}$. Posons $\omega =
@@ -84,7 +74,7 @@ Aucun nombre naturel n'est infini au sens de Dedekind.
 \end{prop}
 
 \begin{proof}
-La démonstration procède par récurrence, selon la
+La démonstration procède par récurrence, selon le
 \olref[sfr][infinite][induction]{thm:dedinfiniteinduction}. Il est
 clair que $0 = \emptyset$ n'est pas infini au sens de Dedekind. Pour
 l'étape de récurrence, établissons la contraposée : si, par impossible,
@@ -110,11 +100,10 @@ h(x) =
 	\end{cases}
 \]
 Les fonctions $h$ et $f$ coïncident partout sauf au point où
-$h(f^{-1}(n)) = m \neq n = f(f^{-1}(n))$. Comme $m$ n'appartient pas
-à l'image de l'!!{injection} $f$, l'application $h$ est injective.
-Son image omet $n$, donc $\ran{h} \subsetneq \dom{h} = s(n)$.
-L'argument du premier cas montre alors que $n$ est infini au sens
-de Dedekind.
+$h(f^{-1}(n)) = m \neq n = f(f^{-1}(n))$. Comme $f$ est
+!!a{injection}, $n \notin \ran{h}$, et
+$\ran{h} \subsetneq \dom{h} = s(n)$. L'argument du premier cas
+montre alors que $n$ est infini au sens de Dedekind.
 \end{proof}
 
 Reste cependant à savoir comment \emph{justifier} l'axiome de l'infini.

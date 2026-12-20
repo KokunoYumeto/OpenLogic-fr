@@ -32,8 +32,9 @@ sous-ensembles finis l'entraîne déjà.
 
 \begin{thm}[Théorème de compacité]
 \ollabel{thm:compactness}
-Soient $\Gamma$ un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} et $!A$
-\iftag{FOL}{un !!{sentence}}{une !!{formula}} du même langage. Alors :
+Pour tout ensemble~$\Gamma$ \iftag{FOL}{d'!!{sentence}s}{de
+!!{formula}s} et \iftag{FOL}{tout !!{sentence}}{toute
+!!{formula}}~$!A$ :
 \begin{enumerate}
   \item $\Gamma\Entails !A$ si et seulement s'il existe un
     sous-ensemble fini $\Gamma_0\subseteq\Gamma$ tel que
@@ -119,11 +120,10 @@ $\Sat{M}{\Gamma}$, $\Gamma'\subseteq\Gamma$, et $c$ n'apparaît pas
 dans~$\Gamma$ ; donc $\Sat{M'}{\Gamma'}$. Ainsi,
 $\Sat{M'}{\Gamma'\cup\Delta'}$ pour chaque sous-ensemble fini
 $\Gamma'\cup\Delta'$ de~$\Gamma\cup\Delta$. Par compacité,
-$\Gamma\cup\Delta$ est satisfaisable. Soit $\Struct{M^+}$ l'un de
-ses modèles. Le réduit de~$\Struct{M^+}$ au langage~$\Lang L$ est
-un modèle de~$\Gamma$ qui n'est pas couvert : l'élément
-$\Assign{c}{M^+}$ de son domaine est distinct de la valeur de tout
-terme clos~$t$ de~$\Lang L$.
+$\Gamma\cup\Delta$ est satisfaisable. Il existe donc des modèles~$\Struct{M}$ de~$\Gamma\cup\Delta$. Le
+réduit de chacun d'eux à~$\Lang{L}$ est un modèle de~$\Gamma$, mais il
+n'est pas couvert, puisque $\Value{c}{M}\neq\Value{t}{M}$ pour tout
+terme clos~$t$ de~$\Lang{L}$.
 \end{ex}
 
 \begin{ex}
@@ -136,7 +136,7 @@ interprétations usuelles. Ainsi, $\Gamma$ exprime tous les énoncés
 de~$\Lang{L}$ vrais dans les rationnels. Dans~$\Rat$ (et même
 dans~$\Real$), aucun nombre~$r$ n'est supérieur à~$0$ tout en étant
 inférieur à~$1/k$ pour chaque $k\in\PosInt$. Un tel nombre, s'il
-existait, serait un \emph{infinitésimal strictement positif}. Le théorème de compacité permet de montrer qu'il existe des
+existait, serait un \emph{infinitésimal} : non nul, mais infiniment petit. Le théorème de compacité permet de montrer qu'il existe des
 modèles de~$\Gamma$ contenant des infinitésimaux. Notre langage n'a
 pas de !!{function} de division (la division par zéro n'est pas
 définie, alors que les !!{function}s doivent être interprétés par
@@ -193,18 +193,16 @@ théorie permet donc de ne conserver que ses modèles infinis : les
 modèles de $\Gamma\cup\Delta$ sont exactement les modèles infinis
 de~$\Gamma$.
 
-Une \emph{théorie}, c'est-à-dire un ensemble d'énoncés du premier
-ordre, peut ainsi imposer l'infinitude. Le théorème de compacité
-montre toutefois qu'aucun ensemble d'énoncés ne peut caractériser
-exactement la finitude. Supposons en effet qu'un ensemble d'énoncés
+La logique du premier ordre peut donc exprimer l'infinitude. Le
+théorème de compacité montre en revanche qu'elle ne peut pas exprimer
+la finitude. Supposons en effet qu'un ensemble d'énoncés
 $\Lambda$ soit satisfait dans toutes les !!{structure}s finies et
 seulement dans celles-ci. Alors $\Delta\cup\Lambda$ est finiment
 satisfaisable. Pourquoi ? Soit
 $\Delta'\cup\Lambda'\subseteq\Delta\cup\Lambda$ un sous-ensemble
 fini, avec $\Delta'\subseteq\Delta$ et
 $\Lambda'\subseteq\Lambda$. Prenons pour~$n$ le plus grand entier
-tel que $!A_{\ge n}\in\Delta'$ ; si $\Delta'$ est vide, prenons
-$n=0$. Puisque $\Lambda$ est satisfait dans toutes les
+tel que $!A_{\ge n}\in\Delta'$ ; si $\Delta'$ est vide, prenons $n=1$. Puisque $\Lambda$ est satisfait dans toutes les
 structures finies, il existe un modèle~$\Struct{M}$ de~$\Lambda$
 dont le domaine est fini et possède au moins~$n$ !!{element}s.
 Alors $\Sat{M}{\Delta'\cup\Lambda'}$. Par compacité,

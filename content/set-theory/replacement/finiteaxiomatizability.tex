@@ -33,18 +33,18 @@ pas d'une démonstration \emph{dans} $\ZF$, mais d'une démonstration
 
 	Soit maintenant $\psi(X)$ l'abréviation de :
 	\[
-		\theta^X \land X\ne\emptyset \land X\text{ est transitif} \land
-		(\forall Y \in X)((Y\ne\emptyset\land Y\text{ est transitif})
-		\lif \lnot \theta^{Y})
+		\begin{aligned}&\theta^X \land X\ne\emptyset \land X\text{ est transitif} \land
+		\\ &\qquad(\forall Y \in X)((Y\ne\emptyset\land Y\text{ est transitif})
+		\lif \lnot \theta^{Y})\end{aligned}
 	\]
 	En gros, cela signifie que $X$ est un modèle transitif
 	de $\theta$, minimal pour $\in$ parmi ces modèles.
 	Puisque $\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$, les propriétés élémentaires des
 	rangs dans $\ZF$, donc dans $\Th{T}$, donnent :
-	\begin{equation}
+	\begin{equation*}
 		\Th{T} \Proves \exists M \psi(M).
 		\tag{*}\label{Mpsi}
-	\end{equation}
+	\end{equation*}
 	Par les deux premiers conjonctifs de $\psi(X)$, chaque fois que
 	$\Th{T} \Proves \sigma$, on a
 	$\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$.
@@ -57,17 +57,17 @@ pas d'une démonstration \emph{dans} $\ZF$, mais d'une démonstration
 		\land (\exists N \psi(N))^M)
 		\intertext{Il s'ensuit en particulier que :}
 		\Th{T} &\Proves \exists M(\psi(M)
-		\land (\exists N \in M)((N\ne\emptyset\land N\text{ est transitif})^M
+		\\ &\quad {}\land (\exists N \in M)((N\ne\emptyset\land N\text{ est transitif})^M
 		\land (\theta^N)^M))
 		\intertext{Puis, par un raisonnement élémentaire sur la transitivité :}
 		\Th{T} &\Proves \exists M(\psi(M)
-		\land (\exists N \in M)(N\ne\emptyset\land N\text{ est transitif}
+		\\ &\quad {}\land (\exists N \in M)(N\ne\emptyset\land N\text{ est transitif}
 		\land \theta^N))
 	\end{align*}
 	$\Th{T}$ est donc incohérent.\footnote{Ce
 	«~raisonnement élémentaire~» exige de démontrer
 	certains faits d'«~absoluité~» pour les ensembles
-	transitifs. Note de l'édition française : la relativisation extérieure de la transitivité de $N$ est à $M$, et non à $N$ comme dans l'original ; cet indice est corrigé.}
+	transitifs.}
 \end{proof}
 
 Voici un résultat analogue, signalé par
@@ -92,8 +92,8 @@ Voici un résultat analogue, signalé par
 	établir le schéma suivant : chaque fois que
 	$\Th{T} \Proves \sigma$, on a
 	$\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$.
-	L'absoluité de la potence de $N \in M$, lorsque $M$ est transitif et potent, permet alors de conclure
-	comme dans le \olref{zfnotfinitely}.
+	Nous terminons alors la démonstration exactement comme celle du
+\olref{zfnotfinitely}.
 
 	Cependant, établir ce schéma demande un peu plus
 	de travail que dans le \olref{zfnotfinitely}. En effet,
@@ -104,7 +104,7 @@ Voici un résultat analogue, signalé par
 	de la séparation, que
 	$\Th{T} \Proves \forall X(X\text{ est transitif et potent}
 	\lif \sigma^X)$. Nous laissons cette vérification
-	au lecteur.\footnote{Note de l'édition française : la transitivité seule, exigée dans l'original, ne suffit pas à hériter de la séparation. Par exemple, l'ordinal $3$ est transitif et contient $2$, mais pas le sous-ensemble $\{1\}$ de $2$. La preuve et l'exercice sont donc restreints aux ensembles transitifs et potents, et $\psi$ est ajustée en conséquence.}
+	au lecteur.
 \end{proof}
 \begin{prob}
 	Montrez que, pour chaque instance $\sigma$ de la

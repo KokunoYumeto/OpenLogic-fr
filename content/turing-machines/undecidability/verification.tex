@@ -25,17 +25,20 @@ Nous allons montrer par récurrence que, quels que soient~$M$ et~$w$
 et quel que soit le nombre d'étapes avant l'arrêt, il existe
 !!a{derivation} de $!T(M,w)\lif !E(M,w)$.
 
-La récurrence suit le nombre d'étapes parcourues avant d'atteindre
-une configuration d'arrêt. Nous montrerons que, pour chaque
-instant~$n$ atteint dans l'exécution de~$M$ sur~$w$,
-$!T(M,w)\Entails !C(M,w,n)$, où $!C(M,w,n)$ décrit correctement
-la configuration après~$n$ étapes. Si~$M$ s'arrête après~$n$
-étapes, cette configuration est terminale. Nous établirons aussi
-que $!C(M,w,n)\Entails !E(M,w)$ pour une telle configuration.
-Ainsi, si~$M$ s'arrête, il existe un~$n$ tel que
-$!T(M,w)\Entails !C(M,w,n)\Entails !E(M,w)$; autrement dit,
-$\Entails !T(M,w)\lif !E(M,w)$. La complétude fournit également
-une dérivation de cette implication.
+Naturellement, notre récurrence portera sur le nombre d'étapes que~$M$
+effectue avant d'atteindre une configuration d'arrêt. Nous y établirons
+que, pour chaque étape~$n$ de l'exécution de~$M$ sur l'entrée~$w$,
+$!T(M,w)\Entails !C(M,w,n)$, où $!C(M,w,n)$ décrit correctement la
+configuration de~$M$, lancée sur~$w$, après~$n$ étapes. Or, si~$M$
+s'arrête sur l'entrée~$w$ après, disons, $n$ étapes, $!C(M,w,n)$ décrira
+une configuration d'arrêt. Nous montrerons aussi que
+$!C(M,w,n)\Entails !E(M,w)$ chaque fois que $!C(M,w,n)$ décrit une
+configuration d'arrêt. Ainsi, si~$M$ s'arrête sur l'entrée~$w$, il existe
+un~$n$ tel que~$M$ soit dans une configuration d'arrêt après~$n$ étapes.
+On a donc $!T(M,w)\Entails !C(M,w,n)$, où $!C(M,w,n)$ décrit une
+configuration d'arrêt, et, puisque dans ce cas
+$!C(M,w,n)\Entails !E(M,w)$, on obtient $!T(M,w)\Entails !E(M,w)$,
+c'est-à-dire $\Entails !T(M,w)\lif !E(M,w)$.
 
 Pour la réciproque, supposons $\Entails !T(M,w)\lif !E(M,w)$.
 Cela signifie que $!T(M,w)\Entails !E(M,w)$ : $!E(M,w)$ est vrai
@@ -62,11 +65,10 @@ Soit~$!C(M,w,n)$ l'!!{sentence}
 \]
 où $q$ est l'état de~$M$ à l'instant~$n$, sa tête lit alors la
 case~$m$, la case~$i$ contient~$\sigma_i$ pour $0\le i\le k$,
-et $k$ est le plus grand des deux indices suivants :
-$\len{w}$, indice de la dernière case explicitement spécifiée
-par l'entrée initiale (ou du marqueur si $w$ est vide), et
-l'indice de la case la plus à droite que la tête a visitée
-jusqu'à l'instant~$n$, y compris sa position initiale~$1$.
+et $k$ est le plus grand des deux nombres suivants : la longueur du mot
+d'entrée~$w$ tout entier, et l'indice de la case la plus à droite que la
+tête a visitée jusqu'à l'instant~$n$ (y compris sa position
+initiale~$1$).
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -90,161 +92,155 @@ $!E(M,w)$ :
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q,\sigma}\in X}
   (\Obj Q_q(x,y)\land\Obj S_\sigma(x,y)))]]
 \]
-En effet, le couple état-symbole réellement lu appartient à~$X$,
-et $\Obj Q_{q'}(\num{m},\num{n})\land
-\Obj S_{\sigma'}(\num{m},\num{n})$ entraîne le terme correspondant
-de la disjonction lorsque $\tuple{q',\sigma'}\in X$.
+En effet, $\Obj Q_q(\num{m},\num{n})\land\Obj S_\sigma(\num{m},\num{n})
+\Entails \bigvee_{\tuple{q',\sigma'}\in X}
+(\Obj Q_{q'}(\num{m},\num{n})\land\Obj S_{\sigma'}(\num{m},\num{n}))$,
+puisque $\tuple{q,\sigma}\in X$.
 \end{proof}
 
 \begin{explain}
 Si~$M$ s'arrête sur~$w$, il existe donc un~$n$ tel que
 $!C(M,w,n)\Entails !E(M,w)$. Montrons maintenant que
-$!T(M,w)\Entails !C(M,w,n)$ pour chaque instant~$n$ atteint
-dans l'exécution.
+$!T(M,w)\Entails !C(M,w,n)$ pour tout instant~$n$.
 \end{explain}
 
 \begin{lem}
 \ollabel{lem:config}
-Pour chaque~$n$ tel que l'exécution de~$M$ sur~$w$ atteint une
-configuration après $n$ étapes, $!T(M,w)\Entails !C(M,w,n)$.
-La configuration après~$n$ étapes peut être une configuration d'arrêt.\footnote{Corrections éditoriales : la source exclut cet instant de l'énoncé du lemme, alors que la suite de la preuve l'utilise. La borne $k$ de la configuration comprend toute l'entrée explicitement donnée, même si elle finit par des blancs ; la preuve traite aussi l'entrée vide et le premier pas.}
+Pour chaque~$n$, si~$M$ ne s'est pas arrêtée avant la $n$-ième étape,
+$!T(M,w)\Entails !C(M,w,n)$.
 \end{lem}
 
 \begin{proof}
-Procédons par récurrence sur~$n$. Pour $n=0$, l'état initial et
-les symboles des cases~$0$ à~$\len{w}$ sont donnés par les
-axiomes de~$!T(M,w)$; les cases au-delà sont blanches. Si
-l'entrée est vide, la tête lit néanmoins la case~$1$ : sa
-blancheur découle de l'axiome de blancheur et de
-$\num{0}<\num{1}$. On obtient ainsi tous les conjoints de
-$!C(M,w,0)$, y compris l'énoncé de blancheur à droite de la
-borne~$k$ choisie dans sa définition. Dans le cas vide, $k=1$;
-la transitivité donne $\num{1}<x\lif\num{0}<x$, puis l'axiome
-de blancheur donne le conjoint de queue au-delà de~$\num{1}$.
+Base de la récurrence : si $n=0$ et si $w$ n'est pas vide, les conjoints
+de $!C(M,w,0)$ sont des conjoints de~$!T(M,w)$. Si $w$ est vide, alors
+$k=1$. L'axiome sur la partie blanche du ruban et $\num{0}<\num{1}$
+donnent $\Obj S_\TMblank(\num{1},\num{0})$. La transitivité donne
+$\num{1}<x\lif\num{0}<x$, de sorte que le même axiome donne aussi le
+conjoint qui porte sur les cases au-delà de~$\num{1}$. Dans les deux cas,
+$!T(M,w)$ entraîne donc tous les conjoints.
 
-Supposons que $!T(M,w)\Entails !C(M,w,n)$ et que la configuration
-après $n$ étapes ne soit pas terminale. Nous devons montrer que
-$!T(M,w)\Entails !C(M,w,n+1)$. Soit~$q$ l'état à l'instant~$n$,
-$m$ la case lue et~$\sigma$ son symbole. La fonction de transition
-est définie en~$\tuple{q,\sigma}$ et donne une instruction de
-l'une des trois formes suivantes :
+Hypothèse de récurrence : si~$M$ ne s'est pas arrêtée avant la
+$n$-ième étape, alors $!T(M,w)\Entails !C(M,w,n)$. Il faut montrer que,
+sauf si $!C(M,w,n)$ décrit une configuration d'arrêt,
+$!T(M,w)\Entails !C(M,w,n+1)$.
+
+Supposons qu'après $n$ étapes, $M$, lancée sur~$w$, soit dans
+l'état~$q$ et lise la case~$m$. Puisque~$M$ ne s'arrête pas après~$n$
+étapes, son programme doit contenir une instruction de l'une des trois
+formes suivantes :
 \begin{enumerate}
 \item \ollabel{right}
-  $\delta(q,\sigma)=\tuple{q',\sigma',\TMright}$;
+  $\delta(q,\sigma)=\tuple{q',\sigma',\TMright}$
 \item \ollabel{left}
-  $\delta(q,\sigma)=\tuple{q',\sigma',\TMleft}$;
+  $\delta(q,\sigma)=\tuple{q',\sigma',\TMleft}$
 \item \ollabel{stay}
-  $\delta(q,\sigma)=\tuple{q',\sigma',\TMstay}$.
+  $\delta(q,\sigma)=\tuple{q',\sigma',\TMstay}$
 \end{enumerate}
-Examinons ces cas.
+Examinons ces trois cas l'un après l'autre.
 
 \begin{enumerate}
-\item Supposons l'instruction~\olref{right}. D'après
-  la \olref[rep]{defn:tm-descr}\olref[rep]{rep-right}, $!T(M,w)$
-  contient l'énoncé
+\item Supposons qu'il y ait une instruction de la forme~\olref{right}.
+  D'après la \olref[rep]{defn:tm-descr}\olref[rep]{rep-right}, cela
+  signifie que
 \begin{align*}
-& \lforall[x][\lforall[y][(
-  (\Obj Q_q(x,y)\land\Obj S_\sigma(x,y))\lif {}]]\\
-&\qquad (\Obj Q_{q'}(x',y')\land
-  \Obj S_{\sigma'}(x,y')\land !A(x,y))).
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x,
+  y) \land \Obj S_\sigma(x, y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x',
+  y') \land \Obj S_{\sigma'}(x, y') \land !A(x, y)))
+\intertext{est un conjoint de~$!T(M,w)$. Il en découle l'!!{sentence}
+  suivant (instanciation universelle, $\num{m}$ pour~$x$ et
+  $\num{n}$ pour~$y$) :}
+& (\Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+\num{n})) \lif {}\\
+& \qquad (\Obj Q_{q'}(\num{m}', \num{n}') \land
+\Obj S_{\sigma'}(\num{m}, \num{n}') \land !A(\num{m}, \num{n})).
+\intertext{Par hypothèse de récurrence, $!T(M,w)\Entails !C(M,w,n)$,
+  c'est-à-dire}
+& \Obj Q_q(\num{m}, \num{n}) \land \Obj S_{\sigma_0}(\num{0}, \num{n})
+\land \dots \land \Obj S_{\sigma_k}(\num{k}, \num{n}) \land \\
+& \qquad\lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}))]\\
+\intertext{Puisque, après $n$ étapes, la case~$m$ du ruban
+  contient~$\sigma$, le conjoint correspondant est
+  $\Obj S_\sigma(\num{m}, \num{n})$. Il en découle donc :}
+& \Obj Q_{q}(\num{m}, \num{n}) \land \Obj S_{\sigma}(\num{m},
+   \num{n})
+\intertext{Nous obtenons maintenant}
+& \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+& \qquad\bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
+& \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
-  Par instanciation universelle, en remplaçant $x$ par~$\num{m}$
-  et $y$ par~$\num{n}$, nous obtenons l'!!{sentence}
-\begin{align*}
-& (\Obj Q_q(\num{m},\num{n})\land
-  \Obj S_\sigma(\num{m},\num{n}))\lif {}\\
-&\qquad (\Obj Q_{q'}(\num{m}',\num{n}')\land
-  \Obj S_{\sigma'}(\num{m},\num{n}')\land
-  !A(\num{m},\num{n})).
-\end{align*}
-  Par l'hypothèse de récurrence, $!T(M,w)$ entraîne
-  $!C(M,w,n)$, donc en particulier les deux conjoints de
-  l'antécédent. Par modus ponens, il entraîne
-  $\Obj Q_{q'}(\num{m}',\num{n}')$,
-  $\Obj S_{\sigma'}(\num{m},\num{n}')$ et
-  $!A(\num{m},\num{n})$.
+de la manière suivante. La première ligne vient directement du
+conséquent de l'implication précédente, par modus ponens. Chaque conjoint
+de la ligne du milieu, qui exclut
+$\Obj S_{\sigma_m}(\num{m},\num{n}')$, découle du conjoint correspondant
+de~$!C(M,w,n)$ et de~$!A(\num{m},\num{n})$.
 
-  Pour chaque $i\le k$ distinct de~$m$, les axiomes d'ordre
-  établissent $\num{i}<\num{m}$ ou
-  $\num{m}<\num{i}$; la formule~$!A$ conserve donc le symbole
-  de la case~$i$. Nous obtenons les faits sur les cases
-  \emph{autres que celle où l'instruction écrit}\footnote{Correction éditoriale : l'ellipse du calcul source inclut encore le symbole ancien de la case $m$, bien que le commentaire l'exclue. Nous écrivons la conjonction avec $i\ne m$ et traitons séparément le symbole nouveau.} :
-\[
-\bigwedge_{\substack{0\le i\le k\\i\ne m}}
-  \Obj S_{\sigma_i}(\num{i},\num{n}').
-\]
-  Le symbole de la case~$m$ est celui, déjà établi,
-  $\sigma'$. De même, $!A(\num{m},\num{n})$ conserve la
-  blancheur à droite de~$k$. En effet, si $m<k$,
-  la \olref[rep]{prop:mlessk} et la transitivité de~$<$ donnent
-  $\lforall[x][(\num{k}<x\lif\num{m}<x)]$; si $m=k$,
-  cette implication est immédiate. En la combinant avec
-  $\lforall[x][(\num{k}<x\lif
-  \Obj S_\TMblank(x,\num{n}))]$ et avec~$!A$, nous obtenons
-  $\lforall[x][(\num{k}<x\lif
-  \Obj S_\TMblank(x,\num{n}'))]$.
+Si $m<k$, $!T(M,w)\Proves\num{m}<\num{k}$ (\olref[rep]{prop:mlessk})
+et, par transitivité de~$<$, on a
+$\lforall[x][(\num{k}<x\lif\num{m}<x)]$. Si $m=k$, alors
+$\lforall[x][(\num{k}<x\lif\num{m}<x)]$ par la logique seule. La dernière
+ligne découle alors du conjoint correspondant de~$!C(M,w,n)$, de
+$\lforall[x][(\num{k}<x\lif\num{m}<x)]$ et de~$!A(\num{m},\num{n})$. Si
+$m<k$, c'est déjà $!C(M,w,n+1)$.
 
-  Si $m<k$, ces faits décrivent déjà $!C(M,w,n+1)$.
-  Si $m=k$, la tête a aussi visité la case~$k+1$ après la
-  nouvelle étape : la borne de la description devient~$k+1$.
-  Il faut établir deux !!{sentence}s supplémentaires :
-  $\Obj S_\TMblank(\num{k}',\num{n}')$
-  et $\lforall[x][(\num{k}'<x\lif
-  \Obj S_\TMblank(x,\num{n}'))]$. Le premier fait découle de
-  $\num{k}<\num{k}'$ et de la blancheur déjà obtenue au-delà
-  de~$k$. Le second suit de la transitivité de~$<$; la dernière
-  étape de ce raisonnement est proposée en exercice ci-dessous.
+Supposons maintenant $m=k$. Dans ce cas, après $n+1$ étapes, la tête a
+aussi visité la case~$k+1$, qui est désormais la case visitée la plus à
+droite. $!C(M,w,n+1)$ a donc un nouveau conjoint,
+$\Obj S_\TMblank(\num{k}',\num{n}')$, et son dernier conjoint est
+$\lforall[x][(\num{k}'<x\lif\Obj S_\TMblank(x,\num{n}'))]$. Il faut
+vérifier que ces deux !!{sentence}s découlent eux aussi de~$!T(M,w)$.
 
-\item Supposons l'instruction~\olref{left}. D'après
-  la \olref[rep]{defn:tm-descr}\olref[rep]{rep-left}, $!T(M,w)$
-  contient la conjonction suivante, avec le terme de conservation
-  $!A(x',y)$ corrigé pour exclure la case où l'on écrit :
-\begin{align*}
-& \lforall[x][\lforall[y][(
-  (\Obj Q_q(x',y)\land\Obj S_\sigma(x',y))\lif {}]]\\
-&\qquad (\Obj Q_{q'}(x,y')\land
-  \Obj S_{\sigma'}(x',y')\land !A(x',y)))\land {}\\
-& \lforall[y][(
-  (\Obj Q_q(\num{0},y)\land
-  \Obj S_\sigma(\num{0},y))\lif {}]\\
-&\qquad (\Obj Q_{q'}(\num{0},y')\land
-  \Obj S_{\sigma'}(\num{0},y')\land
-  !A(\num{0},y))).
-\end{align*}
-  Si $m>0$, posons $l=m-1$, de sorte que $m=l+1$.
-  Le premier conjoint de cet !!{sentence} donne, par instanciation,
-\begin{align*}
-& (\Obj Q_q(\num{l}',\num{n})\land
-  \Obj S_\sigma(\num{l}',\num{n}))\lif {}\\
-&\qquad (\Obj Q_{q'}(\num{l},\num{n}')\land
-  \Obj S_{\sigma'}(\num{l}',\num{n}')\land
-  !A(\num{l}',\num{n})).
-\end{align*}
-  Si $m=0$, posons $l=0$. Le second conjoint donne l'!!{sentence}
-\begin{align*}
-& (\Obj Q_q(\num{0},\num{n})\land
-  \Obj S_\sigma(\num{0},\num{n}))\lif {}\\
-&\qquad (\Obj Q_{q'}(\num{0},\num{n}')\land
-  \Obj S_{\sigma'}(\num{0},\num{n}')\land
-  !A(\num{0},\num{n})).
-\end{align*}
-  Dans les deux cas, l'hypothèse de récurrence fournit
-  l'antécédent de l'implication applicable. Nous obtenons donc
-  $\Obj Q_{q'}(\num{l},\num{n}')$ et
-  $\Obj S_{\sigma'}(\num{m},\num{n}')$.
-  Comme $\num{l}'\ident\num{m}$ lorsque $m>0$, la formule
-  de conservation est alors $!A(\num{m},\num{n})$ dans les deux
-  cas. Elle transporte tous les symboles des autres cases et la
-  blancheur au-delà de~$k$, comme pour le déplacement à droite.
-  La tête s'étant déplacée vers la gauche ou étant restée en~$0$,
-  la borne~$k$ ne change pas. L'ensemble de ces faits est
-  précisément $!C(M,w,n+1)$.
+Nous avons déjà
+$\lforall[x][(\num{k}<x\lif\Obj S_\TMblank(x,\num{n}'))]$. Cela donne en
+particulier $\num{k}<\num{k}'\lif\Obj S_\TMblank(\num{k}',\num{n}')$. De
+l'axiome $\lforall[x][x<x']$, on tire $\num{k}<\num{k}'$. Par modus
+ponens, on obtient $\Obj S_\TMblank(\num{k}',\num{n}')$.
 
-\item Le cas de l'instruction~\olref{stay} est laissé en exercice.
+En outre, puisque $!T(M,w)\Proves\num{k}<\num{k}'$, l'axiome de
+transitivité de~$<$ donne
+$\lforall[x][(\num{k}'<x\lif\Obj S_\TMblank(x,\num{n}'))]$. (Nous
+laissons cette vérification en exercice.)
+
+\item Supposons qu'il y ait une instruction de la forme~\olref{left}.
+  Alors, d'après la \olref[rep]{defn:tm-descr}\olref[rep]{rep-left},
+\begin{align*}
+& \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
+    S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad (\Obj Q_{q'}(x, y') \land \Obj
+  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_q(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+  \land !A(\num{0}, y)))
+\intertext{est un conjoint de~$!T(M,w)$. Si $m>0$, posons $l=m-1$
+  (c'est-à-dire $m=l+1$). Du premier conjoint de l'!!{sentence}
+  ci-dessus découle :}
+& (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
+\lif {} \\
+& \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
+\num{n}') \land !A(\num{l}', \num{n}))
+\intertext{Sinon, posons $l=m=0$ et considérons l'!!{sentence} suivant,
+  qui découle du second conjoint :}
+& ((\Obj Q_q(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+!A(\num{0}, \num{n})))
+\intertext{Dans les deux cas, on obtient}
+&  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
+  \num{n}') \land {}\\
+&\qquad \bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
+  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {} \\
+& \qquad  \lforall[x][(\num{k} < x
+  \lif \Obj S_\TMblank(x, \num{n}'))]
+\end{align*}
+comme précédemment. (Remarquons que, dans le premier cas,
+$\num{l}'\ident\num{l+1}\ident\num{m}$ et que, dans le second,
+$\num{l}\ident\num{0}$.) Or c'est précisément $!C(M,w,n+1)$.
+
+\item Le cas~\olref{stay} est laissé en exercice.
 \end{enumerate}
-La récurrence établit donc
-$!T(M,w)\Entails !C(M,w,n)$ à chaque instant atteint par
-l'exécution, y compris celui de l'arrêt éventuel.
+Nous avons montré que, pour tout~$n$, $!T(M,w)\Entails !C(M,w,n)$.
 \end{proof}
 
 \begin{prob}
@@ -323,13 +319,9 @@ au moyen de l'exécution effective de~$M$ sur~$w$ :
   \text{contient le symbole $\sigma$}
   \end{array}}.
 \end{align*}
-Si l'exécution s'arrête, les relations ainsi définies ne
-contiennent aucun couple correspondant à un instant ultérieur.
-Les axiomes de transition de~$!T(M,w)$ ne prescrivent alors
-aucune étape supplémentaire : leurs antécédents y sont faux.
-
-La !!{structure}~$\Struct M$ décrit donc l'exécution réelle,
-étape par étape, et $\Sat{M}{!T(M,w)}$. Si
+Autrement dit, nous construisons la !!{structure}~$\Struct M$ de telle
+sorte qu'elle décrive, étape par étape, ce que fait réellement~$M$
+lancée sur l'entrée~$w$. On a bien $\Sat{M}{!T(M,w)}$. Si
 $\Entails !T(M,w)\lif !E(M,w)$, alors aussi
 $\Sat{M}{!E(M,w)}$, c'est-à-dire
 \[

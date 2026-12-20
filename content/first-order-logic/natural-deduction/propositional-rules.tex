@@ -112,16 +112,15 @@
 \DisplayProof
 \end{defish}
 
-Les règles $\Intro{\lnot}$ et $\FalseCl$ ont en commun une
-dérivation de $\lfalse$ sous une hypothèse. La première décharge
-une hypothèse~$!A$ pour conclure $\lnot !A$. La seconde décharge
-une hypothèse~$\lnot !A$ pour conclure~$!A$, qui peut lui-même
-contenir une négation.
+Les règles $\Intro{\lnot}$ et $\FalseCl$ sont très proches : la
+première permet de dériver l'!!{sentence} nié~$\lnot !A$, tandis que
+la seconde permet de dériver l'!!{sentence}~$!A$ lui-même.
 
-La décharge est facultative. Par exemple, la règle $\Intro{\lif}$
-permet de décharger un nombre quelconque d'occurrences de
-l'hypothèse~$!A$ dans la !!{derivation} de la prémisse~$!B$,
-y compris zéro.
+Lorsqu'une règle indique que l'on peut décharger une hypothèse, il
+s'agit d'une possibilité, et non d'une obligation. Par exemple, la
+règle $\Intro{\lif}$ permet de décharger un nombre quelconque
+d'hypothèses de la forme~$!A$ dans la !!{derivation} de la
+prémisse~$!B$, y compris zéro.
 %
 %
 %

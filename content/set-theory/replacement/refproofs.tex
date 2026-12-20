@@ -53,11 +53,7 @@ théorème de récursion, définissons :
 	S &= \bigcup_{m < \omega} S_m.
 \end{align*}
 Chaque $S_n$, et donc $S$ lui-même, est une étape
-postérieure à $V_\alpha$.\footnote{Note de l'édition française :
-dans l'original, la condition définissant $\mu$ comporte
-une parenthèse fermante en trop, et la dernière ligne de la
-définition de $S$ porte $S_n$ au lieu de $S_m$ sous l'indice
-$m$. Ces deux coquilles sont corrigées ici.}
+postérieure à $V_\alpha$.
 Fixons $\overline{a}_1$, \dots,~
 $\overline{a}_k \in S$ ; il existe donc un
 $n < \omega$ tel que $\overline{a}_1$, \dots,
@@ -85,10 +81,10 @@ par ordre de complexité : $\psi_1, \ldots, \psi_k$,
 avec $\psi_k = \phi$. D'après le \olref{lemreflection},
 il existe un $\beta > \alpha$ tel que, quels que soient
 $\overline{a}_i \in V_\beta$ et $1 \leq i \leq k$ :
-\begin{align}\label{reflectionnicelybehaved}
+\begin{equation*}\label{reflectionnicelybehaved}
 	\exists x\psi_i(\overline{a}_i, x) \rightarrow
 	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
-\end{align}
+\end{equation*}
 Par récurrence sur la complexité de $\psi_i$, montrons que
 $\psi_i(\overline{a}_i) \leftrightarrow
 \psi_i^{V_\beta}(\overline{a}_i)$ pour tout
@@ -129,9 +125,6 @@ la notation «~$V_\alpha$~», dont l’existence pour chaque ordinal
 n’est pas démontrable dans $\Z$, bien que son graphe candidat soit définissable (voir la \olref[sth][spine][zf]{sec}).
 Nous proposerons donc à la place la formulation
 apparemment plus faible suivante de la réflexion :
-\footnote{Note de l'édition française : l'original dit ici
-«~du remplacement~», mais la définition qui suit est celle
-de la réflexion faible.}
 
 \begin{defish}
 \emph{Réflexion faible.} Pour toute formule $\phi$,
@@ -156,7 +149,7 @@ $(\forall \overline{x} \in S)((\psi \liff \psi^S)
 
 \begin{proof}
 Soit $\phi$ la formule
-$(z = 0 \land \psi) \lor (z = 1 \land \chi)$, où $z$ ne figure pas librement dans $\psi$ ni dans $\chi$.
+$(z = 0 \land \psi) \lor (z = 1 \land \chi)$.
 
 Nous employons ici une abréviation : il faudrait écrire
 «~$z = 0$~» sous la forme
@@ -166,8 +159,7 @@ sous la forme
 Mais puisque $0, 1 \in S$ et que $S$ est transitif,
 ces formules sont \emph{absolues} pour $S$ :
 elles s'appliquent au même objet, que l'on restreigne
-ou non leurs quantificateurs à $S$.\footnote{Plus
-formellement, pour $z \in S$, si $\xi$ est l'une de ces deux formules,
+ou non leurs quantificateurs à $S$.\footnote{Plus formellement, si $\xi$ est l'une de ces deux formules,
 $\xi(z) \liff \xi^S(z)$.}
 
 Par réflexion faible, nous obtenons un ensemble $S$
@@ -192,9 +184,7 @@ suivant et en simplifiant
 Pour toute formule $\phi(v,w)$ et tout $A$, si
 $(\forall x \in A)\lexists![y][\phi(x,y)]$, alors
 l'ensemble $\Setabs{y}{(\exists x \in A)\phi(x,y)}$
-existe.\footnote{Note de l'édition française : il manque
-une parenthèse fermante dans l'expression de l'ensemble
-dans l'original ; elle est rétablie ici.}
+existe.
 \end{thm}
 
 \begin{proof}

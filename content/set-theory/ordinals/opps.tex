@@ -61,17 +61,11 @@ Alors tout ordinal $\alpha$ vérifie $\phi(\alpha)$.
 \end{thm}
 
 \begin{proof}
-Supposons qu'un ordinal $\delta$ ne vérifie pas $\phi$. Par séparation,
-les éléments de $\ordsucc{\delta}$ qui ne vérifient pas $\phi$ forment
-un ensemble non vide, puisqu'il contient $\delta$. Soit $\gamma$ son
-plus petit élément. Tout ordinal $\beta \in \gamma$ vérifie donc
-$\phi(\beta)$.
-
-Si $\gamma = \emptyset$, la première hypothèse donne $\phi(\gamma)$.
-Si $\gamma = \ordsucc{\alpha}$, alors $\alpha \in \gamma$, donc
-$\phi(\alpha)$ est vraie et la deuxième hypothèse donne $\phi(\gamma)$.
-Si $\gamma$ est un ordinal limite, la troisième hypothèse donne
-$\phi(\gamma)$. Dans chacun des trois cas, on obtient une contradiction.
+Démontrons la contraposée. Supposons donc qu'un certain ordinal ne vérifie
+pas~$\phi$, et soit $\gamma$ le plus petit ordinal de ce genre. Alors
+$\gamma=\emptyset$, ou bien $\gamma=\ordsucc{\alpha}$ pour un~$\alpha$ tel
+que $\phi(\alpha)$, ou bien $\gamma$ est un ordinal limite et
+$(\forall \beta \in \gamma)\phi(\beta)$.
 \end{proof}
 \noindent
 Une dernière notation nous sera utile plus loin :
@@ -97,11 +91,7 @@ ordinal strictement supérieur à tous les ordinaux de $X$.
 \end{prop}
 
 \begin{proof}
-Posons $U = (\bigcup X) \cup X$. Si $\alpha \in X$, alors
-$\alpha \subseteq \bigcup X$ et $\{\alpha\} \subseteq X$, donc
-$\ordsucc{\alpha} \subseteq U$. Par séparation dans l'ensemble
-des parties de $U$, nous obtenons l'ensemble
-$Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$. On a alors
+Posons $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$, de sorte que
 $\supstrict(X) = \bigcup Y$. Puisque les ordinaux sont transitifs et
 que tout élément d'un ordinal est un ordinal, $\supstrict(X)$ est un
 ensemble transitif d'ordinaux, donc un ordinal par

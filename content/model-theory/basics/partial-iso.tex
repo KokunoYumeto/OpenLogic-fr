@@ -28,7 +28,7 @@
     alors $p(\Assign f M (a_1, \dots,a_n))
     = \Assign f N (p(a_1), \dots, p(a_n))$.
   \end{enumerate}
-  Dire que $p$ est finie signifie que $\dom{p}$ est fini.\footnote{Précision éditoriale : dans la condition sur une fonction, nous ajoutons que sa valeur dans $\Struct M$ doit appartenir au domaine de $p$, afin que l'expression $p(\Assign f M(\vec a))$ soit définie. Cette convention de correspondances finies n'exige pas que leur domaine soit une sous-structure close par les fonctions. La préservation de termes dont les valeurs sortent de ce domaine demande les prolongements d'une famille de va-et-vient.}
+  Dire que $p$ est finie signifie que $\dom{p}$ est fini.
 \end{defn}
 
 Remarquons que l'application vide~$\emptyset$ est toujours un
@@ -75,7 +75,7 @@ En posant
 \[
 p = \bigcup_{n\ge 0} p_n,
 \]
-on obtient un isomorphisme de $\Struct{M}$ sur $\Struct{N}$.\footnote{Correction éditoriale : le retour vise $b_{r-1}$, et non $b_r$ comme dans la source, qui omet ainsi $b_0$. Si l'un des domaines est fini, son énumération peut répéter des éléments ; les deux propriétés permettent alors de garder un prolongement déjà obtenu.}
+on obtient un isomorphisme de $\Struct{M}$ sur $\Struct{N}$.
 \end{proof}
 
 \begin{prob}
@@ -103,7 +103,7 @@ on obtient un isomorphisme de $\Struct{M}$ sur $\Struct{N}$.\footnote{Correction
   d'aller afin d'y inclure un témoin dans $\Struct M$; la
   réciproque utilise la propriété de retour. Le cas $n=0$,
   appliqué aux énoncés, donne
-  $\Struct{M} \elemequiv \Struct{N}$.\footnote{Précision éditoriale : l'induction porte sur tous les $p$ d'une même famille de va-et-vient $I$, et non sur une application partielle arbitraire comme le laisse entendre la source. La liste des variables libres est fixée ; les variables liées sont renommées au besoin.}
+  $\Struct{M} \elemequiv \Struct{N}$.
 \end{proof}
 
 \begin{rem}
@@ -111,7 +111,7 @@ En présence de !!{function}s, le résultat précédent reste vrai.
 Pour $p\in I$, on le prolonge par l'aller afin d'inclure les valeurs
 dans $\Struct M$ de toutes les constantes et de tous les sous-termes
 d'une formule atomique donnée ; il suffit d'un nombre fini de prolongements.
-Les conditions gardées assurent alors la correspondance des valeurs des termes et des formules atomiques. La même induction sur les formules s'applique.\footnote{Précision éditoriale : un $p$ isolé ne suffit pas ; cette justification utilise la famille de va-et-vient. Elle explicite le passage aux sous-structures engendrées évoqué par la source.}
+Les conditions gardées assurent alors la correspondance des valeurs des termes et des formules atomiques. La même induction sur les formules s'applique.
 \end{rem}
 
 Le résultat précédent peut se décomposer en étapes : le nombre
@@ -137,7 +137,7 @@ de prolongements d'isomorphismes partiels dont on a besoin.
   du premier ordre de $\Lang{L}$ dont les variables libres
   appartiennent à cet ensemble et dont le rang de quantification
   ne dépasse pas $n$. En particulier, cette conclusion vaut
-  pour les !!{sentence}s.\footnote{Précision éditoriale : la source emploie ici « purement relationnel » tout en autorisant des constantes, et n'énonce la finitude que pour les énoncés. La preuve suivante a besoin de la version avec un ensemble fini fixé de variables libres. À chaque étape de l'induction, on ajoute une seule variable fraîche aux variables fixées, après renommage des variables liées.}
+  pour les !!{sentence}s.
 \end{prop}
 
 \begin{proof}
@@ -172,7 +172,7 @@ de prolongements d'isomorphismes partiels dont on a besoin.
      $i=1$, \dots, $k$, et si les variables libres de
      la formule atomique $!A$ sont parmi $x_1$, \dots,~$x_k$,
      alors $\Sat{M}{!A}[s_1]$ si et seulement si
-     $\Sat{N}{!A}[s_2]$.\footnote{Correction éditoriale : $k$ désigne la longueur des suites, indépendamment de l'indice de rang $n$. La source réemploie $n$ dans les deux rôles ; dans la définition de $I_0$, il faut bien considérer toutes les coordonnées de ces suites.}
+     $\Sat{N}{!A}[s_2]$.
    \item $I_{n+1} (\mathbf{a},\mathbf{b})$ si et seulement si,
      pour tout $a\in \Domain M$, il existe
      $b\in \Domain N$ tel que
@@ -208,7 +208,7 @@ de prolongements d'isomorphismes partiels dont on a besoin.
   existentiel utilise les deux clauses de va-et-vient de
   $I_{n+1}$.
   Pour la réciproque, raisonnons par induction sur $n$ en
-  utilisant \olref{prop:qr-finite}, qui donne, pour un
+  utilisant la \olref{prop:qr-finite}, qui donne, pour un
   ensemble fixé de variables libres et une borne de rang,
   un nombre fini de classes de formules modulo
   l'équivalence logique.
@@ -233,7 +233,7 @@ de prolongements d'isomorphismes partiels dont on a besoin.
   $\mathbf{a}a$ dans $\Struct{M}$. Cet ensemble peut
   être infini syntaxiquement, mais, à équivalence
   logique près, il possède un nombre fini de représentants (\olref{prop:qr-finite}).
-  Leur conjonction constitue donc une seule !!{formula}\footnote{Correction éditoriale : la source dit que l'ensemble de toutes ces formules est fini. Il est généralement infini syntaxiquement ; seule la finitude des classes modulo l'équivalence logique autorise le choix d'une conjonction finie de représentants.}
+  Leur conjonction constitue donc une seule !!{formula}
   $!T^a_n(x,\mathbf{y})$. Comme, pour chaque classe,
   la formule ou sa négation est satisfaite par
   $\mathbf{a}a$, cette conjonction caractérise

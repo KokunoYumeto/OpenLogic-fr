@@ -59,16 +59,14 @@ l'entrée $I\in\Sigma^*$ est
 \[
 \tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
-La case blanche finale assure que la position~$1$
-existe aussi lorsque l'entrée est vide.\footnote{Correction éditoriale : la suite source n'ajoute aucune case blanche. Pour une entrée vide, elle aurait une seule case et la position $1$ violerait $m<\len{C}$. Nous représentons donc explicitement une case blanche supplémentaire.}
+
 \end{defn}
 
 \begin{explain}
 Le symbole~$\frown$ désigne la \emph{concaténation} :
 la chaîne d'entrée commence immédiatement à droite
-du marqueur de début du ruban. La case blanche
-supplémentaire ne fait que prolonger la représentation
-finie du ruban, qui est blanc au-delà de cette suite.
+du marqueur de début du ruban. Le~$\TMblank$ final assure que la case~$1$ existe même si l'entrée est
+vide.
 \end{explain}
 
 \begin{defn}
@@ -98,11 +96,9 @@ $\tuple{C',m',q'}$} (selon~$M$) si et seulement si :
 
 \begin{defn}\ollabel{defn:run-output}
 Une \emph{exécution de~$M$ sur l'entrée~$I$}
-est une suite, finie ou infinie, de configurations
-$C_i$ de~$M$, dont $C_0$ est la configuration
-initiale pour~$I$ et dont chaque paire de
-configurations consécutives $C_i,C_{i+1}$ est
-liée par une étape.
+est une suite de configurations $C_i$ de~$M$, où $C_0$ est la
+configuration initiale de~$M$ pour l'entrée~$I$ et où chaque~$C_i$
+produit~$C_{i+1}$ en une étape.
 
 On dit que~$M$ \emph{s'arrête sur l'entrée~$I$
 après $k$ étapes} si $C_k=\tuple{C,m,q}$,
@@ -110,13 +106,9 @@ si le symbole de rang~$m$ dans~$C$ est~$\sigma$
 et si $\delta(q,\sigma)$ n'est pas définie.
 Dans ce cas, la \emph{sortie} de~$M$ sur~$I$
 est la chaîne~$O$ ne se terminant pas par
-$\TMblank$ et telle que
-$C=C(0)\concat O\concat\TMblank^j$ pour un
-certain~$j\in\Nat$. Autrement dit, la première
-case est écartée, qu'elle contienne encore
-$\TMendtape$ ou que la machine l'ait écrasé.\footnote{Correction éditoriale : la source exige $C=\TMendtape\concat O\concat\TMblank^j$, alors qu'elle autorise l'écrasement du marqueur. Nous utilisons le contenu actuel $C(0)$ pour définir la sortie de toute machine arrêtée.}
-La notation $\TMblank^j$ désigne une suite de
-$j$ symboles $\TMblank$.
+$\TMblank$ et telle que $C=\TMendtape\concat O\concat\TMblank^j$ pour un
+certain~$j\in\Nat$. ($\TMblank^j$ désigne une suite de $j$
+symboles~$\TMblank$.)
 \end{defn}
 
 \begin{explain}

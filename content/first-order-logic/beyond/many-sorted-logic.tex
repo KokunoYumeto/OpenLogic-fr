@@ -36,13 +36,13 @@ relation binaire « forme un couple marié multinational » dont le
 premier argument est de la première sorte et le second de la seconde.
 Si les variables $a$, $b$, $c$ parcourent les citoyens français et
 $x$, $y$, $z$ les citoyens allemands, alors
-\[
+\begingroup\small\[
 \lforall[a][\lforall[x][(\Atom{\Obj{MarriedTo}}{a,x} \lif
 (\Atom{\Obj{DrinksWine}}{a} \lor \lnot \Atom{\Obj{EatsWurst}}{x}))]]
-\]
+\]\endgroup
 affirme que, si une personne française est mariée à une personne
 allemande, alors la première boit du vin ou la seconde ne mange pas
-de saucisse.\footnote{Correction éditoriale : nous rétablissons dans l'affichage les arguments du quantificateur intérieur, mal délimités dans la source, ainsi que la parenthèse extérieure omise. Pour obtenir des sortes disjointes, on distingue ici les objets par leur étiquette de sorte ; une même personne ayant les deux nationalités peut ainsi avoir une copie dans chaque sorte.}
+de saucisse.
 
 On peut traduire naturellement la logique multi-sortée en logique du
 premier ordre : on réunit tous les objets de ses différents
@@ -70,6 +70,6 @@ ordre, et ses !!{derivation}s en !!{derivation}s du premier ordre.
 De même, les !!{structure}s multi-sortées se « traduisent » en
 !!{structure}s du premier ordre correspondantes et réciproquement;
 on obtient donc aussi un théorème de complétude pour la logique
-multi-sortée.\footnote{Précision éditoriale : dans cet exemple à deux sortes, la correspondance avec l'union disjointe suppose aussi que chaque sorte soit non vide et que leur réunion soit le domaine. Les constantes doivent appartenir à leur sorte ; les fonctions doivent envoyer les tuples d'arguments des sortes prescrites dans leur sorte de résultat. Un existentiel se relativise par $\lexists[x][(\Atom{\Obj{German}}{x}\land !A)]$, avec une conjonction. Ces conditions complètent l'esquisse de la source.}
+multi-sortée.
 
 \end{document}

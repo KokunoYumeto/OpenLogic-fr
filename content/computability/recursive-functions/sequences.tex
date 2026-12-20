@@ -172,7 +172,7 @@ et, pour la suite vide, posons
 $\fn{sequenceBound}(x,0)=1$. Le code de la suite~$s$
 est alors inférieur ou égal à cette borne. La valeur
 pour $k=0$ évite l'indice $p_{-1}$ et se calcule par
-une définition par cas récursive primitive.\footnote{Complément éditorial : la source ne définit pas la borne lorsque $k=0$, où $p_{k-1}$ n'a pas de sens. La valeur $1$ couvre les deux codes admis de la suite vide.}
+une définition par cas récursive primitive.
 
 Cette borne permet de définir de nouvelles fonctions
 par recherche bornée. Par exemple, on peut redéfinir
@@ -190,7 +190,7 @@ canoniques produits à partir de $\emptyseq=0$, on obtient le schéma ci-dessous
 \end{align*}
 Le code voulu est strictement sous cette borne : pour une
 suite non vide, chaque élément est strictement inférieur à $s+t$, donc chaque exposant est au plus $s+t$ ; le produit est strictement sous la borne.
-Pour deux suites vides, le code choisi est $0<1$.\footnote{Corrections éditoriales : les deux quantifications portant sur les segments forment deux conditions distinctes dans une conjonction ; dans la source, la seconde est placée sous la première et disparaît quand le premier segment est vide. Nous ajoutons aussi le test de code : sans lui, pour $s=t=2$, la recherche trouve $v=3$ au lieu du code $6$ de la suite $\tuple{0,0}$.}
+Pour deux suites vides, le code choisi est $0<1$.
 La clause $\len{t}=0$ conserve le code~$s$, même lorsque~$1$ est
 utilisé pour la suite vide ; les deux procédés coïncident donc aussi dans ce cas.
 
@@ -219,7 +219,7 @@ Pour $k=0$, le membre de droite désigne la suite vide.
   l'élément de rang~$i$, est récursive primitive.
   Cette description porte sur $i+n\leq\len{s}$;
   hors de ce domaine, on peut convenir qu'elle renvoie
-  le code de la suite vide.\footnote{Complément éditorial : la source ne précise pas le cas où une sous-suite de cette longueur n'existe pas. Nous fixons ce retour pour donner une fonction totale.}
+  le code de la suite vide.
 \end{prop}
 
 \begin{proof}

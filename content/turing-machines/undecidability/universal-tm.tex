@@ -18,25 +18,24 @@ une application !!{surjective} de~$\Nat$ sur cet ensemble de
 descriptions. Une telle application !!{surjective} peut, par
 exemple, se construire par la méthode en zigzag de Cantor. Elle
 énumère ainsi toutes les descriptions
-de machines de Turing. Fixons une énumération effective, indexée
-par $0,1,2,\dots$\footnote{Précision éditoriale : la source commence verbalement à la première machine, mais emploie ensuite un indice $e\in\Nat$. Nous incluons explicitement l'indice zéro.} : nous pouvons alors parler de la machine
-d'indice~$0$, de celle d'indice~$1$, de celle d'indice~$e$, etc.
-Ces nombres sont appelés des \emph{indices}. Pour les entrées arithmétiques considérées ici, nous prenons des représentants dont l'alphabet contient $\TMendtape$, $\TMblank$ et $\TMstroke$, codés respectivement par $1$, $2$ et $3$.\footnote{Précision éditoriale : la définition générale n'impose que le marqueur et le blanc, mais une entrée unaire positive utilise aussi le trait. Une machine dépourvue de ce symbole peut être étendue par des boucles immobiles sur sa lecture, sans changer son comportement sur ses entrées initialement admissibles.}
+de machines de Turing. Si nous fixons une telle énumération, nous pouvons parler de la
+première, de la deuxième, \dots, de la $e$-ième machine de Turing. Ces
+nombres sont appelés des \emph{indices}. 
 
 \begin{defn}
-Si~$M$ est la machine d'indice~$e$ dans l'énumération fixée,
-on dit que~$e$ est un \emph{indice} de~$M$. Nous notons~$M_e$
-la machine d'indice~$e$.
+Si~$M$ est la $e$-ième machine de Turing (dans notre énumération
+fixée), on dit que~$e$ est un \emph{indice} de~$M$. Nous notons~$M_e$
+la $e$-ième machine de Turing.
 \end{defn}
 
 Une même machine peut avoir plusieurs indices : deux descriptions
 de~$M$ peuvent, par exemple, énumérer ses instructions dans des
 ordres différents et recevoir ainsi des indices différents.
 
-Il importe de choisir l'énumération des descriptions de manière
-que l'on puisse calculer effectivement la description de~$M_e$
+Fait important, on peut donner l'énumération des descriptions de
+machines de Turing de telle manière que l'on puisse calculer effectivement la description de~$M_e$
 à partir de son indice~$e$, et calculer effectivement un indice
-d'une machine~$M$ à partir de sa description. C'est possible : on énumère systématiquement les suites finies d'entiers positifs, on vérifie si chacune décrit une machine, puis on garde les descriptions valides. Ces vérifications sont finies : les états et symboles doivent appartenir aux listes annoncées, les directions être valides et les instructions donner une seule valeur pour chaque paire état--symbole.
+d'une machine~$M$ à partir de sa description. 
 D'après la thèse de Church--Turing, il existe donc une machine
 de Turing qui, recevant~$e$, retrouve la description de~$M_e$
 et l'écrit en sortie sur son ruban. Cette sortie consiste en une
@@ -72,12 +71,11 @@ et non définie dans les autres cas.
 \end{thm}
 
 \begin{proof}
-Écrire la table de transition complète de~$U$ serait une entreprise
-extrêmement longue. Nous pouvons néanmoins décrire les grandes
-étapes d'une procédure effective, puis invoquer la thèse de
+Produire effectivement~$U$ est pratiquement impossible, car c'est une
+machine extrêmement compliquée. Mais nous pouvons en décrire le
+fonctionnement dans ses grandes lignes, puis invoquer la thèse de
 Church--Turing. Au départ, le ruban de~$U$ porte un bloc de
-$e$ symboles~$\TMstroke$ suivi d'un~$\TMblank$, puis d'un bloc de
-$n$ symboles~$\TMstroke$. La machine décode d'abord l'indice~$e$
+$e$ symboles~$\TMstroke$ suivi d'un bloc de $n$ symboles~$\TMstroke$. La machine décode d'abord l'indice~$e$
 et écrit la description de~$M_e$ à droite de l'entrée~$n$.
 Elle obtient une liste d'entiers, c'est-à-dire des blocs de
 symboles~$\TMstroke$ séparés par des~$\TMblank$, qui code
@@ -91,22 +89,23 @@ de trois symboles~$\TMstroke$ : le code de ce symbole est~$3$,
 alors que ceux de~$\TMendtape$ et de~$\TMblank$ sont
 respectivement~$1$ et~$2$. À gauche de cette suite de blocs,
 séparés sur le ruban de~$U$ par des~$\TMblank$, elle inscrit
-un seul~$\TMstroke$, code du marqueur~$\TMendtape$. Elle ajoute à la fin un bloc de deux traits, code d'une case blanche ; la case simulée de rang $1$ existe ainsi même si $n=0$.
+un seul~$\TMstroke$, code du marqueur~$\TMendtape$. Elle ajoute aussi un bloc de deux traits pour une première case blanche ;
+chaque fois que la tête simulée dépasse la partie représentée du ruban,
+elle ajoute un autre bloc de ce type.
 
-Le ruban de~$U$ contient alors l'indice~$e$, l'entrée~$n$,
-la description de~$M_e$, le numéro de son état initial
+Le ruban de~$U$ contient alors l'indice~$e$, le nombre~$n$,
+le numéro de l'état initial
 (« état courant »), le nombre~$1$ (« position courante de la
 tête ») et le contenu initial de son « ruban ». Ce dernier
 est une suite de blocs de symboles~$\TMstroke$, séparés par
-des~$\TMblank$, dont les longueurs codent les symboles de~$M_e$. Les blocs de ce « ruban » simulé sont numérotés à partir de zéro : le premier code la case~$0$, et le bloc de rang~$k$ code la case~$k$.
+des~$\TMblank$, dont les longueurs codent les symboles de~$M_e$. 
 
 Pour simuler~$M_e$ sur l'entrée~$n$, $U$ répète les opérations
 suivantes :
 \begin{enumerate}
 \item relever le nombre~$k$ de la « position courante de la tête »,
   égal à~$1$ au départ;
-\item atteindre le $k$-ième bloc du « ruban » et lire le
-  « symbole » qu'il code ; si cette case dépasse la partie représentée, prolonger celle-ci par des blocs de deux traits, codes de cases blanches;
+\item atteindre le $k$-ième bloc du « ruban » et lire le « symbole » qui s'y trouve;
 \item\ollabel{find-inst}%
   chercher l'instruction correspondant à l'« état » et au
   « symbole » courants;
@@ -125,27 +124,20 @@ suivantes :
   et devoir décaler tout le « ruban » vers la droite.}
 \end{enumerate}
 Si~$M_e$ ne s'arrête jamais sur l'entrée~$n$, $U$ ne s'arrête
-pas non plus et sa sortie n'est pas définie.\footnote{Précisions éditoriales : le schéma source ne mentionne ni le maintien sur place ni le blocage du déplacement gauche en case $0$ ; nous suivons la définition formelle. Nous explicitons aussi la case blanche initiale et le prolongement blanc de la représentation finie du ruban.}
+pas non plus et sa sortie n'est pas définie.
 
-Supposons maintenant qu'à l'étape~\olref{find-inst}, la description
-de~$M_e$ ne contienne aucune instruction pour le couple
-« état »--« symbole » courant. La machine~$M_e$ s'arrêterait
-alors. Pour déterminer sa sortie, $U$ écarte le code de la case~$0$,
-quel qu'en soit le contenu, conformément à la définition de la sortie
-de~$M_e$ dans la \cref{tur:mac:con:defn:run-output}, et ignore les
-cases blanches finales.\footnote{Correction éditoriale : la source ne retire pas explicitement le code de la case $0$ ni les blancs finaux avant de tester les codes des traits. Sans ces retraits, elle traiterait le code du marqueur ou celui d'une case blanche finale comme une sortie non numérique.}
-Elle vérifie si les cases restantes forment un bloc de $m$ symboles
-$\TMstroke$. Dans ce cas, elle efface ses données de travail en préservant
-son propre marqueur de début du ruban, écrit $m$ traits immédiatement
-à sa droite, puis s'arrête. Le cas $m=0$ donne une sortie vide.
-
-Sinon, $U$ efface ses données de travail, préserve son propre marqueur,
-inscrit $\TMendtape$ dans la case~$1$ de son ruban, puis s'arrête.
-Cette sortie n'est pas un bloc de traits et ne représente aucun nombre
-naturel. Ainsi, $U$ s'arrête chaque fois que~$M_e$ s'arrête, et sa
-sortie numérique est définie exactement lorsque celle de~$M_e$ l'est,
-avec la même valeur. Cela reste vrai si~$M_e$ a écrasé sa case~$0$ :
-la définition locale de la sortie écarte cette case dans tous les cas.
+Si, à l'étape~\olref{find-inst}, il n'y a aucune instruction pour le
+couple « état »--« symbole » courant, alors~$M_e$ s'arrêterait. La
+machine~$U$ vérifie si le « ruban » codé est formé du code
+de~$\TMendtape$, suivi de $m$ codes de~$\TMstroke$, puis d'un nombre
+quelconque, éventuellement nul, de codes de~$\TMblank$. Dans ce cas, $U$
+efface ses données de travail en préservant son propre marqueur de début
+du ruban, écrit $m$ traits immédiatement à sa droite, puis s'arrête. Cela
+comprend le cas $m=0$, où la sortie est vide. Sinon, $U$ efface ses
+données de travail et s'arrête avec la sortie $\TMblank\TMstroke$, qui
+n'est pas un bloc de traits d'un seul tenant. Ainsi, $U$ s'arrête chaque
+fois que~$M_e$ s'arrête, et sa sortie numérique est définie exactement
+lorsque~$M_e$ en a une.
 
 \end{proof}
 

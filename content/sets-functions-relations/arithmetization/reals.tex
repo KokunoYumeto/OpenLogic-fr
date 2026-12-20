@@ -24,12 +24,12 @@ depuis environ deux millénaires et demi. En effet :
 % Nous considérons la racine carrée positive.
 \begin{thm}\ollabel{root2irrational}
 $\sqrt{2}$ est irrationnel, c'est-à-dire que $\sqrt{2} \notin \Rat$.
-\footnote{Le symbole $\sqrt{2}$ désigne la racine carrée positive de $2$. Les deux racines de $x^2=2$ sont $\sqrt{2}$ et $-\sqrt{2}$.}\end{thm}
+\end{thm}
 
 \begin{proof}
 Supposons, pour raisonner par l'absurde, que $\sqrt{2}$ soit rationnel.
-Alors $\sqrt{2} = \nicefrac{m}{n}$ pour des naturels $m$ et $n$
-strictement positifs. Choisissons-les de sorte que la fraction soit
+Alors $\sqrt{2} = \nicefrac{m}{n}$ pour certains entiers naturels $m$
+et~$n$. Nous pouvons même choisir $m$ et~$n$ de sorte que la fraction soit
 irréductible. En réarrangeant, nous obtenons $m^{2} = 2n^{2}$.
 Nous pouvons terminer la démonstration de deux manières :
 
@@ -51,11 +51,9 @@ Puisque $m^2 = 2n^2$, la région où les deux carrés de côté $n$ se
 recouvrent a la même aire que la région qu'aucun des deux ne couvre :
 l'aire du carré orange est donc égale à la somme des aires des deux
 carrés non colorés. Si le carré orange a pour côté $p$ et chacun des
-carrés non colorés pour côté $q$, alors $p^2 = 2q^2$. Ainsi,
-$\sqrt{2} = \nicefrac{p}{q}$. Le dessin donne $p=2n-m$ et $q=m-n$.
-De $m^2=2n^2$ et de $m,n>0$, on déduit $n<m<2n$. Ainsi $p$ et $q$
-sont des entiers strictement positifs, avec $p<m$ et $q<n$.
-Or $n$ divise $q$, puisque $\nicefrac{m}{n}$ est irréductible. Cela contredit $0<q<n$.
+carrés non colorés pour côté $q$, alors $p^2 = 2q^2$. Mais alors $\sqrt{2}=\nicefrac{p}{q}$, avec $p<m$, $q<n$ et
+$p,q\in\Nat$. Cela contredit le fait que $m$ et~$n$ ont été choisis aussi
+petits que possible.
 
 \emph{Deuxièmement, par un raisonnement algébrique.} Comme
 $m^{2} = 2n^{2}$, $m$ est pair. (On montre aisément que, si $x$ est
@@ -91,14 +89,13 @@ strictement inférieurs à $\sqrt{2}$, c'est-à-dire :
 \[
 	\Setabs{p \in \Rat}{p^2 < 2 \text{ ou }p < 0}
 \]
-Cet ensemble admet un majorant rationnel. Tous ses !!{element}s sont,
-par exemple, strictement inférieurs à $3$. Par densité des rationnels,
-tout rationnel inférieur à $\sqrt{2}$ est dépassé par un élément de
-l’ensemble. Ses majorants rationnels sont donc les rationnels
-strictement supérieurs à $\sqrt{2}$, qui est irrationnel.
-Par densité, tout tel majorant est précédé d’un autre majorant rationnel.
-Cet ensemble admet donc des majorants mais aucun plus petit
-majorant rationnel.
+Cet ensemble admet un majorant rationnel : tous ses !!{element}s sont,
+par exemple, strictement inférieurs à $3$. Mais quel est son plus petit
+majorant ? Nous voudrions répondre « $\sqrt{2}$ » ; or nous venons de
+voir que $\sqrt{2}$ n'est \emph{pas} rationnel, et il n'existe pas de
+\emph{plus petit} nombre rationnel supérieur à $\sqrt{2}$. L'ensemble
+admet donc des majorants, mais pas de plus petit majorant : les
+rationnels ne possèdent pas la propriété de la borne supérieure.
 
 En revanche, la propriété de la borne supérieure répond à ce que nous
 attendons intuitivement du continu. Nous ne voulons pas seulement que

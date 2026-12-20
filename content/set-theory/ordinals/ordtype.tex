@@ -65,27 +65,27 @@ Cette définition permet aussi d'établir deux propriétés utiles :
 Si $\tuple{A, <}$ et $\tuple{B, \lessdot}$ sont des bons ordres :
 \begin{align*}
 	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ ssi }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
-	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ ssi }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ pour un certain }b \in B
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ ssi }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ pour un }b \in B
 \end{align*}
 \end{cor}
 
 \begin{proof}
-La première égalité découle de la \olref[basic]{ordisoidentity}. Pour
-démontrer la seconde, posons $\ordtype{A, <} = \alpha$ et
-$\ordtype{B, \lessdot} = \beta$, et soit $f \colon \beta \to B$
-notre isomorphisme d'ordre.
-Si $\alpha \in \beta$, la restriction de $f$ à $\alpha$ est un
-isomorphisme de $\alpha$ sur $B_{f(\alpha)}$. Ainsi,
-$\tuple{A, <}$ est isomorphe à ce segment initial de $B$.
-Réciproquement, supposons $\tuple{A, <}$ isomorphe à $B_b$ pour
-un certain $b \in B$. Posons $\gamma=f^{-1}(b)$ ; alors
-$\gamma \in \beta$ et la restriction de $f$ à $\gamma$ est un
-isomorphisme sur $B_b$. Les ordinaux $\alpha$ et $\gamma$ sont
-donc isomorphes, puis égaux. Ainsi, $\alpha \in \beta$.
-Ces arguments s'appuient sur les résultats donnés
-par la \olref[iso]{ordisounique},
-le \olref[iso]{wellordinitialsegment} et le
-\olref[basic]{ordissetofsmallerord}.
+L'égalité découle de la \olref[basic]{ordisoidentity}. Pour démontrer la
+seconde affirmation, posons $\ordtype{A, <} = \alpha$ et
+$\ordtype{B, \lessdot} = \beta$, et soit
+$f \colon \beta \to \tuple {B, \lessdot}$ notre isomorphisme. Alors :
+\begin{align*}
+\alpha \in \beta&\text{ ssi }
+  \ordeq{\alpha}{\tuple{B_b,\lessdot_b}}\text{ pour un certain $b\in B$}\\
+&\text{ ssi }
+  \ordeq{\tuple{A,<}}{\tuple{B_b,\lessdot_b}}\text{ pour un certain $b\in B$}
+\end{align*}
+d'après la \olref[iso]{ordisounique}, le \olref[iso]{wellordinitialsegment}
+et le \olref[basic]{ordissetofsmallerord}. Pour la première implication, de
+gauche à droite, restreignons $f$ à~$\alpha$ et prenons $b=f(\alpha)$.
+Réciproquement, étant donné $b\in B$, posons $\gamma=f^{-1}(b)\in\beta$. La
+restriction de~$f$ à~$\gamma$ montre que $\gamma$ a le type d'ordre
+de~$B_b$ ; l'unicité donne donc $\alpha=\gamma\in\beta$.
 \end{proof}
 
 \end{document}

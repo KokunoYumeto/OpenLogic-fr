@@ -1,2 +1,14 @@
+# Réglages de latexmk pour toute l'édition française : le texte intégral, les manuels et les extraits.
+# Dans ce dossier, latexmk les lit seul. Dans un manuel : latexmk -r ../../latexmkrc settheory-screen
 # XeLaTeX: under pdfLaTeX French punctuation is active and breaks labels that contain a colon
 $pdf_mode = 5;
+
+# Ajouter la langue au nom du PDF : settheory-screen-fr.pdf
+$jobname = '%A-fr';
+
+# Glossaire. Le fichier .glo contient les clefs de tri françaises sans accents.
+add_cus_dep('glo','gls',0,'frgloss');
+sub frgloss {
+  my ($base)=@_;
+  return system('makeindex','-s',"$base.ist",'-t',"$base.glg",'-o',"$base.gls","$base.glo");
+}

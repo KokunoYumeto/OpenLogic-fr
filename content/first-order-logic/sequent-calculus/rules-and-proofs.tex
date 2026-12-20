@@ -40,14 +40,14 @@ $\Gamma \Sequent \Delta$ est vrai si et seulement si
 (!A_1 \land \cdots \land !A_m) \lif (!B_1 \lor \cdots \lor
 !B_n)
 \]
-est vrai. Si seul $\Gamma$ est vide ($m = 0$), $\quad \Sequent \Delta$
-est vrai si et seulement si $!B_1 \lor \dots \lor !B_n$ est vrai.
-Si seul $\Delta$ est vide ($n = 0$), $\Gamma \Sequent \quad$ est vrai
-si et seulement si $\lnot(!A_1 \land \dots \land !A_m)$ est vrai.
-Si les deux suites sont vides, le séquent est toujours faux.
-Un séquent est valide s'il est vrai dans toute
-\iftag{FOL}{!!{structure}}{!!{valuation}} du langage. Dans les cas où un
-!!{sentence} lui correspond ci-dessus, sa validité équivaut à la sienne.
+est vrai. Il y a deux cas particuliers : celui où $\Gamma$ est vide et
+celui où $\Delta$ est vide. Si $\Gamma$ est vide, c'est-à-dire si
+$m = 0$, $\quad \Sequent \Delta$ est vrai si et seulement si
+$!B_1 \lor \dots \lor !B_n$ est vrai. Si $\Delta$ est vide,
+c'est-à-dire si $n = 0$, $\Gamma \Sequent \quad$ est vrai si et
+seulement si $\lnot(!A_1 \land \dots \land !A_m)$ est vrai. On dit
+qu'un séquent est valide si et seulement si l'!!{sentence}
+correspondant est valide.
 \end{explain}
 
 Si $\Gamma$ est une suite d'!!{sentence}s, on note $\Gamma, !A$

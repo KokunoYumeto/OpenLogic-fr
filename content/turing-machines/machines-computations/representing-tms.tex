@@ -97,7 +97,7 @@ initiale se note :
 \TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
 \]
 L'indice~$0$ placé sur le premier~$\TMstroke$
-indique que la tête lit ce symbole dans l'état~$q_0$.\footnote{Correction éditoriale : la glose source parle ici de l'état « one », mais le diagramme, la configuration et l'instruction indiquent tous $q_0$.}
+indique que la tête lit ce symbole dans l'état~$q_0$.
 L'instruction applicable est
 $\delta(q_0,\TMstroke)=\tuple{q_1,\TMstroke,\TMright}$ :
 la tête se déplace donc d'une case vers la droite
@@ -198,7 +198,7 @@ d'états ou une liste d'instructions.
 \end{explain}
 
 \begin{ex}
-Voici la table de la machine paire\footnote{Correction éditoriale : la source inverse le nouvel état et le symbole écrit dans les cases remplies de cette table. Nous suivons l'ordre annoncé dans le texte : nouvel état, symbole écrit, direction.} :
+Voici la table de la machine paire :
 \[
 \centering
 \begin{tabular}{lllll}
@@ -206,10 +206,10 @@ Voici la table de la machine paire\footnote{Correction éditoriale : la source i
 \multicolumn{1}{l|}{}      & \multicolumn{1}{c|}{$\TMblank$}
 & \multicolumn{1}{c|}{$\TMstroke$}     & \multicolumn{1}{c|}{$\TMendtape$}   &  \\ \cline{1-4}
 \multicolumn{1}{|l|}{$q_0$} & \multicolumn{1}{l|}{}
-& \multicolumn{1}{l|}{\TMtrans{q_1}{\TMstroke}{\TMright}} &
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_1}{\TMright}} &
 \multicolumn{1}{l|}{\phantom{\TMtrans{q_1}{\TMstroke}{\TMright}}} &  \\ \cline{1-4}
-\multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{q_1}{\TMblank}{\TMright}}
-& \multicolumn{1}{l|}{\TMtrans{q_0}{\TMstroke}{\TMright}} &
+\multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{\TMblank}{q_1}{\TMright}}
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_0}{\TMright}} &
 \multicolumn{1}{l|}{\phantom{\TMtrans{q_1}{\TMstroke}{\TMright}}} &  \\ \cline{1-4}
 \end{tabular}
 \]
@@ -230,9 +230,10 @@ elle produit un bloc de~$2n$ symboles $\TMstroke$.
 \begin{ex}
   \ollabel{ex:doubler} Avant de construire une machine
   doubleuse, il faut choisir une \emph{stratégie}.
-  Notre machine ne peut pas mémoriser dans ses seuls états un nombre arbitrairement grand de
-  symboles $\TMstroke$ déjà lus; elle doit donc
-  les suivre sur le ruban. Une méthode consiste à
+  Comme la machine, telle que nous l'avons formulée, ne peut pas se
+  rappeler combien de symboles $\TMstroke$ elle a lus, il faut trouver
+  un moyen de garder la trace de tous les $\TMstroke$ sur le ruban.
+  Une méthode consiste à
   séparer l'entrée de la sortie par un~$\TMblank$.
   La machine efface le premier~$\TMstroke$ de
   l'entrée, traverse le reste de celle-ci, laisse

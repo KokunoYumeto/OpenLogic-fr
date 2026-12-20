@@ -21,7 +21,7 @@ numéro de G\"odel d'!!a{formula} atomique, est récursive primitive.
 
 \begin{proof}
 Le nombre $x$ est le numéro de G\"odel d'!!a{formula} atomique si
-et seulement si l'un des cas suivants se présente\footnote{Corrections éditoriales : dans le premier cas, la borne source $z<x$ est trop petite pour certains codes de listes d'arguments. Nous utilisons une borne récursive primitive de suite et exigeons aussi un code valide de longueur égale à l'arité du prédicat.} :
+et seulement si l'un des cas suivants se présente :
 \begin{enumerate}
 \item Il existe $0<n<x$, $j<x$ et $z<\fn{sequenceBound}(x,\len{x})$ tels que $\fn{SeqCode}(z)$, $\len{z}=n$ et, pour chaque $i<n$,
   $\fn{Term}((z)_i)$, avec $x = $
@@ -98,7 +98,7 @@ numéro de G\"odel d'!!a{sentence}, est récursive primitive.
 
 \begin{proof}
 Un !!{sentence} est !!a{formula} sans occurrence libre de
-!!{variable}s. Donc $\fn{Sent}(x)$ est vraie si et seulement si\footnote{Correction éditoriale : la source ne teste que l'absence d'occurrences libres ; nous ajoutons $\fn{Frm}(x)$ pour exclure les codes qui ne représentent pas une formule.}
+!!{variable}s. Donc $\fn{Sent}(x)$ est vraie si et seulement si
 \begin{multline*}
 \fn{Frm}(x)\land\bforall{i<\len{x}}{\bforall{z<x}{}}\\
 (\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).

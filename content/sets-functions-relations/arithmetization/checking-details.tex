@@ -21,8 +21,7 @@ Il s'agit, plus précisément, d'une structure d'anneau commutatif.
 
 \Needspace{16\baselineskip}\begin{defn}
 Un \emph{anneau commutatif} est un ensemble $S$ muni de deux éléments
-distingués $0$ et $1$ et de deux opérations $+$ et $\times$ de
-$S\times S$ dans $S$, qui satisfont les huit formules suivantes :
+distingués $0$ et $1$ et de deux opérations $+$ et $\times$ qui satisfont les huit formules suivantes :
 \begin{align*}
   \emph{Associativité}&&a + (b+ c) & = (a + b) + c \\
   && (a \times b) \times c & = a \times (b\times c)\\
@@ -33,9 +32,8 @@ $S\times S$ dans $S$, qui satisfont les huit formules suivantes :
   \emph{Existence d'un opposé}&&(\exists b\in S)0&=a + b\\
   \emph{Distributivité}&&a \times (b+ c ) &= (a \times b) + (a \times c)
 \end{align*}
-Dans chaque formule, les variables libres sont implicitement quantifiées
-universellement sur $S$ ; le $b$ de la formule sur l'opposé est déjà lié
-par son quantificateur existentiel. Les éléments $0$ et~$1$ ne sont pas
+Toutes ces formules sont implicitement précédées de quantificateurs
+universels restreints à~$S$. Remarquons que les éléments $0$ et~$1$ ne sont pas
 nécessairement les nombres naturels qui portent ces noms.
 \end{defn}
 
@@ -80,7 +78,7 @@ Voici enfin une démonstration de la \emph{distributivité} :
 \begin{proof}
 Comme ci-dessus, fixons $i = \equivrep{a_1, b_1}{}$,
 $j = \equivrep{a_2,b_2}{}$ et $k = \equivrep{a_3, b_3}{}$. Alors :
-\begin{align*}
+\begingroup\medmuskip=2mu\begin{align*}
   i \times (j + k)
   &= \equivrep{a_1, b_1}{} \times (\equivrep{a_2,b_2}{} + \equivrep{a_3, b_3}{})\\
   &= \equivrep{a_1, b_1}{} \times \equivrep{a_2 + a_3,b_2+b_3}{}\\
@@ -91,7 +89,7 @@ $j = \equivrep{a_2,b_2}{}$ et $k = \equivrep{a_3, b_3}{}$. Alors :
   &= \equivrep{a_1a_2 + b_1b_2, a_1b_2 + a_2b_1}{} + \equivrep{a_1a_3 + b_1b_3, a_1b_3 + a_3b_1}{}\\
   &= (\equivrep{a_1, b_1}{} \times \equivrep{a_2,b_2}{}) + (\equivrep{a_1, b_1}{} \times \equivrep{a_3, b_3}{})\\
   &= (i \times j) + (i \times k)
-\end{align*}
+\end{align*}\endgroup
 \end{proof}
 
 Nous laissons en exercice la démonstration des cinq autres conditions.
@@ -109,10 +107,9 @@ $\leq$ ; il faut vérifier qu'elle aussi a les propriétés attendues.
 Plus précisément, il faut montrer que $\Int$ est un anneau
 \emph{ordonné}.\footnote{Rappelons, d'après la
 \olref[sfr][rel][ord]{def:linearorder}, qu'un ordre total est une
-relation réflexive, transitive, antisymétrique et connexe. Pour un tel
-ordre, la connexité donne la \emph{trichotomie} de l'ordre strict
-associé : pour tous $a$ et $b$, exactement l'une des relations
-$a < b$, $a = b$, $a > b$ est vérifiée.}
+relation réflexive, transitive, antisymétrique et connexe. À propos des relations d'ordre, la connexité est parfois appelée
+\emph{trichotomie}, puisque, pour tous $a$ et~$b$, on a
+$a < b \lor a = b \lor a > b$.}
 %
 %
 %
@@ -146,9 +143,7 @@ $0\neq1$ et qui satisfait en outre :
   (\forall a \in S \setminus \{0\})(\exists b \in S) a\times b& = 1
 \end{align*}
 \end{defn}
-La condition $0\neq1$ exclut l’anneau à un seul élément, dans
-lequel la condition d’inversibilité des éléments non nuls est
-satisfaite par vacuité.
+
 %
 %
 
@@ -174,21 +169,16 @@ En voici une démonstration :
 
 \begin{proof}
 Puisque $\alpha$ et $\beta$ sont des coupures,
-$\alpha + \beta = \Setabs{p + q}{p \in \alpha \land q \in \beta}$
-est une partie non vide et propre de $\Rat$. En effet, prenons
-un rationnel dans chacune des deux coupures. Leur somme appartient
-à $\alpha+\beta$. Choisissons aussi $r\in\Rat\setminus\alpha$ et
-$s\in\Rat\setminus\beta$. Tout $p\in\alpha$ vérifie $p<r$ et tout
-$q\in\beta$ vérifie $q<s$, car les coupures sont des segments initiaux.
-Ainsi $p+q<r+s$, et $r+s\notin\alpha+\beta$.
-Supposons maintenant que $x < p + q$ pour certains $p \in \alpha$ et
-$q \in \beta$, avec $x\in\Rat$. Alors $x - p < q$, donc
-$x - p \in \beta$, et $x = p + (x - p) \in \alpha + \beta$.
-La somme est donc un segment initial de $\Rat$.
-Enfin, pour tout $p + q \in \alpha + \beta$, les deux coupures étant
-sans maximum, il existe $p_1 \in \alpha$ et $q_1 \in \beta$ tels que
-$p < p_1$ et $q < q_1$. Ainsi
-$p + q < p_1 + q_1 \in \alpha + \beta$, et $\alpha+\beta$ n'a pas de maximum.
+$\alpha + \beta = \Setabs{p + q}{p \in \alpha \land q \in \beta}$ est une
+partie non vide et propre de~$\Rat$. Supposons maintenant que
+$x < p + q$ pour certains $p \in \alpha$ et $q \in \beta$. Alors
+$x - p < q$, donc $x - p \in \beta$, et
+$x = p + (x - p) \in \alpha + \beta$. Ainsi, $\alpha + \beta$ est un
+segment initial de~$\Rat$. Enfin, pour tout $p + q \in \alpha + \beta$,
+puisque $\alpha$ et $\beta$ sont des coupures, il existe
+$p_1 \in \alpha$ et $q_1 \in \beta$ tels que $p < p_1$ et $q < q_1$ ; donc
+$p + q < p_1 + q_1 \in \alpha + \beta$, et $\alpha + \beta$ n'a pas de
+maximum.
 \end{proof}
 
 Des vérifications analogues permettent de montrer que $\alpha - \beta$,
@@ -196,18 +186,7 @@ $\alpha \times \beta$ et $\alpha \div \beta$ sont des coupures, en
 excluant, dans le dernier cas, celui où $\beta$ est la coupure nulle.
 Là encore, nous vous laissons ces vérifications.
 %
-Pour ces vérifications, on pose $\alpha-\beta=\alpha+(-\beta)$
-et $\alpha\div\beta=\alpha\times\beta^{-1}$ pour $\beta\neq0_\Real$.
-Si $\beta>0_\Real$, on définit
-%
-%
-\[
-\beta^{-1}=\Setabs{q\in\Rat}{q\leq0\ \lor\
-(\exists r\in\Rat\setminus\beta)(r>0\land q<1/r)}.
-\]
-Si $\beta<0_\Real$, on pose $\beta^{-1}=-((-\beta)^{-1})$.
-Les opposés et les produits sont ceux définis précédemment. Il reste à vérifier
-que cette construction donne bien l'inverse.
+
 %
 
 \begin{prob}
@@ -221,14 +200,11 @@ Il faut cependant montrer que cet ensemble est une \emph{coupure}.
 En voici une démonstration :
 
 \begin{proof}
-Cet ensemble est un segment initial non vide et propre de $\Rat$ :
-il contient $1$ et ne contient pas $2$ ; si $x<p$ et si $p$ appartient
-à l'ensemble, alors soit $x<0$, soit $0\leq x<p$ et $x^2<p^2<2$.
-Il suffit donc de montrer qu'il n'a pas de maximum. Si $p\leq0$,
-l'élément $1$ lui est supérieur. Il suffit ainsi de traiter le cas
-d'un rationnel strictement positif $p$ tel que $p^2<2$.
-Posons $q=\frac{2p+2}{p+2}$ et montrons que $p<q$ et $q^2<2$.
-Puisque $p+2>0$, la première inégalité résulte du calcul suivant :
+Cet ensemble est manifestement un segment initial non vide et propre des
+rationnels ; il suffit donc de montrer qu'il n'a pas de maximum. Plus
+précisément, il suffit de montrer que, si $p$ est un rationnel strictement
+positif tel que $p^2<2$ et si $q=\frac{2p+2}{p+2}$, alors $p<q$ et
+$q^2<2$. Pour voir que $p<q$, il suffit de remarquer que :
 \begin{align*}
   p^2 &< 2\\
   p^2 + 2p &< 2 + 2p\\

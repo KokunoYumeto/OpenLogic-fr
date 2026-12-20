@@ -105,20 +105,18 @@ Définissons ensuite :
 %	\alpha \div \beta &\defis
 %	\Setabs{\nicefrac{p}{q}}{p \in \alpha \land q \in \Rat \setminus \beta}  & \text{si }\alpha \geq 0_\Real, \beta > 0_\Real
 \end{align*}
-Pour traiter les autres cas du produit, posons d'abord
-$0_\Real \times \alpha = 0_\Real = \alpha \times 0_\Real$ pour toute
-coupure $\alpha$, puis définissons l'opposé :
+Pour traiter les autres cas du produit, posons d'abord :
 %
 \begin{align*}
-	-\alpha &= \Setabs{p - q}{p,q \in \Rat \land p < 0 \land q \notin \alpha}.
+	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
 \end{align*}
-Posons enfin :
+puis définissons :
 \begin{align*}
 	\alpha \times \beta &\defis
 	\begin{cases}
 		\mathord{-}\alpha \times \mathord{-}\beta &\text{si }\alpha < 0_\Real\text{ et }\beta < 0_\Real\\
-		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{si }\alpha < 0_\Real \text{ et }\beta > 0_\Real\\
-		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{si }\alpha > 0_\Real \text{ et }\beta < 0_\Real.
+		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{si }\alpha < 0_\Real \text{ et }\beta \geq 0_\Real\\
+		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{si }\alpha \geq 0_\Real \text{ et }\beta < 0_\Real.
 	\end{cases}
 \end{align*}
 Il faut vérifier que chacune de ces définitions produit toujours une

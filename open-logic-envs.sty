@@ -70,15 +70,29 @@
   name=\problemname,
   numberwithin=chapter]{prob}
 
+\ifdefined\zcsetup
+\declaretheorem[
+  style=definition,
+  name=\problemname,
+  numbered=true]{probd}
+\else
 \declaretheorem[
   style=definition,
   name=\problemname,
   numbered=yes]{probd}
+\fi
 
+\ifdefined\zcsetup
+\declaretheorem[
+  style=definition,
+  name=Axiome, % ntheorem resets \axiomname to the optional axiom title
+  numbered=false]{axiom}
+\else
 \declaretheorem[
   style=definition,
   name=Axiome, % ntheorem resets \axiomname to the optional axiom title
   unnumbered]{axiom}
+\fi
 
 \declaretheorem[
   style=remark,

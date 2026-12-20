@@ -1,0 +1,41 @@
+\input{../polices}
+\documentclass[cover]{../../../../sty/open-logic-book}
+\newcommand*{\olpath}{../../../..}
+\newcommand*{\ollangid}{fr}
+\newcommand*{\ollanguage}{french}
+\def\oljobname{settheory}
+\definecolor{OLPcolor}{HTML}{4c9141}
+\definecolor{OLPdkcolor}{HTML}{2a4724}
+\definecolor{OLPltcolor}{HTML}{c4dabd}
+\newcommand*{\licensename}{CC BY 4.0}
+\input{settheory-metadata}
+\IfFileExists{settheory-print-fr.pdf}{%
+  \edef\frPages{\number\XeTeXpdfpagecount "settheory-print-fr.pdf" }%
+  \expandafter\setOLPpagenumber\expandafter{\frPages}%
+  \typeout{Pages de l'interieur : \OLPpagenumber}%
+}{\PackageError{OpenLogic}{Compiler d'abord settheory-print.tex}{}}
+\usepackage{etoolbox}
+\patchcmd{\OLPprintcover}{[b][\coverartpos][s]}{[b][\coverheight][s]}{}{%
+  \PackageError{OpenLogic}{Mise en page de couverture inconnue}{}}
+\patchcmd{\OLPprintcover}{\end{raggedleft}}{\end{raggedleft}\vfil}{}{%
+  \PackageError{OpenLogic}{Bloc de titre inconnu}{}}
+\patchcmd{\OLPprintcover}{\vbox to\coverartheight}{\nointerlineskip\vbox to\coverartheight}{}{%
+  \PackageError{OpenLogic}{Bloc des portraits inconnu}{}}
+\newcommand*{\ollicensetext}[3]{\small
+  \textit{#1}, par #2. D'après l'Open Logic Project. Texte sous #3.
+  Portraits de Matthew Leadbeater, CC BY-NC 4.0.
+  Traduction française par IA. Collection KokunoYumeto.}
+\renewcommand*{\OLPtitlecoverfont}{\fontsize{53pt}{57pt}\sffamily\bfseries}
+\renewcommand*{\OLPsubtitlecoverfont}{\fontsize{23pt}{23pt}\sffamily}
+
+\begin{document}
+\OLPprintcover{\includegraphics[width=.265\textwidth]{\olpath/assets/portraits/cantor-circle.pdf}\hfill
+\includegraphics[width=.265\textwidth]{\olpath/assets/portraits/skolem-circle.pdf}\hfill
+\includegraphics[width=.265\textwidth]{\olpath/assets/portraits/frege-circle.pdf}
+
+\hfill\includegraphics[width=.265\textwidth]{\olpath/assets/portraits/zermelo-circle.pdf}\hfill
+\includegraphics[width=.265\textwidth]{\olpath/assets/portraits/russell-circle.pdf}\hfill{}
+
+\hfill\includegraphics[width=.265\textwidth]{\olpath/assets/portraits/dedekind-circle.pdf}\hfill{}
+}
+\end{document}

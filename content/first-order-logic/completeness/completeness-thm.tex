@@ -19,45 +19,37 @@ complétude.
 
 \begin{thm}[Théorème de complétude]
 \ollabel{thm:completeness}
-Dans le langage au plus dénombrable fixé ici, soit $\Gamma$ un
-ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}.
+Soit $\Gamma$ un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}.
 Si $\Gamma$ est cohérent, il est satisfaisable.
 \end{thm}
 
 \begin{proof}
 Supposons $\Gamma$ cohérent.\iftag{FOL}{ D'après le
-  \olref[hen]{lem:henkin}, il existe un ensemble cohérent et saturé
-  $\Gamma'\supseteq\Gamma$ dans le langage enrichi~$\Lang L'$.}{} D'après le
+  \olref[hen]{lem:henkin}, il existe un ensemble cohérent et saturé $\Gamma'\supseteq\Gamma$.}{} D'après le
 \olref[lin]{lem:lindenbaum}, il existe un ensemble
 $\Gamma^*\supseteq\iftag{FOL}{\Gamma'}{\Gamma}$ cohérent et
 !!{complete}.
 \iftag{FOL}{
-  Puisque $\Gamma'\subseteq\Gamma^*$, pour toute
-  !!{formula}~$!A(x)$ dont les variables libres appartiennent
-  à~$\{x\}$, $\Gamma^*$ contient !!a{sentence} de la forme
+  Puisque $\Gamma'\subseteq\Gamma^*$, pour toute !!{formula}~$!A(x)$, $\Gamma^*$ contient !!a{sentence} de la forme
   \iftag{prvEx}
         {$\lexists[x][!A(x)]\lif !A(c)$}
         {$\lnot\lforall[x][!A(x)]\lif\lnot !A(c)$} ;
-  $\Gamma^*$ est donc saturé. Si aucun énoncé de $\Gamma$ ne
-  contient~$\eq$, alors, d'après le}{D'après le}
+  $\Gamma^*$ est donc saturé. Si $\Gamma$ ne contient pas~$\eq$, alors, d'après le}{D'après le}
 \olref[mod]{lem:truth},
-$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si et
-seulement si $!A\in\Gamma^*$ pour \iftag{FOL}{tout !!{sentence}}{toute !!{formula}}~$!A$ de~$\Gamma$.
-Tous les éléments de~$\Gamma$ sont donc satisfaits.\iftag{FOL}{
-  Si un énoncé de~$\Gamma$ contient~$\eq$, alors, d'après le
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ si et seulement si $!A\in\Gamma^*$. Il s'ensuit en particulier que
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ pour tout
+$!A\in\Gamma$ : $\Gamma$ est donc satisfaisable.\iftag{FOL}{
+  Si $\Gamma$ contient~$\eq$, alors, d'après le
   \olref[ide]{lem:truth}, pour tout !!{sentence}~$!A$,
   $\Sat{\equivclass{M}{\approx}}{!A}$ si et seulement si
   $!A\in\Gamma^*$. En particulier,
-  $\Sat{\equivclass{M}{\approx}}{!A}$ pour tout énoncé
-  $!A\in\Gamma$. Dans les deux cas, le réduit de la structure au
-  langage initial~$\Lang L$ satisfait~$\Gamma$.}{}
-Ainsi, $\Gamma$ est satisfaisable.
+  $\Sat{\equivclass{M}{\approx}}{!A}$ pour tout $!A\in\Gamma$, et $\Gamma$ est donc satisfaisable.}{}
 \end{proof}
 
 \begin{cor}[Théorème de complétude, seconde formulation]
 \ollabel{cor:completeness}
 Soient $\Gamma$ un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}
-et $!A$ \iftag{FOL}{un !!{sentence}}{une !!{formula}} du même langage.
+et $!A$ \iftag{FOL}{un !!{sentence}}{une !!{formula}}.
 Si $\Gamma\Entails !A$, alors $\Gamma\Proves !A$.
 \end{cor}
 

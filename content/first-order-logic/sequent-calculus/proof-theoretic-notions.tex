@@ -17,12 +17,7 @@ Cette section réunit les définitions de la !!{derivability} et de la
 cohérence pour le calcul des séquents.
 \end{editorial}
 
-Un séquent présente à gauche une suite finie d'!!{sentence}s.
-Pour définir la !!{derivability} à partir d'un ensemble quelconque,
-on cherche donc une partie finie de cet ensemble qui fournisse
-l'antécédent d'un séquent !!{derivable}. Les règles structurelles
-permettent de modifier l'ordre et le nombre d'occurrences des
-!!{sentence}s de cette partie finie.
+
 
 \begin{explain}
 Nous avons défini plusieurs notions sémantiques importantes : validité,
@@ -46,8 +41,7 @@ dans le cas contraire.
 !!^a{sentence}~$!A$ est \emph{!!{derivable} à partir} d'un ensemble
 d'!!{sentence}s~$\Gamma$, ce que l'on note $\Gamma \Proves !A$,
 si et seulement s'il existe une partie finie $\Gamma_0 \subseteq \Gamma$
-et une suite $\Gamma_0'$ énumérant les !!{sentence}s de $\Gamma_0$,
-avec répétitions éventuelles, telles que $\Log{LK}$ !!{derive}s
+et une suite $\Gamma_0'$ des !!{sentence}s de $\Gamma_0$ telles que $\Log{LK}$ !!{derive}s
 $\Gamma_0' \Sequent !A$. Si $!A$ n'est pas !!{derivable} à partir
 de $\Gamma$, on écrit $\Gamma \Proves/ !A$.
 \end{defn}
@@ -76,8 +70,7 @@ antécédent l'est aussi, comme le montre l'exemple suivant :
 \end{prooftree}
 Désormais, si $\Gamma_0$ est un ensemble fini d'!!{sentence}s,
 nous noterons $\Gamma_0 \Sequent !A$ un séquent dont l'antécédent
-est une suite énumérant les éléments de $\Gamma_0$, avec répétitions
-éventuelles. Nous laisserons implicites les contractions, échanges
+est une suite d'!!{sentence}s de~$\Gamma_0$. Nous laisserons implicites les contractions, échanges
 et affaiblissements nécessaires.
 
 \begin{defn}[Cohérence]
@@ -125,8 +118,7 @@ Si $\Gamma \Proves !A$, il existe une partie finie
 $\Gamma_0 \subseteq \Gamma$ et une !!{derivation}~$\pi_0$
 de $\Gamma_0 \Sequent !A$. Si $\{!A\} \cup \Delta \Proves !B$,
 il existe une partie finie $\Delta_0 \subseteq \Delta$ et une
-!!{derivation}~$\pi_1$ de $!A, \Delta_0 \Sequent !B$,
-en ajoutant au besoin $!A$ par affaiblissement. Considérons alors
+!!{derivation}~$\pi_1$ de $!A, \Delta_0 \Sequent !B$. Considérons alors
 la !!{derivation} suivante :
 \begin{prooftree}
   \AxiomC{}

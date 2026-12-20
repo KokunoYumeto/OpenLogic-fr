@@ -4,34 +4,45 @@ L’édition française de l’*Open Logic Text* présente la théorie des ensem
 
 ## Lire et télécharger
 
-[Retrouver les passages anglais et français et leurs références](maintenance/README.md).
-
-[Lire le volume en PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.pdf) · [Télécharger l’EPUB](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr.epub) · [Télécharger les sources LaTeX](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.1.0/openlogic-fr-sources.zip).
-
-Le texte comprend des définitions, des démonstrations, des exemples et des exercices. L’archive contient 722 unités françaises éditables et les fichiers de reconstruction. Le lecteur en assemble 717. Les cinq autres sont des fichiers d’assemblage alternatifs.
+| | Écran | Impression | Sources |
+|---|---|---|---|
+| *Théorie des ensembles*, Tim Button | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-screen-fr.pdf) | [intérieur](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-print-fr.pdf), [couverture](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/settheory-print-cover-fr.pdf) | [textbooks/set-theory](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/set-theory) |
+| *Ensembles, logique et calcul*, Richard Zach | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-screen-fr.pdf) | [intérieur](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-print-fr.pdf), [couverture](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/slc-print-cover-fr.pdf) | [textbooks/sets-logic-computation](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/sets-logic-computation) |
+| Texte intégral | [PDF](https://github.com/KokunoYumeto/OpenLogic-fr/releases/download/v1.2.0/open-logic-complete-fr.pdf) | | [content](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/content) |
 
 ## Compiler les sources
 
-Ce dépôt a la disposition des localisations d’OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)) : il se clone comme `locale/fr` d’un dépôt OpenLogic. Il faut XeLaTeX et les polices TeX Gyre (TeX Live ou MiKTeX) ; `latexmk` les choisit d’après le fichier `latexmkrc`.
+Ce dépôt a la disposition des localisations d’OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)) : il se clone comme `locale/fr` d’un dépôt OpenLogic. Il faut une distribution TeX récente avec XeLaTeX, latexmk et les polices TeX Gyre. Le fichier `latexmkrc` choisit XeLaTeX et ajoute `-fr` au nom des PDF.
 
 ```sh
 git clone https://github.com/OpenLogicProject/OpenLogic
-cd OpenLogic/locale
+cd OpenLogic/assets
+git clone https://github.com/OpenLogicProject/photos
+git clone https://github.com/OpenLogicProject/portraits
+cd ../locale
 git clone https://github.com/KokunoYumeto/OpenLogic-fr fr
 cd fr
-latexmk open-logic-complete        # le texte complet
-cd content/first-order-logic/completeness
-latexmk -xelatex completeness      # un chapitre ; de même pour une section ou une partie
+latexmk open-logic-complete                  # le texte intégral
+cd textbooks/set-theory
+latexmk -r ../../latexmkrc settheory-screen  # un manuel
+cd ../../content/first-order-logic/completeness
+latexmk -r ../../../latexmkrc completeness   # un chapitre, de même pour une section ou une partie
 ```
 
-*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/fr` of an OpenLogic checkout and run `latexmk` (XeLaTeX) as above, on the complete text or on any section, chapter or part. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue.
+Les deux manuels demandent la version d’OpenLogic qui utilise `zref-clever`. Tant qu’elle n’est pas dans `master`, clonez la branche `zref` avec `git clone -b zref`. Le texte intégral se compile avec les deux versions. Avec `make`, `make all` produit le texte intégral et `make textbooks` les manuels, avec leurs pages d’accueil (il faut aussi pandoc et ImageMagick).
+
+*In English:* this repository has the layout of an OpenLogic localization. Clone it as `locale/fr` of an OpenLogic checkout and run `latexmk` as above, on the complete text, on a textbook, or on any section, chapter or part. The textbooks need the version of OpenLogic that uses `zref-clever` (branch `zref` until it is merged into `master`). The complete text compiles with both versions. Corrections are welcome as pull requests to the files in `content/`, or as remarks on a term (“X should be translated as Y”) in an issue.
 
 ## Sources et attribution
 
-Le texte original est l’œuvre de l’Open Logic Project et de ses contributeurs. Les sources et le lecteur attribuent à Tim Button les chapitres tirés d’*Open Set Theory*. Ils créditent les notes de Jeremy Avigad et d’Aldo Antonelli, la révision des notes sur l’incomplétude par Richard Zach et les chapitres de Zesen Qian sur le lambda-calcul. La traduction française et la révision éditoriale ont été produites par IA à partir de la [révision anglaise 9620cc73](https://github.com/OpenLogicProject/OpenLogic/tree/9620cc73f9c8e0ad003c514a5d3748f29611c4c0). La version 1.1.0 (30 novembre 2026) y reporte les modifications de l’anglais jusqu’à la [révision 2e19d095](https://github.com/OpenLogicProject/OpenLogic/tree/2e19d095) du 24 novembre 2026 et les 154 corrections du texte anglais proposées en amont le 29 novembre 2026. Ce report a aussi été produit par IA ; [son relevé](provenance/sync-20261130/README.md) donne chaque modification. Les sources comprennent les crédits, les notices des composants et les références consultées pour l’édition française.
+Le texte original est l’œuvre de l’Open Logic Project et de ses contributeurs. [Tim Button](https://www.nottub.com/) est l’auteur de [*Set Theory: An Open Introduction*](https://st.openlogicproject.org/), issu en grande partie de son *Open Set Theory*. [Richard Zach](https://richardzach.org/) est l’auteur de [*Sets, Logic, Computation*](https://slc.openlogicproject.org/). Le texte intégral comprend aussi des notes de Jeremy Avigad et d’Aldo Antonelli, la révision des notes sur l’incomplétude par Richard Zach et les chapitres de Zesen Qian sur le lambda-calcul.
 
-Le texte est diffusé sous [licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Les instructions de reconstruction figurent dans `REBUILD-PDF-EPUB.md` à la racine de l’archive.
+La traduction française, la révision et la composition ont été produites par intelligence artificielle (collection KokunoYumeto). Le texte suit l’original anglais au [commit bc13d531](https://github.com/OpenLogicProject/OpenLogic/tree/bc13d531d748077d2fe6f2047d0c74bbbeab17ba), avec les corrections que nous avons proposées à l’Open Logic Project dans les [demandes nº 470 à 484](https://github.com/OpenLogicProject/OpenLogic/pulls/KokunoYumeto). Elles sont encore à l’examen. Les entrées de la bibliographie propres à l’édition française sont expliquées dans [bib](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/bib).
 
-Pour la première introduction à la logique du premier ordre dans cette collection, voir [l’édition v0.11.0](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v0.11.0-first-order-introduction).
+Le texte est diffusé sous [licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Les [portraits de Matthew Leadbeater](https://github.com/OpenLogicProject/portraits), © 2016, sont sous [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Les [photographies](https://github.com/OpenLogicProject/photos) ont chacune leurs propres conditions, indiquées dans les crédits photographiques en fin de volume. Les exemplaires illustrés sont destinés à l’enseignement sans but commercial.
 
-[Projet Open Logic](https://openlogicproject.org/) · [Collection des traductions](https://kokunoyumeto.github.io/OpenLogic-translations/) · [Éditions antérieures sur GitHub](https://github.com/KokunoYumeto/OpenLogic-fr/releases).
+## Autres documents
+
+- [Références consultées pour l’édition française](https://github.com/KokunoYumeto/OpenLogic-fr/blob/main/provenance/REFERENCES-CONSULTEES.md) et [passages anglais et français avec leurs références](https://github.com/KokunoYumeto/OpenLogic-fr/blob/main/maintenance/README.md).
+- [Version 1.1.0](https://github.com/KokunoYumeto/OpenLogic-fr/releases/tag/v1.1.0) du 30 novembre 2026, en PDF et en EPUB. Ses outils de composition sont conservés sur la branche [archive/lecteur-v1.1](https://github.com/KokunoYumeto/OpenLogic-fr/tree/archive/lecteur-v1.1). Le dossier `review` s’y rapporte.
+- [Projet Open Logic](https://openlogicproject.org/) · [Collection des traductions](https://kokunoyumeto.github.io/OpenLogic-translations/)

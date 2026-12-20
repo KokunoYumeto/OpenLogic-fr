@@ -16,8 +16,7 @@ construit à partir d'un ensemble cohérent et complet~$\Gamma$ doit
 rendre vraies toutes les !!{formula}s quantifiées de~$\Gamma$.
 Pour le garantir, nous recourons à une méthode due à Leon Henkin.
 Elle consiste essentiellement à enrichir le langage d'une infinité
-de nouvelles !!{constant}s et à ajouter, pour chaque !!{formula}
-$!A(x)$ dont les variables libres appartiennent à~$\{x\}$, une
+de nouvelles !!{constant}s et à ajouter, pour chaque !!{formula} $!A(x)$ à une seule !!{variable} libre, une
 !!{formula} de la forme
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c)$}
@@ -38,26 +37,12 @@ en ajoutant à $\Lang L$ un ensemble infini dénombrable de nouvelles
 cohérent dans~$\Lang L'$.
 \end{prop}
 
-\begin{proof}
-Pour comparer les deux langages, on dispose, dans les étapes
-intermédiaires des dérivations, d'une réserve infinie de constantes
-auxiliaires distinctes des constantes du langage des hypothèses
-et de la conclusion. Supposons qu'une dérivation de l'absurde
-à partir de~$\Gamma$ existe dans~$\Lang L'$. Elle n'utilise qu'un
-nombre fini de nouvelles constantes. Renommons-les uniformément
-par des constantes auxiliaires distinctes, choisies en dehors
-de celles qui figurent déjà dans la dérivation. Ce renommage
-préserve les instances des règles et leurs conditions de fraîcheur.
-Les hypothèses et l'absurde sont inchangés. Nous obtenons une
-dérivation de l'absurde à partir de~$\Gamma$ dans~$\Lang L$,
-ce qui contredit sa cohérence.
-\end{proof}
+
 
 \begin{defn}[Ensemble saturé]
 Un ensemble~$\Gamma$ de !!{formula}s d'un langage~$\Lang{L}$ est
-\emph{saturé} si et seulement si, pour chaque !!{formula}
-$!A(x)\in\Frm[L]$ dont les !!{variable}s libres appartiennent
-à~$\{x\}$, il existe !!a{constant}~$c\in\Lang{L}$ telle que
+\emph{saturé} si et seulement si, pour chaque !!{formula} $!A(x)\in\Frm[L]$ à une seule !!{variable}
+libre~$x$, il existe !!a{constant}~$c\in\Lang{L}$ telle que
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
       {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}.
@@ -69,11 +54,8 @@ suivant.
 \begin{defn}
 \ollabel{defn:henkin-exp}
 Soit $\Lang L'$ le langage de la \olref{prop:lang-exp}. Fixons une
-énumération $!A_0(x_0)$, $!A_1(x_1)$, \dots des couples formés
-d'une !!{formula}~$!A_i(x_i)$ de~$\Lang L'$ et d'une
-!!{variable}~$x_i$ telle que l'ensemble des variables libres de
-la formule soit inclus dans~$\{x_i\}$. Comme le langage est au plus dénombrable,
-ces couples sont dénombrables. Nous définissons les
+énumération $!A_0(x_0)$, $!A_1(x_1)$, \dots{} de toutes les !!{formula}s~$!A_i(x_i)$
+de~$\Lang L'$ dans lesquelles une seule !!{variable}, $x_i$, est libre. Nous définissons les
 !!{sentence}s~$!D_n$ par récurrence sur~$n$.
 
 Soit $c_0$ la première des !!{constant}s $\Obj d_i$ ajoutées à
@@ -121,16 +103,13 @@ $!D_n$ vaut
 \iftag{prvEx}
 {$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
 {$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
-où $!A_n(x_n)$ est une !!{formula} de~$\Lang{L'}$ dont les
-!!{variable}s libres appartiennent à~$\{x_n\}$. Par le choix
+où $!A_n(x_n)$ est une !!{formula} de~$\Lang{L'}$ dont seule la !!{variable}~$x_n$ est libre. Par le choix
 de~$c_n$ dans la
 \olref{defn:henkin-exp}, cette constante ne figure ni dans
 $!A_n(x_n)$, ni dans~$\Gamma_n$.
 
 Si $\Gamma_n\cup\{!D_n\}$ est incohérent, alors
-$\Gamma_n\Proves\lnot !D_n$. La négation de l'implication $!D_n$
-donne son antécédent et la négation de son conséquent%
-\iftag{prvEx}{.}{, puis la double négation du conséquent s'élimine.}
+$\Gamma_n\Proves\lnot !D_n$. On a donc à la fois :
 \iftag{prvEx}{
 \[
 \Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
@@ -173,14 +152,15 @@ $\Gamma_n\cup\{!D_n\}$ est cohérent.
 \end{proof}
 
 \begin{explain}
-Dans un ensemble cohérent, !!{complete} et saturé, l'appartenance
-d'un !!{sentence} quantifié dépend de celle de ses instances closes.
-\iftag{prvAll}{Un !!{sentence} universel appartient à l'ensemble si
-et seulement si toutes ses instances closes lui appartiennent.}{}
-\iftag{prvEx}{Un !!{sentence} existentiel appartient à l'ensemble si
-et seulement si au moins une instance close lui appartient.}{}
-Nous en déduirons que la !!{structure} construite à partir d'un tel
-ensemble rend vrais tous ses !!{sentence}s quantifiés.
+Nous allons maintenant montrer que les ensembles cohérents et
+\emph{complets} qui sont saturés ont la propriété suivante.
+\iftag{prvAll}{Un tel ensemble contient !!a{sentence} universel si
+et seulement s'il contient toutes ses instances.}{}
+\iftag{prvEx}{Il contient !!a{sentence} existentiel si
+et seulement s'il contient au moins une de ses instances.}{}
+Nous nous en servirons pour montrer que la !!{structure} construite à
+partir d'un ensemble cohérent, complet et saturé rend vrais tous ses
+!!{sentence}s quantifiés.
 \end{explain}
 
 \begin{prop}\ollabel{prop:saturated-instances}
@@ -219,8 +199,7 @@ Supposons $\Gamma$ complet, cohérent et saturé.
         \in\Gamma$}{$(\lnot\lforall[x][!A(x)]\lif\lnot !A(c))
         \in\Gamma$} pour une !!{constant}~$c$. Par hypothèse,
       $!A(c)\in\Gamma$, car $c$ est un terme clos.
-      \iftag{prvEx}{Par dualité classique, $\lnot\lforall[x][!A(x)]$
-      donne $\lexists[x][\lnot !A(x)]$.}{}
+      
       Ces énoncés rendraient $\Gamma$ incohérent. (Exercice : donnez
       la !!{derivation} montrant que
       \[

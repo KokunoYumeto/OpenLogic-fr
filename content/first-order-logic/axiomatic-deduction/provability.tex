@@ -106,11 +106,7 @@ Comme $\Gamma_0 \subseteq \Gamma$ et $\Gamma_1 \subseteq \Gamma$,
 on a $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, d'où
 $\Gamma \Proves \lfalse$.
 
-\item Supposons que $\Gamma_0 \cup\{!A\} \Proves \lfalse$.\footnote{
-Correction de l'édition française : la source suppose ici
-la contradiction à partir de $\lnot !A$ et conclut $!A$,
-alors que l'énoncé demande de partir de $!A$ et de conclure
-$\lnot !A$. Les quatre lignes sont rétablies dans ce sens.}
+\item Supposons que $\Gamma_0 \cup\{!A\} \Proves \lfalse$.
 
 \begin{derivation}
 1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\
@@ -165,9 +161,7 @@ Supposons que $\Gamma_0 \Proves !A \land !B$.
 \end{derivation}
 
 La monotonie donne $\Gamma \Proves !A$. Une !!{derivation}
-analogue établit $\Gamma \Proves !B$.\footnote{Correction de
-l'édition française : la troisième ligne de la source conclut
-à tort $!A\lor !B$ au lieu de $!A$.}}}
+analogue établit $\Gamma \Proves !B$.}}
 
 % prop:provability-land-right
 \tagitem{defAnd}{}{\iftag{probAnd}{Exercice.}{Exercice.}}
@@ -307,10 +301,7 @@ pas libre dans $!A$ : toutes ces occurrences proviennent
 donc de la substitution $\Subst{}{y}{c}$. Une occurrence
 de $c$ dans $!A$ se trouve alors dans la portée de ce
 quantificateur, ce qui contredit le fait que $x$ est
-!!{free for} $c$ dans $!A$.\footnote{Correction de l'édition
-française : la première substitution de la preuve anglaise
-remplace à tort $x$ au lieu de $c$. Le même opérande $c$
-est rétabli dans toute la preuve.}
+!!{free for} $c$ dans $!A$.
 \end{proof}
 
 \begin{lem}[Changement de variable liée]
@@ -331,10 +322,7 @@ $x$ dans $\Subst{!A}{x}{c}$. Par \textbf{Ax1},
 \lforall[x][\Subst{!A}{x}{c}]
 \lif\Subst{!A}{x}{c}\Subst{}{y}{x}
 \]
-est un axiome.\footnote{Correction de l'édition française :
-la source place l'implication entière sous le quantificateur
-universel. L'axiome d'instanciation quantifie seulement son
-antécédent, comme ici.}
+est un axiome.
 Puisque $x$ n'est pas libre dans $!A$,
 $\Subst{!A}{x}{c}\Subst{}{y}{x}=\Subst{!A}{y}{c}$.
 Ainsi,
@@ -382,10 +370,7 @@ On en déduit $\Gamma\Proves\lforall[x][\Subst{!A}{x}{c}]$.
 \end{proof}
 
 \begin{thm}\ollabel{thm:provability-quantifiers}
-On suppose que $t$ est libre pour $x$ dans $!A(x)$.\footnote{
-Précision de l'édition française : la source omet cette
-condition, qui empêche la capture de variables lors des
-instanciations ci-dessous.}
+On suppose que $t$ est libre pour $x$ dans $!A(x)$.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{Si $\Gamma\Proves !A(t)$, alors
 $\Gamma\Proves\lexists[x][!A(x)]$.}{}

@@ -36,11 +36,9 @@ Aucune règle à appliquer à $\lnot \lforall[x][!A(x)]$ ne
 s'impose immédiatement; préparons donc la !!{derivation} de façon
 à utiliser \Elim{\lexists}. Il faut ici respecter la condition
 sur l'eigenvariable : choisissons une constante absente de
-$\lexists[x][\lnot !A(x)]$, de la conclusion
-$\lnot \lforall[x][!A(x)]$ et des autres hypothèses dont dépend
-l'inférence. Si aucune constante ne figure dans les formules
-concernées, toute constante convient; sinon, nous en choisissons
-une qui n'y figure pas.
+$\lexists[x][\lnot !A(x)]$, de la conclusion et de toute autre
+hypothèse non déchargée. Elle doit être nouvelle pour la !!{formula}
+$!A(x)$ elle-même, qui peut contenir des !!{constant}s.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
@@ -67,11 +65,11 @@ $\lnot !A(a)$, qui sera déchargée par l'inférence
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
-Nous sommes près d'obtenir une contradiction. La règle
-\Elim{\lforall} permet d'instancier l'universelle par n'importe
-quel terme clos, sans condition sur une eigenvariable.
-Choisissons la constante~$a$ déjà utilisée dans cette branche.
-Nous obtenons ainsi~$!A(a)$, qui contredit~$\lnot !A(a)$.
+Nous sommes près d'obtenir une contradiction. La règle la plus simple à appliquer est \Elim{\lforall}, qui n'est
+soumise à aucune condition sur l'eigenvariable. Comme nous pouvons
+remplacer la !!{variable}~$x$ quantifiée universellement par n'importe
+quel terme, le plus judicieux est de continuer avec~$a$, afin
+d'arriver à une contradiction.
 %
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
@@ -113,9 +111,7 @@ Comme d'habitude, écrivons la conclusion tout en bas.
 \end{prooftree}
 Nous disposons de deux hypothèses. Pour exploiter la première,
 c'est-à-dire chercher une !!{derivation} de
-$\lexists[x][!C(x, b)]$ en exploitant l'hypothèse
-$\lexists[x][(!A(x) \land !B(x))]$, avec l'aide de la seconde
-hypothèse, nous utilisons
+$\lexists[x][!C(x, b)]$ à partir de $\lexists[x][(!A(x) \land !B(x))]$, nous utilisons la règle
 \Elim{\lexists}. Cette règle étant soumise à une condition sur
 l'eigenvariable, préparons d'abord son application. Nous choisissons
 une constante~$a$ distincte de~$b$ et absente des hypothèses ainsi
@@ -146,6 +142,7 @@ instancier $x$ par la !!{constant}~$a$ et obtenir
 $!B(a) \lif !C(a, b)$. Nous avons alors à la fois
 $!B(a) \lif !C(a,b)$ et $!B(a)$. L'étape suivante est une
 application directe de \Elim{\lif}.
+\begingroup\small
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
@@ -161,9 +158,10 @@ application directe de \Elim{\lif}.
 \DischargeRule{\Elim{\lexists}}{1}
 \insertBetweenHyps{\hspace{-5em}}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
-\end{prooftree}
+\end{prooftree}\endgroup
 Il ne reste qu'une application de \Intro{\lexists} pour atteindre
 notre but.
+\begingroup\small
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
@@ -180,9 +178,10 @@ notre but.
 \DischargeRule{\Elim{\lexists}}{1}
 \insertBetweenHyps{\hspace{-5em}}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
-\end{prooftree}
-L'inférence \Elim{\lexists} décharge l'hypothèse étiquetée~$1$. La constante~$a$ est
-absente de la prémisse existentielle, de la conclusion et des deux hypothèses ouvertes.
+\end{prooftree}\endgroup
+Puisque nous avons veillé, à chaque étape, à ce que les conditions sur
+l'eigenvariable soient respectées, nous pouvons être sûrs que cette
+!!{derivation} est correcte.
 \end{ex}
 
 \begin{ex}
@@ -255,8 +254,7 @@ Donner des !!{derivation}s établissant les résultats suivants :
 \item $(\lforall[x][!A(x)] \lif !B) \Proves \lexists[y][(!A(y) \lif !B)]$.
 \item $\Proves \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
 \end{enumerate}
-(Dans ce système, une dérivation uniforme de chacun de ces
-schémas exige la règle~$\FalseCl$.)
+(Toutes ces !!{derivation}s exigent la règle~$\FalseCl$.)
 \end{prob}
 %
 %

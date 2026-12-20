@@ -38,33 +38,26 @@ seulement si :
 \end{defn}
 
 \begin{explain}
-Nous avons déjà expliqué comment transformer une machine de
-Turing en une machine de même comportement quant à l'arrêt
-et à la sortie, munie d'un état
-d'arrêt désigné. On ajoute un nouvel état~$h$ puis, pour toute
-paire $\tuple{q,\sigma}$ d'un état de la machine initiale et
-d'un symbole sur laquelle sa fonction~$\delta$ n'est pas
-définie, on ajoute l'instruction
-$\delta(q,\sigma)=\tuple{h,\sigma,N}$. Aucune instruction
-ne part du nouvel état~$h$.\footnote{Précision éditoriale : les transitions sont ajoutées seulement pour les états anciens ; en ajouter au nouvel état $h$ empêcherait celui-ci d'être un état d'arrêt.}
+Nous avons déjà vu que toute machine de Turing peut être transformée
+en une machine de même comportement munie d'un état d'arrêt désigné.
+Il suffit d'ajouter un nouvel état~$h$ et, pour toute paire
+$\tuple{q,\sigma}$ sur laquelle la fonction~$\delta$ initiale n'est
+pas définie, l'instruction $\delta(q,\sigma)=\tuple{h,\sigma,N}$.
 
-On peut aussi, bien que la preuve soit fastidieuse, transformer
-toute machine de Turing~$M$ en une machine disciplinée~$M'$
-qui produit la même sortie chaque fois que~$M$ a une sortie, et
+Il est vrai, bien que la preuve soit fastidieuse, que toute machine de
+Turing~$M$ peut être transformée en une machine disciplinée~$M'$ qui produit la même sortie chaque fois que~$M$ a une sortie, et
 qui ne s'arrête pas lorsque~$M$ ne s'arrête pas.
-Par exemple, si la machine s'arrête alors que sa tête ne lit
-pas la case~$1$, on peut ajouter des instructions qui ramènent
-la tête vers un marqueur réservé à la case~$0$, puis la
-déplacent d'une case vers la droite avant l'arrêt. Il faut
-également faire en sorte que ce marqueur soit préservé et
-reconnaissable pendant la simulation.\footnote{Précision éditoriale : le marqueur source peut être écrasé ou apparaître ailleurs. Le retour vers la case $0$ suppose donc un marqueur réservé et préservé par la simulation ; il ne suffit pas de chercher une occurrence quelconque de l'ancien symbole.} Nous vous laissons
+Par exemple, si la machine s'arrête alors que sa tête n'est pas sur la
+case~$1$, on peut ajouter des instructions qui déplacent la tête vers
+la gauche jusqu'au marqueur de début du ruban, puis d'une case vers la
+droite avant l'arrêt. Nous vous laissons
 réfléchir au traitement des autres conditions.
 \end{explain}
 
 \begin{ex}
     La machine d'addition de l'\olref[una]{ex:adder} est
     transformée ici en machine disciplinée sur les entrées numériques indiquées. Le résultat apparaît
-    dans la \olref{fig:adder-disc}.\footnote{Correction éditoriale : comme dans le premier diagramme d'addition, la transition source de $q_0$ lisant un trait mène à $q_1$ ; nous la corrigeons en une boucle sur $q_0$.}
+    dans la \olref{fig:adder-disc}.
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]

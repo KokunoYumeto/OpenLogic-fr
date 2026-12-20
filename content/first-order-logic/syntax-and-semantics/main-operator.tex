@@ -56,7 +56,7 @@ son !!{main operator} est donc la deuxième occurrence de~$\lif$.
 \begin{explain}
 Il s'agit d'une définition \emph{par cas} d'une fonction qui associe
 à chaque !!{formula} non atomique l'occurrence de son
-!!{main operator}.\footnote{Précision éditoriale : la version antérieure de la source disait « récursive ». Les clauses ci-dessus sélectionnent directement un opérateur sans faire appel à la valeur de cette fonction sur les sous-formules. Il s'agit d'une définition par cas, selon la distinction explicitée dans la section suivante.} La définition inductive des !!{formula}s garantit
+!!{main operator}. La définition inductive des !!{formula}s garantit
 que toute !!{formula}~$!A$ relève de l'un des cas de la
 \olref{def:main-op} : toute !!{formula} non atomique~$!A$ possède donc
 un !!{main operator}. Chaque !!{formula} ne relevant que d'un seul
@@ -66,7 +66,7 @@ de~$!A$ est elle-même unique. Nous avons donc bien défini une fonction.
 \end{explain}
 
 Nous nommons les !!{formula}s selon leur !!{main operator}, comme
-l'indique \olref{tab:main-op}.\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+l'indique la \olref{tab:main-op}.\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
 { Rappelons cependant que les opérateurs définis ne figurent pas
 officiellement dans les !!{formula}s : ce sont des abréviations. Ils
 ne peuvent donc pas, à proprement parler, être l'!!{main operator}
@@ -76,10 +76,10 @@ séparément dans les démonstrations concernant toutes les
 
 \begin{table}[!h]
 \centering
-\begin{tabular}{c | c | c}
-!!^{main operator} & Type de !!{formula} & Exemple\\
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{c | c | c}
+\shortstack{Opérateur\\principal} & Type de !!{formula} & Exemple\\
 \hline
-aucun & atomique (!!{formula}) &
+aucun & atomique &
 \iftag{prvFalse}{$\lfalse$,}{}
 \iftag{prvTrue}{$\ltrue$,}{}
 $\Atom{R}{t_1, \dots, t_n}$,
@@ -89,8 +89,8 @@ $\land$ & conjonction & $(!A \land !B)$ \\
 $\lor$ & disjonction & $(!A \lor !B)$ \\
 $\lif$ & !!{conditional} & $(!A \lif !B)$ \\
 $\liff$ & !!{biconditional} & $(!A \liff !B)$ \\
-$\lforall[][]$ & universelle (!!{formula}) & $\lforall[x][!A]$ \\
-$\lexists[][]$ & existentielle (!!{formula}) & $\lexists[x][!A]$
+$\lforall[][]$ & universelle & $\lforall[x][!A]$ \\
+$\lexists[][]$ & existentielle & $\lexists[x][!A]$
 \end{tabular}
 \caption{Opérateur principal et noms des !!{formula}s}
 \ollabel{tab:main-op}

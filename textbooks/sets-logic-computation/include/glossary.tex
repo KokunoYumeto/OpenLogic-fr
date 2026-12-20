@@ -1,0 +1,375 @@
+% Entrées du glossaire. Le premier argument est la clef d'origine.
+% La clef de tri en caractères ASCII permet l'emploi de makeindex.
+\newcommand*{\renvoi}[2]{\glshyperlink[#2]{#1}}
+\newcommand*{\frentree}[5]{\newglossaryentry{#1}{sort={#2},name={#3},symbol={#4},description={#5}}}
+
+\frentree{dtheorem}{theoreme de deduction}{théorème de déduction}{}{%
+  Il relie la conséquence logique ou la dérivabilité sous une hypothèse à celle
+  du conditionnel correspondant. Sous sa forme sémantique
+  (\olref[fol][syn][sem]{thm:sem-deduction}), $\Gamma \cup \{!A\} \Entails !B$
+  si et seulement si $\Gamma \Entails !A \lif !B$. En théorie de la
+  démonstration, $\Gamma \cup \{!A\} \Proves !B$ si et seulement si $\Gamma
+  \Proves !A \lif !B$.}
+
+\frentree{set-extensionality}{extensionnalite des ensembles}{extensionnalité des ensembles}{}{%
+  Deux ensembles $A$ et~$B$ sont identiques, $A=B$, si et seulement si tout
+  élément de~$A$ appartient aussi à~$B$ et réciproquement (voir
+  \olref[sfr][set][bas]{sec}).}
+
+\frentree{sat-extensionality}{extensionnalite de la satisfaction}{extensionnalité de la satisfaction}{}{%
+  La satisfaction d'une formule~$!A$ ne dépend que de l'interprétation des
+  symboles non logiques et des valeurs des variables libres qui figurent
+  effectivement dans~$!A$.}
+
+\frentree{set}{ensemble}{ensemble}{}{%
+  Collection d'objets considérée indépendamment de la manière dont on la
+  spécifie, de l'ordre des objets et du nombre de fois où chacun est mentionné
+  (voir \olref[sfr][set][bas]{sec}).}
+
+\frentree{symmetric}{symetrique}{symétrique}{}{%
+  Une relation $R$ est symétrique si et seulement si $Rxy$ entraîne $Ryx$ (voir
+  \olref[sfr][rel][prp]{sec}).}
+
+\frentree{cp}{produit cartesien}{produit cartésien}{\ensuremath{A \times B}}{%
+  Ensemble des couples dont le premier terme appartient à~$A$ et le second
+  à~$B$. Ainsi $A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ et } y \in B}$
+  (voir \olref[sfr][set][pai]{sec}).}
+
+\frentree{subset}{sous-ensemble}{sous-ensemble}{\ensuremath{A \subseteq B}}{%
+  Un ensemble $A$ est un sous-ensemble de~$B$ si tout élément de~$A$ appartient
+  à~$B$ (voir \olref[sfr][set][sub]{sec}).}
+
+\frentree{finsequence}{suite finie}{suite finie}{\ensuremath{A^*}}{%
+  Chaîne finie d'éléments de~$A$, c'est-à-dire élément de $A^n$ pour un certain
+  entier naturel~$n$ (voir \olref[sfr][set][imp]{sec}).}
+
+\frentree{infsequence}{suite infinie}{suite infinie}{\ensuremath{A^\omega}}{%
+  Suite sans lacune ni fin d'éléments de~$A$, autrement dit fonction $s\colon
+  \PosInt \to A$ (voir \olref[sfr][set][imp]{sec}).}
+
+\frentree{ps}{ensemble des parties}{ensemble des parties}{\ensuremath{\Pow{A}}}{%
+  Ensemble de tous les \renvoi{subset}{sous-ensembles} de~$A$. On a $\Pow{A} =
+  \Setabs{x}{x \subseteq A}$ (voir \olref[sfr][set][sub]{sec}).}
+
+\frentree{union}{reunion}{réunion}{\ensuremath{A \cup B}}{%
+  Ensemble des éléments qui appartiennent à au moins un des deux ensembles $A$
+  et~$B$. Ainsi $A \cup B = \Setabs{x}{x \in A \lor x\in B}$ (voir
+  \olref[sfr][set][uni]{sec}).}
+
+\frentree{intersection}{intersection}{intersection}{\ensuremath{A \cap B}}{%
+  Ensemble des éléments communs à~$A$ et à~$B$. Ainsi $A \cap B = \Setabs{x}{x
+  \in A \land x\in B}$ (voir \olref[sfr][set][uni]{sec}).}
+
+\frentree{difference}{difference}{différence}{\ensuremath{A \setminus B}}{%
+  Ensemble des éléments de~$A$ qui n'appartiennent pas à~$B$. Ainsi $A \setminus
+  B = \Setabs{x}{x \in A \text{ et } x \notin B}$ (voir
+  \olref[sfr][set][uni]{sec}).}
+
+\frentree{disjoint}{disjoints}{disjoints}{}{%
+  Deux ensembles sont disjoints s'ils n'ont aucun élément en commun (voir
+  \olref[sfr][set][uni]{sec}).}
+
+\frentree{composition}{composition}{composition}{\ensuremath{g \circ f}}{%
+  On applique d'abord $f$ puis $g$. La composée $g\circ f$ est donc définie par
+  $(g \circ f)(x) = g(f(x))$ (voir \olref[sfr][fun][cmp]{sec}).}
+
+\frentree{function}{fonction}{fonction}{\ensuremath{f \colon A \to B}}{%
+  À chaque élément du \renvoi{fdomain}{domaine}~$A$, une fonction associe un
+  unique élément de l'ensemble d'arrivée~$B$ (voir \olref[sfr][fun][bas]{sec}).}
+
+\frentree{fdomain}{domaine d une fonction}{domaine d'une fonction}{\ensuremath{\dom{f}}}{%
+  Ensemble des objets pour lesquels la fonction, éventuellement partielle, est
+  définie (voir \olref[sfr][fun][bas]{sec}).}
+
+\frentree{range}{image}{image}{\ensuremath{\ran{f}}}{%
+  Sous-ensemble de l'ensemble d'arrivée formé des valeurs effectivement prises
+  par~$f$. Ainsi $\ran{f}=\Setabs{y\in B}{\exists x\in A\, (f(x)=y)}$ (voir
+  \olref[sfr][fun][bas]{sec}).}
+
+\frentree{graph}{graphe d une fonction}{graphe d'une fonction}{}{%
+  Pour $f\colon A \pto B$, c'est la relation $R_f \subseteq A \times B$ définie
+  par $R_f = \Setabs{\tuple{x,y}}{f(x) = y}$ (voir \olref[sfr][fun][rel]{sec}).}
+
+\frentree{inverse}{fonction reciproque}{fonction réciproque}{}{%
+  Si $f\colon A \to B$ est une \renvoi{bijection}{bijection}, sa réciproque
+  $f^{-1}\colon B \to A$ associe à chaque $y\in B$ l'unique $x\in A$ tel que
+  $f(x)=y$. On écrit $f^{-1}(y)=x$ (voir \olref[sfr][fun][inv]{sec}).}
+
+\frentree{pf}{fonction partielle}{fonction partielle}{\ensuremath{f \colon A \pto B}}{%
+  Elle associe à chaque élément de~$A$ au plus un élément de~$B$. Si $f$ associe
+  un élément de~$B$ à $x\in A$, $f(x)$ est définie. Sinon elle est indéfinie
+  (voir \olref[sfr][fun][par]{sec}).}
+
+\frentree{tc}{cloture transitive}{clôture transitive}{\ensuremath{R^+}}{%
+  La plus petite relation \renvoi{transitive}{transitive} qui contient~$R$ (voir
+  \olref[sfr][rel][ops]{sec}).}
+
+\frentree{ir}{relation reciproque}{relation réciproque}{\ensuremath{R^{-1}}}{%
+  Elle s'obtient en inversant les deux termes de chaque couple de~$R$. Ainsi
+  $R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$ (voir
+  \olref[sfr][rel][ops]{sec}).}
+
+\frentree{preorder}{preordre}{préordre}{}{%
+  Relation \renvoi{reflexive}{réflexive} et \renvoi{transitive}{transitive}
+  (voir \olref[sfr][rel][ord]{sec}).}
+
+\frentree{po}{ordre partiel}{ordre partiel}{}{%
+  Relation \renvoi{reflexive}{réflexive},
+  \renvoi{anti-symmetric}{antisymétrique} et \renvoi{transitive}{transitive}
+  (voir \olref[sfr][rel][ord]{sec}).}
+
+\frentree{to}{ordre total}{ordre total}{}{%
+  Voir \renvoi{lo}{ordre linéaire}.}
+
+\frentree{irreflexive}{irreflexive}{irréflexive}{}{%
+  Une relation $R$ sur $A$ est irréflexive si aucun $x\in A$ ne vérifie $Rxx$
+  (voir \olref[sfr][rel][ord]{sec}).}
+
+\frentree{asymmetric}{asymetrique}{asymétrique}{}{%
+  Une relation $R$ sur $A$ est asymétrique s'il n'existe pas de $x,y\in A$ tels
+  que $Rxy$ et $Ryx$ (voir \olref[sfr][rel][ord]{sec}).}
+
+\frentree{so}{ordre strict}{ordre strict}{}{%
+  Relation \renvoi{irreflexive}{irréflexive}, \renvoi{asymmetric}{asymétrique}
+  et \renvoi{transitive}{transitive} (voir \olref[sfr][rel][ord]{sec}).}
+
+\frentree{slo}{ordre lineaire strict}{ordre linéaire strict}{}{%
+  Un \renvoi{so}{ordre strict} connexe (voir \olref[sfr][rel][ord]{sec}).}
+
+\frentree{lo}{ordre lineaire}{ordre linéaire}{}{%
+  Un \renvoi{po}{ordre partiel} connexe (voir \olref[sfr][rel][ord]{sec}).}
+
+\frentree{br}{relation binaire}{relation binaire}{}{%
+  Sous-ensemble de $A^{2}$. On écrit $Rxy$ ou $xRy$ pour $\tuple{x, y} \in R$
+  (voir \olref[sfr][rel][set]{sec}).}
+
+\frentree{reflexive}{reflexive}{réflexive}{}{%
+  Une relation $R$ sur $A$ est réflexive si et seulement si $Rxx$ pour tout
+  $x\in A$ (voir \olref[sfr][rel][prp]{sec}).}
+
+\frentree{transitive}{transitive}{transitive}{}{%
+  Une relation $R$ est transitive si et seulement si $Rxy$ et $Ryz$ entraînent
+  $Rxz$ (voir \olref[sfr][rel][prp]{sec}).}
+
+\frentree{anti-symmetric}{antisymetrique}{antisymétrique}{}{%
+  Une relation $R$ est antisymétrique si et seulement si $Rxy$ et $Ryx$
+  entraînent $x=y$. Autrement dit, si $x\neq y$, au moins l'une des deux
+  relations $Rxy$ et $Ryx$ est fausse (voir \olref[sfr][rel][prp]{sec}).}
+
+\frentree{connected}{connexe}{connexe}{}{%
+  Une relation $R$ sur $A$ est connexe si, pour tous $x,y\in A$ distincts, on a
+  $Rxy$ ou $Ryx$ (voir \olref[sfr][rel][prp]{sec}).}
+
+\frentree{er}{relation d equivalence}{relation d'équivalence}{}{%
+  Relation réflexive, symétrique et transitive (voir
+  \olref[sfr][rel][prp]{sec}).}
+
+\frentree{sf}{surjective}{surjective}{}{%
+  Une fonction $f\colon A \to B$ est surjective si et seulement si son image est
+  $B$ tout entier. Pour tout $y\in B$, il existe alors au moins un $x\in A$ tel
+  que $f(x)=y$, et réciproquement (voir \olref[sfr][fun][kin]{sec}).}
+
+\frentree{if}{injective}{injective}{}{%
+  Une fonction $f\colon A \to B$ est injective si et seulement si, pour tout
+  $y\in B$, il existe au plus un $x\in A$ tel que $f(x)=y$. De façon
+  équivalente, si $x\neq x'$, alors $f(x)\neq f(x')$ (voir
+  \olref[sfr][fun][kin]{sec}).}
+
+\frentree{bijection}{bijection}{bijection}{}{%
+  Fonction à la fois surjective et injective (voir \olref[sfr][fun][kin]{sec}).}
+
+\frentree{enumeration}{enumeration}{énumération}{}{%
+  Liste, éventuellement infinie, de tous les éléments d'un ensemble~$A$ ;
+  formellement, une fonction surjective $f\colon \PosInt \to A$ (voir
+  \olref[sfr][siz][enm]{sec}).}
+
+\frentree{equinumerous}{equipotents}{équipotents}{}{%
+  Deux ensembles $A$ et $B$ sont équipotents si et seulement s'il existe une
+  bijection totale de $A$ sur $B$ (voir \olref[sfr][siz][equ]{sec}).}
+
+\frentree{finitely satisfiable}{finiment satisfaisable}{finiment satisfaisable}{}{%
+  Un ensemble $\Gamma$ est finiment satisfaisable si et seulement si toute
+  partie finie $\Gamma_0 \subseteq \Gamma$ est satisfaisable (voir
+  \olref[fol][com][com]{sec}).}
+
+\frentree{mcs}{ensemble coherent et complet}{ensemble cohérent et complet}{}{%
+  Un ensemble d'énoncés est cohérent et complet si et seulement s'il est
+  cohérent et si, pour tout énoncé~$!A$, il contient $!A$ ou $\lnot !A$ (voir
+  \olref[fol][com][ccs]{sec}).}
+
+\frentree{mos}{modele}{modèle}{}{%
+  Une structure dans laquelle tous les énoncés de~$\Gamma$ sont vrais est un
+  modèle de~$\Gamma$ (voir \olref[fol][mat][exs]{sec}).}
+
+\frentree{closed}{clos}{clos}{}{%
+  Un ensemble d'énoncés~$\Gamma$ est clos si et seulement si $\Gamma \Entails
+  !A$ entraîne $!A \in \Gamma$. L'ensemble $\Setabs{!A}{\Gamma \Entails !A}$ est
+  la clôture de~$\Gamma$ (voir \olref[fol][mat][int]{sec}).}
+
+\frentree{derivability}{derivabilite}{dérivabilité}{\ensuremath{\Gamma \Proves !A}}{%
+  Dans le calcul des séquents, $!A$ est dérivable à partir de~$\Gamma$ s'il
+  existe une \renvoi{derivation}{dérivation} d'un \renvoi{sequent}{séquent}
+  $\Gamma_0 \Sequent !A$, où $\Gamma_0$ est une suite finie d'énoncés
+  de~$\Gamma$ (voir \olref[fol][seq][ptn]{sec}). En déduction naturelle, $!A$
+  est dérivable à partir de~$\Gamma$ s'il existe une dérivation de formule
+  finale~$!A$ dans laquelle toute hypothèse est déchargée ou appartient
+  à~$\Gamma$ (voir \olref[fol][ntd][ptn]{sec}).}
+
+\frentree{theorem}{theoreme}{théorème}{\ensuremath{\Proves !A}}{%
+  Dans le calcul des séquents, $!A$ est un théorème de la logique s'il existe
+  une dérivation du séquent $\Sequent !A$ (voir \olref[fol][seq][ptn]{sec}). En
+  déduction naturelle, $!A$ est un théorème s'il existe une dérivation de~$!A$
+  dont toutes les hypothèses sont \renvoi{discharged}{déchargées} (voir
+  \olref[fol][ntd][ptn]{sec}). On dit aussi que $!A$ est un théorème d'une
+  théorie~$\Gamma$ si $\Gamma \Proves !A$.}
+
+\frentree{consistent}{coherent}{cohérent}{}{%
+  Dans le calcul des séquents, un ensemble d'énoncés~$\Gamma$ est cohérent si et
+  seulement s'il n'existe aucune \renvoi{derivation}{dérivation} d'un
+  \renvoi{sequent}{séquent} $\Gamma_0 \Sequent \quad$ où
+  $\Gamma_0 \subseteq \Gamma$ (voir \olref[fol][seq][ptn]{sec}). En
+  déduction naturelle, $\Gamma$ est cohérent si et seulement si $\Gamma \Proves/
+  \lfalse$ (voir \olref[fol][ntd][ptn]{sec}). Dans le cas contraire, on dit que
+  $\Gamma$ est incohérent.}
+
+\frentree{inconsistent}{incoherent}{incohérent}{}{%
+  Voir \renvoi{consistent}{cohérent}.}
+
+\frentree{derivation}{derivation}{dérivation}{}{%
+  Dans le calcul des séquents, arbre de séquents où chaque séquent est initial
+  ou s'obtient par une règle d'inférence à partir des séquents placés
+  immédiatement au-dessus de lui (voir \olref[fol][seq][rul]{sec}). En déduction
+  naturelle, arbre de formules où chaque formule est une hypothèse ou s'obtient
+  par une règle d'inférence à partir des formules placées immédiatement
+  au-dessus d'elle (voir \olref[fol][ntd][rul]{sec}).}
+
+\frentree{eigenvariable}{eigenvariable}{eigenvariable}{}{%
+  Dans le calcul des séquents, symbole de constante particulier qui figure dans
+  une prémisse d'une inférence par $\LeftR{\lexists}$ ou $\RightR{\lforall}$ et
+  qui ne doit pas figurer dans la conclusion (voir \olref[fol][seq][rul]{sec}).
+  En déduction naturelle, symbole de constante particulier d'une prémisse d'une
+  inférence par $\Elim{\lexists}$ ou $\Intro{\lforall}$. Il ne doit figurer ni
+  dans la conclusion ni dans les hypothèses qui restent
+  \renvoi{undischarged}{non déchargées} (voir \olref[fol][ntd][rul]{sec}).}
+
+\frentree{discharged}{dechargee}{déchargée}{}{%
+  Une règle d'inférence peut décharger une \renvoi{assumption}{hypothèse} située
+  plus haut dans la dérivation. On attribue alors la même étiquette à la règle
+  et à l'hypothèse, par exemple $[!A]^2$ pour cette dernière. À défaut,
+  l'hypothèse est dite non déchargée (voir \olref[fol][ntd][rul]{sec}).}
+
+\frentree{undischarged}{non dechargee}{non déchargée}{}{%
+  Voir \renvoi{discharged}{déchargée}.}
+
+\frentree{assumption}{hypothese}{hypothèse}{}{%
+  Formule située au sommet d'une branche d'une dérivation, appelée aussi formule
+  initiale. Elle peut être \renvoi{discharged}{déchargée} ou non déchargée (voir
+  \olref[fol][ntd][rul]{sec}).}
+
+\frentree{soundness}{correction}{correction}{}{%
+  Un système de dérivation est correct si $\Gamma \Proves !A$ entraîne $\Gamma
+  \Entails !A$ (voir \olref[fol][seq][sou]{sec} et \olref[fol][ntd][sou]{sec}).}
+
+\frentree{sequent}{sequent}{séquent}{}{%
+  Expression de la forme $\Gamma \Sequent \Delta$, où $\Gamma$ et $\Delta$ sont
+  des suites finies d'énoncés (voir \olref[fol][seq][rul]{sec}).}
+
+\frentree{sentence}{enonce}{énoncé}{}{%
+  Formule sans variable \renvoi{free}{libre} (voir \olref[fol][syn][fvs]{sec}).}
+
+\frentree{variable assignment}{assignation de variables}{assignation de variables}{}{%
+  Une \renvoi{function}{fonction} qui associe à chaque variable un élément
+  de~$\Domain M$ (voir \olref[fol][syn][sat]{sec}).}
+
+\frentree{$x$-variant}{variante en x}{variante en $x$}{}{%
+  Deux \renvoi{variable assignment}{assignations de variables} $s$ et~$s'$ sont
+  des variantes l'une de l'autre en~$x$, ce qu'on note $s \sim_x s'$, si elles
+  diffèrent au plus par la valeur qu'elles attribuent à~$x$ (voir
+  \olref[fol][syn][sat]{sec}).}
+
+\frentree{valid}{valide}{valide}{\ensuremath{\Entails !A}}{%
+  Un énoncé $!A$ est valide si et seulement si $\Sat{M}{!A}$ pour toute
+  \renvoi{structure}{structure}~$\Struct M$ (voir \olref[fol][syn][sem]{sec}).}
+
+\frentree{entailment}{consequence logique}{conséquence logique}{\ensuremath{\Gamma \Entails !A}}{%
+  Un énoncé~$!A$ est une conséquence logique d'un ensemble d'énoncés~$\Gamma$ si
+  et seulement si, pour toute \renvoi{structure}{structure}~$\Struct M$, si
+  $\Sat{M}{\Gamma}$, alors $\Sat{M}{!A}$ (voir \olref[fol][syn][sem]{sec}).}
+
+\frentree{satisfiable}{satisfaisable}{satisfaisable}{}{%
+  Un ensemble d'énoncés~$\Gamma$ est satisfaisable si $\Sat{M}{\Gamma}$ pour au
+  moins une \renvoi{structure}{structure}~$\Struct M$. Sinon il est
+  insatisfaisable (voir \olref[fol][syn][sem]{sec}).}
+
+\frentree{cs}{structure couverte}{structure couverte}{}{%
+  Une \renvoi{structure}{structure} dont chaque élément du domaine est la valeur
+  d'au moins un terme clos (voir \olref[fol][syn][str]{sec}).}
+
+\frentree{subformula}{sous-formule}{sous-formule}{}{%
+  Partie d'une formule qui est elle-même une formule (voir
+  \olref[fol][syn][sbf]{sec}).}
+
+\frentree{free for}{libre pour}{libre pour}{}{%
+  Un terme~$t$ est libre pour $x$ dans $!A$ si aucune occurrence
+  \renvoi{free}{libre} de~$x$ dans $!A$ ne se trouve dans la portée d'un
+  quantificateur qui lie une variable de~$t$ (voir \olref[fol][syn][sub]{sec}).}
+
+\frentree{church-turing thesis}{these de church-turing}{thèse de Church--Turing}{}{%
+  Tout ce que l'on peut calculer par une procédure effective est calculable au
+  sens de Turing (voir \olref[tur][mac][ctt]{sec}).}
+
+\frentree{completeness}{completude}{complétude}{}{%
+  Un système de dérivation est complet si, chaque fois que $\Gamma \Entails !A$,
+  il existe une dérivation établissant que $\Gamma \Proves !A$. De façon
+  équivalente, tout ensemble \renvoi{consistent}{cohérent} d'énoncés est
+  \renvoi{satisfiable}{satisfaisable} (voir \olref[fol][com][int]{sec}).}
+
+\frentree{formula}{formule}{formule}{}{%
+  Expression d'un langage du premier ordre~$\Lang L$ qui exprime une relation ou
+  une propriété, ou qui est vraie ou fausse (voir \olref[fol][syn][frm]{sec}).}
+
+\frentree{structure}{structure}{structure}{\ensuremath{\Struct{M}}}{%
+  Interprétation d'un langage du premier ordre, constituée d'un
+  \renvoi{sdomain}{domaine} et d'une interprétation de chacun des symboles de
+  constante, de prédicat et de fonction du langage (voir
+  \olref[fol][syn][str]{sec}).}
+
+\frentree{sdomain}{domaine d une structure}{domaine d'une structure}{\ensuremath{\Domain{M}}}{%
+  Ensemble non vide dans lequel une \renvoi{structure}{structure} prend les
+  valeurs attribuées aux variables (voir \olref[fol][syn][str]{sec}).}
+
+\frentree{halting problem}{probleme de l arret}{problème de l'arrêt}{}{%
+  Étant donnés $e$ et $n$ quelconques, déterminer si la machine de Turing~$M_e$
+  s'arrête sur l'entrée constituée de $n$ traits (voir
+  \olref[tur][und][hal]{sec}).}
+
+\frentree{bound}{liee}{liée}{}{%
+  Se dit d'une occurrence d'une variable qui se trouve dans la portée d'un
+  quantificateur portant sur cette même variable (voir
+  \olref[fol][syn][fvs]{sec}).}
+
+\frentree{free}{libre}{libre}{}{%
+  Se dit d'une occurrence d'une variable qui n'est pas \renvoi{bound}{liée}
+  (voir \olref[fol][syn][fvs]{sec}).}
+
+\frentree{compactness theorem}{theoreme de compacite}{théorème de compacité}{}{%
+  Tout ensemble d'énoncés \renvoi{finitely satisfiable}{finiment satisfaisable}
+  est satisfaisable (voir \olref[fol][com][com]{sec}).}
+
+\frentree{ls}{theoreme de lowenheim-skolem}{théorème de Löwenheim--Skolem}{}{%
+  Tout ensemble satisfaisable d'énoncés
+  possède un modèle au plus dénombrable (voir \olref[fol][com][dls]{sec}).}
+
+\frentree{Church-Turing Theorem}{theoreme de church-turing}{théorème de Church--Turing}{}{%
+  Aucune machine de Turing ne décide si un énoncé donné de la logique du premier
+  ordre est \renvoi{valid}{valide} ou non (voir \olref[tur][und][uns]{sec}).}
+
+\frentree{decision problem}{probleme de la decision}{problème de la décision}{}{%
+  Décider si un énoncé donné de la logique du premier ordre est
+  \renvoi{valid}{valide} ou non (voir le \renvoi{Church-Turing Theorem}{théorème
+  de Church--Turing}).}
+
+\frentree{completeness-theorem}{theoreme de completude}{théorème de complétude}{}{%
+  La logique du premier ordre est complète. Tout ensemble
+  \renvoi{consistent}{cohérent} d'énoncés est
+  \renvoi{satisfiable}{satisfaisable}.}

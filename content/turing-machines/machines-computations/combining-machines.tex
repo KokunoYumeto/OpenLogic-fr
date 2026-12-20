@@ -34,16 +34,14 @@ comportement, procédons comme suit :
     \item Les états de $M\frown M'$ sont ceux de $Q\cup Q'$.
     \item Son alphabet de ruban est $\Sigma\cup\Sigma'$.
     \item Son état initial est~$q_0$.
-    \item Sa fonction de transition partielle~$\delta''$
-    est donnée par\footnote{Correction éditoriale : dans la source, le premier cas inclut aussi les paires où $\delta$ n'est pas définie et recouvre ainsi le troisième. Nous séparons les cas définis du transfert ; dans les états de $Q'$, l'absence d'instruction reste un arrêt.} :
+    \item Sa fonction de transition est la fonction~$\delta''$ donnée par :
     \[\delta''(q,\sigma) =
     \begin{cases}
       \delta(q,\sigma) & \text{si $q\in Q$ et
       $\delta(q,\sigma)$ est définie}\\
-      \delta'(q,\sigma) & \text{si $q\in Q'$ et
-      $\delta'(q,\sigma)$ est définie}\\
+      \delta'(q,\sigma) & \text{si $q\in Q'$}\\
       \tuple{q_0',\sigma,\TMstay} & \text{si $q\in Q$ et
-      $\delta(q,\sigma)$ n'est pas définie}
+      $\delta(q,\sigma)$ est indéfinie}
     \end{cases}\]
 \end{enumerate}
 La machine obtenue suit les instructions de~$M$ dans
@@ -67,7 +65,7 @@ $\TMstroke$ de longueurs $n$ et~$m$, s'arrête avec un
 seul bloc de $2(m+n)$ de ces symboles sur le ruban.
 Nous pouvons combiner deux machines déjà rencontrées :
 la machine d'addition et la machine doubleuse.
-Commençons par tracer le diagramme d'états de l'addition.\footnote{Correction éditoriale : dans chacun des trois diagrammes de cet exemple, le trait lu en $q_0$ doit laisser la machine dans $q_0$, afin qu'elle atteigne le séparateur. Nous corrigeons les trois copies de la même instruction source.}
+Commençons par tracer le diagramme d'états de l'addition.
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -113,13 +111,13 @@ la machine d'addition.
 \]
 Il reste à raccorder la machine doubleuse à l'état~$q_4$.
 Pour cela, renommons ses états de façon que son état
-initial devienne~$q_4$ au lieu de~$q_0$ : la seconde
-phase commence ainsi là où se termine la première.
+initial devienne~$q_4$ au lieu de~$q_0$ : ainsi, nous
+n'obtenons pas deux états initiaux.
 Le diagramme complet est donné dans la
 \olref{fig:combined}.
 \begin{figure}
 \[
-\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.62cm,
                     semithick]
   \tikzstyle{every state}=[fill=none,draw=black,text=black]
   \node[initial,state] (A)              {$q_0$};
@@ -156,14 +154,14 @@ Le diagramme complet est donné dans la
 \caption{Combinaison des machines d'addition et de doublement}
 \ollabel{fig:combined}
 \end{figure}
-Le bloc doublé est précédé de cases blanches : comme pour la première machine doubleuse, cet exemple ne fournit pas encore la sortie unaire $2(m+n)$ au sens strict. On peut ensuite lui adjoindre le déplacement du bloc vers la gauche. \end{ex}
+ \end{ex}
 
 \begin{prop}
     Si~$M$ et~$M'$ sont disciplinées et calculent respectivement
     $f\colon\Nat^k\to\Nat$ et
     $f'\colon\Nat\to\Nat$, alors $M\frown M'$
     calcule~$\comp{f}{f'}$. Si les deux machines ont le même alphabet
-    de ruban, $M\frown M'$ est aussi disciplinée.\footnote{Précision éditoriale : la source omet l'hypothèse d'alphabet commun. Pour appliquer le résultat à des alphabets différents, on peut d'abord les étendre à leur réunion : dans chaque état non final, les nouveaux symboles donnent une boucle qui laisse le ruban et la tête inchangés. Les états finaux restent sans instruction. Le comportement sur les entrées initialement admissibles est conservé.}
+    de ruban, $M\frown M'$ est aussi disciplinée.
 \end{prop}
 
 \begin{proof}
@@ -178,7 +176,7 @@ Le bloc doublé est précédé de cases blanches : comme pour la première machi
 
 \begin{prob}
     À partir de la machine~$M$ de
-    l'\cref{tur:mac:dis:prob:disc-succ}, construisez
+    l'\zcref{tur:mac:dis:prob:disc-succ}, construisez
     la machine disciplinée $M\frown M$
     qui calcule $f(x)=x+2$.
 \end{prob}

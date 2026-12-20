@@ -19,14 +19,16 @@
 
 \usepackage{gitinfo2}
 
+\providecommand*{\oljobname}{open-logic-debug}
 \input{\olpath/sty/open-logic.sty}
 \input{\olpath/sty/open-logic-debug.sty}
+\input{\olpath/locale/fr/include/fr-biblio.tex}
 
 % all sections have filename & link to GitHub printed
 
 \setsechook{\noindent
     \hrulefill\par{\hfill
-      \href{\OLTlinkname/blob/master/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
+      \href{\OLTlinkname/blob/main/\olfilebase\olfilename.tex}{\texttt{\olfilebase\olfilename.tex}}}\par}
 
 \renewcommand*{\beforepartskip}{}
 \renewcommand*{\afterpartskip}{}
@@ -45,7 +47,7 @@
 \MakeUppercase{\OLTname}
 \vskip 3ex
 \normalfont\huge
-Debug Build
+Version de diagnostic
 \ifdefined\ollangid
   \quad (\ollanguage~/ \ollangid)
 \fi
@@ -53,8 +55,10 @@ Debug Build
 \textbf{\href{http://openlogicproject.org/}{\OLPname}}
 \vskip 4ex
 \Large
-Revision\gitRel: \gitAbbrevHash{} (\gitBranch)\\
-\gitAuthorDate
+\href{https://github.com/OpenLogicProject/OpenLogic/tree/bc13d531d748077d2fe6f2047d0c74bbbeab17ba}{Texte anglais bc13d531}\\
+Révision \gitAbbrevHash{} (\gitBranch)\\
+\gitAuthorDate\\[1ex]
+\large Traduction, révision et composition par IA
 
 \end{raggedleft}
 
@@ -67,7 +71,7 @@ Revision\gitRel: \gitAbbrevHash{} (\gitBranch)\\
 % make links red green
 \hypersetup{urlcolor=[rgb]{0.5,0,0}}
 
-\pagestyle{giheadings}
+\pagestyle{openlogic}
 
 \tableofcontents*
 

@@ -26,6 +26,60 @@
 \setlocalecaption{french}{instigator}{Initiative du projet}
 \setlocalecaption{french}{editorialboard}{Comité éditorial}
 \setlocalecaption{french}{contributors}{Contributions}
+% Noms des renvois. Les textes emploient \zcref et \zcpageref. Ces lignes conviennent aux deux versions de
+% sty/open-logic.sty : avec zref-clever, les noms sont déclarés ici ; avec cleveref, \zcref est transmis à cleveref.
+\ifdefined\zcsetup
+% Les types que le fichier français de zref-clever connaît (théorème, lemme,
+% définition, ...) viennent de lui ; ici seulement ceux qui lui manquent ou que l'Open Logic français nomme autrement.
+% Dans la phrase, le nom prend une minuscule (« la définition 3.2 ») ; \zcref[S] met la majuscule en tête de phrase.
+% Le fichier anglais, chargé avant celui-ci, met l'option générale cap ; le français la retire ici (une option de
+% langue ne la reprendrait pas). Le compteur probd y est déjà rattaché au type problem.
+\zcsetup{cap=false}
+% Dans les annexes, zref-clever nomme « annexe » aussi les sections. En français, « la section B.4 » reste une section.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section}}}
+% Exemples, lemmes, propositions, corollaires et définitions partagent le compteur des théorèmes. Sans cette ligne,
+% les listes de renvois à plusieurs chapitres sortent dans le désordre.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+\zcLanguageSetup{french}{
+  type = problem ,
+    gender = m ,
+    Name-sg = Exercice , name-sg = exercice ,
+    Name-pl = Exercices , name-pl = exercices ,
+  type = axiom ,
+    gender = m ,
+    Name-sg = Axiome , name-sg = axiome ,
+    Name-pl = Axiomes , name-pl = axiomes ,
+  type = case ,
+    gender = m ,
+    Name-sg = Cas , name-sg = cas ,
+    Name-pl = Cas , name-pl = cas ,
+  type = conv ,
+    gender = f ,
+    Name-sg = Convention , name-sg = convention ,
+    Name-pl = Conventions , name-pl = conventions ,
+  type = page ,
+    gender = f ,
+    Name-sg = p. , name-sg = p. ,
+    Name-pl = p. , name-pl = p. ,
+}
+% Garder ces noms pour les types que les fichiers de style déclarent sans nom.
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
 \addto\extrasfrench{%
 \crefname{section}{section}{sections}%
 \crefname{chapter}{chapitre}{chapitres}%
@@ -60,7 +114,16 @@
 \Crefname{table}{Tableau}{Tableaux}%
 \Crefname{equation}{Équation}{Équations}%
 }
+\fi
 \renewcommand*{\ollicensetext}[3]{\textit{#1}, par #2, est diffusé sous #3.}
 \renewcommand*{\oluselicensetext}{Cette édition est fondée sur
 \textit{The Open Logic Text}, de l'Open Logic Project, utilisé sous
 licence Creative Commons Attribution 4.0 International.}
+
+\renewcommand*{\olshortlicensetext}[1]{%
+  \href{\OLTlinkname}{Open Logic en français} par #1,
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\renewcommand*{\olshortuselicensetext}[2]{%
+  \textit{#1} par #2, d'après le
+  \href{https://openlogicproject.org/}{projet Open Logic},
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}

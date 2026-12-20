@@ -29,9 +29,9 @@ langage~$\Lang{L}$ peut s'étendre en un ensemble cohérent et
 \end{lem}
 
 \begin{proof}
-Soit $\Gamma$ cohérent. Dans le langage au plus dénombrable fixé ici,
-énumérons \iftag{FOL}{tous les !!{sentence}s}{toutes les !!{formula}s} de~$\Lang L$ sous la forme
-$!A_0,!A_1,\dots{}$. Posons $\Gamma_0=\Gamma$, puis
+Soit $\Gamma$ cohérent. Soit $!A_0$, $!A_1$, \dots{} une énumération de
+\iftag{FOL}{tous les !!{sentence}s}{toutes les !!{formula}s}
+de~$\Lang L$. Posons $\Gamma_0=\Gamma$, puis
 \[
 \Gamma_{n+1} =
 \begin{cases}
@@ -42,8 +42,7 @@ $!A_0,!A_1,\dots{}$. Posons $\Gamma_0=\Gamma$, puis
 \]
 Enfin, posons $\Gamma^*=\bigcup_{n\geq 0}\Gamma_n$.
 
-Chaque $\Gamma_n$ est cohérent. En effet, $\Gamma_0$ l'est par
-hypothèse. Si $\Gamma_{n+1}=\Gamma_n\cup\{!A_n\}$, cette réunion
+Chaque $\Gamma_n$ est cohérent. En effet, $\Gamma_0$ l'est par définition. Si $\Gamma_{n+1}=\Gamma_n\cup\{!A_n\}$, cette réunion
 est cohérente par le choix de la première branche. Sinon,
 $\Gamma_{n+1}=\Gamma_n\cup\{\lnot !A_n\}$. Vérifions que cette
 dernière réunion est cohérente. Si elle ne l'était pas,
@@ -95,10 +94,7 @@ $\Gamma^*$ est cohérent.
 
 Enfin, \iftag{FOL}{tout !!{sentence}}{toute !!{formula}} du langage apparaît dans l'énumération
 utilisée. Si $!A_n\notin\Gamma^*$, c'est que
-$\Gamma_n\cup\{!A_n\}$ était incohérent. La seconde branche a
-donc ajouté $\lnot !A_n$ à~$\Gamma^*$. Ainsi, pour \iftag{FOL}{tout !!{sentence}}{toute !!{formula}}~$!A_n$, $!A_n\in\Gamma^*$ ou
-$\lnot !A_n\in\Gamma^*$ : l'ensemble $\Gamma^*$ est
-!!{complete}.
+$\Gamma_n\cup\{!A_n\}$ était incohérent. Mais alors $\lnot !A_n\in\Gamma^*$, et $\Gamma^*$ est donc !!{complete}.
 \end{proof}
 
 \end{document}

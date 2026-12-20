@@ -1,0 +1,12 @@
+% Polices Unicode pour le français. Les symboles mathématiques sont
+% ceux de MathPazo, comme dans la version française du texte intégral.
+\newcommand*{\OLPloadCoverSansFont}{%
+  \usepackage[no-math]{fontspec}\setsansfont{TeX Gyre Heros}%
+  \setmainfont{TeX Gyre Pagella}\setmonofont{TeX Gyre Cursor}}
+\newcommand*{\OLPloadMainFont}{\usepackage[no-math]{fontspec}}
+\newcommand*{\OLPloadSansFont}{}
+\newcommand*{\OLPloadMathFont}{%
+  \usepackage{mathpazo,mathtools}
+  \setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}%
+  \setmonofont{TeX Gyre Cursor}}
+\PassOptionsToPackage{unicode}{hyperref}

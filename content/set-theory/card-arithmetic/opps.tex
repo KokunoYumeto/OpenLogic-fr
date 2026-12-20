@@ -72,6 +72,40 @@ Nous laissons l'associativité en exercice.
 Démontrez que $\cardplus$ et $\cardtimes$ sont associatives.
 \end{prob}
 
+\begin{prop}\ollabel{cardopsmonotone}
+Soient $\cardfont{a}$, $\cardfont{b}$ et $\cardfont{c}$ des cardinaux.
+\begin{enumerate}
+\item\ollabel{cardopsmonotone1}
+Si $\cardfont{b}\leq\cardfont{c}$, alors
+$\cardfont{a}\cardplus\cardfont{b}\leq\cardfont{a}\cardplus\cardfont{c}$
+et
+$\cardfont{a}\cardtimes\cardfont{b}\leq\cardfont{a}\cardtimes\cardfont{c}$.
+\item\ollabel{cardopsmonotone2}
+Si $2\leq\cardfont{b}\leq\cardfont{a}$, alors
+$\cardfont{a}\cardplus\cardfont{b}\leq\cardfont{a}\cardtimes\cardfont{b}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Pour démontrer le point~\olref{cardopsmonotone1}, supposons
+$\cardfont{b}\leq\cardfont{c}$. Les cardinaux étant des ordinaux,
+$\cardfont{b}\subseteq\cardfont{c}$. Par conséquent,
+$\cardfont{a}\disjointsum\cardfont{b}\subseteq
+\cardfont{a}\disjointsum\cardfont{c}$ et
+$\cardfont{a}\times\cardfont{b}\subseteq
+\cardfont{a}\times\cardfont{c}$. Le résultat découle donc du
+\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+
+Pour le point~\olref{cardopsmonotone2}, supposons
+$2\leq\cardfont{b}\leq\cardfont{a}$. Le point~\olref{cardopsmonotone1}
+donne $\cardfont{a}\cardplus\cardfont{b}\leq
+\cardfont{a}\cardplus\cardfont{a}$. Comme $2=\{0,1\}$, on a
+$\cardfont{a}\disjointsum\cardfont{a}=\cardfont{a}\times 2$,
+donc $\cardfont{a}\cardplus\cardfont{a}=\cardfont{a}\cardtimes 2$.
+Enfin, une nouvelle application du point~\olref{cardopsmonotone1}
+donne $\cardfont{a}\cardtimes 2\leq\cardfont{a}\cardtimes\cardfont{b}$.
+\end{proof}
+
 \begin{prop}
 $A$ est infini si et seulement si
 $\card{A} \cardplus 1 = 1 \cardplus \card{A} = \card{A}$.

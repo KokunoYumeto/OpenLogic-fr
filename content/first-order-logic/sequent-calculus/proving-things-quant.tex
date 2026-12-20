@@ -21,12 +21,11 @@ recherche, les règles soumises à cette condition : elles figureront
 plus bas dans la preuve achevée. Il est également utile d'anticiper
 la forme du séquent initial. Ici, celui-ci devra être de la forme
 $!A(a) \Sequent !A(a)$. Lorsque nous appliquerons les règles pour
-les quantificateurs à rebours, nous devrons donc choisir le même
-terme pour les règles de $\lforall$ et de $\lexists$. Choisissons une
-constante $a$ absente du séquent final. Avec deux constantes distinctes
-$a$ et $b$, nous obtiendrions $!A(a) \Sequent !A(b)$, qui n'est pas
-dérivable en général. Un prédicat peut être vrai de l'objet désigné
-par $a$ et faux de celui désigné par $b$.
+les quantificateurs « à rebours », nous devrons donc choisir le même
+terme, à savoir une constante~$a$ qui ne figure pas dans~$!A(x)$, pour
+la règle de~$\lforall$ et pour celle de~$\lexists$. Avec des termes
+différents, nous obtiendrions quelque chose comme
+$!A(a) \Sequent !A(b)$, qui n'est évidemment pas dérivable.
 
 Comme d'habitude, commençons par écrire :
 \begin{prooftree}
@@ -56,11 +55,11 @@ nous obtenons :
 \RightLabel{\LeftR{\lexists}}
 \UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
 \end{prooftree}
-Il nous reste à appliquer \LeftR{\forall}. On peut y choisir
-n'importe quel terme clos. Puisque nous cherchons le séquent initial
-$!A(a) \Sequent !A(a)$, prenons pour terme la constante $a$ déjà
-choisie : une constante est un terme clos. Nous obtenons alors
-l'arbre suivant :
+Il ne nous reste plus qu'à appliquer \LeftR{\forall}. Cette règle
+n'étant pas soumise à la condition sur l'eigenvariable, rien ne s'y
+oppose. Rappelons que nous cherchons à obtenir un séquent initial, de
+la forme $!A(a) \Sequent !A(a)$ : il faut donc choisir~$a$ comme
+argument de~$!A$ en appliquant la règle.
 \begin{prooftree}
 \Axiom$!A(a) \fCenter !A(a)$
 \RightLabel{\LeftR{\lforall}}

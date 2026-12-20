@@ -49,9 +49,8 @@ plus à gauche, qui contient $\TMendtape$, et un
 nombre fini de cases contenant l'\emph{entrée}.
 À chaque instant, le mécanisme se trouve dans un
 état pris parmi un nombre fini d'\emph{états}. Au départ, la tête
-lit la première case à droite du marqueur de début
-de ruban et la machine se trouve
-dans un \emph{état initial} spécifié.\footnote{Correction éditoriale : l'introduction source place la tête sur la case du marqueur, mais la définition formelle et les exemples la placent dans la case suivante. Nous retenons cette seconde convention ; sinon la machine paire s'arrêterait immédiatement sur toute entrée.} À chaque étape,
+lit la case la plus à gauche de l'entrée et la machine se trouve
+dans un \emph{état initial} spécifié. À chaque étape,
 le contenu de la case lue, l'état courant et le
 programme déterminent ensemble l'action suivante.
 Le programme est donné par une fonction partielle
@@ -139,24 +138,19 @@ produire le développement décimal, et remarque
 que ses notions s'adaptent aux fonctions sur
 les entiers naturels.
 
-Cette publication précède de cinq ans le Z3
-programmable de Konrad Zuse, construit dans son atelier berlinois
-(1941), de sept ans
-les premiers essais du Colossus conçu par Tommy
-Flowers (fin 1943, avant sa mise en service à
-Bletchley Park en 1944), de neuf ans l'achèvement
-de l'ENIAC américain (1945), de douze ans le
-prototype britannique Manchester Small-Scale
-Experimental Machine (1948) et de treize ans les
-premiers essais du BINAC américain (1949).
-La machine expérimentale de Manchester fut la
-première à exécuter un programme conservé dans
-une mémoire électronique. À la différence de
-nombre de machines antérieures, elle conservait
-ainsi ses instructions en mémoire, sans qu'il
-faille reconfigurer physiquement son câblage
-pour chaque nouveau programme. Certaines machines antérieures lisaient
-leurs programmes sur un ruban perforé.\footnote{Corrections historiques : nous distinguons le Z3 de 1941 des machines antérieures de Zuse, attribuons Colossus à Tommy Flowers et distinguons ses essais de fin 1943 de son fonctionnement à Bletchley Park en 1944. La priorité de Manchester porte sur un programme conservé en mémoire électronique ; les machines précédentes n'exigeaient pas toutes un recâblage. Voir le National Museum of Computing, \url{https://www.tnmoc.org/colossus}, et le Computer History Museum, \url{https://www.computerhistory.org/timeline/1941/} et \url{https://www.computerhistory.org/revolution/story/87}.}
+Remarquons que c'était cinq bonnes années avant la construction,
+en 1941, du premier ordinateur universel en état de marche
+(par l'Allemand Konrad Zuse, dans son atelier berlinois),
+sept ans avant que Tommy Flowers ne construise pour Bletchley Park
+le Colossus, destiné au déchiffrement (1943), neuf ans avant
+l'ENIAC américain (1945), douze ans avant le premier ordinateur
+universel britannique --- la Manchester Small-Scale Experimental
+Machine ---, construit à Manchester (1948), et treize ans avant
+les premiers essais du BINAC par les Américains (1949).
+La machine de Manchester a l'honneur d'être le premier ordinateur
+à programme enregistré : les machines antérieures lisaient leurs
+programmes sur un ruban perforé, ou devaient être recâblées à la
+main pour chaque nouvelle tâche.
 \end{history}
 
 \end{document}

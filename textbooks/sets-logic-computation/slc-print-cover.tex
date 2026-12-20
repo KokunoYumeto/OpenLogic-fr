@@ -1,0 +1,43 @@
+\input{../polices}
+\documentclass[cover]{../../../../sty/open-logic-book}
+\newcommand*{\olpath}{../../../..}
+\newcommand*{\ollangid}{fr}
+\newcommand*{\ollanguage}{french}
+\def\oljobname{slc}
+\definecolor{OLPcolor}{RGB}{178,88,0}
+\definecolor{OLPdkcolor}{RGB}{104,65,6}
+\definecolor{OLPltcolor}{RGB}{248,203,137}
+\newcommand*{\licensename}{CC BY 4.0}
+\input{slc-metadata}
+\IfFileExists{slc-print-fr.pdf}{%
+  \edef\frPages{\number\XeTeXpdfpagecount "slc-print-fr.pdf" }%
+  \expandafter\setOLPpagenumber\expandafter{\frPages}%
+  \typeout{Pages de l'interieur : \OLPpagenumber}%
+}{\PackageError{OpenLogic}{Compiler d'abord slc-print.tex}{}}
+\usepackage{etoolbox}
+\patchcmd{\OLPprintcover}{[b][\coverartpos][s]}{[b][\coverheight][s]}{}{%
+  \PackageError{OpenLogic}{Mise en page de couverture inconnue}{}}
+\patchcmd{\OLPprintcover}{\end{raggedleft}}{\end{raggedleft}\vfil}{}{%
+  \PackageError{OpenLogic}{Bloc de titre inconnu}{}}
+\patchcmd{\OLPprintcover}{\vbox to\coverartheight}{\nointerlineskip\vbox to\coverartheight}{}{%
+  \PackageError{OpenLogic}{Bloc des portraits inconnu}{}}
+\newcommand*{\ollicensetext}[3]{\small
+  \textit{#1}, par #2. D'après l'Open Logic Project. Texte sous #3.
+  Portraits de Matthew Leadbeater, CC BY-NC 4.0.
+  Traduction française par IA. Collection KokunoYumeto.}
+\renewcommand*{\OLPtitlecoverfont}{\fontsize{43pt}{48pt}\sffamily\bfseries}
+\renewcommand*{\OLPsubtitlecoverfont}{\fontsize{18pt}{23pt}\sffamily}
+
+\begin{document}
+\OLPprintcover{\hfill\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/cantor-circle.pdf}\hfill{}
+
+\hfill{}
+\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/goedel-circle.pdf}
+\hfil\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/turing-circle.pdf}\hfil{}
+\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/skolem-circle.pdf}
+\hfill{}
+
+\hfill{}
+\includegraphics[width=.25\textwidth]{\olpath/assets/portraits/noether-circle.pdf}\hfill{}
+}
+\end{document}

@@ -130,17 +130,12 @@ Commençons par définir un terme $\xi(x)$ de la manière suivante :
 \[
 	\xi(x) =
 	\begin{cases}
-			A &\text{si $x$ n'est pas une fonction de domaine ordinal,}\\
-			&\hspace{1em}\text{ou si $\dom{x}=\emptyset$ ; sinon :}\\
+            A & \text{si $x = \emptyset$, ou si $x$ n'est pas une}\\
+              & \text{fonction de domaine ordinal ; sinon :}\\
 			\tau(x(\alpha)) & \text{si $\dom{x} = \ordsucc{\alpha}$}\\
 			\theta(\ran{x}) & \text{si $\dom{x}$ est un ordinal limite}
 	\end{cases}
 \]
-\footnote{Note de l'édition française : dans l'original, le premier
-cas ne vise que les objets qui ne sont pas des fonctions de domaine
-ordinal. La fonction vide, dont le domaine est l'ordinal
-$\emptyset$, n'y entre donc pas, alors que la preuve utilise
-$\xi(\emptyset)=A$. Nous avons ajouté explicitement ce cas de base.}
 Par le \olref{transrecursionschema}, il existe un terme $\sigma(x)$ tel
 que $\sigma(\alpha) =
 \xi(\funrestrictionto{\sigma}{\alpha})$ pour tout ordinal

@@ -86,14 +86,15 @@ $\Atom{\Obj P}{a,a}$ à l'aide de~$\Intro\lforall$.
 \end{explain}
 
 \begin{explain}
-Dans \Intro{\lexists} et \Elim{\lforall}, on peut choisir
-n'importe quel terme clos~$t$. Pour \Intro{\lforall} et
-\Elim{\lexists}, la constante~$a$ doit satisfaire la condition
-sur l'eigenvariable donnée plus haut. Les restrictions concernent
-la conclusion et les hypothèses encore ouvertes, ainsi que la
-prémisse existentielle dans \Elim{\lexists}. Elles garantissent
-la correction du système, c'est-à-dire que chaque !!{sentence}
-dérivé est une conséquence des hypothèses !!{undischarged}s.
+Dans \Intro{\lexists} et \Elim{\lforall}, il n'y a aucune
+restriction : le terme~$t$ peut être quelconque, et nous n'avons donc
+à nous soucier d'aucune condition. En revanche, dans les règles
+\Elim{\lexists} et \Intro{\lforall}, la condition sur l'eigenvariable
+exige que la !!{constant}~$a$ ne figure ni dans la conclusion ni dans
+une hypothèse !!{undischarged}. Cette condition est nécessaire pour
+garantir la correction du système, c'est-à-dire pour que chaque
+!!{sentence} dérivé soit une conséquence des hypothèses
+!!{undischarged}s.
 Sans cette condition, la dérivation suivante serait permise :
 \begin{prooftree}
   \AxiomC{$\lexists[x][!A(x)]$}
@@ -103,16 +104,12 @@ Sans cette condition, la dérivation suivante serait permise :
   \DischargeRule{\Elim{\lexists}}{1}
   \BinaryInfC{$\lforall[x][!A(x)]$}
 \end{prooftree}
-Or, en général, $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$.
-Sur un domaine de deux éléments, il suffit que $!A(x)$ soit vrai
-d'un seul de ces éléments.
+Or $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$.
 
-Les règles pour les quantificateurs substituent des termes clos,
-y compris des constantes, aux occurrences libres des variables.
-Lorsque la matrice n'a pas d'autre variable libre que celle qu'on
-lie ou qu'on instancie, la quantification et ses instances donnent
-des énoncés. Toute !!{formula} dérivable à partir d'un ensemble
-d'!!{sentence}s dans ce système est elle-même !!a{sentence}.
+Comme les règles d'élimination des quantificateurs ne permettent de
+substituer aux !!{variable}s que des termes clos, toute !!{formula} que
+l'on peut dériver à partir d'un ensemble d'!!{sentence}s est elle-même
+!!a{sentence}.
 \end{explain}
 %
 %

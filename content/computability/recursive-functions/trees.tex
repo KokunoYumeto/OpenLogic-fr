@@ -61,7 +61,7 @@ $\tuple{2,\tuple{0,l_2},\tuple{0,l_3},l_1}$.
     g(s, 0) & = \emptyseq\\
     g(s, k+1) & = g(s, k) \concat f((s)_k).
   \end{align*}
-  Si $s$ est une suite de codes d'arbres,\footnote{Correction éditoriale : $k$ compte ici les éléments traités. La source les indexe de $0$ à $k$, puis emploie $k=\len{s}$, ce qui traite un élément de trop. Nous utilisons les $k$ premiers éléments avec une valeur initiale vide.}
+  Si $s$ est une suite de codes d'arbres,
   $h(s)=g_{\fn{ISubtrees}}(s,\len{s})$ concatène donc
   exactement les listes de leurs sous-arbres immédiats,
   y compris lorsque $s$ est vide. Nous pouvons définir
@@ -81,7 +81,7 @@ $\tuple{2,\tuple{0,l_2},\tuple{0,l_3},l_1}$.
   racine à une feuille est ainsi bornée par~$t$.
   Par conséquent $\fn{hSubtreeSeq}(t,t)$ fournit une suite
   contenant les codes de tous les sous-arbres de l'arbre
-  codé par~$t$.\footnote{Explicitation éditoriale : la récurrence affichée conserve les listes précédentes. Elle accumule donc les distances au plus $n$, avec répétitions, contrairement au texte source qui parle seulement de la distance exacte $n$. La preuve de décroissance des codes explicite aussi la borne de profondeur.}
+  codé par~$t$.
 \end{proof}
 
 \begin{prob}

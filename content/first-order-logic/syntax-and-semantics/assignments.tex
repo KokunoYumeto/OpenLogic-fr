@@ -110,7 +110,7 @@ la preuve de la réciproque est symétrique.
 
 Supposons que le résultat vaille pour toute !!{formula}~$!B$ moins
 complexe que~$!A$ et pour toute paire d'assignations qui coïncident
-sur ses variables libres.\footnote{Précision éditoriale : l'hypothèse d'induction formulée dans la source doit couvrir toutes les paires d'assignations qui coïncident sur les variables libres de la sous-formule. Les cas quantifiés l'appliquent à des assignations modifiées, et non seulement aux deux assignations initiales.} L'étape inductive se divise selon l'opérateur principal
+sur ses variables libres. L'étape inductive se divise selon l'opérateur principal
 de~$!A$. Nous ne démontrons dans chaque cas que le sens direct de
 l'!!{biconditional}; la réciproque est symétrique. Sauf dans les cas
 des quantificateurs, nous appliquons l'hypothèse d'induction aux
@@ -169,7 +169,7 @@ celles de~$!B$, ce qui permet d'appliquer l'hypothèse d'induction.
       $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$. Posons
       $s_1' = \Subst{s_1}{m}{x}$ et $s_2' = \Subst{s_2}{m}{x}$.
       Les variables libres de~$!B$ figurent parmi
-      $x_1$, \dots, $x_n$ et $x$. Pour chaque~$x_i$ distinct de~$x$,
+      $x_1$, \dots, $x_n$ et $x$. On a
       $s_1'(x_i) = s_2'(x_i)$, car $s_1'$ et $s_2'$ sont
       respectivement des variantes en~$x$ de $s_1$ et de~$s_2$,
       et l'hypothèse donne $s_1(x_i) = s_2(x_i)$. Par définition,
@@ -192,7 +192,7 @@ celles de~$!B$, ce qui permet d'appliquer l'hypothèse d'induction.
       $s_2' = \Subst{s_2}{m}{x}$. Nous avons
       $\Sat{M}{!B}[s_1']$. Les variables libres de~$!B$
       figurent parmi $x_1$, \dots, $x_n$ et $x$.
-      Pour chaque~$x_i$ distinct de~$x$, $s_1'(x_i) = s_2'(x_i)$, puisque
+      On a $s_1'(x_i) = s_2'(x_i)$, puisque
       $s_1'$ et $s_2'$ sont respectivement des variantes en~$x$
       de~$s_1$ et de~$s_2$ et que, par hypothèse,
       $s_1(x_i) = s_2(x_i)$. De plus,
@@ -293,7 +293,7 @@ Démontrer la \olref[fol][syn][ass]{prop:sat-quant}.
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
-Supposons que $\Lang L$ soit un langage sans !!{function}s, disposant d'une infinité de constantes.\footnote{Précision éditoriale : les clauses quantifiées ci-dessous nécessitent une constante absente de la matrice, et la dernière étape des constantes fraîches pour ses variables libres. Nous explicitons cette réserve de constantes ; avec un langage plus petit, il faut d'abord l'étendre.}
+Supposons que $\Lang L$ soit un langage sans !!{function}s, disposant d'une infinité de constantes.
 Étant donnés une !!{structure}~$\Struct M$, une !!{constant}~$c$
 et $a \in \Domain M$, soit $\Struct M[a/c]$ la !!{structure}
 identique à~$\Struct M$, sauf que $\Assign{c}{M[a/c]} = a$.
@@ -365,15 +365,14 @@ la logique du premier ordre sans assignations de variables.)
 \end{prob}
 
 \begin{prob}
-Supposons que $f$ soit un symbole de fonction unaire n'apparaissant pas
-dans~$!A(x,y)$, dont les variables libres figurent parmi $x,y$. On suppose $f(x)$ !!{free for}~$y$ dans~$!A$, après renommage des variables liées au besoin.\footnote{Précision éditoriale : nous explicitons l'arité imposée par l'écriture de la fonction et l'absence d'autres variables libres, afin que les deux formules quantifiées de l'exercice soient bien des énoncés.} Montrer qu'il existe !!a{structure}~$\Struct{M}$
+Supposons que $f$ soit un symbole de fonction n'apparaissant pas dans~$!A(x,y)$. Montrer qu'il existe !!a{structure}~$\Struct{M}$
 telle que $\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$ si et
 seulement s'il existe une structure~$\Struct M'$ telle que
 $\Sat{M'}{\lforall[x][!A(x,f(x))]}$.
 
-(Cet exercice est un cas particulier du théorème de Skolem. Si la matrice est sans quantificateur,
-$\lforall[x][!A(x,f(x))]$ est une \emph{forme normale de Skolem} de
-$\lforall[x][\lexists[y][!A(x,y)]]$ ; sinon, il s'agit d'une étape de skolémisation.)\footnote{Précisions éditoriales : la substitution doit éviter la capture des variables, et le nom de forme normale suppose ici une matrice sans quantificateur. Ces conditions n'étaient pas explicitées dans la source.}
+(Cet exercice est un cas particulier de ce que l'on appelle le théorème de Skolem ;
+$\lforall[x][!A(x,f(x))]$ est une \emph{skolémisation} de
+$\lforall[x][\lexists[y][!A(x,y)]]$.)
 \end{prob}
 
 \end{document}

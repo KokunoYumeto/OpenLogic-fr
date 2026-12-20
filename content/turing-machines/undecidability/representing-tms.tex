@@ -65,7 +65,7 @@ le langage~$\Lang L_M$ comprend :
 \item Pour chaque état $q\in Q$, un !!{predicate} binaire
   $\Obj Q_q(x,y)$. Intuitivement, $\Obj Q_q(\num{m},\num{n})$
   signifie qu'après $n$ étapes, $M$ est dans l'état~$q$ et sa tête
-  lit la case d'indice~$m$ (la case la plus à gauche a l'indice~$0$).
+  lit la case d'indice~$m$.
 \item Pour chaque symbole $\sigma\in\Sigma$, un !!{predicate}
   binaire $\Obj S_\sigma(x,y)$. Intuitivement,
   $\Obj S_\sigma(\num{m},\num{n})$ signifie qu'après $n$ étapes,
@@ -109,7 +109,7 @@ sont les suivants :
 \dots\land
 \Obj S_{\sigma_{i_k}}(\num{k},\num{0})
 \]
-  Si $k=0$, cette conjonction se réduit au premier terme.
+  
 \item Toutes les autres cases sont blanches :
 \[
 \lforall[x][(\num{k}<x\lif\Obj S_\TMblank(x,\num{0}))]
@@ -125,7 +125,6 @@ symboles $\sigma\in\Sigma$, des !!{formula}s de la forme
   (((z<x\lor x<z)\land\Obj S_\sigma(z,y))
   \lif\Obj S_\sigma(z,y'))]
 \]
-Les variables $x$ et~$y$ restent libres dans~$!A(x,y)$.\footnote{Correction éditoriale : la source appelle ces conjoints des énoncés ; ce sont des formules ouvertes, qui deviennent closes lorsque leurs variables libres sont liées dans les axiomes de transition.}
 Nous employons $!A(\num{m},\num{n})$ pour exprimer qu'après $n+1$
 étapes, le contenu du ruban est le même qu'après $n$ étapes,
 sauf éventuellement dans la case~$m$.
@@ -164,8 +163,7 @@ pas « la tête lit la case~$x$ », mais « la tête lit la case~$x+1$ ».
 Après un déplacement vers la gauche, elle lit la case~$x$, alors
 que l'écriture a eu lieu dans la case~$x+1$. Cette formulation évite
 d'avoir à introduire une soustraction ou une fonction prédécesseur.
-Le terme de conservation est donc $!A(x',y)$ : il exclut de la
-conservation la case~$x+1$, celle où l'instruction écrit.\footnote{Correction éditoriale : la source emploie ici $!A(x,y)$, ce qui conserverait l'ancien symbole de la case écrite $x+1$. Nous remplaçons ce terme par $!A(x',y)$ dans cette clause et dans sa vérification.}
+
 
 Les nombres de la forme $x+1$ sont $1$, $2$, \dots{} : le premier
 conjoint ne couvre donc pas le cas où la tête lit la case~$0$ et
@@ -199,10 +197,10 @@ définie. Notons alors~$!E(M,w)$ l'!!{sentence}
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q,\sigma}\in X}
   (\Obj Q_q(x,y)\land\Obj S_\sigma(x,y)))]]
 \]
-La disjonction vide, si $X=\varnothing$, vaut $\bot$.
 
-Si nous employons une machine de Turing dotée d'un état d'arrêt
-désigné~$h$, dans lequel tout arrêt a lieu et dont aucune instruction ne part, la définition se simplifie : l'!!{sentence}~$!E(M,w)$
+
+Si nous employons une machine de Turing dotée d'un état d'arrêt désigné~$h$, c'est encore plus simple :
+l'!!{sentence}~$!E(M,w)$
 \[
 \lexists[x][\lexists[y][\Obj Q_h(x,y)]]
 \]

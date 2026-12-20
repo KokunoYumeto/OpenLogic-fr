@@ -95,20 +95,15 @@ pour un unique $\gamma$.
 
 \begin{proof}
 Raisonnons par récurrence transfinie sur les
-cardinaux infinis. Le cas initial est
-$\omega=\aleph_0$. Pour l'étape de récurrence,
-supposons que, pour tout cardinal infini
-$\cardfont{b} < \cardfont{a}$, on ait
+cardinaux infinis. Supposons que, si $\omega \leq \cardfont{b} < \cardfont{a}$, on ait
 $\cardfont{b} = \aleph_{\gamma_\cardfont{b}}$.
-Si $\cardfont{a} =
-\cardsucc{\cardfont{b}}$ pour un tel
-$\cardfont{b}$, alors
-$\cardfont{a} =
+Si $\cardfont{a}=\omega$, alors $\cardfont{a}=\aleph_0$. Si
+$\cardfont{a} = \cardsucc{\cardfont{b}}$ pour un certain $\cardfont{b}$,
+alors $\cardfont{b}$ est infini et $\cardfont{a} =
 \cardsucc{(\aleph_{\gamma_\cardfont{b}})}
 = \aleph_{\gamma_\cardfont{b}+1}$.
-Si $\cardfont{a}$ n'est le successeur d'aucun
-cardinal, alors, puisque les cardinaux sont des
-ordinaux,
+Sinon, $\omega < \cardfont{a}$, $\cardfont{a}$ n'est le successeur d'aucun
+cardinal et, puisque les cardinaux sont des ordinaux,
 $\cardfont{a}
 = \bigcup_{\omega \leq \cardfont{b} < \cardfont{a}}
 \cardfont{b}
@@ -118,15 +113,6 @@ donc $\cardfont{a} = \aleph_\gamma$, où
 $\gamma =
 \bigcup_{\omega \leq \cardfont{b} < \cardfont{a}}
 \gamma_\cardfont{b}$.
-%
-%
-\footnote{Note de l'édition française : l'original
-omet le cas initial $\omega$, puis emploie
-$\gamma_\cardfont{b}$ pour des cardinaux
-éventuellement finis, auxquels l'hypothèse
-de récurrence ne s'applique pas. La récurrence
-est ici restreinte aux cardinaux infinis,
-avec son cas initial.}
 \end{proof}
 
 Puisque tout cardinal infini est un aleph,
@@ -149,13 +135,7 @@ infini $\cardfont{a}$ et $0<\cardfont{b}<\cardfont{a}$,
 nous pourrions montrer que
 $\cardfont{a}
 \leq \cardexpo{\cardfont{a}}{\cardfont{b}}
-\leq \cardsucc{\cardfont{a}}$.\footnote{
-Note de l'édition française : l'original énonce
-cette borne sans préciser que l'exposant doit
-être non nul ; pour $\cardfont{b}=0$,
-$\cardexpo{\cardfont{a}}{0}=1$,
-et la borne inférieure échoue. Le cardinal
-$\cardfont{a}$ est ici infini.}
+\leq \cardsucc{\cardfont{a}}$.
 Nous pourrions ensuite donner des conditions
 précises permettant de savoir laquelle des
 deux possibilités se réalise, à savoir

@@ -1,0 +1,58 @@
+\renewcommand*{\olremixedby}{\OLPauthor}
+\renewcommand*{\olacknowledgements}{{\small
+L'Open Logic Project remercie de leur généreux soutien le
+\href{https://taylorinstitute.ucalgary.ca/}{Taylor Institute of Teaching
+and Learning} de l'Université de Calgary et l'Alberta Open Educational
+Resources Initiative (ABOER), rendue possible par un investissement
+du gouvernement de l'Alberta.\par}}
+\renewcommand*{\olillustrations}{{\small
+Portraits dessinés par
+\href{http://mattleadbeater.com}{Matthew Leadbeater}
+(\textcopyright{} 2016), sous licence
+\href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}.
+Les photographies font l'objet d'autorisations distinctes
+pour l'enseignement à des fins non commerciales. Voir les crédits
+photographiques.\par}}
+\renewcommand*{\olcolophon}{{\small
+Traduction française, révision et composition par intelligence artificielle.
+Collection KokunoYumeto. Composition avec \XeLaTeX{}, en TeX Gyre Pagella
+et TeX Gyre Heros.\par}}
+\renewcommand*{\olbookrevision}{{\small
+\emph{\frOriginal}, \frSession.
+\href{https://github.com/OpenLogicProject/OpenLogic/tree/bc13d531d748077d2fe6f2047d0c74bbbeab17ba}{Texte anglais bc13d531}.
+Révision française \gitAbbrevHash{} (\gitAuthorDate).
+\href{\OLPsourcelink}{Sources et téléchargement de l'édition française}.
+Cette traduction contient des corrections que nous avons proposées à
+l'Open Logic Project et qui sont \href{https://github.com/OpenLogicProject/OpenLogic/pulls/KokunoYumeto}{encore à l'examen}.\par}}
+\renewcommand*{\ollicensetext}[3]{Le texte de \textit{#1}, par #2,
+est diffusé sous #3.}
+\renewcommand*{\printpartname}{\partnamefont Partie}
+\renewcommand*{\chaptitlefont}{\raggedright\hyphenpenalty=10000\normalfont\fontsize{31pt}{34pt}\selectfont\bfseries\itshape\color{OLPcolor}}
+\renewcommand*{\parttitlefont}{\hyphenpenalty=10000\normalfont\fontsize{37pt}{40pt}\selectfont\bfseries\itshape\color{OLPcolor}}
+\setlength{\beforechapskip}{32pt}
+\setlength{\afterchapskip}{25pt}
+\setlength{\cftchapternumwidth}{2em}
+\setlength{\cftsectionnumwidth}{3.3em}
+\setlength{\cftpartnumwidth}{2em}
+\setpnumwidth{2.25em}\setrmarg{3em}
+\emergencystretch=3em
+\widowpenalty=4000 \clubpenalty=4000
+\errorcontextlines=12
+\usepackage{xurl}
+\usepackage{metalogo}
+\newsavebox{\frBoite}
+\newcommand*{\frEntete}{%
+  \sbox{\frBoite}{\small\sffamily\color{OLPcolor}\leftmark}%
+  \ifdim\wd\frBoite>\dimexpr\textwidth-2.8em\relax
+    \resizebox{\dimexpr\textwidth-2.8em\relax}{!}{\usebox{\frBoite}}%
+  \else\usebox{\frBoite}\fi}
+\newcommand*{\frFolio}{{\color{OLPcolor}\sffamily\bfseries\thepage}}
+\nouppercaseheads
+\AddToHook{begindocument/end}{%
+ \makeoddhead{OLPpage}{\frEntete}{}{\frFolio}%
+ \makeevenhead{OLPpage}{\frFolio}{}{\frEntete}%
+ \renewcommand*{\figurename}{Fig.}
+ \renewcommand*{\bibname}{Bibliographie}
+ \renewcommand*{\contentsname}{Table des matières}
+ \renewcommand*{\proofname}{Démonstration}
+ \setlength{\tabcolsep}{4pt}}

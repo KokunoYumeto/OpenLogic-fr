@@ -1,0 +1,363 @@
+% !TeX root = ./settheory-screen.tex
+% Théorie des ensembles, Tim Button
+
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{Résumé}\addcontentsline{toc}{section}{Résumé}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{Prélude}
+
+\olchapter{his}{set}{Histoire et mythologie}
+
+Pour saisir la portée philosophique de la théorie des ensembles, il
+est utile de comprendre un peu pourquoi elle a vu le jour. Il vaut donc
+la peine de réfléchir un instant à l'histoire et à la mythologie des
+mathématiques. Avant même d'aborder la théorie des ensembles, nous
+commencerons par une très brève «~histoire~». Les guillemets marquent
+ici une certaine réserve, car ce récit est fort court, extrêmement
+sélectif et quelque peu discutable.
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{Itinéraire}
+
+L'une des leçons de la section précédente est que ce sont, dans une
+large mesure, les vainqueurs qui ont écrit l'histoire des mathématiques.
+Ils avaient des causes à défendre, tant philosophiques que mathématiques.
+Étudier sérieusement l'histoire des mathématiques est une entreprise
+singulièrement difficile (et gratifiante), et la chouette de Minerve
+ne prend son envol qu'au crépuscule.
+
+Il n'en demeure pas moins que les résultats «~pathologiques~» ont
+appelé la mise au point de nouveaux outils mathématiques fascinants
+et un réexamen des critères de la rigueur mathématique. Ils ont
+notamment exigé de concevoir le continu (la «~droite réelle~»)
+d'une certaine façon et les fonctions comme des applications définies
+point par point. En définitive, pour développer pleinement tous ces
+outils, il a fallu édifier avec rigueur la théorie des ensembles.
+La suite de ce livre retracera une partie de ce cheminement.
+
+La \olref[sfr][][]{part} présentera une version \emph{naïve} de la
+théorie des ensembles, amplement suffisante pour développer toutes
+les mathématiques que nous venons d'évoquer. Cela prendra un certain
+temps. Mais, à la fin de la \olref[sfr][][]{part}, nous saurons
+comment traiter les nombres réels comme certains ensembles et les
+fonctions définies sur les réels, y compris les courbes qui remplissent
+l'espace, comme \emph{d'autres} ensembles.
+
+La \emph{naïveté} de cette théorie apparaîtra dans la
+\olref[sth][][]{part}, lorsque nous rencontrerons les paradoxes de
+la théorie des ensembles et sentirons le besoin de préciser beaucoup
+plus les choses. Il nous faudra alors élaborer une théorie axiomatique
+des ensembles qui nous permette de retrouver tous nos résultats naïfs
+tout en évitant, espérons-le, les paradoxes. (La chouette de la rigueur
+mathématique, elle aussi, ne prend son envol qu'au crépuscule.)
+
+\OLEndChapterHook
+
+\olpart{sfr}{Théorie naïve des ensembles}
+
+\section*{Introduction à la \olref[sfr][][]{part}}
+
+Dans la \olref[sfr][][]{part}, nous aborderons les ensembles de
+façon naïve et informelle. Le \olref[sfr][set][]{chap} présentera
+l'idée de base, selon laquelle les ensembles sont des collections
+considérées en extension, ainsi que quelques opérations très
+élémentaires. Les \zcref[range]{sfr:rel::chap,sfr:fun::chap}
+expliqueront ensuite comment la théorie des ensembles permet de
+parler de relations et, par conséquent, de fonctions.
+
+Les \zcref[range]{sfr:siz::chap,sfr:infinite::chap} examineront
+alors quelques-unes des premières réussites de la théorie naïve des
+ensembles. Au \olref[sfr][siz][]{chap}, nous verrons comment comparer
+les ensembles du point de vue de leur taille. Au
+\olref[sfr][arith][]{chap}, nous étudierons comment on pourrait
+ramener les entiers relatifs, les rationnels et les réels à la théorie
+des ensembles et à l'arithmétique élémentaire. Au
+\olref[sfr][infinite][]{chap}, nous verrons comment développer cette
+arithmétique au sein même de la théorie des ensembles.
+
+Répétons-le, nous procéderons en tout cela \emph{naïvement}. Mais
+tout ce que nous ferons dans la \olref[sfr][][]{part} peut être
+fait en toute rigueur dans la théorie formelle des ensembles que
+nous introduirons dans la \olref[sth][][]{part}.
+
+\olchapter{sfr}{set}{Premiers pas}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{Relations}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{Fonctions}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{La taille des ensembles}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{Arithmétisation}
+
+Au \olref[his][set][]{chap}, nous avons examiné quelques éléments
+d'histoire pour comprendre \emph{pourquoi} nous avons une théorie des
+ensembles. Les \zcref[range]{sfr:set::chap,sfr:siz::chap} ont ensuite
+développé quelques principes de la théorie naïve des ensembles. Nous
+savons donc désormais, naïvement, comment construire des relations et
+des fonctions, comparer la taille de deux ensembles, \emph{et ainsi de
+suite}.
+
+Forts de ces acquis, nous pouvons aborder quelques-uns des premiers
+succès de la théorie des ensembles. Il s'agit de ramener, en un
+certain sens, de vastes pans des mathématiques à la théorie des ensembles
+et à l'arithmétique. Tel est le but de ce chapitre.
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{Ensembles infinis}
+
+Au chapitre précédent, nous avons montré comment construire toutes
+sortes d'objets, les entiers relatifs, les rationnels et les réels, en
+supposant acquises quelques notions de théorie naïve des ensembles et
+l'existence des entiers naturels. La question de ce chapitre est la
+suivante. Peut-on construire l'ensemble des entiers naturels
+\emph{lui-même} au moyen de la théorie des ensembles ?
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{La conception itérative}
+
+\section*{Introduction à la \olref[sth][][]{part}}
+
+La \olref[sfr][][]{part} a abordé les ensembles de façon naïve et
+informelle. Le moment est venu de préciser ces idées et de donner
+une théorie formelle des ensembles. C'est l'objet de la
+\olref[sth][][]{part}.
+
+Notre théorie formelle est une théorie du premier ordre qui ne
+comporte qu'un seul prédicat à deux places, $\in$. Nous poserons
+plusieurs axiomes qui régissent la relation d'appartenance. Nous ne
+les introduirons toutefois qu'à mesure que nous en aurons besoin et
+nous nous demanderons à chaque fois comment les justifier. Les axiomes
+apparaîtront donc \emph{tout au long} des chapitres qui suivent.
+
+Le lecteur trouvera peut-être utile de les avoir tous sous les yeux.
+Voici donc \emph{tous} les axiomes que nous examinerons dans la
+\olref[sth][][]{part}. Comme dans la \olref[sfr][][]{part}, seul
+le souci de la lisibilité guide le choix des minuscules et des
+majuscules.
+
+\begingroup
+\tcbset{defstyle/.append style={breakable=false}}
+\begin{defish}
+\emph{Extensionnalité.}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{Union.} 
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+autrement dit, $\bigcup A$ existe pour tout ensemble~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Paire.}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+autrement dit, $\{a,b\}$ existe quels que soient $a$ et~$b$.
+\end{defish}
+
+\begin{defish}
+\emph{Ensemble des parties.}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+autrement dit, $\Pow{A}$ existe pour tout ensemble~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Infini.}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+autrement dit, il existe un ensemble qui contient $\emptyset$ comme
+!!{element} et qui est stable par l'opération $x\mapsto x\cup\{x\}$.
+\end{defish}
+
+\begin{defish}
+\emph{Fondation.}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+autrement dit, $A=\emptyset$ ou $(\exists b\in A)A\cap b=\emptyset$.
+\end{defish}
+
+\begin{defish}
+\emph{Bon ordre.}
+Pour tout ensemble $A$, il existe une relation qui ordonne bien $A$.
+(Écrire cet axiome en logique du premier ordre serait vraiment trop
+fastidieux.)
+\end{defish}
+
+\begin{defish}
+\emph{Schéma de séparation.}
+Pour toute formule $\phi(x)$ où «~$S$~» ne figure pas,
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+autrement dit, $\Setabs{x\in A}{\phi(x)}$ existe pour tout ensemble~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Schéma de remplacement.} Pour toute formule $\phi(x,y)$ où
+«~$B$~» ne figure pas,
+\begin{multline*}
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif {}\\
+\exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\end{multline*}
+autrement dit, $\Setabs{y}{(\exists x\in A)\phi(x,y)}$ existe pour
+tout $A$ dès lors que $\phi$ est «~fonctionnelle~».
+\end{defish}
+\endgroup
+
+Dans les deux schémas, les formules peuvent contenir des paramètres.
+De fait, nous convenons dans toute la \olref[sth][][]{part} que
+chaque formule peut contenir des paramètres. (Pour se rappeler ce
+que cela veut dire, voir la \olref[sfr][infinite][induction]{sec}.)
+
+\begin{description}
+\item[$\Zminus$] comprend l'extensionnalité, l'union, la paire,
+l'ensemble des parties, l'infini et le schéma de séparation.
+\item[$\Z$] s'obtient en ajoutant la fondation à $\Zminus$.
+\item[$\ZFminus$] s'obtient en ajoutant le schéma de remplacement à
+$\Zminus$.
+\item[$\ZF$] s'obtient en ajoutant la fondation à $\ZFminus$.
+\item[$\ZFC$] s'obtient en ajoutant le bon ordre à $\ZF$.
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{Vers \texorpdfstring{$\Z$}{Z}}
+
+Au chapitre précédent, nous avons étudié la conception itérative
+des ensembles. Dans ce chapitre, nous tenterons d'en dégager la
+plupart des axiomes de la théorie des ensembles de Zermelo, autrement
+dit de~$\Z$. Cette démarche s'inspire \emph{entièrement} de
+\citet{Boolos1971}, de \citet{Scott1974-fr} et de \citet{Shoenfield:AST-fr}.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{Arithmétique cardinale}
+
+Au \olref[sth][cardinals][]{chap}, nous avons élaboré une théorie
+des cardinaux. L'étape suivante consiste à esquisser une théorie de
+l'arithmétique cardinale. Ce chapitre résume brièvement quelques
+résultats élémentaires, puis signale certaines des difficultés qui
+se présentent. Elles se révèlent fascinantes et philosophiquement
+fécondes.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{Annexe}\addcontentsline{toc}{part}{Annexe}
+\def\figurename{Fig.}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{Biographies}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{../../bib/natbib-oup-fr}
+\bibliography{\olpath/bib/open-logic,../../bib/open-logic}
+
+\input{../../content/open-logic-about}
