@@ -40,6 +40,110 @@
 
 \pagestyle{plain}
 
+% Mise en page (21 Dec 2026, as in the other translations, from their build): a display, proof tree or table wider
+% than the line is scaled down to the line (the French fonts are wider than the English ones); what fits is set as
+% before. And a heading keeps a few lines of its text with it.
+\usepackage{adjustbox}
+\makeatletter
+\newsavebox\OLP@fitbox
+% displays: measured first; one with \intertext, a tag or a label is left as it is
+\newif\ifOLP@plain
+% \in@ of the kernel, for an argument that may contain a blank line
+\long\def\OLP@in#1#2{\long\def\OLP@in@##1#1##2##3\OLP@in@{\ifx\OLP@mark##2\in@false\else\in@true\fi}%
+  \OLP@in@#2#1\OLP@mark\OLP@in@}
+\long\def\OLP@checkplain#1{\OLP@plaintrue
+  \OLP@in{\intertext}{#1}\ifin@\OLP@plainfalse\fi
+  \OLP@in{\shortintertext}{#1}\ifin@\OLP@plainfalse\fi
+  \OLP@in{\tag}{#1}\ifin@\OLP@plainfalse\fi
+  \OLP@in{\notag}{#1}\ifin@\OLP@plainfalse\fi
+  \OLP@in{\nonumber}{#1}\ifin@\OLP@plainfalse\fi
+  \OLP@in{\label}{#1}\ifin@\OLP@plainfalse\fi}
+\long\def\[#1\]{\OLP@checkplain{#1}%
+  \ifOLP@plain\sbox\OLP@fitbox{$\displaystyle#1$}\fi
+  \ifOLP@plain\ifdim\wd\OLP@fitbox>\linewidth\else\OLP@plainfalse\fi\fi
+  \ifOLP@plain\wlog{OLPfit: display scaled from \the\wd\OLP@fitbox\space to \the\linewidth}%
+    \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@fitbox}\end{equation*}%
+  \else\begin{equation*}#1\end{equation*}\fi}
+% proof trees (bussproofs, as open-logic.sty defines prooftree)
+% (the finished proof is in the box register \thecur{myBox}; it is scaled there, and \DisplayProof places it)
+\renewenvironment{prooftree}
+  {\begin{center}\bottomAlignProof}
+  {\edef\OLP@cur{\thecur{myBox}}%
+   \ifdim\wd\OLP@cur>\linewidth
+     \wlog{OLPfit: proof tree scaled from \the\wd\OLP@cur\space to \the\linewidth}%
+     \setbox\OLP@cur=\hbox{\resizebox{\linewidth}{!}{\box\OLP@cur}}%
+   \fi
+   \DisplayProof\end{center}}
+% tables in a table float
+\newif\ifOLP@intable
+\AtBeginEnvironment{table}{\OLP@intabletrue}
+\BeforeBeginEnvironment{tabular}{\ifOLP@intable\begin{adjustbox}{max width=\linewidth}\fi}
+\AfterEndEnvironment{tabular}{\ifOLP@intable\end{adjustbox}\fi}
+% align* and multline*: a display too wide is set as aligned or gathered and scaled down to the line. An
+% align* with \intertext keeps its common alignment unless one of its parts is too wide; then each part is set on
+% its own, with the text between them. (In right-to-left books babel ends every align* with an empty \tag*{};
+% \tag@true below keeps that hook for the inner align* only.)
+\newif\ifOLP@wide
+\expandafter\let\expandafter\OLP@alignstar\csname align*\endcsname
+\expandafter\let\expandafter\OLP@endalignstar\csname endalign*\endcsname
+\renewenvironment{align*}{\collect@body\OLP@align}{}
+\long\def\OLP@align#1{\OLP@in{\intertext}{#1}%
+  \ifin@
+    \global\OLP@widefalse
+    \OLP@measure#1\intertext{}\OLP@end
+    \ifOLP@wide\OLP@splitalign#1\intertext{}\OLP@end\else\OLP@origalign{#1}\fi
+  \else\OLP@alignpart{#1}\fi
+  \tag@true}
+\long\def\OLP@measure#1\intertext#2#3\OLP@end{%
+  \ifblank{#1}{}{\OLP@checkplain{#1}%
+    \ifOLP@plain\sbox\OLP@fitbox{$\displaystyle\begin{aligned}#1\end{aligned}$}%
+      \ifdim\wd\OLP@fitbox>\linewidth\global\OLP@widetrue\fi\fi}%
+  \ifblank{#3}{}{\OLP@measure#3\OLP@end}}
+\long\def\OLP@splitalign#1\intertext#2#3\OLP@end{%
+  \OLP@alignpart{#1}#2%
+  \ifblank{#3}{}{\OLP@splitalign#3\OLP@end}}
+\long\def\OLP@alignpart#1{\ifblank{#1}{}{\OLP@alignpart@{#1}}}
+\long\def\OLP@alignpart@#1{\OLP@checkplain{#1}%
+  \ifOLP@plain\sbox\OLP@fitbox{$\displaystyle\begin{aligned}#1\end{aligned}$}\fi
+  \ifOLP@plain\ifdim\wd\OLP@fitbox>\linewidth\else\OLP@plainfalse\fi\fi
+  \ifOLP@plain\wlog{OLPfit: display scaled from \the\wd\OLP@fitbox\space to \the\linewidth}%
+    \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@fitbox}\end{equation*}%
+  \else\OLP@origalign{#1}\fi}
+\long\def\OLP@origalign#1{\begingroup
+    \expandafter\let\csname align*\endcsname\OLP@alignstar
+    \expandafter\let\csname endalign*\endcsname\OLP@endalignstar
+    \begin{align*}#1\end{align*}%
+  \endgroup}
+\expandafter\let\expandafter\OLP@multlinestar\csname multline*\endcsname
+\expandafter\let\expandafter\OLP@endmultlinestar\csname endmultline*\endcsname
+\renewenvironment{multline*}{\collect@body\OLP@multline}{}
+\long\def\OLP@multline#1{\OLP@checkplain{#1}%
+  \ifOLP@plain\sbox\OLP@fitbox{$\displaystyle\begin{gathered}#1\end{gathered}$}\fi
+  \ifOLP@plain\ifdim\wd\OLP@fitbox>\linewidth\else\OLP@plainfalse
+    % it fits the line, but multline* sets its first line \multlinegap from the left margin and its last line
+    % \multlinegap from the right one: a smaller gap for this display, so that its widest line fits
+    \ifdim\wd\OLP@fitbox>\dimexpr\linewidth-\multlinegap\relax
+      \multlinegap=\dimexpr\linewidth-\wd\OLP@fitbox\relax
+      \wlog{OLPfit: multline gap set to \the\multlinegap}%
+    \fi\fi\fi
+  \ifOLP@plain\wlog{OLPfit: display scaled from \the\wd\OLP@fitbox\space to \the\linewidth}%
+    \begin{equation*}\resizebox{\linewidth}{!}{\usebox\OLP@fitbox}\end{equation*}%
+  \else\begingroup
+    \expandafter\let\csname multline*\endcsname\OLP@multlinestar
+    \expandafter\let\csname endmultline*\endcsname\OLP@endmultlinestar
+    \begin{multline*}#1\end{multline*}%
+  \endgroup\fi}
+% headings left alone at the foot of a page: a label written after a heading, or a box that cannot be broken after
+% it, lets the page break right after the heading. A heading needs the room of a few lines of what follows it, or it
+% goes to the next page with them: a section seven lines (the problems at the end of a chapter included), a subsection
+% six, a biography eight (wrapfig breaks the page right after its heading when the portrait does not fit below it)
+\RequirePackage{needspace}
+\def\OLP@bio{bio}
+\AddToHook{cmd/section/before}{\edef\OLP@tmp{\theolchapter}%
+  \ifx\OLP@tmp\OLP@bio\Needspace{8\baselineskip}\else\Needspace{7\baselineskip}\fi}
+\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
+\makeatother
+
 \begin{document}
 
 \begin{titlingpage}
@@ -57,7 +161,7 @@ Texte intégral
 \textbf{\href{http://openlogicproject.org/}{\OLPname}}
 \vskip 4ex
 \Large
-\href{https://github.com/OpenLogicProject/OpenLogic/tree/bc13d531d748077d2fe6f2047d0c74bbbeab17ba}{Texte anglais bc13d531}\\
+\href{https://github.com/OpenLogicProject/OpenLogic/tree/0c87d6b912a97f6d74dff9e9425ff52f7fa39bbb}{Texte anglais 0c87d6b9}\\
 Révision \gitAbbrevHash{} (\gitBranch)\\
 \gitAuthorDate\\[1ex]
 \large Traduction, révision et composition par IA
