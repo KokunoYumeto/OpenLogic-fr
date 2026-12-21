@@ -138,8 +138,9 @@
 % end of the layout fixes
 
 % \frterme{<entrée du glossaire>}{<terme>} : les résumés du livre SLC lient le terme à son glossaire (définition dans les
-% pilotes de SLC) ; ailleurs, par exemple dans les résumés que Logique intermédiaire reprend de SLC, le terme est en italique.
-\providecommand*{\frterme}[2]{\emph{#2}}
+% pilotes de SLC, avant le début du document) ; ailleurs, par exemple dans les résumés que Logique intermédiaire reprend de SLC,
+% le terme est en italique.
+\AtBeginDocument{\providecommand*{\frterme}[2]{\emph{#2}}}
 
 % Titres de chapitre et de partie : leur premier mot peut être coupé selon les motifs de césure du français ;
 % sans cela, « Représentabilité » (44pt) et « Conditionnels » (54pt) dépassent la marge de droite.
