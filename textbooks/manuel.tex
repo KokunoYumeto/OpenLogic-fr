@@ -160,3 +160,12 @@ est diffusé sous #3.}
   \ifx\OLP@tmp\OLP@bio\Needspace{8\baselineskip}\else\Needspace{7\baselineskip}\fi}
 \AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
 \makeatother
+% the name in a cross-reference link (« chapitre 6 ») is not hyphenated, so that the link cannot run from one page to the
+% next: such a link also covers the foot of the one page and the head of the next (as in the other translations;
+% Ensembles p. 112-113, 21 Dec 2026)
+\makeatletter
+\ifdefined\directlua\else
+  \newlanguage\OLP@nohyphlang
+  \zcsetup{namefont=\language\OLP@nohyphlang}
+\fi
+\makeatother
