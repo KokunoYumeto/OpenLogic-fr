@@ -60,7 +60,10 @@
 \vfill
 
 \appendix
-\part*{Annexes}\addcontentsline{toc}{part}{Annexes}
+% l'entrée de la table des matières est écrite sur la page de partie elle-même, où memoir a placé la cible du lien
+% (après cette page, la table donnait la page suivante ; Codex, 21 Dec 2026)
+\AddToHookNext{cmd/mempartstarinfo/after}{\addcontentsline{toc}{part}{Annexes}}
+\part*{Annexes}
 
 \olimport*[methods/proofs]{proofs}
 
