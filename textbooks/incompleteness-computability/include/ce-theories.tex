@@ -1,0 +1,134 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[fr]{inc}{cpi}{int}
+\olsection{Énumérabilité effective et théories axiomatisables}
+
+Il existe un lien étroit entre les théorèmes d'incomplétude et la
+calculabilité. Cela devrait ressortir clairement du fait que, pour
+obtenir les versions des premier et second théorèmes d'incomplétude qui relèvent
+de la théorie de la démonstration, nous avons d'abord dû développer une bonne part de
+la théorie des fonctions calculables. Nous avons dû définir les fonctions récursives
+primitives, montrer que l'on peut arithmétiser la démontrabilité au moyen de fonctions
+récursives primitives, et montrer que $\Th{Q}$ représente toutes les fonctions et
+relations récursives primitives, en particulier la relation de
+preuve~$\Prf[\Th{T}]$ de toute théorie axiomatisable~$\Th{T}$. Deux des
+hypothèses du théorème d'incomplétude sont essentiellement des hypothèses
+portant sur la calculabilité. L'hypothèse selon laquelle $\Th{T}$ est axiomatisable
+signifie que $\Th{T}$ est axiomatisée par un ensemble \emph{décidable}
+d'axiomes. L'hypothèse selon laquelle $\Th{T}$ étend $\Th{Q}$ était nécessaire pour
+garantir que $\Th{T}$ représente toutes les fonctions
+et relations récursives primitives.
+
+En fait, nous pouvons généraliser les théorèmes d'incomplétude en recourant
+à des idées de la théorie de la calculabilité. Cela exige seulement que notre modèle
+de calcul puisse traiter des !!{formula}s et des preuves. L'arithmétisation de la
+démontrabilité montre que des modèles de calcul qui ne s'appliquent directement
+qu'à des nombres peuvent le faire, par la numérotation de G\"odel. D'autres modèles de
+calculabilité n'exigent peut-être pas autant de travail et peuvent éviter toutes les
+difficultés du codage des suites, des !!{formula}s et des !!{derivation}s que nous avons dû affronter
+pour montrer que $\Prf[\Th{T}]$ est récursive primitive. Par exemple, une
+notion suffisamment générale de machine de Turing nous permettrait de représenter
+directement les !!{formula}s et les preuves comme des suites de symboles, en admettant
+des symboles pour les connecteurs logiques et les quantificateurs, les !!{variable}s,
+les !!{predicate}s, etc., parmi les symboles autorisés sur le ruban.
+\emph{Un certain} codage restera nécessaire, car les machines de Turing n'admettent
+qu'un nombre fini de symboles dans leur alphabet, alors qu'il y a
+une infinité de !!{variable}s, de !!{constant}s, etc. En fait, vérifier
+tous les détails nécessaires pour montrer qu'il existe une machine de Turing
+qui décide la relation de preuve serait beaucoup plus compliqué que
+de montrer que celle-ci (comprise comme une relation entre numéros de G\"odel) est
+récursive primitive.
+
+L'hypothèse selon laquelle $\Th{T}$ est axiomatisable peut être généralisée en
+l'hypothèse selon laquelle l'ensemble des théorèmes de~$\Th{T}$ est !!{computably
+enumerable}. Si notre modèle de calculabilité exige une numérotation de G\"odel
+(par exemple, les fonctions récursives partielles), cela revient à dire
+que
+\[
+  \Gn{\Th{T}} = \Setabs{\Gn{!A}}{\Th{T} \Proves !A}
+\]
+est !!{c.e.}. Cela découle de l'hypothèse selon laquelle $\Th{T}$ est
+axiomatisable.
+
+\begin{prop}\ollabel{prop:ax-theory-ce} Supposons que $\Th{T}$ soit
+axiomatisée par un ensemble décidable d'axiomes~$\Gamma$. Alors $\Th{T}$ est
+!!{c.e.}.
+\end{prop}
+
+\begin{proof}
+  Informellement, nous pouvons énumérer de façon calculable tous les théorèmes de~$\Th{T}$ en
+  parcourant toutes les preuves possibles dans le langage
+  de~$\Th{T}$, dans le système de preuve de notre choix. Les systèmes de preuve
+  acceptables ont la propriété qu'on peut décider si un agencement
+  de symboles et de !!{formula}s est une preuve correcte ; par exemple, tester si
+  une application présumée d'une règle d'inférence en déduction naturelle est
+  correcte est décidable. L'hypothèse selon laquelle $\Gamma$ est décidable
+  nous permet de vérifier si une !!{derivation} correcte est !!a{derivation}
+  \emph{à partir de}~$\Gamma$. Par exemple, nous pouvons vérifier, pour chaque hypothèse ouverte
+  d'une !!{derivation} en déduction naturelle, qu'elle est un axiome de~$\Gamma$.
+  Si !!a{derivation} passe ces vérifications, nous produisons sa !!{formula} finale ; celle-ci
+  est un théorème de~$\Th{T}$.
+
+  Plus formellement, nous pouvons procéder comme suit. Si $\Gn{\Gamma}$ est
+  récursif primitif, \tagrefs{prfAX/{inc:art:pax:prop:prf-prim-rec},
+  prfSC/{inc:art:plk:prop:prf-prim-rec},
+  prfND/{inc:art:pnd:prop:prf-prim-rec}} montre
+  que le prédicat de preuve $\Prf[\Gamma]$ est récursif primitif. Il
+  faut peu d'efforts pour vérifier que la même preuve montre que si
+  $\Gn{\Gamma}$ est calculable, alors $\Prf[\Gamma]$ est calculable. Soit
+  $f(y) = \umin{x}{\Prf[\Gamma](x,y)}$. Évidemment, $f(y)\fdefined$ si et seulement si
+  $y$ est le numéro de G\"odel d'un théorème de~$\Th{T}$. Ainsi,
+  $\Gn{\Th{T}}$ est le domaine d'une fonction calculable partielle et il est donc
+  !!{c.e.} d'après le \olref[cmp][thy][eqc]{thm:ce-equiv}.
+\end{proof}
+
+Il est peut-être surprenant que la réciproque de la
+\olref{prop:ax-theory-ce} soit également vraie : toute théorie !!{c.e.} est
+axiomatisable. On le démontre au moyen de ce qu'on appelle « l'astuce de Craig ».
+
+\begin{prop}\ollabel{prop:ce-ax}
+Si\/ $\Th{T}$ est une théorie !!{c.e.}, alors $\Th{T}$ est axiomatisable par un
+ensemble d'axiomes décidable (en fait, récursif primitif).
+\end{prop}
+
+\begin{proof}
+  Puisque $\Th{T}$ est !!{c.e.}, il existe une énumération calculable~$f$ de
+  cette théorie. Nous pouvons supposer que l'énumération est récursive primitive d'après le
+  \olref[cmp][thy][eqc]{thm:ce-equiv},
+  cas~\olref[cmp][thy][eqc]{case:ran-prim}. Soit $!A_n$ le $n$-ième
+  élément de cette énumération. Considérons
+  l'ensemble
+  \[
+  \Gamma = \{!A_0, !A_1 \land !A_1, !A_2 \land (!A_2 \land !A_2), \dots\}
+  \]
+  $\Gamma$ axiomatise clairement~$\Th{T}$, puisque tout théorème
+  de~$\Th{T}$ apparaît comme un certain $!A_n$ dans l'énumération et se déduit
+  de $!A_n \land \dots \land !A_n$ ($n+1$ copies de $!A_n$), qui
+  est le $(n+1)$-ième élément de $\Gamma$. $\Gamma$ est également décidable : pour
+  tester si $!A \in \Gamma$, déterminer si elle est de la forme $!B \land
+  (!B \land \dots \land !B)\dots)$ et, si c'est le cas, combien de conjoints
+  de~$!B$ elle contient. Soit $n$ ce nombre. Si $!A$ n'est pas une
+  conjonction de conjoints identiques, posons $n=0$ et $!B \ident !A$.
+  Alors $!A \in \Gamma$ si et seulement si $!B \ident !A_{n}$
+
+  Plus formellement, nous pouvons procéder comme suit. Soit $f(n) = \Gn{!A_n}$
+  une énumération récursive primitive de~$\Th{T}$. Vérifiez que les
+  fonctions~$i$ et $b$ telles que $i(\Gn{A}) = n$ et $b(\Gn{A}) =
+  \Gn{B}$ sont récursives primitives. $!A \in \Gamma$ si et seulement si $b(\Gn{A}) =
+  f(i(\Gn{A}))$. Cette dernière expression définit un prédicat
+  récursif primitif.
+\end{proof}
+
+\begin{prob}
+  Supposons que $f$ soit une énumération récursive primitive d'un ensemble
+  de numéros de G\"odel de !!{formula}s~$\Gamma$. Vérifiez que les fonctions $b$
+  et~$i$ de la preuve de la \olref{prop:ce-ax} sont récursives primitives.
+\end{prob}
+
+\end{document}

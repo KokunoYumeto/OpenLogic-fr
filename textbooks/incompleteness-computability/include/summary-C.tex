@@ -1,0 +1,31 @@
+Les \emph{systèmes de preuve} fournissent des méthodes purement syntaxiques pour
+caractériser la conséquence et la compatibilité entre énoncés.
+La \emph{déduction naturelle} est l'un de ces systèmes de !!{derivation}. Une \emph{dérivation}
+dans ce système consiste en un arbre de formules. Les formules situées au sommet d'!!a{derivation}
+sont des \emph{hypothèses}. Toutes les autres formules doivent, pour que la !!{derivation} soit
+correcte, être correctement justifiées par l'une des
+\emph{règles d'inférence}. Celles-ci vont par paires : une règle d'introduction et une règle
+d'élimination pour chaque connecteur et chaque quantificateur. Par exemple, si
+une formule~$!A$ est justifiée par une règle $\Elim{\lif}$, les formules
+précédentes (les \emph{prémisses}) doivent être $!B \lif !A$ et $!B$ (pour
+une certaine~$!B$). Certaines règles d'inférence permettent aussi de
+\emph{décharger} des hypothèses. Par exemple, si $!A \lif !B$ est inférée de $!B$
+au moyen de $\Intro{\lif}$, toutes les occurrences de~$!A$ comme hypothèses dans la
+!!{derivation} menant à la prémisse~$!B$ peuvent être déchargées, en recevant une
+étiquette qui est aussi notée à l'inférence.
+
+S'il existe !!a{derivation} de formule finale~$!A$ dont toutes les hypothèses sont
+déchargées, nous disons que $!A$ est un théorème et écrivons~$\Proves !A$. Si toutes les
+hypothèses non déchargées appartiennent à un certain ensemble~$\Gamma$, nous disons que $!A$ est
+\emph{dérivable à partir de}~$\Gamma$ et écrivons $\Gamma \Proves !A$. Si
+$\Gamma \Proves \lfalse$, nous disons que $\Gamma$ est \emph{incohérent},
+et \emph{cohérent} sinon. Ces notions sont liées entre elles : par exemple,
+$\Gamma \Proves !A$ si et seulement si $\Gamma \cup \{\lnot !A\} \Proves
+\lfalse$. Elles sont aussi liées aux notions sémantiques correspondantes :
+par exemple, si $\Gamma \Proves !A$, alors $\Gamma \Entails !A$. Cette propriété
+de la déduction naturelle --- ce qui peut être dérivé de $\Gamma$ est assurément
+conséquence de~$\Gamma$ --- est appelée \emph{correction}. Le
+\emph{théorème de correction} se démontre par induction sur la longueur des
+dérivations, en montrant que chaque inférence individuelle préserve
+le fait que sa conclusion soit conséquence des hypothèses ouvertes, pourvu que ses prémisses soient
+conséquences de leurs hypothèses ouvertes.

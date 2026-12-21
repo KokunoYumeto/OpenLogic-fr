@@ -1,0 +1,53 @@
+Un \textbf{modèle de l'arithmétique} est !!a{structure} pour le
+langage~$\Lang{L_A}$ de l'arithmétique. Il existe un tel modèle
+privilégié, le \textbf{modèle standard}~$\Struct{N}$, avec $\Domain{N}
+= \Nat$ et les interprétations de $\Obj 0$, $\prime$, $+$, $\times$ et
+$<$ données par $0$, les fonctions successeur, addition et multiplication
+sur~$\Nat$, et la relation « inférieur à ». $\Struct{N}$ est un
+modèle des théories $\Th{Q}$ et~$\Th{PA}$.
+
+Plus généralement, !!a{structure} pour $\Lang{L_A}$ est
+dite \textbf{standard} si et seulement si elle est isomorphe à~$\Struct{N}$. Deux
+!!{structure}s sont isomorphes s'il existe un \textbf{isomorphisme}
+entre elles, c'est-à-dire une fonction !!{bijective} qui préserve les
+interprétations des !!{constant}s, des !!{function}s et des !!{predicate}s.
+D'après le \textbf{théorème d'isomorphisme}, des structures isomorphes
+sont \textbf{élémentairement équivalentes}, c'est-à-dire qu'elles rendent vrais les mêmes
+énoncés. Dans les modèles standards, le domaine est simplement l'ensemble des
+valeurs de tous les numéraux~$\num{n}$.
+
+Les modèles de $\Th{Q}$ et de $\Th{PA}$ qui ne sont pas isomorphes
+à~$\Struct{N}$ sont dits \textbf{non standard}. Dans les modèles non standard,
+le domaine n'est pas épuisé par les valeurs des numéraux. Un
+élément $x \in \Domain{M}$ tel que $x \neq \Value{\num{n}}{M}$ pour
+tout~$n \in \Nat$ est appelé un \textbf{élément non standard}
+de~$\Struct{M}$. Si $\Sat{M}{\Th{Q}}$, les éléments non standard doivent
+obéir aux axiomes de~$\Th{Q}$ : par exemple, ils ont des successeurs uniques, ils
+peuvent être additionnés et multipliés, et comparés au moyen de~$<$. Les éléments
+standard de~$\Struct{M}$ sont tous $\Assign{<}{M}$ tous les éléments non
+standard. Les modèles non standard existent en raison du théorème de
+compacité, et, pour $\Th{Q}$, on peut assez facilement les donner
+explicitement. De tels modèles permettent de montrer, par exemple, que $\Th{Q}$ n'est
+pas assez forte pour démontrer certains !!{sentence}s, par exemple
+$\Th{Q} \Proves/ \lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$. Pour cela, on
+définit un modèle non standard $\Struct{M}$ dans lequel les éléments non standard
+n'obéissent pas à la loi de commutativité.
+
+Les modèles non standard de~$\Struct{PA}$ ne peuvent pas être spécifiés aussi facilement
+de façon explicite. En montrant que $\Th{PA}$ démontre certains énoncés, nous pouvons
+étudier la structure de la partie non standard d'un modèle non standard
+de~$\Th{PA}$. Si un modèle non standard~$\Struct{M}$ de~$\Th{PA}$
+est !!{enumerable}, tout élément non standard appartient à un « bloc »
+d'éléments non standard qui sont ordonnés comme~$\Int$
+par~$\Assign{<}{M}$. Ces blocs sont eux-mêmes disposés comme~$\Rat$,
+c'est-à-dire qu'il n'y a ni plus petit ni plus grand bloc, et qu'il y a toujours un
+bloc entre deux blocs quelconques.
+
+Tout modèle !!{enumerable} est isomorphe à un modèle de domaine~$\Nat$. Si
+les interprétations de $\prime$, $+$, $\times$ et $<$ dans un tel
+modèle sont des fonctions calculables, nous disons que c'est un \textbf{modèle
+calculable}. Le modèle standard~$\Struct{N}$ est calculable, puisque les fonctions
+successeur, addition et multiplication et la relation « inférieur à »
+sur~$\Nat$ sont calculables. Il est possible de définir des modèles non standard
+calculables de~$\Th{Q}$, mais $\Struct{N}$ est le seul
+modèle calculable de~$\Th{PA}$. C'est le \textbf{théorème de Tennenbaum}.

@@ -1,0 +1,41 @@
+Le \textbf{lambda-calcul} est l'un des premiers modèles de calcul. Sa
+syntaxe est très simple : les $\lambd$-termes sont engendrés inductivement à partir de
+variables $x$, $y$, \dots{} et de constantes $f$, $g$, \dots{} par les
+opérations d'\textbf{application} et d'\textbf{abstraction lambda}. Si
+$M$ et~$N$ sont des $\lambd$-termes, alors l'application de $M$ à~$N$,
+$(MN)$, est un terme. Et si $N$ est un terme et $x$ une variable, alors
+$\lambd[x][M]$ est un terme. Intuitivement, les termes du lambda-calcul
+représentent des fonctions. Un terme d'application ($MN)$ représente le résultat
+de l'application de la fonction $M$ à~$N$. Et si $M$ est un terme, alors
+$\lambd[x][M]$ est la fonction de~$x$ spécifiée par~$M$. Dans
+$\lambd[x][M]$, toute occurrence de~$x$ est liée par $\lambd[x]$, à
+peu près de la même manière que dans, disons, $\lforall[x][A]$.
+
+Les lambda-termes de la forme $(\lambd[x][M])N$ peuvent être simplifiés en
+$\Subst{M}{N}{x}$ en remplaçant toute occurrence libre de~$x$ dans~$M$
+par~$N$. Des étapes de simplification successives engendrent la notion de
+(\textbf{$\beta$-réduction}). Nous écrivons $M \red N$ pour signifier que $M$
+peut être simplifié en~$N$ en un nombre fini d'étapes. Un terme qui
+ne peut pas être $\beta$-réduit en un autre est appelé une \textbf{forme normale}.
+La \textbf{forme normale} d'un terme est unique si elle existe. (Cela
+découle de la \textbf{propriété de Church-Rosser}.) Tous les termes ne se
+réduisent pas à une forme normale.
+
+Nous pouvons prendre des $\lambd$-termes particuliers pour représenter les entiers naturels.
+Le \textbf{numéral de Church}~$\num{n}$ de~$n$ est le terme
+$\lambd[x][f^n(x)]$, où $f^n(x)$ désigne $(f(f(\dots(f x))))$ avec
+$n$ occurrences de~$f$. Au moyen de ces numéraux, nous pouvons définir quand une
+fonction~$h\colon \Nat \to \Nat$ est \textbf{$\lambd$-définissable},
+à savoir lorsqu'il existe un terme~$H$ tel que $(H\, \num{n})$
+se $\beta$-réduit à la forme normale~$\num{m}$ chaque fois que $h(n) = m$.
+Grâce à la \textbf{curryfication}, il est possible d'étendre cette définition aux
+fonctions de plus d'un argument.
+
+Il s'avère que les fonctions $\lambd$-définissables sont exactement les
+fonctions récursives partielles. On le démontre en montrant que les
+fonctions initiales $\Zero$, $\Succ$ et~$\Proj{i}{j}$ sont
+$\lambd$-définissables, et en outre que les fonctions $\lambd$-définissables
+sont closes par composition, récurrence primitive et
+minimisation non bornée. Cela montre que toutes les fonctions récursives partielles
+sont $\lambd$-définissables. Au moyen d'un codage des $\lambd$-termes, on peut montrer
+la réciproque : toute fonction $\lambd$-calculable est récursive partielle.

@@ -1,0 +1,47 @@
+Un \emph{langage du premier ordre} se compose de symboles de \emph{constante},
+de \emph{fonction} et de \emph{prédicat}. Les symboles de fonction et de constante
+prennent un nombre déterminé d'arguments. Dans le \emph{langage
+  de l'arithmétique}, par exemple, nous avons un unique symbole de constante~$\Obj 0$, un
+symbole de fonction à 1 place $\prime$, deux symboles de fonction à 2 places~$+$ et
+$\times$, et un symbole de prédicat à 2 places~$<$. À partir des \emph{variables}
+et des symboles de constante et de fonction, nous formons les \emph{termes} d'un
+langage. À partir des termes d'un langage, de son symbole de
+prédicat, ainsi que du \emph{symbole d'égalité}~$\eq$, nous formons les
+  \emph{formules atomiques}. Et à partir de celles-ci, à leur tour, au moyen des connecteurs
+  logiques $\lnot$, $\lor$, $\land$, $\lif$, $\liff$ et des
+  quantificateurs $\lforall$ et $\lexists$, nous formons ses formules. Comme
+  nous prenons soin de toujours inclure les parenthèses nécessaires lors de la
+  formation des termes et des formules, il y a toujours exactement une
+  manière de lire une formule. Cela permet de définir des choses par
+  induction sur la structure des formules.
+
+Les occurrences de variables dans les formules sont parfois gouvernées par un
+quantificateur correspondant : si une variable apparaît dans la \emph{portée}
+d'un quantificateur, elle est considérée comme \emph{liée}, sinon comme
+\emph{libre}. Ces notions ont toutes des définitions inductives, et nous
+définissons aussi inductivement l'opération de \emph{substitution} d'un terme
+à une variable dans une formule. Les formules sans occurrences de
+variables libres sont appelées \emph{énoncés}.
+
+La \emph{sémantique} d'un langage du premier ordre est donnée par une
+\emph{structure} pour ce langage. Elle se compose d'un \emph{domaine}, et
+des éléments de ce domaine sont assignés à chaque symbole de constante. Les symboles de
+fonction sont interprétés par des fonctions et les symboles de relation par des relations
+sur le domaine. Une fonction de l'ensemble des variables dans le domaine est
+une \emph{assignation de variables}. La relation de \emph{satisfaction}
+relie structures, assignations de variables et formules ;
+$\Sat{M}{!A}[s]$ est défini par induction sur la structure de~$!A$.
+$\Sat{M}{!A}[s]$ ne dépend que de l'interprétation des symboles
+qui apparaissent effectivement dans~$!A$, et en particulier ne dépend pas de $s$
+si $!A$ ne contient aucune variable libre. Donc, si $!A$ est un énoncé,
+$\Sat{M}{!A}$ si $\Sat{M}{!A}[s]$ pour une (ou pour toute)~$s$.
+
+La relation de satisfaction est le fondement de toutes les notions sémantiques. Un
+énoncé est \emph{valide}, $\Sat{{}}{!A}$, s'il est satisfait dans toute
+structure. Un énoncé $!A$ est \emph{conséquence} d'un ensemble
+d'énoncés~$\Gamma$, $\Gamma \Entails !A$, si et seulement si $\Sat{M}{!A}$ pour toutes les
+$\Struct{M}$ qui satisfont tous les énoncés de~$\Gamma$. Un ensemble~$\Gamma$
+est \emph{satisfaisable} si et seulement s'il existe une structure qui satisfait tous les
+énoncés de~$\Gamma$, et insatisfaisable sinon. Ces notions sont
+liées entre elles : par exemple, $\Gamma \Entails !A$ si et seulement si $\Gamma \cup \{\lnot
+!A\}$ est insatisfaisable.

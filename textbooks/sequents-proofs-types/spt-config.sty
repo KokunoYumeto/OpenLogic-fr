@@ -1,0 +1,88 @@
+% Configuration file for Logic II textbook
+
+% Let's be unpretentious and use A, B, C, etc. for formulas ...
+
+\ollatinformulas
+
+% ... and use bold italic instead of Fraktur for structures
+
+\DeclareMathAlphabet{\mathbi}{OT1}{pplx}{b}{it}
+
+% use the complex formula in induction cases rather
+
+\DeclareDocumentCommand \indcase { s t{!} m m +m }{%
+  \DeclareDocumentMacro \indfrm {#3}%
+  \DeclareDocumentMacro \indfrmp {#3}%
+  \DeclareDocumentMacro \indcomplex {#4}%
+  \IfBooleanTF{#1}
+     {$#3$ est atomique : }{$#3 \ident #4$ : }%
+  \IfBooleanTF{#2}
+     {exercice.}
+     {#5}}
+
+% no Fraktur
+
+\DeclareDocumentCommand \Struct { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \mModel { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \pAssign { m }{\applytofirst{\mathbi}{#1}}
+
+% Rule names
+
+\DeclareDocumentMacro \FalseInt {\ensuremath{\mathrm{X}}}
+\DeclareDocumentMacro \FalseCl {\ensuremath{\mathrm{IP}}}
+
+\DeclareDocumentCommand \Intro { m o } {\ensuremath{{#1}\mathrm{I}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentCommand \Elim { m o } {\ensuremath{{#1}\mathrm{E}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentMacro \TAss {AS}
+
+% I think I like ``countable'' and ``uncountable'' better?
+
+\settexttoken{enumerable}{au plus dénombrable}{au plus dénombrables}[Au plus dénombrable][Au plus dénombrables]
+
+\settexttoken{nonenumerable}{non dénombrable}{non dénombrables}[Non dénombrable][Non dénombrables]
+
+\settexttoken{denumerable}{infini dénombrable}{infinis dénombrables}[Infini dénombrable][Infinis dénombrables]
+
+% proof theory - so say "proof", "provable", etc.
+
+% - `derivation`: derivation in a calculus, proof
+
+\settexttoken{derivation}{preuve}{preuves}[Preuve][Preuves]\definetoken{a}{derivation}{une}\definetoken{A}{derivation}{Une}
+
+% - `derive`: derive in a calculus, prove
+
+\settexttoken{derive}{prouver}{prouve}[Prouver][Prouve]
+
+% - `derivable`: derivable in a calculus, provable
+
+\settexttoken{derivable}{démontrable}{démontrables}[Démontrable][Démontrables]
+
+% - `derivability`: derivability in a calculus, provability
+
+\settexttoken{derivability}{démontrabilité}{démontrabilités}[Démontrabilité][Démontrabilités]
+
+% - `nonderivability`: derivability in a calculus, unprovability
+
+\settexttoken{nonderivability}{non-démontrabilité}{non-démontrabilités}[Non-démontrabilité][Non-démontrabilités]
+
+
+% Biconditional, verum are defined symbols
+
+\tagtrue{defIff,defTrue}
+\tagfalse{prvIff,prvTrue}
+
+% I'll leave cases for conditional, universal quantifier as exercises
+
+\tagtrue{probAnd,probIf,probAll}
+
+% Proof theory, so "proof" instead of "derivation"
+
+\settexttoken{proof}{preuve}{preuves}[Preuve][Preuves]\definetoken{a}{proof}{une}\definetoken{A}{proof}{Une}
+\settexttoken{prove}{prouver}{prouve}[Prouver][Prouve]
+\settexttoken{proving}{démontrer}{démontrer}[Démontrer][Démontrer]
+\settexttoken{provable}{démontrable}{démontrables}[Démontrable][Démontrables]
+\settexttoken{provability}{démontrabilité}{démontrabilités}[Démontrabilité][Démontrabilités]
+\settexttoken{nonprovability}{non-démontrabilité}{non-démontrabilités}[Non-démontrabilité][Non-démontrabilités]
+

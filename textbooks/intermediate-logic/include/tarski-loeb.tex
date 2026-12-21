@@ -1,0 +1,365 @@
+
+\section{Le théorème de Tarski et le théorème de L\"ob}
+
+Le théorème de Tarski montre qu'il existe un écart entre la notion
+« \emph{énoncé démontrable dans la théorie}~$\Th{PA}$ » (en considérant
+$\Th{PA}$ comme la meilleure théorie de l'arithmétique dont nous disposions et celle
+d'« énoncé vrai dans $N$, la structure standard des entiers naturels ».
+La première notion est \emph{définissable} dans $\mathcal{L}_{A}$, et la
+seconde n'est \emph{pas définissable}. Rappelez-vous que « vrai dans $N$ » revient en réalité
+à « démontrable dans $\Th{TA}$ » ; la différence, si l'on veut
+le dire ainsi, est donc entre ces deux notions de « démontrable ».
+
+L'article de Tarski « Truth and proof » \citep{Tarski1969} fait les
+remarques intéressantes suivantes, qui soulignent cet écart, mais qui en donnent
+une interprétation optimiste :
+
+\begin{quotation}
+La portée de ce résultat [de ces
+résultats] n'est en rien diminuée par le fait que ses implications philosophiques sont
+de nature essentiellement négative. \emph{Le résultat montre en effet que,
+dans aucun domaine des mathématiques, la notion de démontrabilité n'est un parfait
+substitut de la notion de vérité. La croyance selon laquelle la preuve formelle peut
+servir d'instrument adéquat pour établir la vérité de tous les
+énoncés mathématiques s'est révélée infondée.} Le triomphe
+initial des méthodes formelles a été suivi d'un sérieux revers.
+
+Tout ce qui peut être dit pour conclure cette discussion ne peut être qu'un
+anticlimax. La notion de vérité pour les théories formalisées peut désormais être
+introduite au moyen d'une définition précise et adéquate. Elle peut
+donc être utilisée sans aucune restriction ni réserve dans la
+discussion métalogique. Elle est en fait devenue une notion métalogique
+fondamentale, impliquée dans des problèmes et des résultats importants. D'un autre côté,
+la notion de preuve n'a pas non plus perdu son importance. \emph{La preuve
+reste la seule méthode employée pour établir la vérité des énoncés
+au sein d'une théorie mathématique déterminée. Nous savons désormais,
+cependant, qu'il existe des énoncés formulés dans le langage de la
+théorie qui sont vrais mais non démontrables, et nous ne pouvons exclure la
+possibilité que de tels énoncés figurent parmi ceux qui nous
+intéressent et que nous tentons de démontrer.} Aussi, dans certaines situations,
+pouvons-nous souhaiter explorer la possibilité d'élargir l'ensemble des énoncés
+démontrables. À cette fin, nous enrichissons la théorie donnée en incluant de nouveaux
+énoncés dans son système d'axiomes ou en la dotant de nouvelles règles de
+preuve. Ce faisant, nous nous servons de la notion de vérité comme guide ; car nous ne
+voulons pas ajouter un nouvel axiome ou une nouvelle règle de preuve si nous avons des raisons
+de croire que le nouvel axiome n'est pas un énoncé vrai, ou que la nouvelle
+règle de preuve, appliquée à des énoncés vrais, peut produire un énoncé
+faux. Le processus d'extension d'une théorie peut bien sûr être répété
+un nombre arbitraire de fois. La notion d'énoncé vrai fonctionne ainsi
+comme une limite idéale qui ne peut jamais être atteinte, mais dont nous essayons de
+nous approcher en élargissant progressivement l'ensemble des énoncés démontrables. (Il
+semble probable, quoique pour des raisons différentes, que la notion de vérité
+joue un rôle analogue dans le domaine de la connaissance empirique.) Il n'y a
+pas de conflit entre les notions de vérité et de preuve dans le développement
+des mathématiques ; les deux notions ne sont pas en guerre, mais vivent en paisible
+coexistence. \citep[p.~77, nous soulignons]{Tarski1969}.
+\end{quotation}
+Ce que Tarski met ici en évidence, c'est l'écart entre vérité et preuve, et
+le fait qu'il doit exister, en réalité, une relation dialectique
+entre les deux, peut-être davantage que ce qu'il appelle ici « paisible
+coexistence ». Cet écart a été souligné de façon spectaculaire par G\"odel, dans une
+conférence de 1951, dans un commentaire qu'il a fait sur le second théorème
+d'incomplétude, commentaire qui appuie l'idée de Tarski selon laquelle nous devrions utiliser
+« la vérité comme guide » :
+\begin{quote}
+C'est \emph{ce} théorème [le second] qui rend
+l'incomplétabilité des mathématiques particulièrement évidente. Car \emph{il
+rend impossible que quelqu'un établisse un certain système bien défini
+d'axiomes et de règles et fasse de manière cohérente l'affirmation suivante
+à son sujet : tous ces axiomes et toutes ces règles, je perçois (avec
+une certitude mathématique) qu'ils sont corrects, et de plus je crois
+qu'ils contiennent toutes les mathématiques}. Si quelqu'un fait une telle affirmation, il
+se contredit.\footnote{[Note de G\"odel :] S'il dit seulement
+« Je crois que je serai capable de percevoir, l'un après l'autre, qu'ils sont
+vrais » (leur nombre étant supposé infini), il ne se
+contredit pas.} Car s'il perçoit que les axiomes considérés
+sont corrects, il perçoit aussi (avec la même
+certitude) qu'ils sont cohérents. Il a donc une intuition mathématique
+qui n'est pas dérivable de ses axiomes. Il faut cependant être prudent
+pour bien comprendre le sens de cet état de choses.
+Cela signifie-t-il qu'aucun système bien défini d'axiomes corrects ne peut contenir
+toutes les mathématiques proprement dites ? Oui, si par mathématiques proprement dites on
+entend le système de toutes les propositions mathématiques vraies ; non,
+en revanche, si l'on entend par là le système de toutes les propositions mathématiques
+démontrables. \citep[p.~309]{Godel1951}
+\end{quote}
+
+La juxtaposition du théorème de Tarski et des résultats de G\"odel nous montre
+que l'écart entre vérité et démontrabilité est grand ; ce que le théorème de L\"ob
+fait, c'est souligner à quel point cet écart est réellement grand, et en
+particulier à quel point la notion de preuve est différente de la notion de vérité.
+Il montre avant tout que la preuve ne peut pas vraiment tenir lieu de
+vérité, que la démontrabilité ne peut pas être simplement une forme de « supervérité », comme
+la vérité logique ou la vérité nécessaire.
+
+Montrons comment le théorème de L\"ob fait ressortir la différence.
+
+Premièrement, si nous procédions avec la vérité à peu près comme nous procédons
+dans la preuve du théorème de L\"ob, nous obtiendrions quelque chose de tout à fait absurde, une
+preuve de l'existence du Père Noël. Notez que le fait que nous ayons
+ici « Le Père Noël existe » ne joue absolument aucun rôle. Cela pourrait être
+« Le Seigneur des Ténèbres existe », ou n'importe laquelle de vos affirmations absurdes
+favorites, par exemple « La Lune est faite de fromage vert ». Nous avons présenté une
+version de cet argument dans le manuel. Voici le même argument
+tel que le donne George Boolos dans son livre \emph{The Logic of Provability} :
+\begin{quote} 
+Soit Sam la phrase « si Sam est vraie, SC » [où « SC »
+abrège la phrase « Le Père Noël existe »]. Supposons que Sam soit
+vraie ; alors « si Sam est vraie, SC » est vraie ; donc, si Sam est vraie, SC ;
+et donc SC par modus ponens. Nous avons ainsi montré que SC sous
+l'hypothèse que Sam est vraie, et avons donc montré sans condition que si
+Sam est vraie, SC. Mais alors « Si Sam est vraie, SC » est vraie, c'est-à-dire que Sam est
+vraie, et, par modus ponens à nouveau, SC. \citep[p.~56]{Boolos1993}
+\end{quote}
+Répétons-le : \emph{n'importe quel} énoncé peut être démontré de cette manière. Cela
+signifie que nous pouvons facilement obtenir une contradiction, ce qui signifie que nous
+devons opérer avec des hypothèses incohérentes !{} Mais quelles
+hypothèses incohérentes ? En fait, l'argument ci-dessus n'est qu'une
+version élaborée du paradoxe du Menteur, et nous opérons en fait
+avec la même hypothèse incohérente que celle qui le sous-tend.
+
+Nous pouvons le montrer comme suit. Si vous examinez attentivement l'argument
+que présente Boolos, vous remarquerez que nous faisons plusieurs fois usage du
+principe :
+\begin{equation*}\label{eqn:convention-t}
+\text{« $X$ » est vrai si et seulement si $X$}\tag{T}
+\end{equation*}
+que nous avons vu plus tôt illustré par le cas particulier
+« “La neige est blanche” est vrai si et seulement si la neige est blanche ». Nous utilisons le principe
+ici dans le passage (de gauche à droite) de « “Si Sam est vraie, SC” est
+vraie » à « Si Sam est vraie, SC ». Puis, plus loin, nous avons le passage
+(ici de droite à gauche) de « Si Sam est vraie, SC » à « “Si Sam est
+vraie, SC” est vraie ». Le principe (T) (souvent appelé
+« convention~(T) ») est le principe fondamental que doit satisfaire
+une définition correcte de la vérité. C'est en outre le principe qui,
+en anglais (pris comme métalangage pour la discussion de l'anglais),
+nous permet de déduire une contradiction de « This sentence is false »,
+c'est-à-dire de l'énoncé qui nous donne le paradoxe du Menteur.
+
+Revenons maintenant au théorème de Tarski sous la forme où nous l'avons démontré,
+c'est-à-dire en montrant qu'aucun prédicat à $1$ place du langage ne peut définir
+l'ensemble des numéros de G\"odel des énoncés vrais dans le modèle standard.
+Supposons qu'il existe un tel prédicat~$!D(x)$. Nous aurions que
+$n$ est le numéro de G\"odel d'un énoncé $!A$ (donc $n= \Gn{!A}$) vrai dans
+le modèle standard si, et seulement si, $\Sat{N}{!D(\gn{!A})}$. De là
+découle que $\Sat{N}{!A}$ si et seulement si $\Sat{N}{!D(\gn{!A})}$. Mais cela signifie que
+$\Sat{N}{!A \liff !D(\gn{!A})}$. Et rappelez-vous que dire
+« $\Sat{N}{!X}$ » revient à dire « $\Th{TA} \Proves !X$ ». En
+réunissant tout cela, nous obtenons :
+\begin{equation*}\label{eqn:t-for-ta}
+ \Th{TA} \Proves !A \liff !D(\gn{!A}),\tag{T$_{\Th{TA}}$}
+\end{equation*}
+ce qui, si nous lisons $!D(x)$ comme « est vrai », dit en réalité que $\Th{TA}$
+peut produire le principe \zcref{eqn:convention-t} ci-dessus. Nous disons souvent
+que des principes comme \zcref{eqn:t-for-ta} sont des « définitions de la vérité »,
+puisqu'ils valent pour tous les énoncés du langage concerné. Mais
+cela conduit ici immédiatement à une contradiction, car nous pouvons appliquer
+le lemme diagonal à $\lnot !D(x)$ et obtenir un énoncé~$!L$ tel que
+\begin{align*}
+    \Th{TA} &\Proves !L \liff \lnot !D(\gn{!L}).
+\intertext{Mais \zcref{eqn:t-for-ta} ci-dessus, instancié pour~$!L$,
+nous donnera :}
+\Th{TA} & \Proves !L \liff !D(\gn{!L}),
+\end{align*}
+d'où une contradiction.
+
+Revenons à la différence entre vérité et démontrabilité.
+Premièrement, comme nous l'avons vu, ce que le principe \zcref{eqn:convention-t}
+permet, c'est d'alterner à notre guise entre « “$X$” est vrai »
+et~« $X$ ». Mais le raisonnement présenté dans la preuve du théorème de L\"ob
+« imite » l'argument du Père Noël lorsque « est vrai » est remplacé
+par « est démontrable », et où l'alternance requise entre
+« “$X$” est démontrable » et « $X$ » est désormais fournie par les
+conditions de dérivabilité. Nous n'obtenons pas, bien sûr, de contradiction.
+
+Deuxièmement, nous pouvons utiliser le théorème de L\"ob pour obtenir le théorème de Tarski sous la
+forme suivante : nous ne pouvons pas avoir de définition de la vérité, c'est-à-dire que « vrai dans
+$\Struct N$ » ne peut pas être définissable. L'argument est à peu près
+le suivant :
+
+Supposons que $\mathrm{Tr}(x)$ soit un prédicat de vérité pour une
+théorie appropriée $\Th{T}$, et que la définition de la vérité
+\begin{equation}\label{eqn:loeb-td}
+\Th{T}\Proves A \liff \mathrm{Tr}(\gn{A})\tag{\textit{Tr}}
+\end{equation}
+soit vérifiée. Il est alors clair, en l'utilisant, que toutes les conditions de
+dérivabilité valent pour $\mathrm{Tr}(x)$, ce qui signifie que nous devons avoir un
+théorème de L\"ob pour $\mathrm{Tr}(x)$. (Rappelez-vous que, dans l'énoncé du
+théorème de L\"ob, tout ce que nous avons vraiment besoin de savoir du prédicat
+de démontrabilité, c'est que les conditions de dérivabilité valent pour lui. Nous ne savons
+rien d'autre sur le « fonctionnement interne » du prédicat. Ainsi, s'il
+existait un prédicat de vérité, il satisferait les conditions du
+théorème de L\"ob.) Prenons maintenant \textit{n'importe quel} énoncé~$!A$. Alors, d'après
+\eqref{eqn:loeb-td}, nous avons $\Th{T} \Proves \mathrm{Tr}(\gn{!A}) \liff
+!A$, donc en particulier $\Th{T} \Proves \mathrm{Tr}(\gn{!A}) \lif !A$.
+D'après le théorème de L\"ob appliqué à $\mathrm{Tr}(x)$, cela signifie que nous
+avons $\Th{T} \Proves !A$. Donc \emph{n'importe quel} énoncé serait démontrable dans
+$\Th{T}$ si $\Th{T}$ était dotée d'une définition de la vérité, ce qui, bien
+sûr, rendrait $\Th{T}$ incohérente. Ainsi, une condition suffisante pour
+qu'un énoncé~$!A$ soit démontrable est que $\Th{T} \Proves
+\mathrm{Tr}(\gn{A}) \lif A$, mais \eqref{eqn:loeb-td} dit que cela
+doit être le cas pour tout énoncé.
+%\footnote{Part of what we're saying here is that, as far as L\"ob's
+%Theorem goes, the only thing that's really important about
+%`$\OProv(x)$' is that it satisfies the three Hilbert-Bernays
+%derivability conditions , which amounts to saying that we can prove a
+%L\"ob Theorem for any 1-place predicate which satisfies analogous
+%conditions.} 
+Ainsi, au moyen du théorème de L\"ob, nous avons montré que si $\Th{T}$ est
+cohérente, il ne peut pas y avoir de définition de la vérité pour~$\Th{T}$.
+
+En bref, si nous pouvions obtenir L\"ob pour la vérité, nous obtiendrions une contradiction,
+mais L\"ob pour la démontrabilité \emph{ne nous donne pas} de contradiction. Mais
+si nous poussons plus loin la comparaison, nous pouvons voir à quel point l'écart est grand.
+
+Boolos fait quelques commentaires sur le caractère remarquable du théorème de L\"ob
+qui touchent à ce que nous venons d'observer, et qui soulignent
+à quel point l'écart est réellement grand. En lisant ces commentaires, pensez d'abord
+à « $\OProv(x)$ » comme à un substitut naturel de « vérité$(x)$ » ; cela fera
+ressortir la surprise. Boolos commente ainsi :
+\begin{quotation}
+Le théorème de L\"ob est absolument stupéfiant, pour au moins cinq raisons. En
+premier lieu, il est souvent difficile de comprendre l'immensité de
+l'écart mathématique entre vérité et démontrabilité. Et à qui
+n'a pas cette compréhension et ne distingue pas entre vérité et
+démontrabilité, $\OProv(\gn{S})\lif S$, dont l'hypothèse du
+théorème de L\"ob affirme la démontrabilité, pourrait sembler trivialement
+vraie dans tous les cas, que $S$ soit vrai ou faux, démontrable ou
+indémontrable. Mais si $S$ est faux, mieux vaut que $S$ ne soit pas démontrable. Ainsi,
+il semblerait que $S$ ne devrait pas toujours être démontrable pourvu seulement
+que l'énoncé (d'apparence peut-être triviale) $\OProv(\gn{S})\lif S$ soit
+démontrable.
+
+En deuxième lieu, $\OProv$ semble ici fonctionner comme la négation. Après
+tout, si $\lnot S \lif S$ est démontrable, alors $S$ l'est aussi ; démontrer $S$ en
+démontrant $\lnot S\lif S$ s'appelle \emph{reductio ad absurdum} (ou,
+parfois, loi de Clavius). De plus, inférer $S$ uniquement au
+motif que ($S\lif S$) est démontrable s'appelle une pétition de
+principe, ou un raisonnement circulaire. À qui confond vérité et
+démontrabilité, il peut alors sembler que le théorème de L\"ob affirme que la
+pétition de principe est une forme de raisonnement admissible dans PA.
+
+En troisième lieu, on aurait pu penser que, \emph{au moins à l'occasion}, PA
+prétendrait être correcte à l'égard d'un énoncé indémontrable $S$,
+c'est-à-dire prétendrait que, \emph{si} elle démontre $S$, alors $S$ est vrai. Mais le théorème de L\"ob
+nous dit qu'elle ne le fait jamais : PA ne fait l'affirmation
+$\OProv(\gn{S})\lif S$ qu'elle est correcte à l'égard de $S$ que
+lorsqu'elle y est manifestement obligée, lorsque le conséquent $S$ est effectivement démontrable.
+Comme l'a dit un jour Rohit Parikh, « PA ne saurait être plus modeste quant à sa
+propre véracité ».
+
+En quatrième lieu, on pourrait très naturellement supposer que la démontrabilité est une sorte
+de nécessité et donc que, tout comme $\Box(\Box p \lif p)$ exprime
+toujours une vérité si la boîte est interprétée comme « il est nécessaire
+que » ---~car alors $\Box(\Box p \lif p)$ dit qu'il est nécessairement
+vrai que si un énoncé est nécessairement vrai, il est vrai
+---~$\OProv(\gn{\OProv(\gn{S})\lif S})$ serait aussi toujours
+vrai, ou du moins vrai dans certains cas où $S$ est faux, et non
+vrai seulement dans les cas plutôt exceptionnels où $S$ est effectivement
+démontrable.
+
+Enfin, il semble tout à fait bizarre que l'énoncé selon lequel, si $S$ est
+démontrable, alors $S$ est vrai ne soit pas lui-même démontrable, en général. Car
+n'est-il pas parfaitement évident, pour tout $S$, que $S$ est vrai s'il est démontrable ?
+Pourquoi nous soucierions-nous de PA si ses théorèmes sont faux ? Et comment
+une telle vérité (apparemment) évidente pourrait-elle ne pas être démontrable ?
+\citep[pp.~54--55]{Boolos1993}\footnote{Nous avons remplacé l'usage que fait Boolos
+du \textit{Bew} de G\"odel par notre « $\OProv$ ».}
+\end{quotation}
+
+%Here, we can fill out some of these points with the following highly
+%relevant observation. 
+%
+%With the informal argument (for SC), we were implicitly using a
+%truth-definition, for we were constantly going back and forth between
+%`$\varphi$' and `\,``$\varphi$'' is true' (so in effect between
+%$T(\gn{\varphi})$ and $\varphi$).  And in fact, this is what we do in
+%the argument for the various Liar Paradoxes. But notice that L\"ob's
+%Theorem does not use a truth predicate like this, but rather a
+%provability predicate, `$\OProv(x)$'. Indeed, we can use
+%L\"ob's Theorem \emph{to show} that there \emph{cannot} be a
+%truth-definition for $S$ if $S$ is consistent. 
+%
+%The argument goes roughly like this:
+%
+%Suppose $\mathrm{Tr}(x)$ is a truth-predicate for $S$, i.e.,  the
+%truth-definition  
+%
+%\begin{equation}\label{loeb-td} S\Proves \mathrm{Tr}(\gn{\varphi})
+%\liff \varphi \end{equation} holds. Then it's clear using this that
+%all of the derivability conditions hold for $\mathrm{Tr}(x)$, which
+%means that we must have a L\"ob Theorem for $\mathrm{Tr}(x)$. Now
+%take \textit{any} sentence $\varphi$. Then by (\ref{loeb-td}) we have
+%$S\Proves \mathrm{Tr}(\gn{\varphi}) \liff \varphi$, so $S\Proves
+%\mathrm{Tr}(\gn{\varphi}) \lif \varphi$. By L\"ob's Theorem, this
+%means that we have $\Proves \varphi$. So \emph{any} sentence would be
+%provable in $S$ if $S$ were equipped with a truth-definition, which
+%of course would make $S$ inconsistent.\footnote{Part of what we're
+%saying here is that, as far as L\"ob's Theorem goes, the only thing
+%that's really important about `$\OProv(x)$' is that it
+%satisfies the three Hilbert-Bernays provability condition, which
+%amounts to saying that we can prove a L\"ob Theorem for any 1-place
+%predicate which satisfies analogous conditions.} 
+%
+%Hence,  using L\"ob's Theorem, we've shown that  if $S$ is
+%consistent, there can't be a truth-definition for  $S$. 
+
+
+Développons un peu certains de ces points.
+
+Le premier point. Prenons un exemple comme « $2+2=5$ ». Nous ne pouvons certainement pas
+admettre que $\Th{PA}$ puisse démontrer $2+2=5$, ce qui signifie (d'après le
+théorème de L\"ob) qu'il ne peut pas se faire que $\Th{PA} \Proves
+\OProv(\gn{2+2=5}) \to 2+2=5$ !{} Autrement dit, $\Th{PA}$ ne peut pas
+nous dire que tout ce qu'elle démontre est vrai, ni que la notion de preuve
+qu'elle reconnaît est une bonne notion !{} Et ne l'avons-nous pas conçue de sorte que le
+prédicat formel de démontrabilité « $\OProv(x)$ » (pour $\Th{PA}$)
+corresponde à « est démontrable dans~$\Th{PA}$ » ?
+
+Le troisième point prolonge celui-ci. Supposons que nous prenions quelque chose comme la
+conjecture de Goldbach (\textit{GC\/}) ou la conjecture des nombres premiers jumeaux
+(\textit{TPC\/}), propositions dont nous ne savons pas si elles sont démontrables
+dans~$\Th{PA}$. Nous espérerions que $\Th{PA}$ soit capable de démontrer, à propos de
+telles propositions, au moins une partie du temps, que
+$\OProv(\gn{\textit{GC\/}}) \to \textit{GC}$ ou
+$\OProv(\gn{\textit{TPC\/}}) \to \textit{TPC}$, c'est-à-dire qu'elle sache qu'une
+preuve dans $\Th{PA}$ de $\textit{TPC}$ montrerait que $\textit{TPC}$ est
+correcte. Mais le théorème de L\"ob nous dit qu'elle ne peut pas le faire, ou plutôt
+qu'elle ne peut le faire que s'il existe \emph{déjà} une preuve dans $\Th{PA}$ de
+\textit{GC} ou de~\textit{TPC} !{}
+
+Pensez à quel point cela diffère de la vérité. Pour une définition de la vérité
+(si nous en avons une), il faut nécessairement que $\mathrm{Tr}(\gn{A})
+\liff A$ soit vérifié, que $A$ soit vrai, faux, contradictoire
+ou ridicule : et donc $\mathrm{Tr}(\gn{A}) \lif A$ est aussi vérifié,
+quoi que $A$ affirme. En d'autres termes (en passant à l'anglais)
+« “The moon is made of green cheese” is true $\Leftrightarrow$ [ou
+même seulement $\Rightarrow$] the moon is made of green cheese », bien
+que la phrase en jeu ici ne soit pas vraie, et soit même vaguement
+ridicule, une phrase que nous ne sommes disposés à envisager qu'en raison de sa
+formulation syntaxique. Mais le théorème de L\"ob nous dit que « $\Th{T}
+\Proves S$ » ne peut pas tenir lieu de vérité en ce sens, car nous
+pourrions alors, semble-t-il, démontrer que la lune est faite de fromage vert (ou
+de n'importe quelle autre sorte de fromage, ou de guimauve, ou de sphaigne \dots), ou
+quelques équivalents arithmétiques. Cela nous montre (théorème de Tarski) que nous
+ne pouvons pas avoir de définition de la vérité pour $\Th{PA}$ où (T$_{\Th{PA}}$) est
+démontrable dans $\Th{PA}$. Mais si « démontrable » tient lieu de « est
+vrai », nous nous attendrions certainement à ce que $\Th{PA}$ soit capable de
+démontrer « $\OProv(\gn{A}) \lif A$ » en général. C'est ce que souligne le
+point 5.
+
+Enfin, considérons le deuxième point. Comme le fait remarquer Boolos, supposons que nous
+pensions que « $\OProv(\gn{S})$ » est vraiment une sorte d'affirmation
+forte de $S$ (« être vrai, et davantage »). Dans ce cas,
+« $\OProv(\gn{S}) \lif S$ » serait quelque chose comme « $S \lif S$ »
+(ou du moins cela devrait découler de « $\OProv(\gn{S}) \lif S$ »).
+Mais alors, utiliser cela comme \emph{justification} de « $\Th{T}\Proves S$ »
+revient vraiment à argumenter par pétition de principe !{} Cependant, si
+« $\OProv(\gn{S}) \lif S$ » agit réellement comme une véritable justification
+de $S$, alors il semble que « $\OProv(\gn{S})$ » se comporte,
+non pas du tout comme une affirmation, mais en réalité plutôt comme une
+\emph{négation}, comme dans la preuve de~« $S$ » obtenue en démontrant « $\lnot S
+\lif S$ » !{} Il semble donc qu'il ne puisse pas se faire que
+« $\OProv(\gn{S})$ » soit comme une \emph{affirmation} forte de $S$
+(« être vrai, et davantage ») le moins du monde ; c'est en fait plutôt une
+\emph{dénégation} de~$S$.

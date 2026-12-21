@@ -1,0 +1,26 @@
+Pour montrer comment des théories comme~$\Th{Q}$ peuvent « parler » de
+fonctions calculables --- et surtout de démontrabilité (au moyen des numéros de G\"odel)
+--- nous avons établi que $\Th{Q}$ \textbf{représente} toutes les
+fonctions calculables. Par « $\Th{Q}$ représente $f(n)$ », nous entendons qu'il
+existe !!a{formula}~$!A_f(x, y)$ de~$\Lang{L_A}$ qui exprime
+que $f(x) = y$, et que $\Th{Q}$ peut démontrer qu'elle l'exprime. Cela, à son tour,
+signifie que chaque fois que $f(n) = m$, on a $\Th{Q} \Proves !A_f(\num{n},
+\num{m})$ et $\Th{Q} \Proves \lforall[y][(!A_f(\num{n}, y) \lif y =
+\num{m})]$. (Ici, $\num{n}$ est le \textbf{numéral standard} de~$n$,
+c'est-à-dire le terme $\Obj 0^{\prime\dots\prime}$ comportant $n$~symboles $\prime$. Le
+terme~$\num{n}$ désigne le nombre~$n$ dans le modèle
+standard~$\Struct{N}$ ; c'est donc une manière commode de représenter le
+nombre~$n$ dans $\Lang{L_A}$.) Pour démontrer que $\Th{Q}$ représente toutes les
+fonctions calculables, nous revenons à la caractérisation des fonctions calculables
+comme celles qui peuvent être définies à partir de $\Zero$, $\Succ$ et des
+fonctions de projection, par composition, récurrence primitive et minimisation
+régulière. S'il est relativement facile de démontrer que les fonctions
+de base sont représentables et que les fonctions définies par composition
+et minimisation régulière à partir de fonctions représentables sont aussi
+représentables, la récurrence primitive est plus difficile. Nous avons montré que nous pouvons
+en fait éviter la définition par récurrence primitive si nous admettons quelques
+fonctions de base supplémentaires (à savoir l'addition, la multiplication et la
+fonction caractéristique de~$=$). Cela a exigé une \textbf{fonction
+bêta}, qui nous permet de traiter des suites de nombres de manière
+rudimentaire et qui peut être définie sans recourir à la récurrence
+primitive.

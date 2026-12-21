@@ -1,0 +1,31 @@
+La preuve des théorèmes d'incomplétude exige que nous disposions d'un moyen
+de parler de la démontrabilité dans une théorie (comme $\Th{PA}$) dans le
+langage de la théorie elle-même, c'est-à-dire dans le langage de
+l'arithmétique. Or le langage de l'arithmétique ne traite que de nombres,
+et non de formules ou de !!{derivation}s. La solution à ce problème consiste
+à définir une correspondance systématique des !!{formula}s et des !!{derivation}s vers les
+nombres. Le nombre associé à !!a{formula} ou à !!a{derivation}
+est appelé son \textbf{numéro de G\"odel}. Si $!A$ est !!a{formula},
+$\Gn{!A}$ est son numéro de G\"odel. Nous avons montré que des opérations importantes sur les
+!!{formula}s se traduisent en fonctions
+récursives primitives sur les numéros de G\"odel
+correspondants. Par exemple, $\Subst{!A}{t}{x}$, l'opération de
+substitution d'un terme~$t$ à toute occurrence libre de~$x$ dans~$!A$,
+correspond à une fonction arithmétique $\fn{subst}(n,m,k)$ qui,
+appliquée aux numéros de G\"odel de $!A$, $t$ et $x$, donne le
+numéro de G\"odel de~$\Subst{!A}{t}{x}$. Autrement dit,
+$\fn{subst}(\Gn{!A}, \Gn{t}, \Gn{x}) = \Gn{\Subst{!A}{t}{x}}$.
+De même, les propriétés des !!{derivation}s
+se traduisent en relations récursives primitives sur les numéros de G\"odel
+correspondants. En particulier, la propriété $\fn{Deriv}(n)$, qui est vraie
+de~$n$ si c'est le numéro de G\"odel d'une !!{derivation} correcte en
+déduction naturelle, est récursive primitive. Montrer que celles-ci sont
+récursives primitives a demandé une bonne dose de travail, et parfois un peu
+d'ingéniosité, et reposait essentiellement sur le fait que les opérations sur les
+suites sont récursives primitives. Si une théorie~$\Th{T}$ est
+!!{decidable}, nous pouvons utiliser $\fn{Deriv}$ pour définir une relation !!{decidable}
+$\Prf[\Th{T}](n, m)$ qui est vraie si $n$ est le numéro de G\"odel
+d'!!a{derivation} de l'!!{sentence} de numéro de G\"odel~$m$
+à partir de~$\Th{T}$. Cette relation est récursive primitive si l'ensemble des
+axiomes de~$\Th{T}$ l'est, et seulement récursive générale si les axiomes
+de~$\Th{T}$ sont !!{decidable}s mais non récursifs primitifs.

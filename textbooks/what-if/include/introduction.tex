@@ -1,0 +1,146 @@
+% !TeX root = ../wi-screen.tex
+
+\chapter{Introduction}
+
+La logique classique est très utile, largement utilisée, elle a une longue
+histoire et elle est relativement simple. Mais elle a ses limites : par
+exemple, elle ne traite pas bien (et ne peut pas bien traiter) certaines tournures de la
+langue naturelle comme le temps grammatical et le mode subjonctif, ni certaines
+constructions comme « Audrey sait que $p$ ». Elle fait certaines
+hypothèses, par exemple que tout énoncé est soit vrai soit faux
+et jamais les deux. Elle déclare certaines formules tautologies et certains
+arguments valides, alors même que ces tautologies et ces arguments
+formalisent des arguments en anglais que certains ne tiennent pas pour vrais ou
+valides, du moins pas de façon évidente. Il semble donc y avoir des cas où
+la logique classique n'est pas assez expressive, voire où la logique
+classique se trompe.
+
+Ce livre présente quelques logiques alternatives, \emph{non classiques}.
+Ces logiques non classiques sont soit plus expressives que la
+logique classique, soit dotées d'autres tautologies ou d'autres arguments valides. Par
+exemple, la logique temporelle étend la logique classique par des opérateurs qui
+expriment le temps ; les logiques conditionnelles ont un conditionnel supplémentaire,
+différent (« si---alors ») qui ne souffre pas de ce qu'on appelle les
+paradoxes du conditionnel matériel. Toutes ces logiques
+\emph{étendent} la logique classique par de nouveaux opérateurs ou connecteurs, et
+relèvent de la vaste catégorie des logiques intensionnelles. D'autres logiques,
+comme les logiques plurivalentes, intuitionniste et paraconsistantes, ont les
+mêmes connecteurs de base que la logique classique, mais ce sont d'autres inférences
+qui y sont valides. Dans les logiques plurivalentes et intuitionniste, par exemple,
+la loi du tiers exclu $!A \lor \lnot !A$ ne vaut pas ; dans
+la logique paraconsistante, l'inférence \emph{ex contradictione quodlibet},
+$\lfalse \Entails !A$ pour~$!A$ arbitraire.
+
+Après avoir rappelé les bases de la logique propositionnelle classique dans la
+\zcref{part:classical}, nous commençons notre étude des logiques non classiques
+dans la \zcref{part:many-valued}. Nous y lèverons une hypothèse que fait
+la logique classique : que tout est soit vrai soit faux. Il y a
+de bonnes raisons de penser que certains énoncés de l'anglais ne sont
+ni l'un ni l'autre --- qu'ils ont une valeur de vérité intermédiaire. On en trouve des exemples
+dans les énoncés qui comportent du vague (« Mary est riche »), les énoncés dont
+la vérité n'est pas encore déterminée (« Il y aura une bataille navale
+demain ») et --- cas important pour les philosophes --- les énoncés qui
+sont paradoxaux, comme « Cet énoncé est faux ». L'une des
+premières logiques non classiques admet des valeurs de vérité en plus du
+« vrai » et du « faux » classiques ; on les appelle \emph{plurivalentes}.
+Nous les traitons dans la \zcref{part:many-valued}.
+
+Les logiques modales sont des extensions de la logique classique par les opérateurs $\Box$
+(« boîte ») et $\Diamond$ (« losange »), qui s'appliquent aux !!{formula}s.
+Intuitivement, $\Box$ peut se lire « nécessairement » et $\Diamond$
+« possiblement », de sorte que $\Box p$ signifie « $p$ est nécessairement vraie » et $\Diamond
+p$, « $p$ est possiblement vraie ». Comme la nécessité et la possibilité sont
+des notions métaphysiques fondamentales, la logique modale présente évidemment un grand
+intérêt philosophique. Elle permet de formaliser des
+principes métaphysiques tels que « $\Box p \lif p$ » (si $p$ est nécessaire, elle est
+vraie) ou « $\Diamond p \lif \Box\Diamond p$ » (si $p$ est possible,
+elle est nécessairement possible).
+
+Pour la logique qui correspond à l'interprétation de $\Box$ comme
+« nécessairement », cette sémantique est relativement simple : au lieu
+d'assigner des valeurs de vérité aux !!{propositional variable}s, une
+interprétation~$\mModel{M}$ assigne à celles-ci un ensemble de « mondes »
+--- intuitivement, les mondes~$w$ où $p$ est interprétée comme
+vraie. Sur la base d'une telle interprétation, nous pouvons définir une
+relation de satisfaction. La définition de cette relation de satisfaction
+rend $\Box !A$ satisfaite en un monde~$w$ si et seulement si $!A$ est satisfaite en
+\emph{tous} les mondes : $\mSat{M}{\Box !A}[w]$ si et seulement si $\mSat{M}{!A}[v]$ pour
+tous les mondes~$v$. Cela correspond à l'idée de Leibniz selon laquelle ce qui est
+nécessairement vrai est ce qui est vrai dans tout monde possible.
+
+« Nécessairement » n'est pas la seule manière d'interpréter l'opérateur $\Box$,
+mais c'est la manière standard --- « nécessairement » et « possiblement » sont les
+modalités dites \emph{aléthiques}. D'autres interprétations lisent $\Box$
+comme « il est connu (d'une certaine personne~$A$) que », comme « une certaine personne $A$
+croit que », « il devrait être le cas que » ou « il sera toujours
+vrai que ». Ce sont, respectivement, les modalités épistémiques, doxastiques, déontiques et
+temporelles. Des interprétations différentes de $\Box$
+rendent logiquement vraies des !!{formula}s différentes, et déclarent valides des
+inférences différentes. Par exemple, tout ce qui est nécessaire et tout ce qui est
+connu est vrai, donc $\Box !A \lif !A$ est une vérité logique dans les interprétations aléthique
+et épistémique. En revanche, ni tout ce qui est cru
+ni tout ce qui devrait être le cas n'est effectivement le cas, donc
+$\Box !A \lif !A$ n'est pas une vérité logique dans les interprétations doxastique
+ou déontique. Nous étudions les logiques modales en général dans les
+\zcref{part:modal1,part:modal2} et les logiques épistémiques en particulier dans la
+\zcref{part:epistemic}.
+
+Pour traiter les différentes interprétations des opérateurs
+modaux, on étend la sémantique par une relation entre les mondes, la
+relation dite d'accessibilité. On a alors $\mSat{M}{\Box !A}[w]$ si
+$\mSat{M}{!A}[v]$ pour tous les mondes~$v$ accessibles depuis~$w$.
+La sémantique qui en résulte est très souple et puissante, et l'idée
+de base peut servir à donner des interprétations sémantiques à des logiques fondées
+sur d'autres opérateurs intensionnels. L'une de ces logiques est une proche parente de
+la logique modale appelée logique temporelle. Au lieu d'une seule modalité
+$\Box$ (plus sa duale $\Diamond$), elle a des \emph{opérateurs temporels}
+comme « toujours $P$ », « $p$ sera vraie », etc. Nous les étudions dans la
+\zcref{part:temporal}.
+
+Alors que le conditionnel matériel se lit au mieux comme un conditionnel indicatif
+de l'anglais (« Si $p$ est vraie alors $q$ est vraie »), les conditionnels
+subjonctifs sont au mode subjonctif : « si $p$ était vraie alors $q$
+serait vraie ». Alors qu'un conditionnel matériel à antécédent faux
+est vrai, un conditionnel subjonctif ne l'est pas nécessairement, par exemple « si les humains avaient
+une queue, ils pourraient voler ». Dans la \zcref{part:counterfactuals}, nous
+étudions les logiques des conditionnels contrefactuels.
+
+La logique intuitionniste est une logique constructive fondée sur la branche des
+mathématiques constructives de L. E. J. Brouwer. La logique intuitionniste est
+philosophiquement intéressante pour cette raison --- elle joue un rôle important
+dans les conceptions constructives des mathématiques ---, mais elle a aussi été proposée
+comme une logique supérieure à la logique classique par l'influent philosophe
+anglais Michael Dummett au vingtième siècle. Comme indiqué plus haut,
+la logique intuitionniste est non classique parce qu'elle a moins
+d'inférences et de théorèmes valides, par exemple $!A \lor \lnot !A$ et $\lnot\lnot !A
+\lif !A$ ne valent pas en général. Intuitivement, c'est une conséquence du
+principe intuitionniste selon lequel quelque chose ne devrait pas compter comme vrai --- vous
+ne devriez pas l'affirmer --- à moins que vous n'en ayez une preuve. Et
+il y a évidemment des cas où nous n'avons ni preuve de~$!A$ ni
+preuve de~$\lnot !A$. On peut donner à la logique intuitionniste une sémantique
+relationnelle très proche de celle de la logique modale. Nous l'étudions dans la
+\zcref{part:intuitionistic}.
+
+L'un des traits les plus étranges de la logique classique est le principe
+d'explosion : d'une contradiction, tout découle. Ce principe
+découle de la manière dont nous mettons en place la sémantique de la logique classique, mais il
+est \emph{très} contre-intuitif et va à l'encontre de ce que nous faisons effectivement
+quand nous raisonnons. Après tout, quand vous découvrez que certaines choses que vous
+croyez sont contradictoires, vous n'en concluez pas (d'ordinaire)
+des affirmations arbitraires au motif qu'elles découlent de vos croyances !{} Cela a conduit
+les logiciens à développer des systèmes de logique dans lesquels l'inférence \emph{ex
+contradictione, quodlibet} est bloquée. Certains ne sont que
+des affaiblissements supplémentaires de la logique classique, conçus seulement pour se débarrasser de
+l'explosion. D'autres ont une motivation plus philosophique. Une partie de ce qui rend
+le principe d'explosion étrange, c'est que, lorsqu'il déclare que $!A$
+et $\lnot !A$ entraînent ensemble $!B$, il n'y a aucun lien
+entre les prémisses et la conclusion. Et ne devrait-il pas y avoir un tel
+lien dans tout argument valide ? Les prémisses ne devraient-elles pas être
+\emph{pertinentes} pour la conclusion ? Cela conduit à la logique dite
+\emph{pertinente} (ou logique de la \emph{pertinence}). Une autre motivation est la
+position philosophique appelée \emph{dialéthéisme :} la croyance qu'il
+peut y avoir des contradictions vraies. (Si vous croyez que des contradictions
+peuvent être vraies, vous ne voudriez pas qu'elles entraînent n'importe
+quoi, par exemple quelque chose de faux.) Toutes ces logiques sont regroupées sous le
+terme générique de \emph{paraconsistantes}. Nous étudions les logiques paraconsistantes
+dans la \zcref{part:paraconsistent}.

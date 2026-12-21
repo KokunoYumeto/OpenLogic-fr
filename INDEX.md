@@ -31,6 +31,46 @@ Deux manuels du projet sont traduits. Ils montrent comment on peut composer un l
 - [settheory-print-fr.pdf](textbooks/set-theory/settheory-print-fr.pdf) pour l’impression à la demande (sans couverture)
 - [Sources](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/set-theory) du manuel, dans le dossier `textbooks/` sur GitHub
 
+### [*Incomplétude et calculabilité (Incompleteness and Computability)*](textbooks/incompleteness-computability/)
+
+[![](textbooks/incompleteness-computability/ic.png)](textbooks/incompleteness-computability/)[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/ic-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/ic-screen-fr.pdf)
+
+- [ic-screen-fr.pdf](textbooks/incompleteness-computability/ic-screen-fr.pdf) pour la lecture à l’écran (en couleur, marges réduites)
+- [ic-print-fr.pdf](textbooks/incompleteness-computability/ic-print-fr.pdf) pour l’impression à la demande (sans couverture)
+- [Sources](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/incompleteness-computability) du manuel, dans le dossier `textbooks/` sur GitHub
+
+### [*Boîtes et losanges (Boxes and Diamonds)*](textbooks/boxes-and-diamonds/)
+
+[![](textbooks/boxes-and-diamonds/bd.png)](textbooks/boxes-and-diamonds/)[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/bd-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/bd-screen-fr.pdf)
+
+- [bd-screen-fr.pdf](textbooks/boxes-and-diamonds/bd-screen-fr.pdf) pour la lecture à l’écran (en couleur, marges réduites)
+- [bd-print-fr.pdf](textbooks/boxes-and-diamonds/bd-print-fr.pdf) pour l’impression à la demande (sans couverture)
+- [Sources](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/boxes-and-diamonds) du manuel, dans le dossier `textbooks/` sur GitHub
+
+### [*Logique intermédiaire (Intermediate Logic)*](textbooks/intermediate-logic/)
+
+[![](textbooks/intermediate-logic/il.png)](textbooks/intermediate-logic/)[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/il-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/il-screen-fr.pdf)
+
+- [il-screen-fr.pdf](textbooks/intermediate-logic/il-screen-fr.pdf) pour la lecture à l’écran (en couleur, marges réduites)
+- [il-print-fr.pdf](textbooks/intermediate-logic/il-print-fr.pdf) pour l’impression à la demande (sans couverture)
+- [Sources](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/intermediate-logic) du manuel, dans le dossier `textbooks/` sur GitHub
+
+### [*Et si ? (What If?)*](textbooks/what-if/)
+
+[![](textbooks/what-if/wi.png)](textbooks/what-if/)[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/wi-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/wi-screen-fr.pdf)
+
+- [wi-screen-fr.pdf](textbooks/what-if/wi-screen-fr.pdf) pour la lecture à l’écran (en couleur, marges réduites)
+- [wi-print-fr.pdf](textbooks/what-if/wi-print-fr.pdf) pour l’impression à la demande (sans couverture)
+- [Sources](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/what-if) du manuel, dans le dossier `textbooks/` sur GitHub
+
+### [*Séquents, preuves, types (Sequents, Proofs, Types)*](textbooks/sequents-proofs-types/)
+
+[![](textbooks/sequents-proofs-types/spt.png)](textbooks/sequents-proofs-types/)[![Couverture du livre](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/spt-fr.png)](https://github.com/KokunoYumeto/OpenLogic-fr/releases/latest/download/spt-screen-fr.pdf)
+
+- [spt-screen-fr.pdf](textbooks/sequents-proofs-types/spt-screen-fr.pdf) pour la lecture à l’écran (en couleur, marges réduites)
+- [spt-print-fr.pdf](textbooks/sequents-proofs-types/spt-print-fr.pdf) pour l’impression à la demande (sans couverture)
+- [Sources](https://github.com/KokunoYumeto/OpenLogic-fr/tree/main/textbooks/sequents-proofs-types) du manuel, dans le dossier `textbooks/` sur GitHub
+
 La traduction française a été produite par intelligence artificielle (collection KokunoYumeto).
 
 ---

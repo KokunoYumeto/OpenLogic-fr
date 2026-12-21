@@ -1,0 +1,34 @@
+Le programme de Hilbert visait à montrer que l'ensemble des mathématiques pouvait être
+formalisé dans une théorie axiomatisée, dans un langage formel tel que le
+langage de l'arithmétique ou de la théorie des ensembles. Il pensait qu'une telle
+théorie serait \textbf{complète}. Autrement dit, pour tout !!{sentence}~$!A$,
+on aurait soit $\Th{T} \Proves !A$, soit $\Th{T} \Proves \lnot !A$. En ce sens,
+$\Th{T}$ aurait donc tranché toutes les questions mathématiques : elle
+démontrerait soit que c'est vrai, soit que c'est faux. Si Hilbert avait
+eu raison, il se serait aussi avéré que les mathématiques sont
+\textbf{!!{decidable}s}. En effet, toute théorie !!{axiomatizable}
+est \textbf{!!{computably enumerable}}, c'est-à-dire qu'il existe une fonction
+calculable qui énumère tous ses théorèmes. Nous pouvons tester si un
+!!{sentence}~$!A$ est un théorème en les énumérant tous jusqu'à
+trouver~$!A$ (auquel cas c'en est un) ou $\lnot !A$ (auquel cas ce
+n'en est pas un). Hélas, Hilbert avait tort. G\"odel a démontré qu'aucune
+théorie !!{axiomatizable} et cohérente qui est « assez forte » n'est
+complète. C'est le \textbf{premier théorème d'incomplétude}.
+L'exigence que la théorie soit « assez forte » revient à ce qu'elle
+représente toutes les fonctions et relations calculables. En particulier,
+la théorie très faible $\Th{Q}$ possède cette propriété, de même que toute théorie
+au moins aussi forte que~$\Th{Q}$. Il a aussi
+montré --- c'est le \textbf{second théorème d'incomplétude} --- que
+l'énoncé qui exprime la cohérence de la théorie est lui-même
+indécidable dans celle-ci, c'est-à-dire que la théorie ne démontre ni cet énoncé ni sa
+négation. Ainsi, l'autre objectif de Hilbert, trouver une preuve « finitiste » de
+cohérence de l'ensemble des mathématiques, ne peut être atteint. Car toute preuve
+finitiste de cohérence serait, vraisemblablement, formalisable dans une théorie qui
+saisit l'ensemble des mathématiques. Enfin, nous avons établi que les théories
+qui représentent toutes les fonctions et relations calculables ne sont
+pas \textbf{!!{decidable}s}. Notez que, si l'axiomatisabilité et la
+complétude impliquent la décidabilité, l'incomplétude n'implique pas
+l'indécidabilité. Ce résultat montre donc que le second des
+objectifs de Hilbert, à savoir l'existence d'une procédure qui décide si
+$\Th{T} \Proves !A$ ou non, ne peut pas non plus être atteint, du moins pas pour les
+théories au moins aussi fortes que~$\Th{Q}$.

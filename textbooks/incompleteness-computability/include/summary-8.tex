@@ -1,0 +1,45 @@
+La \textbf{logique du second ordre} est une extension de la logique du premier ordre par des
+variables de relations et de fonctions, qui peuvent être
+quantifiées. Les structures de la logique du second ordre sont exactement comme les
+structures du premier ordre et donnent les interprétations de tous les symboles
+non logiques du langage. Les assignations de variables, en revanche, assignent aussi
+des relations et des fonctions sur le domaine aux
+variables du second ordre. La relation de satisfaction est définie pour les
+!!{formula}s du second ordre comme dans le cas du premier ordre, mais étendue pour traiter
+les variables et les quantificateurs du second ordre.
+
+Les quantificateurs du second ordre rendent la logique du second ordre \textbf{plus
+  expressive} que la logique du premier ordre. Par exemple, la relation
+d'identité sur le domaine d'une structure peut être définie sans~$\eq$, par
+$\lforall[X][(X(x) \liff X(y))]$. La logique du second ordre peut exprimer la
+\textbf{fermeture transitive} d'une relation, qui n'est pas exprimable en
+logique du premier ordre. Les quantificateurs du second ordre peuvent aussi exprimer
+des propriétés du domaine : qu'il est fini ou infini,
+!!{enumerable} ou !!{nonenumerable}. Cela signifie, par exemple, qu'il existe un
+!!{sentence} du second ordre~$\fn{Inf}$ tel que $\Sat{M}{\fn{Inf}}$ si et seulement si
+$\Domain{M}$ est infini. Point important, ce sont des énoncés \textbf{purs}
+du second ordre, c'est-à-dire qu'ils ne contiennent aucun symbole non
+logique. En raison des théorèmes de compacité et de L\"owenheim-Skolem,
+il n'existe pas d'énoncés du premier ordre ayant ces propriétés. Cela
+montre aussi que les \textbf{théorèmes de compacité et de L\"owenheim-Skolem
+  sont en défaut pour la logique du second ordre}.
+
+La quantification du second ordre permet aussi de remplacer
+des schémas du premier ordre par des énoncés uniques. Par exemple,
+l'\textbf{arithmétique du second ordre}~$\Th{PA^2}$ se compose des
+axiomes de~$\Th{Q}$ et du seul \textbf{axiome d'induction}
+\[
+\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
+  \lforall[x][X(x)])].
+\]
+Contrairement à~$\Th{PA}$ du premier ordre, tous les modèles du second ordre
+de~$\Th{PA^2}$ sont isomorphes au modèle standard. Autrement dit,
+$\Th{PA^2}$ n'a \textbf{aucun modèle non standard}.
+
+Puisque la logique du second ordre contient la logique du premier ordre, elle est
+indécidable. La logique du premier ordre est du moins axiomatisable, c'est-à-dire qu'elle a
+un système de !!{derivation} correct et complet. Ce n'est pas le cas de la logique du second ordre : elle n'est
+\textbf{pas axiomatisable}. Ainsi, l'ensemble des validités de la
+logique du second ordre est hautement non calculable. En fait, la logique du second ordre
+pure peut exprimer des affirmations ensemblistes comme l'\textbf{hypothèse
+  du continu}, qui sont indépendantes de la théorie des ensembles.

@@ -1,0 +1,39 @@
+Les \emph{systèmes de preuve} permettent de caractériser la conséquence
+et la compatibilité entre énoncés par des méthodes purement syntaxiques.
+La \emph{déduction naturelle} en est un exemple. Une
+\frterme{derivation}{dérivation} y est un arbre de formules.
+Les formules tout en haut d'!!a{derivation} sont des
+\frterme{assumption}{hypothèses}. Pour que la !!{derivation} soit
+correcte, chacune des autres formules doit être justifiée par
+l'application correcte d'une \emph{règle d'inférence}. Ces règles
+vont par paires. À chaque connecteur et à chaque quantificateur
+correspondent une règle d'introduction et une règle d'élimination.
+Ainsi, si la formule $!A$ est justifiée par une règle $\Elim{\lif}$,
+les formules qui la précèdent (les \emph{prémisses}) doivent être
+$!B\lif !A$ et $!B$, pour une certaine formule $!B$. Certaines règles
+permettent aussi de \frterme{discharged}{décharger} des hypothèses.
+Par exemple, si l'on infère $!A\lif !B$ de $!B$ par $\Intro{\lif}$,
+on peut décharger des occurrences de $!A$ qui servent d'hypothèses
+dans la !!{derivation} de la prémisse $!B$. Chaque occurrence ainsi
+déchargée reçoit une étiquette que l'on reporte aussi sur l'inférence.
+
+S'il existe !!a{derivation} dont la formule finale est $!A$ et dont
+toutes les hypothèses sont déchargées, on dit que $!A$ est un
+\frterme{theorem}{théorème} et l'on écrit $\Proves !A$. Si toutes
+les hypothèses \frterme{undischarged}{non déchargées} appartiennent
+à un ensemble $\Gamma$, on dit que $!A$ est
+\frterme{derivability}{dérivable à partir de} $\Gamma$ et l'on écrit
+$\Gamma\Proves !A$. Si $\Gamma\Proves\lfalse$, on dit que $\Gamma$
+est \frterme{inconsistent}{incohérent}. Sinon, il est
+\frterme{consistent}{cohérent}. Ces notions sont liées. Par exemple,
+$\Gamma\Proves !A$ si et seulement si $\Gamma\cup\{\lnot !A\}$ est
+incohérent. Elles sont aussi liées aux notions sémantiques
+correspondantes. Par exemple, si $\Gamma\Proves !A$, alors
+$\Gamma\Entails !A$. Cette propriété d'un système de preuve, qui
+garantit que tout ce qui est dérivable à partir de $\Gamma$ en est
+conséquence logique, s'appelle la \frterme{soundness}{correction}.
+On démontre le \emph{théorème de correction} par induction sur la
+longueur des !!{derivation}s. Pour chaque inférence, on montre que
+si chacune des prémisses est conséquence logique de ses hypothèses
+non déchargées, la conclusion est conséquence logique des hypothèses
+qui restent ouvertes après l'inférence.

@@ -1,0 +1,38 @@
+Les \textbf{fonctions récursives partielles} sont celles qui peuvent être définies
+à partir des fonctions de base $\Zero$, $\Succ$, $\Proj{i}{j}$ au moyen de la
+composition, de la récurrence primitive et de la recherche non bornée. De telles
+définitions peuvent elles-mêmes être codées par des nombres. Lorsqu'un codage
+approprié est fixé et qu'une fonction récursive partielle~$f$ a pour code~$e$, nous
+appelons $e$ un \textbf{indice} de~$f$ et notons aussi $f$ par~$\cfind{e}$.
+Non seulement les définitions de fonctions, mais aussi les calculs de fonctions
+appliquées à des arguments peuvent être codés par des nombres. La propriété consistant à décider
+si $s$ code le calcul de $\cfind{e}$ appliquée à l'argument
+$x$, $T(e, x, s)$, et la fonction qui, étant donné un code~$s$ d'un
+calcul en entrée, renvoie le résultat de ce calcul, $U(s)$,
+sont toutes deux récursives primitives. Nous avons donc $\cfind{e}(x) \simeq
+U(\umin{s}{T(e,x,s)})$. C'est le \textbf{théorème de forme normale
+de Kleene}.
+
+Le théorème de forme normale de Kleene s'applique en fait non seulement aux fonctions
+récursives partielles, mais à tout modèle connu de calculabilité. Par exemple, il
+est aussi vrai pour les machines de Turing que leurs définitions et
+leurs calculs peuvent être codés par des nombres de telle sorte que le théorème
+de forme normale de Kleene est vérifié. L'indexation des fonctions calculables
+partielles au moyen du théorème de forme normale de Kleene permet ainsi une étude très
+générale des fonctions calculables. Ce domaine de recherche est
+appelé \textbf{théorie de la calculabilité}. Parmi ses résultats figurent le fait qu'il
+existe une fonction récursive partielle universelle à deux places~$\fn{Un}$ telle
+que $\fn{Un}(e,x) \simeq \cfind{e}(x)$, qu'il n'existe aucune fonction
+calculable universelle totale, et que la question de savoir si
+$\cfind{e}(x)$ est définie est indécidable (le \textbf{problème de
+l'arrêt}). L'\textbf{ensemble de l'arrêt diagonal}~$K = \Setabs{e}{\cfind{e}(e)
+\text{ est définie}}$ est un autre exemple d'ensemble d'entiers naturels
+qui est indécidable. Il est cependant \textbf{effectivement énumérable},
+c'est-à-dire qu'il est l'image d'une fonction calculable.
+
+Grâce à la numérotation de G\"odel, la théorie de la calculabilité permet de donner des
+formulations très générales des théorèmes de G\"odel sur l'indécidabilité et
+l'incomplétude des théories. Nous pouvons démontrer, à l'aide de résultats de la
+théorie de la calculabilité, que toute théorie $\omega$-cohérente qui
+représente toutes les relations récursives primitives est indécidable, et que
+lorsqu'une telle théorie est effectivement énumérable, elle est nécessairement incomplète.

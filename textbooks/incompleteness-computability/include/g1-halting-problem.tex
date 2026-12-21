@@ -1,0 +1,145 @@
+% Part: incompleteness
+% Chapter: computability-incompleteness
+% Section: g1-halting-problem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[fr]{inc}{cpi}{hal}
+\olsection{L'incomplétude par le problème de l'arrêt}
+
+\begin{thm}\ollabel{thm:undecidable}
+Si $\Th{T}$ est une théorie $\omega$-cohérente qui représente toutes les
+relations récursives primitives, alors $\Th{T}$~est indécidable.
+\end{thm}
+
+\begin{proof}
+  Puisque $\Th{T}$ représente toutes les fonctions récursives primitives, elle
+  représente en particulier le prédicat $T$ de Kleene. Autrement dit, il existe une
+  !!{formula}~$!T(e, x, s)$ telle que :
+  \begin{enumerate}
+    \item\ollabel{case:def} si $\cfind{e}(n) \fdefined$, il existe un~$k \in \Nat$ tel
+    que $\Th{T} \Proves !T(\num{e}, \num{n}, \num{k})$, et
+    \item\ollabel{case:undef} si $\cfind{e}(n) \fundefined$, alors pour tout $k \in \Nat$,
+    $\Th{T} \Proves \lnot !T(\num{e}, \num{n}, \num{k})$.
+  \end{enumerate}
+  Nous allons montrer que si $\Th{T}$ est $\omega$-cohérente et représente
+  toutes les relations récursives primitives, nous pourrions décider
+  l'ensemble $K = \Setabs{e}{\cfind{e}(e) \fdefined}$, le « problème de l'arrêt
+  diagonal ».
+
+  Puisque $\Th{T}$ est une théorie, elle est close par conséquence. En
+  particulier, si $\Th{T} \Proves !T(\num{e}, \num{e}, \num{k})$, alors
+  aussi $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$. Combiné
+  avec~\olref{case:def}, cela signifie que si $\cfind{e}(e) \fdefined$,
+  alors $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$. D'un
+  autre côté, comme $\Th{T}$ est $\omega$-cohérente, nous ne pouvons pas avoir à la fois
+  $\Th{T} \Proves \lnot !T(\num{e}, \num{e}, \num{k})$ pour tout $k
+  \in \Nat$ et aussi $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e},
+  z)]$. Donc, d'après \olref{case:undef}, si $\cfind{e}(e) \fundefined$, alors $\Th{T} \Proves/
+  \lexists[z][!T(\num{e}, \num{n}, z)]$. Au total, nous avons
+  $\cfind{e}(e) \fdefined$ si et seulement si $\Th{T} \Proves \lexists[z][!T(\num{e},
+  \num{n}, z)]$.
+
+  Si $\Th{T}$ était décidable, cela nous permettrait de répondre
+  à la question de savoir si $\cfind{e}(e)$ est définie, c'est-à-dire si $e \in K$, en décidant
+  si $\Th{T} \Proves \lexists[z][!T(\num{e}, \num{e}, z)]$.
+  Or $K$ est indécidable (\olref[cmp][thy][ncp]{thm:K}).
+\end{proof}
+
+\begin{thm}
+  \ollabel{thm:complete-decidable}
+  Si\/ $\Th{T}$ est une théorie complète, cohérente et !!{c.e.}, alors
+  $\Th{T}$ est décidable.
+\end{thm}
+
+\begin{proof}
+  Informellement, nous pouvons énumérer de façon calculable tous les théorèmes d'une
+  théorie !!{c.e.}. Pour décider si $\Th{T} \Proves !A$ pour une $!A$ donnée, il suffit de
+  parcourir cette énumération de tous les théorèmes jusqu'à trouver soit
+  $!A$, soit~$\lnot !A$. Puisque $\Th{T}$ est complète, cela doit
+  finir par se produire. Lorsque $!A$ apparaît dans l'énumération, nous
+  savons que $\Th{T} \Proves !A$. La cohérence garantit que seule l'une des deux formules $!A$ ou
+  $\lnot !A$ est un théorème. Ainsi, lorsque $\lnot !A$ apparaît dans l'énumération, nous
+  savons que $\Th{T} \Proves/ !A$.
+
+  Plus formellement, puisque $\Th{T}$ est complète, cohérente et
+  énumérée par une fonction calculable~$f$, le
+  complémentaire de l'ensemble des numéros de G\"odel des théorèmes de $\Th{T}$ est
+  \[\Complement{\Gn{\Th{T}}} = \Setabs{n}{\lexists[k][(\lnot
+  \fn{Sent}(n) \lor (\Gn{\lnot} \concat f(k)) = n)]},\] ($\Gn{!A} \in
+  \Nat \setminus \Gn{\Th{T}}$ si et seulement si $!A$ n'est pas du tout un énoncé ou sa
+  négation est un théorème de~$\Th{T}$. D'après le
+  \olref[cmp][thy][eqc]{thm:exists-char}, $\Complement{\Gn{\Th{T}}}$
+  est !!{c.e.}, et donc, d'après le \olref[cmp][thy][cmp]{thm:ce-comp}, $\Th{T}$
+  est décidable.
+\end{proof}
+
+\begin{cor}
+  Si\/ $\Th{T}$ est $\omega$-cohérente, !!{c.e.} et représente toutes les
+  relations récursives primitives, elle est incomplète.
+\end{cor}
+
+\begin{proof}
+  Supposons que $\Th{T}$ soit complète. Puisque les théories $\omega$-cohérentes
+  sont cohérentes, $\Th{T}$ est cohérente et décidable d'après le
+  \olref{thm:complete-decidable}. Cela contredit le
+  \olref{thm:undecidable}.
+\end{proof}
+
+Cette preuve du premier théorème d'incomplétude de G\"odel ne fournit pas
+d'exemple d'énoncé indécidable, comme le fait une preuve par le lemme
+diagonal (voir la \olref[inc][inp][1in]{sec}).
+
+\begin{thm}\ollabel{thm:g1} Supposons que $\Th{T}$ soit une théorie $\omega$-cohérente
+  !!{c.e.} qui représente toutes les relations récursives primitives.
+  Alors il existe !!a{sentence}~$G$ tel que $\Th{T} \Proves/ G$ et
+  $\Th{T} \Proves/ \lnot G$. $G$~peut être explicitement déterminé à partir de
+  l'énumération calculable de\/~$\Th{T}$.
+\end{thm}
+
+\begin{proof}
+  Soit $f$ une énumération calculable de~$\Th{T}$. Considérons la
+  fonction~$g(e)$ qui renvoie $0$ si la recherche d'une preuve de
+  $\lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ au moyen de~$f$ aboutit,
+  et qui est indéfinie dans le cas contraire. Soit $k$ l'indice de~$g$, c'est-à-dire $g
+  = \cfind{k}$. Alors $g(e) \fdefined$ si et seulement si $\Th{T} \Proves
+  \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$ par définition de $g$.
+  Par conséquent, il existe un $m$ tel que $T(k, e, m)$ si et seulement si $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{e}, \num{e}, z)]$. En prenant $e = k$,
+  nous obtenons qu'il existe un $m$ tel que $T(k, k, m)$ si et seulement si $\Th{T}
+  \Proves \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$.
+
+  Supposons que $g(k) \fdefined$, c'est-à-dire $\cfind{k}(k) \fdefined$, c'est-à-dire
+  que, pour un certain $m$, on ait $T(k, k, m)$. D'après l'équivalence précédente, nous
+  avons $\Th{T} \Proves \lnot\lexists[z][!T(\num{k}, \num{k},
+  z)]$. D'un autre côté, puisque $\Th{T}$ représente~$T$, nous avons
+  $\Th{T} \Proves !T(\num{k}, \num{k}, \num{m})$, et donc aussi $\Th{T}
+  \Proves \lexists[z][!T(\num{k}, \num{k}, z)]$. Cela contredit la
+  cohérence de~$\Th{T}$. Nous pouvons en conclure que $g(k) \fundefined$,
+  c'est-à-dire $\Th{T} \Proves/ \lnot\lexists[z][!T(\num{k}, \num{k}, z)]$.
+
+  Puisque $g(k) \fundefined$, $T(k, k, m)$ n'est vérifié pour aucun~$m$. Puisque
+  $\Th{T}$ représente~$T$, nous avons $\Th{T} \Proves \lnot
+  !T(\num{k}, \num{k}, \num{m})$ pour tout~$m$. Puisque $\Th{T}$ est
+  $\omega$-cohérente, $\Th{T} \Proves/ \lexists[z][!T(\num{k},
+  \num{k}, z)]$.
+
+  Nous avons montré que nous pouvons prendre pour énoncé $G$
+  $\lnot\lexists[z][!T(\num{k}, \num{k}, z)]$. Si nous disposons d'une
+  description explicite de~$g$, nous pouvons déterminer l'indice~$k$ de~$g$. Avec
+  une description explicite de~$T$ et une preuve effective de la
+  représentabilité de~$T$ dans~$\Th{T}$ par !!a{formula}~$!T$, nous obtenons
+  que $G$ peut être trouvé effectivement à partir de l'énumération calculable
+  de~$\Th{T}$.
+\end{proof}
+
+Rappelons que $\lexists[z][!T(\num{e}, \num{k}, z)]$ « dit que »
+$\cfind{e}(k)\fdefined$. Par conséquent, $\lexists[z][!T(\num{k},
+\num{k}, z)]$ « dit que » $g(k) = \cfind{k}(k)\fdefined$, ou que
+$g$ s'arrête sur elle-même. Autrement dit, $g$ cherche une preuve
+dans~$\Th{T}$ d'une formule qui dit « $g$ ne s'arrête pas sur elle-même » et
+s'arrête si une telle preuve existe, mais ne s'arrête pas sinon.
+
+\end{document}

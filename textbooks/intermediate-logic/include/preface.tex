@@ -1,0 +1,296 @@
+% !TeX root = ../il-screen.tex
+
+\chapter{À propos de ce livre}
+
+Ce livre est une introduction à la métalogique qui s'adresse tout
+particulièrement aux étudiants en informatique et en philosophie. La « métalogique »
+doit son nom au fait qu'elle est la discipline qui étudie la logique elle-même.
+La logique proprement dite s'intéresse aux règles de l'inférence valide, et sa
+version symbolique ou formelle présente ces règles au moyen de langages
+formels, comme ceux de la logique propositionnelle et de la logique des prédicats, alias
+logique du premier ordre. La métalogique étudie les propriétés de ces
+langages et des règles d'inférence correcte qui en font usage. Elle
+étudie des questions telles que : comment donner un sens précis aux expressions
+de ces langages formels, comment justifier les règles de l'inférence
+valide, quelles sont les propriétés des divers systèmes de !!{derivation}, y compris
+leurs propriétés de calcul. Ces questions sont importantes et
+intéressantes en elles-mêmes, car les langages et les systèmes de
+preuve étudiés trouvent des applications dans de nombreux domaines --- en
+mathématiques, en philosophie, en informatique et en linguistique,
+notamment ---, mais ils servent aussi d'exemples de la manière d'étudier les systèmes
+formels en général. Les langages logiques que nous étudions ici ne sont pas les
+seuls auxquels on s'intéresse. Par exemple, linguistes et
+philosophes s'intéressent à des langages bien plus
+complexes que ceux de la logique propositionnelle et de la logique du premier ordre, et
+les informaticiens s'intéressent à des langages d'un tout autre \emph{genre},
+comme les langages de programmation. Et les méthodes que nous étudions
+ici --- comment donner une sémantique aux langages formels, comment démontrer
+des résultats sur les langages formels, comment étudier les propriétés des
+langages formels --- s'appliquent aussi à ces cas.
+
+Comme toute discipline, la métalogique comprend à la fois un ensemble de résultats ou de faits
+et un répertoire de méthodes et de techniques, et ce texte traite des uns et des autres.
+Certains étudiants n'auront pas besoin de connaître certains des résultats que nous étudions
+en dehors de ce cours, mais ils auront besoin des méthodes qui nous servent
+à les établir et les utiliseront. Le théorème de L\"owenheim-Skolem, par exemple,
+n'intervient pas souvent en informatique, mais les méthodes qui nous servent
+à le démontrer, si. D'autre part, nombre des résultats que nous étudions
+ont une portée pour certains débats, par exemple en philosophie des sciences
+et en métaphysique. Les étudiants en philosophie n'auront peut-être pas besoin de savoir
+démontrer ces résultats en dehors de ce cours, mais ils ont besoin de
+comprendre en quoi ils consistent --- et l'on ne
+\emph{comprend} vraiment ces résultats que si l'on a réfléchi aux
+définitions et aux démonstrations nécessaires pour les établir. Voilà, en partie,
+les raisons pour lesquelles l'étude des résultats et des méthodes présentés dans ce texte
+est recommandée --- dans certains cas même exigée --- aux étudiants en
+informatique et en philosophie.
+
+La matière se répartit en trois parties. La \olref[sfr][][]{part} porte
+sur la théorie des ensembles. La logique et la métalogique sont historiquement
+très étroitement liées à ce qu'on appelle les « fondements des
+mathématiques ». Les fondements des mathématiques traitent de la manière dont il faut en dernière analyse
+comprendre les objets mathématiques tels que les nombres entiers, rationnels et réels,
+les fonctions, les espaces, etc. La théorie des ensembles apporte
+une réponse (il y en a d'autres), et c'est pourquoi la théorie des ensembles et la logique ont longtemps
+été étudiées de concert. Ensembles, relations et fonctions sont aussi
+omniprésents dans toute recherche formelle, non seulement en
+mathématiques, mais aussi en informatique et dans certains des domaines les plus
+techniques de la philosophie. Assurément, pour
+formuler et démontrer des résultats sur la sémantique et la théorie de la démonstration
+de la logique et sur le fondement de la calculabilité, il est indispensable de disposer d'un
+langage dans lequel le faire. Nous parlerons par exemple d'ensembles
+d'expressions, de relations de conséquence et de démontrabilité,
+d'interprétations de symboles de prédicat (qui s'avèrent être des relations),
+de fonctions calculables, ainsi que de diverses relations entre ces objets et de constructions
+qui les font intervenir. Il sera bon de disposer de symboles abrégés pour
+ceux-ci et de réfléchir aux propriétés générales des ensembles, des relations
+et des fonctions pour y parvenir. Si vous n'avez pas l'habitude de raisonner
+en mathématiques et de rédiger des démonstrations mathématiques, considérez
+la première partie, sur la théorie des ensembles, comme un terrain d'entraînement : toutes les
+définitions de base y seront données, et nous donnerons des démonstrations de plus en plus
+complexes qui s'en servent. Notez que comprendre ces démonstrations --- et être
+capable de les trouver et de les rédiger vous-même --- est peut-être plus important
+que de comprendre les résultats, surtout dans la première partie, et
+surtout si le raisonnement mathématique est nouveau pour vous, il est important
+que vous réfléchissiez aux exemples et aux exercices.
+
+Nous établirons néanmoins un résultat important dans la première partie.
+Ce résultat --- le théorème de Cantor --- repose sur l'un des exemples d'analyse
+conceptuelle les plus saisissants que l'on puisse trouver dans les sciences,
+à savoir l'analyse de l'infini par Cantor. L'infini a dérouté
+mathématiciens et philosophes pendant des siècles. Personne ne savait comment
+le concevoir correctement. Beaucoup pensaient même que c'était une erreur
+d'y réfléchir, que la notion même d'objet infini ou
+de collection infinie était incohérente. Cantor a fait de l'infini
+un sujet sur lequel nous pouvons travailler de façon cohérente, et il a élaboré toute une théorie
+des collections infinies --- et des nombres infinis qui permettent de
+mesurer la taille des collections infinies --- et a montré qu'il existe
+différents degrés d'infini. Cette théorie des nombres « transfinis »
+est belle et complexe, et nous ne nous y aventurerons pas bien loin ; mais nous
+pourrons montrer qu'il existe différents degrés d'infini,
+plus précisément qu'il existe des degrés d'infini « dénombrables » et
+« non dénombrables ». Ce résultat a d'importantes applications, mais c'est
+aussi vraiment le genre de résultat que tout mathématicien,
+tout informaticien ou tout philosophe qui se respecte devrait connaître.
+
+Dans la \olref[fol][][]{part}, nous passons à la logique du premier ordre. Nous définirons le
+langage de la logique du premier ordre et sa sémantique, c'est-à-dire ce que
+sont les structures du premier ordre et quand un énoncé de la logique du premier ordre est
+vrai dans une structure. Cela nous permettra de faire deux choses importantes :
+(1)~nous pourrons définir, avec une précision mathématique, quand un énoncé est
+conséquence logique d'un autre. (2)~Nous pourrons aussi examiner comment les
+relations qui constituent une structure du premier ordre sont
+décrites --- caractérisées --- par les énoncés qui y sont vrais.
+Cela nous conduit en particulier à étudier la méthode axiomatique,
+dans laquelle les énoncés des langages du premier ordre servent à caractériser
+certains types de structures. La théorie de la démonstration nous occupera ensuite, et nous
+examinerons la version originale du calcul des séquents et de la déduction
+naturelle telle que l'a définie Gerhard Gentzen dans les années 1930. (Votre enseignant
+pourra choisir de n'en traiter qu'un ; toute mention des « dérivations »
+et de la « démontrabilité » renverra alors au système choisi.) La
+notion sémantique de conséquence et la notion syntaxique de démontrabilité
+nous offrent deux façons entièrement différentes de préciser l'idée qu'un
+énoncé peut découler de certains autres. Les théorèmes de correction et de complétude
+relient ces deux caractérisations. Nous démontrerons en particulier
+le théorème de complétude de G\"odel, qui affirme que, chaque fois qu'un énoncé
+est conséquence sémantique de certains autres, il est aussi démontrable
+à partir de ceux-ci. Une formulation équivalente est : si une collection d'énoncés
+est cohérente --- au sens où l'on ne peut rien démontrer de contradictoire
+à partir d'eux ---, alors il existe une structure qui les rend tous vrais.
+
+La seconde formulation du théorème de complétude est peut-être la plus
+surprenante. À l'époque où G\"odel a démontré ce résultat (en 1929), le
+mathématicien allemand David Hilbert soutenait, selon une thèse restée célèbre (qui s'appuie sur une conception semblable du grand mathématicien français Henri Poincar\'e), que
+la cohérence (c'est-à-dire l'absence de contradiction) est tout ce qu'exige
+l'existence mathématique. Autrement dit, chaque fois qu'un mathématicien peut
+décrire de façon cohérente une structure ou une classe de structures, il
+devrait être en droit de croire à l'existence de telles structures.
+À l'époque, beaucoup trouvaient cette idée absurde : de ce que vous pouvez
+décrire une structure sans vous contredire, il ne s'ensuit assurément
+pas qu'une telle structure existe effectivement. C'est pourtant exactement
+ce que dit le théorème de complétude de G\"odel. Outre cet aspect
+paradoxal --- et assurément intrigant du point de vue philosophique ---, le
+théorème de complétude a aussi deux applications importantes qui
+permettent de démontrer d'autres résultats sur l'existence de structures qui
+rendent vrais des énoncés donnés. Ce sont le théorème de compacité et le
+théorème de L\"owenheim-Skolem.
+
+Dans la \zcref{incompleteness}, nous présenterons (au
+\olref[inc][inp][]{chap}) ce que l'on appelle désormais les
+\emph{théorèmes d'incomplétude de G\"odel}, deux résultats qui constituent
+la deuxième grande contribution de G\"odel à la logique
+mathématique.\footnote{Croyez-le ou non, il y en a eu une troisième, la preuve de la
+cohérence relative de l'axiome du choix et de l'hypothèse généralisée
+du continu avec les axiomes standard de la théorie des ensembles. N'importe laquelle
+de ces contributions aurait fait de G\"odel un géant de la
+discipline !{}} Nous avons mentionné Hilbert plus haut. Une autre de ses contributions
+extrêmement importantes (des années 1890) fut l'insistance sur la
+méthode axiomatique, avant tout pour l'étude des preuves d'indépendance et de
+cohérence relative, et, par là, une notion beaucoup plus fine de
+dépendance logique que ce qui avait été possible jusque-là.\footnote{C'est la poursuite
+de la méthode axiomatique qui a conduit à la thèse « cohérence
+$\Rightarrow$ existence » mentionnée au paragraphe précédent.}
+L'idée sous-jacente était en partie que les théories (comme celle de l'arithmétique
+des entiers naturels ou celle des ensembles) doivent être formulées par des systèmes d'axiomes
+présentés de façon finie qui soient « autonomes », au sens où
+tous les faits arithmétiques ou ensemblistes majeurs peuvent être dérivés dans
+ces systèmes d'axiomes. Cela conduit en particulier à deux questions :
+\begin{enumerate}
+  \item Comment montrer que les systèmes d'axiomes que nous donnons sont
+  \emph{cohérents}, c'est-à-dire ne conduisent pas à la preuve de contradictions ?
+  (La logique elle-même n'y conduit pas, comme nous le montrerons, mais des axiomes particuliers pour
+  les nombres ou les ensembles ajoutés au système logique le pourraient.)
+  \item Existe-t-il des vérités, sur les nombres par exemple, qui ne peuvent pas être dérivées
+  d'un système d'axiomes naturel pour l'arithmétique ? Nous pouvons dériver certaines
+  vérités, par exemple \[2+2=4\] ou \[\forall m, n (m+n=n+m),\] mais
+  savons-nous que nous les avons \emph{toutes} saisies ?
+\end{enumerate}
+Les travaux de G\"odel portent directement sur ces questions.
+
+\emph{Le premier théorème d'incomplétude} répond à la seconde question.
+Ce que G\"odel a inventé, c'est une méthode générale très puissante pour la
+construction d'\emph{énoncés autoréférentiels} au sein des
+langages concernés (pourvu qu'ils disposent de certains mécanismes),
+par exemple des énoncés du langage restreint de l'arithmétique (voir le
+\olref[inc][art][]{chap}). Plus précisément, nous pourrons
+former, dans le langage arithmétique particulier du premier ordre, des énoncés qui
+parlent d'eux-mêmes et peuvent décrire des propriétés fondamentales qu'ils
+possèdent. C'est l'analogue de la phrase anglaise suivante :
+« I am a sentence which contains four commas, consists of 25 words,
+and, when written and set on Richard Zach's computer, appears in
+black type ». Si nous avons compté correctement le nombre de virgules et de mots,
+cette phrase est tout simplement \emph{vraie}.
+La méthode de G\"odel a permis de formuler un énoncé arithmétique parfaitement
+ordinaire (logiquement assez simple, mais plutôt long)
+qui dit quelque chose comme « Je ne suis pas déductible du système
+d'axiomes de l'arithmétique », et il est facile de montrer que (pourvu que le
+système d'axiomes de l'arithmétique soit cohérent ---~et nous serions dans une situation
+plutôt grave si ce n'était pas le cas) cet énoncé doit être
+\emph{vrai}, et que, par conséquent, ce qu'il dit doit être correct, d'où
+il découle qu'il n'est effectivement pas déductible. Notez bien :
+\emph{vrai} mais \emph{non déductible} !{} L'arithmétique est donc
+\emph{incomplète}. La procédure de G\"odel nous donne une recette générale pour
+produire des énoncés vrais mais non dérivables pour un très large éventail
+de théories et de leurs langages. Par exemple, supposons que, par
+frustration, nous ajoutions l'énoncé particulier non dérivable que nous venons
+de décrire comme nouvel axiome pour obtenir une nouvelle théorie de l'arithmétique : nous
+pouvons alors utiliser exactement la même procédure pour produire un \emph{nouvel} énoncé qui
+est vrai et ne peut pas être dérivé de ce système d'axiomes étendu. C'est
+le caractère \emph{général} de la procédure (ce que nous entendons d'ordinaire
+aujourd'hui par « premier théorème d'incomplétude de G\"odel ») qui donne
+au résultat de G\"odel son énorme puissance et qui garantit qu'il ne
+représente pas une simple curiosité, mais un véritable dilemme philosophique.
+
+Étroitement lié au premier théorème d'incomplétude de G\"odel est le
+\emph{théorème de Tarski} sur l'indéfinissabilité de la vérité pour des systèmes
+d'axiomes raisonnables de l'arithmétique utilisant le langage usuel, que nous
+examinerons également. Nous avons mentionné plus haut l'importance cruciale de
+l'hypothèse de la cohérence de l'arithmétique. Ce que Tarski a vu, c'est
+que si la vérité \emph{était} définissable dans le langage de
+l'arithmétique, nous pourrions montrer que l'arithmétique serait en fait
+\emph{incohérente}, puisque nous pourrions en effet produire dans le langage
+de l'arithmétique une version d'un « énoncé du Menteur », un énoncé
+contradictoire puisqu'il doit être à la fois vrai et
+faux, tout comme la phrase de l'anglais ordinaire « This sentence is
+not true ». (Le parallèle avec l'énoncé de G\"odel standard, qui
+dit quelque chose comme « Cet énoncé n'est pas dérivable », est conscient et
+délibéré de la part de G\"odel. L'énoncé de G\"odel est un énoncé du
+langage de l'arithmétique ; l'énoncé du Menteur ne l'est pas.)
+
+G\"odel a produit une modification assez simple (mais difficile à exécuter)
+de la preuve du premier théorème, dont il s'est servi pour montrer
+ce qui suit : la cohérence de l'arithmétique ne peut être montrée que par une
+théorie qui dispose de ressources théoriques \emph{plus fortes} que celles
+dont dispose l'arithmétique elle-même. Ce résultat (exprimé dans le \emph{second
+théorème d'incomplétude}) répond à la \emph{première} question posée
+plus haut, car il dit en un sens que nous ne pouvons pas vraiment démontrer la
+cohérence de l'arithmétique, du moins pas si nous le faisons pour
+garantir la « santé et la sécurité » de l'arithmétique formelle. (Bien sûr,
+il y a d'autres raisons d'étudier la structure inférentielle des
+théories, et donc la cohérence, et elles ont été largement poursuivies.)
+Là encore, le second théorème d'incomplétude de G\"odel a une portée
+extraordinaire et s'applique à un très vaste éventail de théories ordinaires, d'usage
+courant, parmi lesquelles la théorie des ensembles.
+
+Étroitement lié à la fois au premier et au second théorème est un
+résultat appelé \emph{théorème de L\"ob}, que nous examinerons aussi
+brièvement. Nous examinerons aussi un autre résultat qui, d'une certaine manière, annonce
+le premier théorème d'incomplétude de G\"odel, souvent appelé \emph{théorème
+de Skolem}, qui concerne le monde austère et étrange des modèles non standard
+de l'arithmétique. Ceux-ci contiennent les entiers naturels usuels, qui
+se comportent exactement comme nous l'attendons, mais aussi beaucoup (vraiment beaucoup !{})
+plus, à savoir une vaste multitude de ce que nous appelons des \emph{nombres
+non standard} à la structure très étrange (voir le \zcref{mod:chap}.)
+
+En somme, nous verrons que ces résultats (parmi les théorèmes les plus importants
+de la logique du vingtième siècle) nous en apprennent beaucoup sur la
+puissance, mais aussi les limites, de la logique du premier ordre. (Mais quelle est
+l'alternative à la logique du premier ordre ? Cette question est abordée au
+\olref[fol][byd][]{chap}.) De ces résultats centraux, de nature
+hautement technique, commencent à découler des conséquences \emph{philosophiques} plus larges,
+assurément des conséquences importantes pour la philosophie des
+mathématiques, par exemple concernant le rôle de la preuve et de la
+démontrabilité, et les liens entre preuve et vérité, ainsi que pour le
+programme de Hilbert, dont nous avons abordé certaines plus haut, mais aussi des
+conséquences pour la philosophie plus généralement, par exemple pour la
+théorie computationnelle de l'esprit, pour la théorie de la vérité (et donc la
+philosophie du langage), et des conséquences concernant la nature des
+théories mathématiques et scientifiques.
+
+\bigskip
+
+\noindent La matière présentée ici est très cumulative, et les résultats
+émergent lentement. Il est donc important à la fois de suivre le rythme et d'être
+patient. Croyez-nous, cela en vaut la peine !{} Et rappelez-vous sans cesse que
+ce que nous faisons, c'est vraiment démontrer des choses de manière \emph{informelle}
+sur des langages \emph{formels} et des systèmes de !!{derivation}, même s'il est utile
+d'être familiarisé avec les preuves \emph{formelles} (qui suivent des règles de
+preuve) et avec la sémantique des langages du premier ordre.
+
+La logique, à ce niveau, est une discipline difficile mais très belle, et elle est
+très différente, par sa nature et son approche, de la logique telle qu'elle est
+présentée dans votre premier cours de logique. Y être bon ne garantit
+nullement que vous serez bon dans celle-ci. Ce qu'elle exige, c'est,
+avant tout, non pas des connaissances mathématiques, ni même une habileté mathématique,
+mais plutôt quelque chose que nous pourrions, de façon assez obscure, appeler
+\emph{aptitude mathématique}.
+
+Commençons.
+
+% \section*{Acknowledgments}
+
+% The material in the OLP used in
+% \zcref{inc:int::chap,cmp:rec::chap,inc:art::chap,inc:req::chap,inc:inp::chap}
+% was based originally on Jeremy Avigad's lecture notes on
+% ``Computability and Incompleteness,'' which he contributed to the OLP.
+% I have heavily revised and expanded this material. The lecture notes,
+% e.g., based theories of arithmetic on an axiomatic proof system. Here,
+% we use Gentzen's standard natural deduction system (described in
+% \zcref{fol:nd:chap}), which requires dealing with trees primitive
+% recursively (in \zcref{cmp:rec:tre:sec}) and a more complicated
+% approach to the arithmetization of !!{derivation}s (in
+% \zcref{inc:art:pnd:sec}).
+
+% The biographies of logicians in \zcref{bios:chap} and much of the
+% material in \zcref{fol:nd:chap} are originally due to Samara Burns.
+% Dana H\"agg originally worked on the material in \zcref{fol:part}.

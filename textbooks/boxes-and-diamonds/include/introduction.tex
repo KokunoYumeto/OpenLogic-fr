@@ -1,0 +1,90 @@
+% !TeX root = ../bd-screen.tex
+
+\chapter{Introduction}
+
+Les logiques modales sont des extensions de la logique classique par les opérateurs $\Box$
+(« boîte ») et $\Diamond$ (« losange »), qui s'appliquent aux !!{formula}s.
+Intuitivement, $\Box$ peut se lire « nécessairement » et $\Diamond$
+« possiblement », de sorte que $\Box p$ signifie « $p$ est nécessairement vraie » et $\Diamond
+p$, « $p$ est possiblement vraie ». Comme la nécessité et la possibilité sont
+des notions métaphysiques fondamentales, la logique modale présente évidemment un grand
+intérêt philosophique. Elle permet de formaliser des
+principes métaphysiques tels que « $\Box p \lif p$ » (si $p$ est nécessaire, elle est
+vraie) ou « $\Diamond p \lif \Box\Diamond p$ » (si $p$ est possible,
+elle est nécessairement possible).
+
+Les opérateurs $\Box$ et $\Diamond$ sont \emph{intensionnels}. Cela signifie
+que le fait que $\Box !A$ ou $\Diamond !A$ soit vérifiée ne dépend pas seulement du
+fait que $!A$ soit vérifiée ou non. Un opérateur qui n'est pas intensionnel
+est \emph{extensionnel}. La négation est extensionnelle : $\lnot !A$ est vérifiée si et seulement si
+$!A$ ne l'est pas ; donc le fait que $\lnot !A$ soit vérifiée ne dépend que du fait que
+$!A$ soit vérifiée ou non. $\Box$ et $\Diamond$ ne sont pas ainsi :
+le fait que $\Box !A$ ou $\Diamond !A$ soit vérifiée dépend aussi de la signification
+de~$!A$. Alors que la sémantique vérifonctionnelle ordinaire suffit pour traiter
+les opérateurs extensionnels, les opérateurs intensionnels comme $\Box$ et
+$\Diamond$ exigent un autre genre de sémantique. Une telle sémantique,
+qui occupe le premier plan dans ce livre, est la sémantique relationnelle (aussi
+appelée sémantique des mondes possibles ou sémantique de Kripke).
+
+Pour la logique qui correspond à l'interprétation de $\Box$ comme
+« nécessairement », cette sémantique est relativement simple : au lieu
+d'assigner des valeurs de vérité aux !!{propositional variable}s, une
+interprétation~$\mModel{M}$ assigne à celles-ci un ensemble de « mondes »
+--- intuitivement, les mondes~$w$ où $p$ est interprétée comme vraie.
+Sur la base d'une telle interprétation, nous pouvons définir une relation de
+satisfaction. La définition de cette relation de satisfaction rend $\Box !A$ satisfaite en un monde~$w$ si et seulement si $!A$ est
+satisfaite en \emph{tous} les mondes : $\mSat{M}{\Box !A}[w]$ si et seulement si
+$\mSat{M}{!A}[v]$ pour tous les mondes~$v$. Cela correspond à l'idée de Leibniz
+selon laquelle ce qui est nécessairement vrai est ce qui est vrai dans tout monde possible.
+
+« Nécessairement » n'est pas la seule manière d'interpréter l'opérateur $\Box$,
+mais c'est la manière standard --- « nécessairement » et « possiblement » sont les
+modalités dites \emph{aléthiques}. D'autres interprétations lisent $\Box$
+comme « il est connu (d'une certaine personne~$A$) que », comme « une certaine personne $A$
+croit que », « il devrait être le cas que » ou « il sera toujours
+vrai que ». Ce sont, respectivement, les modalités épistémiques, doxastiques, déontiques et
+temporelles. Des interprétations différentes de $\Box$
+rendent logiquement vraies des !!{formula}s différentes, et déclarent valides des
+inférences différentes. Par exemple, tout ce qui est nécessaire et tout ce qui est
+connu est vrai, donc $\Box !A \lif !A$ est une vérité logique dans les interprétations aléthique
+et épistémique. En revanche, ni tout ce qui est cru
+ni tout ce qui devrait être le cas n'est effectivement le cas, donc
+$\Box !A \lif !A$ n'est pas une vérité logique dans les interprétations doxastique
+ou déontique.
+
+Pour traiter les différentes interprétations des opérateurs
+modaux, on étend la sémantique par une relation entre les mondes, la
+relation dite d'accessibilité. On a alors $\mSat{M}{\Box !A}[w]$ si et seulement si
+$\mSat{M}{!A}[v]$ pour tous les mondes~$v$ accessibles depuis~$w$.
+La sémantique qui en résulte est très souple et puissante, et l'idée
+de base peut servir à donner des interprétations sémantiques à des logiques fondées
+sur d'autres opérateurs intensionnels. L'une de ces logiques est la logique
+intuitionniste, une logique constructive fondée sur la branche des
+mathématiques constructives de L. E. J. Brouwer. La logique intuitionniste est philosophiquement
+intéressante pour cette raison --- elle joue un rôle important dans les
+conceptions constructives des mathématiques ---, mais elle a aussi été proposée comme une logique
+supérieure à la logique classique par l'influent philosophe anglais
+Michael Dummett au vingtième siècle. Une autre application des modèles
+relationnels consiste à servir de sémantique aux conditionnels subjonctifs, ou contrefactuels,
+approche inaugurée par Robert Stalnaker et David K.
+Lewis.
+
+Ce livre est une introduction à la syntaxe, à la sémantique et à la théorie de la
+démonstration des logiques intensionnelles. Il ne traite que des logiques propositionnelles,
+même si de futures éditions traiteront aussi des logiques des prédicats. La
+matière se répartit en trois parties : la première partie traite des logiques modales
+normales. Ce sont des logiques dotées des opérateurs $\Box$
+et~$\Diamond$. Nous étudions leur syntaxe, leurs modèles relationnels et les
+notions sémantiques qui s'y fondent (comme la validité et la conséquence) ainsi que les
+systèmes de !!{derivation} (systèmes axiomatiques et tableaux). Nous établissons quelques
+résultats fondamentaux sur ces logiques, comme la correction et la
+complétude des systèmes de !!{derivation} considérés, et étudions certaines
+constructions de théorie des modèles comme les filtrations. La deuxième partie
+traite de la logique intuitionniste. Nous y étudions la déduction naturelle et les
+!!{derivation}s axiomatiques, les sémantiques relationnelle et topologique, ainsi que la
+correction et la complétude des systèmes de !!{derivation}. La troisième partie traite
+de la sémantique de Lewis-Stalnaker des conditionnels contrefactuels. Les
+annexes présentent quelques idées et résultats de la théorie des ensembles et de la
+théorie des relations qui sont cruciaux pour la sémantique relationnelle, et
+passent en revue la syntaxe, la sémantique et la théorie des !!{derivation}s de la logique propositionnelle
+classique.

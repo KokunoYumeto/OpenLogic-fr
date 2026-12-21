@@ -1,0 +1,46 @@
+Pour montrer que $\Th{Q}$ représente toutes les fonctions calculables, nous
+avons besoin d'un modèle précis de calculabilité que nous puissions prendre pour base
+d'une preuve. Il existe, bien sûr, de nombreux modèles de calculabilité, comme
+les machines de Turing. Un modèle qui joue un rôle important
+historiquement --- c'est l'un des premiers modèles proposés, et c'est aussi
+celui qu'utilisait G\"odel lui-même --- est celui des \textbf{fonctions
+récursives}. Les fonctions récursives forment une classe de fonctions
+arithmétiques --- c'est-à-dire dont le domaine et l'image sont les entiers
+naturels --- qui peuvent être définies à partir de quelques fonctions de base au moyen de quelques
+opérations. Les fonctions de base sont $\Zero$, $\Succ$ et les
+fonctions de projection. Les opérations sont la \textbf{composition},
+la \textbf{récurrence primitive} et la \textbf{recherche non bornée}.
+La composition est simplement une version générale de l'« enchaînement »
+de fonctions : on applique d'abord l'une, puis on applique l'autre au résultat.
+La récurrence primitive définit une nouvelle fonction~$f$ à partir de deux fonctions $g$
+et $h$ déjà définies, en stipulant que la valeur de $f$ en $0$ est
+donnée par~$g$, et que la valeur en tout nombre $n+1$ est donnée par $h$
+appliquée à $f(n)$. Les fonctions qui peuvent être définies au moyen de ces deux seuls
+principes sont dites \textbf{récursives primitives}. Une relation est
+récursive primitive si et seulement si sa fonction caractéristique l'est.
+
+Il s'avère que toute une liste de fonctions et de relations intéressantes
+sont récursives primitives (comme l'addition, la multiplication,
+l'exponentiation, la divisibilité), et que nous pouvons définir de nouvelles fonctions
+et relations récursives primitives à partir d'anciennes au moyen de principes comme
+la quantification bornée et la minimisation bornée. En particulier,
+cela nous a permis de montrer que nous pouvons traiter des \emph{suites} de
+nombres de façon récursive primitive. Autrement dit, il existe un moyen de
+« coder » des suites de nombres par des nombres uniques, de telle sorte que nous
+puissions calculer le $i$-ième élément, la longueur, la concaténation de deux
+suites, etc., le tout au moyen de fonctions récursives primitives opérant sur
+ces codes.
+
+Pour obtenir les fonctions récursives partielles, nous avons enfin ajouté
+la définition par \textbf{recherche non bornée} à la composition et à la récurrence
+primitive. Pour obtenir les fonctions calculables totales, nous avons restreint
+la recherche non bornée aux fonctions \textbf{régulières}. Une fonction~$g(x, y)$
+est régulière si et seulement si, pour tout~$y$, elle prend la valeur~$0$ pour au moins
+un~$x$. Si $f$ est régulière, le plus petit $x$ tel que $g(x, y) = 0$
+existe toujours, et on peut le trouver simplement en calculant toutes les valeurs
+$g(0, y)$, $g(1, y)$, etc., jusqu'à ce que l'une d'elles soit $= 0$. La fonction
+résultante~$f(y) = \umin{x}{g(x, y) = 0}$ est la fonction définie par
+recherche non bornée à partir de~$g$. Elle est toujours totale et calculable. Les
+fonctions ainsi obtenues sont dites \textbf{récursives générales}. Une
+version de la thèse de Church-Turing dit que les fonctions arithmétiques
+calculables sont exactement les fonctions récursives générales.

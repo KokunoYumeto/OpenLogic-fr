@@ -1,0 +1,56 @@
+Le \textbf{premier théorème d'incomplétude} affirme que, pour toute
+théorie~$\Th{T}$ cohérente et !!{axiomatizable} qui étend $\Th{Q}$,
+il existe !!a{sentence}~$!G_\Th{T}$ tel que $\Th{T} \Proves/
+!G_\Th{T}$. $!G_\Th{T}$ est construit de telle sorte que $!G_\Th{T}$,
+de manière détournée, dise « $\Th{T}$ ne démontre pas~$!G_\Th{T}$ ».
+Puisque $\Th{T}$ ne le démontre effectivement pas, ce qu'il dit est vrai. Si
+$\Sat{N}{\Th{T}}$, alors $\Th{T}$ ne démontre aucune affirmation fausse ; donc
+$\Th{T} \Proves/ \lnot !G_\Th{T}$. Un tel !!{sentence} est dit
+\textbf{indépendant} ou \textbf{indécidable} dans~$\Th{T}$. G\"odel, dans sa
+preuve originale, établissait que $!G_\Th{T}$ est indépendant sous
+l'hypothèse que $\Th{T}$ est \textbf{$\omega$-cohérente}. Rosser
+a amélioré le résultat en trouvant un autre énoncé~$!R_\Th{T}$ qui
+n'est ni démontrable ni réfutable dans~$\Th{T}$ pour peu que $\Th{T}$ soit
+simplement cohérente.
+
+La construction de~$!G_\Th{T}$ est effective : étant donnée une axiomatisation
+de~$\Th{T}$, nous pourrions, en principe, écrire~$!G_\Th{T}$. La
+« manière détournée » dont $!G_\Th{T}$ affirme sa propre indémontrabilité
+est un cas particulier d'un résultat général, le \textbf{lemme du point
+  fixe}. Il affirme que, pour toute !!{formula}~$!B(y)$ de~$\Lang{L_A}$,
+il existe !!a{sentence}~$!A$ tel que $\Th{Q} \Proves !A \liff
+!B(\gn{!A})$. (Ici, $\gn{!A}$ est le numéral standard du numéro de G\"odel
+de~$!A$, c'est-à-dire $\num{\Gn{!A}}$.) Pour obtenir $!G_\Th{T}$, nous utilisons
+la !!{formula}~$\lnot\OProv[\Th{T}](y)$ comme~$!B(y)$. Nous obtenons
+$\OProv[\Th{T}]$ comme aboutissement de nos efforts antérieurs : nous savons
+que $\Prf[\Th{T}](n, m)$, qui est vraie si $n$ est le numéro de G\"odel
+d'!!a{derivation} de l'!!{sentence} de numéro de G\"odel~$m$
+à partir de~$\Th{T}$, est récursive primitive. Nous savons aussi que $\Th{Q}$
+représente toutes les relations récursives primitives ; il existe donc une
+!!{formula} $\OPrf[\Th{T}](x,y)$ qui représente~$\Prf[\Th{T}]$
+dans~$\Th{Q}$. Le \textbf{prédicat de démontrabilité} pour $\Th{T}$,
+$\Prov[\Th{T}](y)$, à savoir $\lexists[x][\Prf[\Th{T}](x, y)]$, exprime alors
+la démontrabilité dans~$\Th{T}$. (Il ne la représente cependant pas : si $\Th{T}
+\Proves !A$, alors $\Th{Q} \Proves \OProv[\Th{T}](\gn{!A})$ ; mais si
+$\Th{T} \Proves/ !A$, alors $\Th{Q}$ ne démontre pas en général $\lnot
+\OProv[\Th{T}](\gn{!A})$.)
+
+Le \textbf{second théorème d'incomplétude} établit que $\Th{T}$
+ne démontre pas non plus l'!!{sentence}~$\OCon[\Th{T}]$ qui exprime
+que $\Th{T}$ est cohérente, c'est-à-dire que $\Th{T}$~ne démontre pas $\lnot
+\OProv[\Th{T}](\gn{\lfalse})$. La preuve du second théorème d'incomplétude
+exige des conditions supplémentaires sur~$\Th{T}$, les
+\textbf{conditions de démontrabilité}. $\Th{PA}$ les satisfait,
+alors que~$\Th{Q}$ ne les satisfait pas. Les théories qui satisfont les conditions de
+démontrabilité satisfont aussi le \textbf{théorème de L\"ob} : $\Th{T} \Proves
+\OProv[\Th{T}](\gn{!A}) \lif !A$ si et seulement si $\Th{T} \Proves !A$.
+
+Le théorème du point fixe a aussi une autre conséquence importante. Nous disons
+qu'une relation $R(n)$ est \textbf{définissable} dans $\Lang{L_A}$ s'il existe
+!!a{formula}~$!A_R(x)$ telle que $\Sat{N}{!A_R(\num{n})}$ si et seulement si $R(n)$
+est vraie. Par exemple, $\Prov[\Th{T}]$ est définissable, puisque
+$\OProv[\Th{T}]$ la définit. La propriété d'être le numéro de G\"odel
+d'un !!{sentence} vrai (c'est-à-dire la propriété qu'a $n$ si et seulement si $n = \Gn{!A}$ pour
+un certain !!{sentence} et $\Sat{N}{!A}$), en revanche, n'est pas
+définissable. C'est le \textbf{théorème de Tarski} sur l'indéfinissabilité
+de la vérité.
