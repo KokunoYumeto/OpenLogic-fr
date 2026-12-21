@@ -16,7 +16,7 @@ ALLTEXFILES = open-logic-debug.tex open-logic-complete.tex \
 
 ALLPDFFILES = $(ALLTEXFILES:.tex=-fr.pdf)
 
-TEXTBOOKS = set-theory sets-logic-computation
+TEXTBOOKS = sets-logic-computation incompleteness-computability boxes-and-diamonds set-theory intermediate-logic what-if sequents-proofs-types
 
 all: open-logic-debug-fr.pdf open-logic-complete-fr.pdf index.html
 
