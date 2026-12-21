@@ -188,8 +188,10 @@ est diffusé sous #3.}
 % a definition or a theorem directly after a heading asks for no room of its own: open-logic-envs.sty gives five
 % theorem styles \Needspace{4\baselineskip} before their head, which put a page break right after the heading
 % (complete text, 12.2 and 22.2, before Definition 12.5; 21 Dec 2026)
-\let\OLP@needsp@\@needsp@
-\renewcommand\@needsp@[1]{\if@nobreak\else\OLP@needsp@{#1}\fi}
+% (applied when the document begins: needspace is loaded later in the preamble)
+\def\OLP@patchneedsp{\ifdefined\@needsp@\let\OLP@needsp@\@needsp@
+  \def\@needsp@##1{\if@nobreak\else\OLP@needsp@{##1}\fi}\fi}
+\AddToHook{begindocument/before}{\OLP@patchneedsp}
 % PDF bookmarks (Codex, 21 Dec 2026): a formula in a heading is written out instead of dropped ("β-reduction" and
 % "βη-reduction" both read "-reduction", and "Q" vanished from the titles on representability in Q), and the term
 % token in the title "Q has no complete, consistent, axiomatizable extensions" gives the translated term, not its key
