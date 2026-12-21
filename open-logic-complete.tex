@@ -147,15 +147,19 @@
 \AddToHook{cmd/olsection/after}{\nobreak}
 \makeatother
 
-% the name in a cross-reference link (« chapitre 6 ») is not hyphenated, so that the link cannot run from one page to the
-% next: such a link also covers the foot of the one page and the head of the next (as in the other translations;
-% Ensembles p. 112-113, 21 Dec 2026)
-\makeatletter
-\ifdefined\directlua\else
-  \newlanguage\OLP@nohyphlang
-  \zcsetup{namefont=\language\OLP@nohyphlang}
-\fi
-\makeatother
+
+% a theorem or an example directly after a heading: keytheorems writes its entry for the list of theorems in vertical
+% mode before the first line, and the page could break right after that write, leaving the heading alone at the foot
+% of the page; when the page is short of material either way, TeX takes the later break (Hindi textbook p. 5, Example
+% 1.12, 21 Dec 2026)
+\ExplSyntaxOn
+\cs_if_exist:NT \__keythms_thm_addcontentsdata:nnnn
+  {
+    \cs_new_eq:NN \__olp_keythms_addcontentsdata:nnnn \__keythms_thm_addcontentsdata:nnnn
+    \cs_gset_protected:Npn \__keythms_thm_addcontentsdata:nnnn #1#2#3#4
+      { \__olp_keythms_addcontentsdata:nnnn {#1} {#2} {#3} {#4} \mode_if_vertical:T { \nobreak } }
+  }
+\ExplSyntaxOff
 
 \begin{document}
 
