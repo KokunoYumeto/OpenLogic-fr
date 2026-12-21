@@ -145,6 +145,9 @@
 % a heading directly after another one (a subsection after its section) asks for no room of its own, which would
 % break the page between the two; and the label a section writes after its heading allows no page break there
 \AddToHook{cmd/olsection/after}{\nobreak}
+% un encadré de règles placé juste après un titre ne se coupe pas : un encadré sécable qui ne trouve pas de place sous le
+% titre coupait la page juste après le titre ; entier, il passe à la page suivante avec son titre (21 Dec 2026)
+\AddToHook{env/defish/begin}{\if@nobreak\tcbset{defstyle/.append style={breakable=false}}\fi}
 \makeatother
 
 % the name in a cross-reference link (« chapitre 6 ») is not hyphenated, so that the link cannot run from one page to the
