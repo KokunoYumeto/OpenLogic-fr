@@ -36,9 +36,8 @@ Aucune règle à appliquer à $\lnot \lforall[x][!A(x)]$ ne
 s'impose immédiatement; préparons donc la !!{derivation} de façon
 à utiliser \Elim{\lexists}. Il faut ici respecter la condition
 sur l'eigenvariable : choisissons une constante absente de
-$\lexists[x][\lnot !A(x)]$, de la conclusion et de toute autre
-hypothèse non déchargée. Elle doit être nouvelle pour la !!{formula}
-$!A(x)$ elle-même, qui peut contenir des !!{constant}s.
+$\lexists[x][!A(x)]$ ou de toute hypothèse dont elle dépend.
+(Toutefois, comme aucune !!{constant} n'apparaît, n'importe quel choix convient.)
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
@@ -87,11 +86,10 @@ d'arriver à une contradiction.
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
 Il faut maintenant vérifier, surtout en présence de quantificateurs,
-qu'aucune condition sur une eigenvariable n'a été enfreinte. La
-seule règle appliquée qui impose une telle condition est
-\Elim{\lexists}. La constante~$a$ choisie n'apparaît ni dans sa
-prémisse existentielle, ni dans sa conclusion, ni dans les autres
-hypothèses concernées. La !!{derivation} est donc correcte.
+qu'aucune condition sur une eigenvariable n'a été enfreinte.
+Puisque la seule règle appliquée qui impose une telle condition est
+\Elim{\lexists}, et que l'eigenvariable~$a$ n'apparaît dans aucune
+hypothèse dont elle dépend, cette !!{derivation} est correcte.
 \end{ex}
 
 \begin{ex}
@@ -113,9 +111,7 @@ Nous disposons de deux hypothèses. Pour exploiter la première,
 c'est-à-dire chercher une !!{derivation} de
 $\lexists[x][!C(x, b)]$ à partir de $\lexists[x][(!A(x) \land !B(x))]$, nous utilisons la règle
 \Elim{\lexists}. Cette règle étant soumise à une condition sur
-l'eigenvariable, préparons d'abord son application. Nous choisissons
-une constante~$a$ distincte de~$b$ et absente des hypothèses ainsi
-que de la conclusion. Nous obtenons :
+l'eigenvariable, préparons d'abord son application. Nous obtenons :
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}
@@ -126,7 +122,7 @@ que de la conclusion. Nous obtenons :
 Les deux hypothèses de départ font intervenir~$!B$. Il peut être
 utile d'appliquer maintenant \Elim{\land} pour obtenir~$!B(a)$.
 \begin{prooftree}
-\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x)])$}
 \AxiomC{$\Discharge{!A(a) 
 \land !B(a)}{1}$}
 \RightLabel{\Elim{\land}}

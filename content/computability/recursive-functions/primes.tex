@@ -12,14 +12,15 @@
 La quantification bornée et la minimisation bornée nous donnent
 de nombreux moyens de montrer que des fonctions et des relations
 usuelles sont récursives primitives. Considérons, par exemple,
-la relation « $x$ divise $y$ », notée $x \mid y$. Elle vaut lorsque
-$y$ est un multiple entier de~$x$; dans le cas contraire, nous
-écrivons $x \nmid y$. Autrement dit, $x \mid y$ si et seulement
-s'il existe un~$z$ tel que $x\cdot z=y$. Un tel~$z$, s'il existe,
-peut être choisi inférieur ou égal à~$y$. Il suffit donc de
-chercher parmi les $z\leq y$. À partir de l'égalité et de la
-multiplication, nous pouvons définir la divisibilité par une
-quantification existentielle bornée :
+la relation « $x$ divise $y$ », notée $x \mid y$. La relation $x \mid y$
+vaut si la division de $y$ par~$x$ est possible sans reste, c'est-à-dire si
+$y$ est un multiple entier de~$x$. (Si elle ne vaut pas, c'est-à-dire si le
+reste en divisant $x$ par $y$ est $> 0$, nous écrivons $x \nmid y$.)
+Autrement dit, $x \mid y$ si et seulement s'il existe un~$z$ tel que
+$x \cdot z = y$. Manifestement, un tel~$z$, s'il existe, doit être $\leq y$.
+Ainsi, nous avons que $x \mid y$ si et seulement s'il existe un $z \le y$
+tel que $x \cdot z = y$. Nous pouvons définir la relation $x \mid y$ par
+quantification existentielle bornée à partir de $=$ et de la multiplication par :
 \[
 x \mid y \defiff \bexists{z \leq y}{(x \cdot z) = y}.
 \]
@@ -29,8 +30,8 @@ primitive.
 Un entier naturel~$x$ est \emph{premier} s'il n'est ni $0$ ni
 $1$ et si ses seuls diviseurs sont $1$ et lui-même. Autrement
 dit, si $y\mid x$, alors $y=1$ ou $y=x$. Pour vérifier que~$x$
-est premier, il suffit d'examiner les $y\leq x$ : lorsque
-$x\geq2$, aucun $y>x$ ne divise~$x$. La relation
+est premier, il suffit de vérifier si $y \mid x$ pour tous les $y \le x$,
+car si $y > x$, alors automatiquement~$y \nmid x$. La relation
 $\fn{Prime}(x)$, qui vaut exactement lorsque $x$ est premier,
 se définit donc par
 \[
@@ -62,24 +63,23 @@ ou égal à $\fact{x}+1$. Ainsi,
   \fn{nextPrime(x)} =
   \bmin{y \leq \fact{x}+1}{(y > x \land \fn{Prime}(y))}.
 \]
-La borne est ici inclusive; on peut la remplacer par la borne
-stricte $y<\fact{x}+2$ dans le schéma précédent. Il s'ensuit
+Il s'ensuit
 que $\fn{nextPrime}(x)$, puis $p(x)$, sont récursives
 primitives, et non simplement calculables.
 
-(Voici une preuve rapide du fait utilisé. Pour $x=0$ ou
-$x=1$, le nombre $2$ convient. Supposons désormais $x\geq2$.
-Soit $p_n$ le plus grand nombre premier inférieur ou égal
-à~$x$, et soit $p=p_0\cdot p_1\cdot\dots\cdot p_n$ le produit
-de tous les nombres premiers inférieurs ou égaux à~$x$.
-Aucun des nombres premiers inférieurs ou égaux à~$x$ ne divise
-$p+1$ : chacun divise~$p$, tandis que la division de $p+1$ par ce
-nombre laisse le reste~$1$.
-Si $p+1$ est premier, il est donc strictement supérieur à~$x$.
-Sinon, il possède un diviseur premier~$q<p+1$; d'après ce qui
-précède, $q>x$. Enfin, $p\leq\fact{x}$; dans les deux cas, nous
-avons trouvé un nombre premier strictement supérieur à~$x$
-et inférieur ou égal à $\fact{x}+1$.)
+(Si vous êtes curieux, voici une preuve rapide du théorème d'Euclide.
+Supposons que $p_n$ soit le plus grand nombre premier $\le x$ et
+considérons le produit $p = p_0 \cdot p_1 \cdot \dots \cdot p_n$
+de tous les nombres premiers~$\le x$. Soit $p+1$ est premier, soit
+il existe un nombre premier entre $x$ et~$p+1$. Pourquoi ?
+Supposons que $p+1$ ne soit pas premier. Alors un certain nombre
+premier $q \mid p+1$ avec $q < p+1$. Aucun des nombres premiers
+$\le x$ ne divise $p+1$. (Par définition de~$p$, chacun des nombres
+premiers $p_i \le x$ divise~$p$, c'est-à-dire avec reste~$0$. Ainsi,
+chacun des nombres premiers $p_i \le x$ divise $p+1$ avec reste~$1$,
+et donc $p_i \nmid p+1$.) Par conséquent, $q$ est un nombre premier
+$> x$ et $< p+1$. Et $p \le \fact{x}$, de sorte qu'il existe un nombre
+premier $> x$ et $\le \fact{x}+1$.)
 
 \begin{prob}
 Définir la division entière $d(x,y)$ au moyen de la

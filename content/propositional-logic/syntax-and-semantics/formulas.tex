@@ -14,7 +14,7 @@ Les !!{formula}s de la logique propositionnelle sont construites à
 partir de \emph{!!{propositional variable}s}%
 \iftag{prvFalse}{\iftag{prvTrue}{,}{ et} de la constante
 propositionnelle~$\lfalse$}{}%
-\iftag{prvTrue}{ et de la constante
+\iftag{prvTrue}{\iftag{prvFalse}{ et}{ et} de la constante
 propositionnelle~$\ltrue$}{} au moyen de \emph{connecteurs logiques}.
 
 \begin{enumerate}
@@ -36,13 +36,13 @@ propositionnelle~$\ltrue$}{} au moyen de \emph{connecteurs logiques}.
 
 On note $\Lang L_0$ ce langage de la logique propositionnelle.
 
-\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}{%
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
 Outre les connecteurs primitifs ci-dessus, on utilise les symboles
 \emph{définis} suivants :
 \startycommalist
   \iftag{defNot}{\ycomma $\lnot$ (négation)}{}%
-  \iftag{defOr}{\ycomma $\lor$ (disjonction)}{}%
   \iftag{defAnd}{\ycomma $\land$ (conjonction)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (disjonction)}{}%
   \iftag{defIf}{\ycomma $\lif$ (!!{conditional})}{}%
   \iftag{defIff}{\ycomma $\liff$ (!!{biconditional})}{}%
   \iftag{defFalse}{\ycomma $\lfalse$ (!!{falsity})}{}%
@@ -165,10 +165,6 @@ comme suit :
   \lif !A)$.}{}
 \end{tagenumerate}
 \end{defn}
-%
-%
-%
-%
 \end{tagblock}
 
 \begin{defn}[Identité syntaxique]

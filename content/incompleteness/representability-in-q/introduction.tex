@@ -12,12 +12,12 @@
 Les théorèmes d'incomplétude s'appliquent aux théories dans
 lesquelles on peut exprimer et démontrer des faits élémentaires sur
 les fonctions calculables. Nous décrirons une théorie très faible
-de ce type, appelée « $\Th{Q}$ » (ou parfois « arithmétique de Robinson »,
+de ce type, appelée « $\Th{Q}$ » (ou parfois « $Q$ de Robinson »,
 du nom de Raphael Robinson). Nous préciserons ce que signifie,
 pour une fonction, être \emph{représentable} dans $\Th{Q}$, puis
 nous démontrerons le résultat suivant :
 \begin{quote}
-  Une fonction totale est représentable dans $\Th{Q}$ si et seulement si
+  Une fonction est représentable dans $\Th{Q}$ si et seulement si
   elle est calculable.
 \end{quote}
 Cela nous fournit notamment un autre modèle de la calculabilité.
@@ -50,7 +50,7 @@ En tant que théorie de l'arithmétique, $\Th{Q}$ est
 \emph{extrêmement} faible : on ne peut même pas y démontrer des
 énoncés aussi simples que $\lforall[x][\eq/[x][x']]$ ou
 $\lforall[x][\lforall[y][(x + y) = (y + x)]]$. Nous verrons
-pourtant que son intérêt tient en grande partie \emph{à cette
+pourtant que la raison pour laquelle $\Th{Q}$ est si intéressante tient en grande partie \emph{à cette
 faiblesse même}. En effet, elle possède tout juste assez de force
 pour que le théorème d'incomplétude s'y applique. $\Th{Q}$ est
 également intéressante parce qu'elle n'a qu'un nombre
@@ -80,7 +80,7 @@ qui ne soient pas démontrables dans l'arithmétique de Peano!{}
 
 \begin{defn}
 \ollabel{defn:representable-fn}
-  Une fonction totale $f\colon\mathbb{N}^{k+1}\to\mathbb{N}$ est dite
+  Une fonction $f(x_0,\ldots,x_k)$ des entiers naturels vers les entiers naturels est dite
   {\em représentable dans $\Th{Q}$}
   s'il existe une formule $!A_f(x_0,\dots,x_k,y)$ telle que, chaque
   fois que $f(n_0,\dots,n_k) = m$, $\Th{Q}$ démontre :
@@ -98,7 +98,7 @@ $\lforall[y][(!A_f(\num{n_0}, \dots,
 
 \begin{thm}
 \ollabel{thm:representable-iff-comp}
-Une fonction totale est représentable dans $\Th{Q}$ si et seulement si
+Une fonction est représentable dans $\Th{Q}$ si et seulement si
 elle est calculable.
 \end{thm}
 
@@ -112,8 +112,7 @@ qu'une fonction est récursive générale si elle peut être définie
 à partir de la fonction nulle~$\Zero$, de la fonction successeur
 $\Succ$ et des projections~$\Proj{n}{i}$, au moyen de la
 composition, de la récurrence primitive et de la minimisation
-régulière, c'est-à-dire de la recherche non bornée appliquée à
-une fonction régulière. Pour montrer que toute fonction récursive
+régulière. Pour montrer que toute fonction récursive
 générale est représentable dans~$\Th{Q}$, nous pourrions donc
 établir que les fonctions de base sont représentables et que la
 composition, la récurrence primitive et la minimisation régulière

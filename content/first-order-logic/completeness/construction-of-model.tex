@@ -25,7 +25,7 @@
   extensions telles qu'un !!{sentence} atomique soit vrai dans
   $\Struct{M(\Gamma^*)}$ si et seulement s'il appartient à
   $\Gamma^*$. Ainsi, les !!{sentence}s atomiques de~$\Gamma^*$
-  seront vrais dans ce modèle. Les autres le seront grâce à la
+  seront vrais dans $\Struct{M(\Gamma^*)}$. Les autres le seront grâce à la
   cohérence, à la complétude et à la saturation de~$\Gamma^*$.}{Nous
   pouvons maintenant définir !!a{valuation} qui rend vraies toutes
   les !!{formula}s~$!A\in\Gamma$. Appliquons d'abord le lemme de
@@ -44,10 +44,10 @@ termes}~$\Struct M(\Gamma^*)$ associé à~$\Gamma^*$ est la
 \begin{enumerate}
 \item Le !!{domain}~$\Domain{M(\Gamma^*)}$ est l'ensemble de tous les
   termes clos de~$\Lang L$.
-\item Une !!{constant}~$c$ s'interprète par elle-même :
+\item L'interprétation d'!!a{constant}~$c$ est $c$ elle-même :
   $\Assign{c}{M(\Gamma^*)}=c$.
-\item À un !!{function}~$f$ d'arité~$n$, on attribue la
-  fonction qui, aux termes clos $t_1,\dots,t_n$, associe le terme
+\item Au !!{function}~$f$, on attribue la
+  fonction qui, aux termes clos $t_1$, \dots, $t_n$, associe le terme
   clos $f(t_1,\dots,t_n)$ :
 \[
 \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
@@ -55,7 +55,7 @@ termes}~$\Struct M(\Gamma^*)$ associé à~$\Gamma^*$ est la
 \item Si $R$ est un !!{predicate} d'arité~$n$, alors
   \[
   \tuple{t_1, \dots,
-  t_n} \in \Assign{R}{M(\Gamma^*)} \quad\Longleftrightarrow\quad \Atom{R}{t_1, \dots,
+  t_n} \in \Assign{R}{M(\Gamma^*)} \text{ si et seulement si } \Atom{R}{t_1, \dots,
     t_n} \in \Gamma^*.
   \]
 \end{enumerate}
@@ -106,10 +106,10 @@ L'égalité vaut donc pour tout terme clos~$t$.
     vraie aucune instance~$!A(t)$.}{}
   \iftag{prvAll}{Une !!{structure}~$\Struct{M}$ peut rendre vraies
     toutes les instances~$!A(t)$ d'un !!{sentence} universel
-    $\lforall[x][!A(x)]$ sans rendre vrai ce dernier.}{}
+    $\lforall[x][!A(x)]$ sans rendre vrai~$\lforall[x][!A(x)]$.}{}
   En général, tout !!{element} du !!{domain}~$\Domain{M}$ n'est pas
-  nécessairement la valeur d'un terme clos : la !!{structure} peut
-  ne pas être couverte par les termes. C'est pourquoi la relation de
+  nécessairement la valeur d'un terme clos ($\Struct{M}$ peut ne pas
+  être couverte). C'est pourquoi la relation de
   satisfaction est définie à l'aide d'assignations aux variables.
   Dans le modèle des termes~$\Struct{M(\Gamma^*)}$, cependant, chaque
   !!{element} est désigné par un terme clos. Le résultat suivant
@@ -138,12 +138,11 @@ Soit $\Struct M(\Gamma^*)$ le modèle des termes de la
     existe une assignation~$s$ telle que
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Comme
     $\Domain{M(\Gamma^*)}$ est l'ensemble des termes clos de
-    $\Lang{L}$, cela revient à dire qu'il existe une assignation~$s$
-    et un terme clos~$t$ tels que $s(x)=t$ et
-    $\Sat{M(\Gamma^*)}{!A(x)}[s]$. 
-    Par la \olref[fol][syn][ext]{prop:ext-formulas}, cette dernière
-    assertion équivaut à $\Sat{M(\Gamma^*)}{!A(t)}[s]$ lorsque
-    $s(x)=t$. Enfin, la
+    $\Lang{L}$, cela revient à dire qu'il existe au moins un terme
+    clos~$t$ tel que $s(x)=t$ et $\Sat{M(\Gamma^*)}{!A(x)}[s]$.
+    Par la \olref[fol][syn][ext]{prop:ext-formulas},
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si et seulement si
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, où $s(x)=t$. Enfin, la
     \olref[fol][syn][ass]{prop:sentence-sat-true} donne
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$ si et seulement si
     $\Sat{M(\Gamma^*)}{!A(t)}$, puisque $!A(t)$ est un
@@ -153,16 +152,17 @@ Soit $\Struct M(\Gamma^*)$ le modèle des termes de la
     \olref[syn][ass]{prop:sat-quant},
     $\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ si et seulement si,
     pour toute assignation~$s$,
-    $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Le domaine étant constitué des
-    termes clos de~$\Lang{L}$, chaque valeur~$s(x)$ est un tel
-    terme~$t$, et tout terme clos peut être choisi comme valeur de
-    $x$. Par la
+    $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Rappelons que
+    $\Domain{M(\Gamma^*)}$ est constitué des termes clos de~$\Lang{L}$,
+    de sorte que pour tout terme clos~$t$, $s(x) = t$ est une telle
+    assignation de variables, et pour toute assignation de variables,
+    $s(x)$ est un certain terme clos~$t$. Par la
     \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si et seulement si
-    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ pour $s(x)=t$. Par la
-    \olref[fol][syn][ass]{prop:sentence-sat-true}, cette dernière
-    condition équivaut à $\Sat{M(\Gamma^*)}{!A(t)}$, car $!A(t)$
-    est un !!{sentence}.}}{}
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, où $s(x)=t$. Par la
+    \olref[fol][syn][ass]{prop:sentence-sat-true},
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$ si et seulement si
+    $\Sat{M(\Gamma^*)}{!A(t)}$, puisque $!A(t)$ est un !!{sentence}.}}{}
 \end{tagenumerate}
 \end{proof}
 }{}
@@ -212,7 +212,8 @@ Démontrons les deux sens simultanément, par récurrence sur~$!A$.
     si et seulement si
     $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$,
     par définition de la satisfaction. Par hypothèse de récurrence,
-    cette dernière condition équivaut à $!B\notin\Gamma^*$.
+    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$
+    si et seulement si $!B\notin\Gamma^*$.
     Puisque $\Gamma^*$ est cohérent et !!{complete},
     $!B\notin\Gamma^*$ si et seulement si
     $\lnot !B\in\Gamma^*$.}}{}
@@ -259,42 +260,28 @@ Démontrons les deux sens simultanément, par récurrence sur~$!A$.
     \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if}, cela équivaut à
     $(!B\lif !C)\in\Gamma^*$.}}}{}
 
-\tagitem{prvIff}{%
-\iftag{probIff}{%
-  \indcase!{!A}{!B \liff !C}{}}{%
-  \indcase{!A}{!B \liff !C}
-    {Par les règles propositionnelles et les
-    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in}, ainsi que les
-    \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-if} pour les deux implications,
-    $(!B\liff !C)\in\Gamma^*$ si et seulement si $!B$ et $!C$ appartiennent
-    tous deux à~$\Gamma^*$ ou si aucun des deux n'y appartient.
-    Par les hypothèses de récurrence, cela équivaut à ce que $!B$ et $!C$
-    aient la même valeur de vérité dans
-    \iftag{FOL}{$\Struct{M(\Gamma^*)}$}{$\pAssign{v(\Gamma^*)}$}, ce qui est
-    exactement la condition de satisfaction de $!B\liff !C$.}}}{}
-
 \iftag{FOL}{%
 \tagitem{prvAll}{%
   \iftag{probAll}{%
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{%
       $\Sat{M(\Gamma^*)}{\indfrm}$ si et seulement si
-      $\Sat{M(\Gamma^*)}{!B(t)}$ pour tout terme clos~$t$,
+      $\Sat{M(\Gamma^*)}{!B(t)}$ pour tout terme~$t$,
       d'après la \olref{prop:quant-termmodel}. Par hypothèse de
       récurrence, cela équivaut à $!B(t)\in\Gamma^*$ pour tout
-      terme clos~$t$. Par la
+      terme~$t$. Par la
       \olref[hen]{prop:saturated-instances}, cela équivaut à
-      $\lforall[x][!B(x)]\in\Gamma^*$.}}}{}
+      $\lforall[x][!A(x)]\in\Gamma^*$.}}}{}
 
 \tagitem{prvEx}{%
   \iftag{probEx}{%
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
     \indcase{!A}{\lexists[x][!B(x)]}{%
       $\Sat{M(\Gamma^*)}{\indfrm}$ si et seulement si
-      $\Sat{M(\Gamma^*)}{!B(t)}$ pour au moins un terme clos~$t$,
+      $\Sat{M(\Gamma^*)}{!B(t)}$ pour au moins un terme~$t$,
       d'après la \olref{prop:quant-termmodel}. Par hypothèse de
       récurrence, cela équivaut à $!B(t)\in\Gamma^*$ pour au
-      moins un terme clos~$t$. Par la
+      moins un terme~$t$. Par la
       \olref[hen]{prop:saturated-instances}, cela équivaut à
       $\lexists[x][!B(x)]\in\Gamma^*$.}}}{}
 }{}

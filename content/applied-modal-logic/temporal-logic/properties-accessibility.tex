@@ -32,7 +32,7 @@ dans ces modèles.
     $\forall u \forall v \forall w ((u \prec v \land v \prec w) \lif u \prec w)$ &
     $\Ftemp \Ftemp p \lif \Ftemp p$  \\
     \hline
-    \emph{connexe (comparabilité)} : \newline
+    \emph{linéaire} : \newline
     $\forall w \forall v (w \prec v \lor w = v \lor v \prec w)$ &
     $(\Ftemp \Ptemp  p \lor \Ptemp \Ftemp p) \lif (\Ptemp p \lor p \lor \Ftemp p)$\\
     \hline
@@ -49,29 +49,16 @@ dans ces modèles.
     $\Gtemp p \to \Ftemp p$ \\
     \hline
   \end{tabular}
-  \caption{Quelques liens entre propriétés des cadres temporels et formules valides.}
+  \caption{Quelques propriétés de correspondance des cadres temporels.}
   \ollabel{tab:correspondence}
 \end{table}
 
-Dans un cadre connexe, si $p$ est vrai à un état quelconque,
-alors, à tout état, au moins l'une des formules $\Ptemp p$, $p$
-et~$\Ftemp p$ est vraie. Cela explique l'implication à la deuxième
-ligne de la~\olref{tab:correspondence}. La réciproque échoue : dans
-un cadre formé de deux états munis chacun d'une boucle et sans
-flèche entre eux, $\Ptemp p$ et $\Ftemp p$ ont la même valeur de
-vérité que~$p$ en chaque état. La formule du tableau y est donc
-valide malgré l'absence de comparabilité entre les deux états.
-
-L'irréflexivité $\forall w\,\lnot(w\prec w)$ ne se caractérise
-par aucune formule de ce langage. Considérons le cycle à deux
-états et le cadre à un seul état muni d'une boucle. Pour toute
-valuation sur le second cadre, donnons à chaque variable la même
-valeur aux deux états du cycle qu'à l'unique état du cadre à
-boucle. Par induction sur les formules, chaque formule a alors
-la même valeur aux trois états. Les clauses atomiques et
-booléennes le donnent directement. Pour chacune des clauses
-temporelles, chaque état a exactement un prédécesseur et un
-successeur, et l'hypothèse d'induction s'applique à la sous-formule
-en ces états. Toute formule valide sur le cycle est donc valide
-sur le cadre à boucle. Or seul le cycle est irréflexif.
+Plusieurs des propriétés de la \olref{tab:correspondence} peuvent
+sembler souhaitables pour un modèle destiné à représenter le temps.
+Il convient toutefois de noter que, même si nous pouvons imposer
+toutes les conditions voulues à la relation $\prec$, toutes les
+conditions ne correspondent pas à des !!{formula}s exprimables
+dans le langage de la logique temporelle. Par exemple,
+l'irréflexivité, c'est-à-dire l'idée que $\forall w \lnot (w \prec w)$,
+n'a pas de formule correspondante en logique temporelle.
 \end{document}

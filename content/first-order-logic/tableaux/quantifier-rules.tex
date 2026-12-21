@@ -27,7 +27,7 @@
 Dans \TRule{\True}{\lforall}, $t$ est un terme clos, c'est-à-dire
 sans variables. Dans \TRule{\False}{\lforall}, $a$ est
 !!a{constant} qui ne doit figurer nulle part dans la branche au-dessus
-de l'application de la règle. On appelle $a$ l'\emph{eigenvariable}
+de l'application de la règle \TRule{\False}{\lforall}. On appelle $a$ l'\emph{eigenvariable}
 de l'inférence \TRule{\False}{\forall}.\footnote{Nous employons le
 terme « eigenvariable » bien que $a$ soit !!a{constant} dans la
 règle ci-dessus, pour des raisons historiques.}
@@ -81,8 +81,8 @@ de~$\TRule{\False}{\lforall}$.
 \end{explain}
 
 \begin{explain}
-Les règles \TRule{\True}{\lforall} et \TRule{\False}{\lexists}
-admettent tout terme clos~$t$. Les règles \TRule{\True}{\lexists}
+Dans \TRule{\True}{\lforall} et \TRule{\False}{\lexists}, il n'y a
+aucune restriction sur le terme~$t$. En revanche, les règles \TRule{\True}{\lexists}
 et \TRule{\False}{\lforall} exigent une !!{constant}~$a$ qui ne
 figure nulle part sur la branche au-dessus de l'inférence.
 Cette condition sur l'eigenvariable est nécessaire à la
@@ -107,11 +107,8 @@ $\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$ :
   ]
 \end{tableau}
 \end{center}
-La dernière application de \TRule{\False}{\lforall} est interdite :
-$a$ figure déjà sur la branche. Le schéma
-$\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$
-n'est pas valide en général. Sur un domaine de deux éléments, il
-suffit que $\formula{A}(x)$ soit vrai d'un seul des deux.
+Cependant, $\lexists[x][\formula{A}(x)] \lif
+\lforall[x][\formula{A}(x)]$ n'est pas valide.
 \end{explain}
 %
 %

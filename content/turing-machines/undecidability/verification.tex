@@ -12,7 +12,7 @@
 \begin{explain}
 Pour vérifier que notre représentation fonctionne, nous devons
 établir deux implications. Si~$M$ s'arrête sur l'entrée~$w$, alors
-$!T(M,w)\lif !E(M,w)$ est valide. Réciproquement, si cet énoncé est
+$!T(M,w)\lif !E(M,w)$ est valide. Réciproquement, si $!T(M,w)\lif !E(M,w)$ est
 valide, alors~$M$ finit effectivement par s'arrêter sur~$w$.
 
 Les stratégies diffèrent. Pour la première implication, il faut
@@ -22,7 +22,7 @@ en donnant !!a{derivation}. Mais l'argument doit valoir pour tous
 $M$ et~$w$ : il porte donc sur une infinité d'!!{sentence}s, et
 non sur un seul dont nous pourrions exhiber !!a{derivation} fixe.
 Nous allons montrer par récurrence que, quels que soient~$M$ et~$w$
-et quel que soit le nombre d'étapes avant l'arrêt, il existe
+et quel que soit le nombre d'étapes nécessaires à~$M$ pour s'arrêter sur l'entrée~$w$, il existe
 !!a{derivation} de $!T(M,w)\lif !E(M,w)$.
 
 Naturellement, notre récurrence portera sur le nombre d'étapes que~$M$
@@ -40,19 +40,19 @@ configuration d'arrêt, et, puisque dans ce cas
 $!C(M,w,n)\Entails !E(M,w)$, on obtient $!T(M,w)\Entails !E(M,w)$,
 c'est-à-dire $\Entails !T(M,w)\lif !E(M,w)$.
 
-Pour la réciproque, supposons $\Entails !T(M,w)\lif !E(M,w)$.
-Cela signifie que $!T(M,w)\Entails !E(M,w)$ : $!E(M,w)$ est vrai
-dans toute !!{structure} où $!T(M,w)$ est vrai. Nous construirons
-une !!{structure}~$\Struct M$ de domaine~$\Nat$ satisfaisant
-$!T(M,w)$, dans laquelle les interprétations de $\Obj Q_q$ et
-de~$\Obj S_\sigma$ sont déterminées par l'exécution réelle de~$M$
-sur~$w$. Par exemple,
-$\Sat{M}{\Obj Q_q(\num{m},\num{n})}$ signifie qu'après $n$ étapes,
-$M$ est dans l'état~$q$ et sa tête lit la case~$m$. Puisque
-$\Sat{M}{!T(M,w)}$ par construction et que
-$!T(M,w)\Entails !E(M,w)$, nous aurons $\Sat{M}{!E(M,w)}$.
-Il existera alors un instant~$n\in\Domain{M}=\Nat$ auquel~$M$
-se trouve dans une configuration d'arrêt.
+Pour la réciproque, supposons $\Entails !T(M,w)\lif !E(M,w)$ et
+montrons que $M$ s'arrête sur l'entrée~$w$. Cela signifie que
+$!T(M,w)\Entails !E(M,w)$ : $!E(M,w)$ est vrai dans toute !!{structure}
+où $!T(M,w)$ est vrai. Nous construirons une !!{structure}~$\Struct{M}$
+de domaine~$\Nat$ satisfaisant $!T(M,w)$, dans laquelle les interprétations
+de $\Obj Q_q$ et de~$\Obj S_\sigma$ sont déterminées par l'exécution réelle
+de~$M$ sur~$w$. Par exemple, $\Sat{M}{\Obj Q_q(\num{m},\num{n})}$ si et
+seulement si $T$, lancée sur l'entrée~$w$ pendant $n$ étapes, est dans
+l'état~$q$ et lit la case~$m$. Puisque $\Sat{M}{!T(M,w)}$ par construction
+et que $!T(M,w)\Entails !E(M,w)$, nous aurons $\Sat{M}{!E(M,w)}$.
+Or $\Sat{M}{!E(M,w)}$ si et seulement s'il existe un $n\in\Domain{M}=\Nat$
+tel que~$M$, lancée sur l'entrée~$w$, se trouve dans une configuration d'arrêt
+après~$n$ étapes.
 \end{explain}
 
 \begin{defn}
@@ -63,12 +63,11 @@ Soit~$!C(M,w,n)$ l'!!{sentence}
 \Obj S_{\sigma_k}(\num{k},\num{n})\land
 \lforall[x][(\num{k}<x\lif\Obj S_\TMblank(x,\num{n}))]
 \]
-où $q$ est l'état de~$M$ à l'instant~$n$, sa tête lit alors la
-case~$m$, la case~$i$ contient~$\sigma_i$ pour $0\le i\le k$,
-et $k$ est le plus grand des deux nombres suivants : la longueur du mot
-d'entrée~$w$ tout entier, et l'indice de la case la plus à droite que la
-tête a visitée jusqu'à l'instant~$n$ (y compris sa position
-initiale~$1$).
+où $q$ est l'état de~$M$ à l'instant~$n$, $M$ lit la
+case~$m$ à l'instant~$n$, la case~$i$ contient le symbole~$\sigma_i$
+à l'instant~$n$ pour $0\le i\le k$, et $k$ est la case non blanche
+la plus à droite du ruban à l'instant~$0$, ou la case la plus à droite
+que la tête a visitée après $n$ étapes, selon le plus grand des deux.
 \end{defn}
 
 \begin{lem}\ollabel{lem:halt-config-implies-halt}
@@ -77,7 +76,7 @@ après $n$ étapes, alors $!C(M,w,n)\Entails !E(M,w)$.
 \end{lem}
 
 \begin{proof}
-Supposons que~$M$ s'arrête après $n$ étapes. Il existe un état~$q$,
+Supposons que~$M$ s'arrête sur l'entrée~$w$ après $n$ étapes. Il existe un état~$q$,
 une case~$m$ et un symbole~$\sigma$ tels que :
 \begin{enumerate}
 \item après $n$ étapes, $M$ est dans l'état~$q$ et lit la case~$m$,
@@ -85,17 +84,17 @@ une case~$m$ et un symbole~$\sigma$ tels que :
 \item la fonction de transition $\delta(q,\sigma)$ n'est pas définie.
 \end{enumerate}
 La description~$!C(M,w,n)$ contient donc les conjoints
-$\Obj Q_q(\num{m},\num{n})$ et
-$\Obj S_\sigma(\num{m},\num{n})$. Leur conjonction entraîne
+$\Obj Q_{q}(\num{m},\num{n})$ et
+$\Obj S_{\sigma}(\num{m},\num{n})$. Leur conjonction entraîne
 $!E(M,w)$ :
 \[
 \lexists[x][\lexists[y][(\bigvee_{\tuple{q,\sigma}\in X}
   (\Obj Q_q(x,y)\land\Obj S_\sigma(x,y)))]]
 \]
-En effet, $\Obj Q_q(\num{m},\num{n})\land\Obj S_\sigma(\num{m},\num{n})
-\Entails \bigvee_{\tuple{q',\sigma'}\in X}
-(\Obj Q_{q'}(\num{m},\num{n})\land\Obj S_{\sigma'}(\num{m},\num{n}))$,
-puisque $\tuple{q,\sigma}\in X$.
+En effet, $\Obj Q_{q'}(\num{m},\num{n})\land S_{\sigma'}(\num{m},\num{n})
+\Entails \bigvee_{\tuple{q,\sigma}\in X}
+(\Obj Q_q(\num{m},\num{n})\land\Obj S_{\sigma}(\num{m},\num{n}))$,
+puisque $\tuple{q',\sigma'}\in X$.
 \end{proof}
 
 \begin{explain}
@@ -106,27 +105,22 @@ $!T(M,w)\Entails !C(M,w,n)$ pour tout instant~$n$.
 
 \begin{lem}
 \ollabel{lem:config}
-Pour chaque~$n$, si~$M$ ne s'est pas arrêtée avant la $n$-ième étape,
+Pour chaque~$n$, si~$M$ ne s'est pas arrêtée après $n$ étapes,
 $!T(M,w)\Entails !C(M,w,n)$.
 \end{lem}
 
 \begin{proof}
-Base de la récurrence : si $n=0$ et si $w$ n'est pas vide, les conjoints
-de $!C(M,w,0)$ sont des conjoints de~$!T(M,w)$. Si $w$ est vide, alors
-$k=1$. L'axiome sur la partie blanche du ruban et $\num{0}<\num{1}$
-donnent $\Obj S_\TMblank(\num{1},\num{0})$. La transitivité donne
-$\num{1}<x\lif\num{0}<x$, de sorte que le même axiome donne aussi le
-conjoint qui porte sur les cases au-delà de~$\num{1}$. Dans les deux cas,
-$!T(M,w)$ entraîne donc tous les conjoints.
+Base de la récurrence : si $n=0$, les conjoints
+de $!C(M,w,0)$ sont aussi des conjoints de~$!T(M,w)$, et sont donc entraînés par lui.
 
 Hypothèse de récurrence : si~$M$ ne s'est pas arrêtée avant la
 $n$-ième étape, alors $!T(M,w)\Entails !C(M,w,n)$. Il faut montrer que,
 sauf si $!C(M,w,n)$ décrit une configuration d'arrêt,
 $!T(M,w)\Entails !C(M,w,n+1)$.
 
-Supposons qu'après $n$ étapes, $M$, lancée sur~$w$, soit dans
+Supposons que $n>0$ et qu'après $n$ étapes, $M$, lancée sur~$w$, soit dans
 l'état~$q$ et lise la case~$m$. Puisque~$M$ ne s'arrête pas après~$n$
-étapes, son programme doit contenir une instruction de l'une des trois
+étapes, le programme de~$M$ doit contenir une instruction de l'une des trois
 formes suivantes :
 \begin{enumerate}
 \item \ollabel{right}
@@ -167,8 +161,8 @@ Examinons ces trois cas l'un après l'autre.
 \intertext{Nous obtenons maintenant}
 & \Obj Q_{q'}(\num{m}', \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-& \qquad\bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
-  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {}\\
+& \qquad\Obj S_{\sigma_0}(\num{0}, \num{n}') \land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}') \land {}\\
 & \qquad \lforall[x][(\num{k} < x \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
 de la manière suivante. La première ligne vient directement du
@@ -190,7 +184,7 @@ aussi visité la case~$k+1$, qui est désormais la case visitée la plus à
 droite. $!C(M,w,n+1)$ a donc un nouveau conjoint,
 $\Obj S_\TMblank(\num{k}',\num{n}')$, et son dernier conjoint est
 $\lforall[x][(\num{k}'<x\lif\Obj S_\TMblank(x,\num{n}'))]$. Il faut
-vérifier que ces deux !!{sentence}s découlent eux aussi de~$!T(M,w)$.
+vérifier que ces deux !!{sentence}s sont aussi impliqués.
 
 Nous avons déjà
 $\lforall[x][(\num{k}<x\lif\Obj S_\TMblank(x,\num{n}'))]$. Cela donne en
@@ -209,10 +203,10 @@ laissons cette vérification en exercice.)
 & \lforall[x][\lforall[y][((\Obj Q_{q}(x', y) \land \Obj
     S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad (\Obj Q_{q'}(x, y') \land \Obj
-  S_{\sigma'}(x', y') \land !A(x', y))) \land {}\\
-& \lforall[y][((\Obj Q_q(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+  S_{\sigma'}(x', y') \land !A(x, y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
-& \qquad (\Obj Q_{q'}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0}, y')
   \land !A(\num{0}, y)))
 \intertext{est un conjoint de~$!T(M,w)$. Si $m>0$, posons $l=m-1$
   (c'est-à-dire $m=l+1$). Du premier conjoint de l'!!{sentence}
@@ -220,17 +214,17 @@ laissons cette vérification en exercice.)
 & (\Obj Q_{q}(\num{l}', \num{n}) \land \Obj S_{\sigma}(\num{l}', \num{n}))
 \lif {} \\
 & \qquad (\Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{l}',
-\num{n}') \land !A(\num{l}', \num{n}))
+\num{n}') \land !A(\num{l}, \num{n}))
 \intertext{Sinon, posons $l=m=0$ et considérons l'!!{sentence} suivant,
   qui découle du second conjoint :}
-& ((\Obj Q_q(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
-& \qquad   (\Obj Q_{q'}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
+& ((\Obj Q_{q_i}(\num{0}, \num{n}) \land \Obj S_{\sigma}(\num{0}, \num{n})) \lif {}\\
+& \qquad   (\Obj Q_{q_j}(\num{0}, \num{n}') \land \Obj S_{\sigma'}(\num{0}, \num{n}') \land
 !A(\num{0}, \num{n})))
 \intertext{Dans les deux cas, on obtient}
 &  \Obj Q_{q'}(\num{l}, \num{n}') \land \Obj S_{\sigma'}(\num{m},
   \num{n}') \land {}\\
-&\qquad \bigwedge_{\substack{0\leq i\leq k\\ i\neq m}}
-  \Obj S_{\sigma_i}(\num{i}, \num{n}') \land {} \\
+&\qquad  \Obj S_{\sigma_0}(\num{0}, \num{n}')\land \dots \land
+  \Obj S_{\sigma_k}(\num{k}, \num{n}')  \land {} \\
 & \qquad  \lforall[x][(\num{k} < x
   \lif \Obj S_\TMblank(x, \num{n}'))]
 \end{align*}
@@ -251,9 +245,8 @@ Complétez le cas~\olref[tur][und][ver]{stay} dans la preuve du
 \begin{prob}
 Donnez !!a{derivation} de
 $\Obj S_{\sigma_i}(\num{i},\num{n}')$ à partir de
-$\Obj S_{\sigma_i}(\num{i},\num{n})$ et de~$!A(\num{m},\num{n})$,
-ainsi que des axiomes de croissance du successeur et de transitivité
-de~$<$ dans~$!T(M,w)$, en supposant $i\ne m$, c'est-à-dire $i<m$ ou $m<i$.
+$\Obj S_{\sigma_i}(\num{i},\num{n})$ et de~$!A(m,n)$
+(en supposant $i\neq m$, c'est-à-dire $i<m$ ou $m<i$).
 \end{prob}
 
 \begin{prob}
@@ -274,14 +267,13 @@ $!T(M,w)\lif !E(M,w)$ est valide.
 \end{lem}
 
 \begin{proof}
-D'après le \olref{lem:config}, la description~$!C(M,w,n)$ de
-chaque configuration atteinte après $n$ étapes découle de~$!T(M,w)$.
-Supposons que~$M$ s'arrête après $k$ étapes. Sa tête lit alors
-une case~$m\in\Nat$, dans un état~$q$, et cette case contient
-un symbole~$\sigma$ tel que $\delta(q,\sigma)$ ne soit pas
-définie. Ainsi, $!C(M,w,k)$ décrit une configuration d'arrêt
-et contient $\Obj Q_q(\num{m},\num{k})$ ainsi que
-$\Obj S_\sigma(\num{m},\num{k})$. D'après le
+D'après le \olref{lem:config}, nous savons que, pour tout instant~$n$,
+la description~$!C(M,w,n)$ de la configuration de~$M$ à l'instant~$n$
+découle de~$!T(M,w)$. Supposons que~$M$ s'arrête après $k$ étapes.
+Sa tête lit alors la case~$m$, pour un certain~$m\in\Nat$.
+Alors $!C(M,w,k)$ décrit une configuration d'arrêt de~$M$, c'est-à-dire
+qu'il contient $\Obj Q_q(\num{m},\num{k})$ et $\Obj S_\sigma(\num{m},\num{k})$
+avec $\delta(q,\sigma)$ non définie. D'après le
 \olref{lem:halt-config-implies-halt},
 $!C(M,w,k)\Entails !E(M,w)$. Puisque
 $!T(M,w)\Entails !C(M,w,k)$, il s'ensuit
@@ -306,20 +298,20 @@ Considérons la $\Lang L_M$-!!{structure}~$\Struct M$ de
 domaine~$\Nat$ qui interprète $\Obj 0$ par~$0$,
 $\prime$ par la fonction successeur et~$<$ par l'ordre usuel.
 Nous interprétons les prédicats $\Obj Q_q$ et~$\Obj S_\sigma$
-au moyen de l'exécution effective de~$M$ sur~$w$ :
+comme suit :
 \begin{align*}
 \Assign{\Obj Q_q}{M}
-&=\Setabs{\tuple{m,n}}{\begin{array}{l}
-  \text{après $n$ étapes sur $w$, $M$ est dans l'état $q$}\\
-  \text{et sa tête lit la case $m$}
+&=\Setabs{\tuple{m,n}}{\begin{array}{ll}
+  \text{lancée sur~$w$, après~$n$ étapes,}\\
+  \text{$M$ est dans l'état~$q$ et lit la case~$m$}
   \end{array}},\\
 \Assign{\Obj S_\sigma}{M}
-&=\Setabs{\tuple{m,n}}{\begin{array}{l}
-  \text{après $n$ étapes sur $w$, la case $m$}\\
-  \text{contient le symbole $\sigma$}
+&=\Setabs{\tuple{m,n}}{\begin{array}{ll}
+  \text{lancée sur~$w$, après~$n$ étapes,}\\
+  \text{la case~$m$ de~$M$ contient le symbole~$\sigma$}
   \end{array}}.
 \end{align*}
-Autrement dit, nous construisons la !!{structure}~$\Struct M$ de telle
+Autrement dit, nous construisons la !!{structure}~$\Struct{M}$ de telle
 sorte qu'elle décrive, étape par étape, ce que fait réellement~$M$
 lancée sur l'entrée~$w$. On a bien $\Sat{M}{!T(M,w)}$. Si
 $\Entails !T(M,w)\lif !E(M,w)$, alors aussi
@@ -328,15 +320,13 @@ $\Sat{M}{!E(M,w)}$, c'est-à-dire
 \Sat{M}{\lexists[x][\lexists[y][(\bigvee_{\tuple{q,\sigma}\in X}
   (\Obj Q_q(x,y)\land\Obj S_\sigma(x,y)))]]}.
 \]
-Puisque $\Domain{M}=\Nat$, il existe donc $m,n\in\Nat$ et
-un couple~$\tuple{q,\sigma}\in X$ tels que
+Puisque $\Domain{M}=\Nat$, il existe donc $m$, $n\in\Nat$ tels que
 $\Sat{M}{\Obj Q_q(\num{m},\num{n})\land
-\Obj S_\sigma(\num{m},\num{n})}$. Par la définition de
-$\Struct M$, cela signifie qu'après $n$ étapes sur~$w$, la
-machine~$M$ est dans l'état~$q$ et lit le symbole~$\sigma$.
-Or $\tuple{q,\sigma}\in X$ signifie que
-$\delta(q,\sigma)$ n'est pas définie. La machine s'est
-donc arrêtée.
+\Obj S_\sigma(\num{m},\num{n})}$ pour un certain~$q$ et un certain~$\sigma$
+tels que $\delta(q,\sigma)$ n'est pas définie. Par la définition de
+$\Struct M$, cela signifie qu'après $n$ étapes sur~$w$,
+$M$ est dans l'état~$q$ et lit le symbole~$\sigma$, et la fonction
+de transition n'est pas définie, c'est-à-dire que $M$ s'est arrêtée.
 \end{proof}
 
 \end{document}

@@ -24,24 +24,23 @@ que ce théorème, tout comme l'irrationalité de $\sqrt{2}$, admet de
 \emph{nombreuses} preuves différentes et intéressantes.
 
 Avec une notation analogue à celle de la
-\olref[sfr][infinite][dedekind]{Closure}, posons, pour une application
-$f\colon U\to U$ et une partie $B\subseteq U$,
+\olref[sfr][infinite][dedekind]{Closure}, posons
 \[
-\Closureofunder{f}{B} = \bigcap \Setabs{X\subseteq U}{B \subseteq X
-\text{ et }X\text{ est stable par }f}.
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X
+\text{ et $X$ est stable par $f$}}
 \]
-Ainsi définie, $\Closureofunder{f}{B}$ est la plus petite partie de $U$
-stable par $f$ qui contient $B$. 
-Le lemme suivant précise cette caractérisation.
+pour chaque ensemble $B$ et chaque fonction~$f$. Ainsi définie,
+$\Closureofunder{f}{B}$ est le plus petit ensemble stable par $f$
+qui contient~$B$, au sens où :
 %
 %
 
 \begin{lem}\ollabel{Closureprops}
-	Pour toute application $f\colon U\to U$ et toute partie $B\subseteq U$ :
+	Pour toute fonction $f$, et tout $B$ :
 	\begin{enumerate}
 		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$ ;
 		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ est stable par $f$ ;
-		\item\ollabel{Closuresmallest} si $X\subseteq U$ est stable par $f$
+		\item\ollabel{Closuresmallest} si $X$ est stable par $f$
 		et si $B\subseteq X$, alors $\Closureofunder{f}{B}\subseteq X$.
 	\end{enumerate}
 \end{lem}
@@ -56,7 +55,7 @@ Schröder--Bernstein.
 
 \begin{prop}\ollabel{sbhelper}
 Si $A \subseteq B \subseteq C$ et $\cardeq{A}{C}$, alors
-$\cardeq{A}{B}$ et~$\cardeq{B}{C}$.
+$\cardeq{A}{B}$ et~$\cardeq{}{C}$.
 \end{prop}
 
 \begin{proof}
@@ -69,7 +68,7 @@ fonction $g$ de domaine $C$ par
 			x &\text{sinon}.
 		\end{cases}
 \]
-Nous allons montrer que $g$ est !!a{bijection} de $C$ sur $B$ (c'est-à-dire $\cardeq{B}{C}$).
+Nous allons montrer que $g$ est !!a{bijection} $C \to B$ (c'est-à-dire $\cardeq{B}{C}$).
 Il s'ensuivra que $\comp{f^{-1}}{g}\colon A\to B$ est
 !!a{bijection}, ce qui achèvera la preuve ($\cardeq{A}{B}$).
 
@@ -82,7 +81,7 @@ ce qui est contradictoire.
 Supposons maintenant que $g(x)=g(y)$. D'après ce qui précède,
 $x\in F$ si et seulement si $y\in F$. Si $x,y\in F$, alors
 $f(x)=g(x)=g(y)=f(y)$ ; ainsi, $x=y$, puisque $f$ est !!a{bijection}.
-Si $x,y\notin F$, alors $x=g(x)=g(y)=y$. Dans les deux cas, $x=y$ :
+Si $x,y\notin F$, alors $x=g(x)=g(y)=y$.
 $g$ est donc !!a{injection}.
 
 
@@ -105,11 +104,11 @@ Puisque $\funimage{f}{A}\subseteq B$, nous avons
 $\funimage{g}{\funimage{f}{A}}\subseteq g[B]\subseteq A$.
 De plus, $\comp{f}{g}\colon A\to\funimage{g}{\funimage{f}{A}}$
 est une !!{injection}, puisque $g$ et $f$ sont toutes deux injectives ;
-c'est même !!a{bijection}, par la définition de son codomaine.
+et de fait $\comp{f}{g}$ est !!a{bijection}, par la définition de son codomaine.
 Ainsi, $\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$, et la
 \olref{sbhelper} fournit donc !!a{bijection}
 $h\colon A\to\funimage{g}{B}$. En outre, $g^{-1}$ est !!a{bijection}
-de $\funimage{g}{B}$ sur $B$. Par conséquent,
+$\funimage{g}{B} \to B$. Par conséquent,
 $\comp{h}{g^{-1}}\colon A\to B$ est !!a{bijection}.
 \end{proof}
 

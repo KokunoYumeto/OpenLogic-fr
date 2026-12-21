@@ -10,7 +10,7 @@
 
 \olsection{Déduction naturelle avec séquents : \Log{N2c} et~\Log{N2i}}
 
-!!^a{proof}~$\delta$ dans \Log{N1c} ou \Log{N1i} établit
+!!^a{proof}~$\delta$ dans \Log{G1c} ou \Log{G1i} établit
 que sa !!{formula} finale~$!A$ découle de ses hypothèses
 ouvertes. Si $\Gamma$ est l'ensemble des !!{formula}s~$!B$
 telles que $!B^x$ apparaisse comme hypothèse ouverte
@@ -32,11 +32,6 @@ De même, les formules principales et actives de \Log{N2}
 se trouvent dans le conséquent. À gauche, le \emph{contexte}
 réunit les hypothèses étiquetées encore ouvertes.
 
-Les étiquettes doivent être compatibles dans l'arbre entier :
-une même étiquette ne désigne pas deux formules différentes.
-Dans un schéma de décharge, le contexte résiduel ne
-contient pas la classe étiquetée que l'on retire.
-
 Dans les !!{proof}s de \Log{N2}, les séquents initiaux
 remplacent les hypothèses ; ce sont des axiomes de la forme
 \[x:!A \Sequent !A.\]
@@ -45,12 +40,13 @@ et figurent dans la \olref{tab:N2}.
 
 \subfile{rules-N2}
 
-Comme dans les systèmes \Log{N1}, les règles
-\Intro{\lif}, \Intro{\lnot}, \Elim{\lor}, \Elim{\lexists}
-et, dans le système classique, \FalseCl peuvent s'appliquer
-avec une décharge vacante. Dans les systèmes \Log{N2},
-la classe à décharger peut donc être absente du contexte
-de la prémisse concernée.
+Parce que nous devons permettre (comme nous le faisons dans \Log{N1c}
+et \Log{N1i}) que les règles \Intro{\lif}, \Intro{\lnot}, \Elim{\lor}
+et \Elim{\lexists} puissent décharger des hypothèses sans y être tenues,
+nous autorisons les applications correctes des règles correspondantes
+dans \Log{N2c} et~\Log{N2i} même lorsque les !!{formula}s de contexte
+correspondantes $!A$, $!B$ et $!A(a)$ ne sont pas présentes dans le
+contexte de la prémisse concernée.
 
 
 
@@ -115,7 +111,7 @@ dans~\Log{N2c} ou~\Log{N2i}, on prend pour $\delta'$
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
   \]
-Les autres dernières règles se traitent de manière analogue.
+Les cas où $\delta$ se termine par une autre règle sont analogues.
 \end{proof}
 
 \begin{prop}
@@ -133,7 +129,7 @@ de~$\delta$. Si $n=0$, $\delta$ est un axiome
 $x:!A \Sequent !A$, et la !!{proof}~$\delta'$ est
 l'hypothèse~$!A^x$.
 
-Si $n>0$, distinguons les cas selon la dernière inférence.
+Si $n>0$, distinguons les cas selon la dernière inférence de~$\delta$.
 Par exemple, si c'est~$\Intro{\lif}$, $\delta$ se termine par
 \[
   \bottomAlignProof
@@ -152,19 +148,15 @@ Par exemple, si c'est~$\Intro{\lif}$, $\delta$ se termine par
   \UnaryInf$\Gamma \fCenter !B \lif !C$
   \DisplayProof
   \]
-L'hypothèse de récurrence donne une
-!!{proof}~$\delta_1'$ de~$!C$ dans~\Log{N1c}
-(respectivement \Log{N1i}), avec exactement les hypothèses
-ouvertes étiquetées du contexte de la prémisse.
-Dans le premier cas, $!B^x$ est une hypothèse ouverte de
-cette sous-preuve ; dans le second, elle ne l'est pas.
-On obtient la !!{proof}~$\delta'$ en appliquant
-\Intro{\lif}, avec décharge dans le premier cas et
-sans décharge dans le second :
+Par hypothèse de récurrence, il existe une
+!!{proof} de~$!C$ dans~\Log{N1c} (\Log{N1i}).
+Dans le premier cas, $!B^x$ est une hypothèse ouverte de~$\delta'$ ;
+dans le second cas, elle ne l'est pas.
+Nous pouvons prendre pour !!{proof}~$\delta'$ :
 \[
   \bottomAlignProof
   \AxiomC{$\Discharge{!B}{x}$}
-  \RightLabel{$\delta_1'$}
+  \RightLabel{$\delta_1$}
   \DeduceC{$!C$}
   \DischargeRule{\Intro{\lif}}{x}
   \UnaryInfC{$!B \lif !C$}
@@ -172,16 +164,13 @@ sans décharge dans le second :
   \quad\text{ ou }\quad
   \bottomAlignProof
   \AxiomC{}
-  \RightLabel{$\delta_1'$}
+  \RightLabel{$\delta_1$}
   \DeduceC{$!C$}
   \RightLabel{\Intro{\lif}}
   \UnaryInfC{$!B \lif !C$}
   \DisplayProof
   \]
-Les autres règles se traitent de même ; pour les règles
-de quantification, le contexte enregistre précisément
-les hypothèses ouvertes auxquelles s'applique la
-condition de la constante propre.
+respectivement.
 \end{proof}
 
 

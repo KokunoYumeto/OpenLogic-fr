@@ -33,18 +33,17 @@ h(x,y) \simeq
 \end{cases}
 \]
 La valeur de $h(x,y)$ ne dépend pas de~$y$.
-Cette fonction est calculable partielle : sur
-l'entrée $(x,y)$, on simule $\cfind{x}$ sur
-l'entrée~$x$; si ce calcul s'arrête, on renvoie~$0$,
-et sinon le calcul ne s'arrête pas. Ainsi
-$h(x,y)\simeq\Zero(\umin{s}{T(x,x,s)})$,
-où $\Zero$ est la fonction constante égale à zéro. La composition de fonctions partielles exige que la recherche intérieure termine : si aucun témoin $s$ n'existe, cette expression reste indéfinie, même si $\Zero$ ignore la valeur de son argument.
+Il n'est pas difficile de voir que $h$~est calculable partielle :
+sur l'entrée $x, y$, nous calculons~$h$ en simulant d'abord la
+fonction~$\cfind{x}$ sur l'entrée~$x$; si ce calcul s'arrête,
+$h(x,y)$ renvoie~$0$ et s'arrête. Ainsi, $h(x,y)$ est simplement
+$\Zero(\umin{s}{T(x,x,s)})$, où $\Zero$ est la fonction constante égale à zéro.
 
 Le théorème $s$-$m$-$n$ fournit une fonction
 récursive primitive~$k(x)$ telle que, pour tous
 $x$ et~$y$,
 \[
-\cfind{k(x)}(y) \simeq
+\cfind{k(x)}(y) =
 \begin{cases}
 0 & \text{si $x \in K$} \\
 \fundefined & \text{sinon}

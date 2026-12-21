@@ -17,15 +17,16 @@ les deux appellations restent aujourd'hui en usage.
 
 Appelons une fonction $f\colon\Nat\pto\Nat$
 \emph{partielle calculable} lorsqu'elle peut être calculée
-dans un modèle usuel de calcul, par exemple celui des machines de Turing. Si $f$ est totale, nous dirons
-simplement qu'elle est \emph{calculable}. Une relation~$R$
+dans un modèle de calcul. Si $f$ est totale, nous dirons
+simplement que $f$~est \emph{calculable}. Une relation~$R$
 dont la fonction caractéristique $\Char{R}$ est calculable
 est également dite calculable. Pour des fonctions partielles
 $f$ et~$g$, nous écrirons $f(x) \fdefined$ si $f$ est
-définie en~$x$, autrement dit si $x$ appartient à son
-domaine, et $f(x) \fundefined$ dans le cas contraire.
-La notation $f(x) \simeq g(x)$ signifie que les deux
-valeurs sont indéfinies ou qu'elles sont toutes deux
+définie en~$x$, autrement dit si $x$ appartient au
+domaine de~$f$, et $f(x) \fundefined$ dans le cas contraire,
+c'est-à-dire que $f$ n'est pas définie en~$x$.
+La notation $f(x) \simeq g(x)$ signifie que $f(x)$ et $g(x)$
+sont toutes deux indéfinies ou qu'elles sont toutes deux
 définies et égales.
 
 On peut développer la théorie de la calculabilité sans
@@ -45,8 +46,8 @@ récursive à $n$~arguments.
 Si $f(\vec x,y)$ est une fonction totale ou partielle,
 $\umin{y}{f (\vec x,y)}$ est la fonction de~$\vec x$
 qui renvoie le plus petit~$y$ tel que $f(\vec x,y)=0$,
-à condition que toutes les valeurs $f(\vec x,0),\dots,
-f(\vec x,y-1)$ soient définies. S'il n'existe pas de
+à condition que toutes les valeurs $f(\vec x, 0)$, \dots,
+$f(\vec x, y-1)$ soient définies. S'il n'existe pas de
 tel~$y$, $\umin{y}{f (\vec x,y)}$ est indéfini.
 Pour une relation $R(\vec x,y)$, la notation
 $\umin{y}{R(\vec x,y)}$ désigne le plus petit~$y$

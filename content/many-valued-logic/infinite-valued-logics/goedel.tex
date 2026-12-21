@@ -15,11 +15,6 @@
   à une infinité de valeurs.
 \end{editorial}
 
-Les mêmes opérations définissent la matrice de G\"odel sur
-les valeurs rationnelles et sur chacune des chaînes finies
-$V_m$. La comparaison de ces matrices porte sur les
-tautologies et sur la conséquence à partir de prémisses.
-
 \begin{defn}\ollabel{def:goedel}
 La logique de G\"odel à une infinité
 de valeurs~$\LogGod[\infty]$ est
@@ -57,9 +52,7 @@ près que $V=V_m$.
 \begin{prop}
   La logique $\LogGod[3]$ définie
   par la \olref[thr][god]{defn:goedel}
-  coïncide, sous l'identification
-  $\True=1$, $\Undef=1/2$ et
-  $\False=0$, avec la logique
+  est la même que la logique
   $\LogGod[3]$ définie par la
   \olref{def:goedel}.
 \end{prop}
@@ -122,32 +115,14 @@ près que $V=V_m$.
   \olref[mvl][inf][god]{prop:god-infty-m}.
 \end{prob}
 
-La réciproque vaut si $\Gamma$ est fini. Supposons qu'une
-valuation dans $V_\infty$ désigne toutes les prémisses et donne
-à $!B$ une valeur inférieure à $1$. Les valeurs des variables
-de $\Gamma$ et de $!B$ ont un dénominateur commun $d$.
-Elles appartiennent à $V_{d+1}$. Comme les opérations de G\"odel
-se restreignent à cette chaîne, on obtient le même contre-modèle
-en donnant la valeur $0$ aux variables restantes.
-
-Pour voir le rôle de la finitude, prenons des variables
-$p_0,p_1,\ldots,q$ deux à deux distinctes et, pour tout $i\geq 0$,
-la prémisse $(p_{i+1}\lif p_i)\lif q$. Si $q$ a une valeur
-inférieure à $1$, chaque prémisse impose que la valeur de
-$p_{i+1}$ dépasse strictement celle de $p_i$ et que celle de
-$p_i$ soit au plus la valeur de $q$. Une chaîne finie ne
-peut contenir une telle suite. Dans $V_\infty$, on peut donner
-à $q$ la valeur $1/2$ et à $p_i$ la valeur $1/2-1/(i+2)$.
-Toutes les prémisses valent alors $1$ et $q$ vaut $1/2$.
+En fait, la réciproque vaut également.
 
 Comme $\LogGod[3]$,
 $\LogGod[\infty]$ admet comme
 tautologies toutes les formules
 valides intuitionnistement. Les mêmes
-exemples de non-tautologies pour
-$\LogGod[3]$ restent des
-non-tautologies pour
-$\LogGod[\infty]$ :
+exemples de non-tautologies sont des
+non-tautologies de~$\LogGod[\infty]$ :
 \begin{align*}
   & p\lor\lnot p && (p\lif q)\lif(\lnot p\lor q) \\
   & \lnot\lnot p\lif p && \lnot(\lnot p\land\lnot q)\lif(p\lor q) \\

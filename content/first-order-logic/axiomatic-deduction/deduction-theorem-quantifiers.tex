@@ -17,33 +17,21 @@ $\Gamma \Proves !A \lif !B$.
 \end{thm}
 
 \begin{proof}
-Il suffit de traiter l'ensemble fini des hypothèses effectivement
-utilisées autres que~$!A$, puis de revenir à~$\Gamma$ par la
-\olref[ptn]{prop:monotonicity}. Prenons cet ensemble fini pour~$\Gamma$.
-Par le \olref[ptn]{lem:renaming-parameters}, choisissons dans la
-!!{derivation} de~$!B$ des constantes propres absentes de~$\Gamma$ et
-de~$!A$.
+Nous procédons de nouveau par récurrence sur la longueur de la
+!!{derivation} de~$!B$ à partir de $\Gamma \cup \{!A\}$.
 
-Procédons par récurrence sur la longueur de la !!{derivation}.
-Pour le cas de base, pour une dernière ligne qui est une hypothèse
-ou un axiome, et pour un dernier modus ponens, raisonnons comme
-dans la preuve du \olref[ded]{thm:deduction-thm}.
+La preuve du cas de base est identique à celle de la preuve
+du~\olref[ded]{thm:deduction-thm}.
 
-Supposons que la dernière ligne soit obtenue par la règle
-universelle~\QR. Alors $!B \ident !C \lif \lforall[x][!D(x)]$ et la
-!!{derivation} comporte une ligne antérieure $!C \lif !D(a)$.
-La constante~$a$ est absente de~$\Gamma$, de~$!A$, de~$!C$ et de~$!D(x)$.
-
-Pour le calcul qui suit, on dispose des deux schémas propositionnels
-qui permettent de passer entre
-$!A \lif (!C \lif !E)$ et $(!A \land !C) \lif !E$.
-À partir de $!A \land !C$, les axiomes de projection donnent $!A$ et
-$!C$. À partir de $!A$ et de $!C$, l'axiome de conjonction donne
-$!A \land !C$. Dans les deux cas, le modus ponens donne $!E$ à partir
-de la forme d'implication correspondante. On décharge les hypothèses
-par la partie propositionnelle du théorème de la déduction.
-
-Nous avons alors
+Pour l'étape de récurrence, supposons de nouveau que la
+!!{derivation} de~$!B$ à partir de $\Gamma \cup \{!A\}$ se termine
+par une étape~$!B$ justifiée par une règle d'inférence. Si la règle
+d'inférence est le modus ponens, nous procédons comme dans la preuve
+du \olref[ded]{thm:deduction-thm}. Si la règle d'inférence est~\QR,
+nous savons que $!B \ident !C \lif \lforall[x][!D(x)]$ et qu'une
+!!{formula} de la forme $!C \lif !D(a)$ apparaît plus tôt dans la
+!!{derivation}, où $a$ ne figure ni dans~$!C$, ni dans~$!A$, ni
+dans~$\Gamma$. Nous avons ainsi
 \begin{align*}
   \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
   \intertext{et l'hypothèse de récurrence s'applique; ainsi,}
@@ -52,7 +40,7 @@ Nous avons alors
   & \Proves (!A \lif (!C \lif !D(a))) \lif ((!A \land !C) \lif !D(a));\\
   \intertext{le modus ponens donne donc}
   \Gamma & \Proves (!A \land !C) \lif !D(a).\\
-  \intertext{La constante~$a$ est absente des hypothèses, de $!A\land !C$ et de la matrice. Par~\QR{}, nous obtenons}
+  \intertext{Comme la condition de variable propre s'applique toujours, nous pouvons ajouter à cette !!{derivation} une étape justifiée par~\QR, et obtenir}
     \Gamma & \Proves (!A \land !C) \lif \lforall[x][!D(x)].\\
   \intertext{Nous avons aussi}
   & \Proves ((!A \land !C) \lif \lforall[x][!D(x)])

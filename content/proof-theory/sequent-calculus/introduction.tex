@@ -54,7 +54,7 @@ la conjonction vide valant~$\ltrue$, et soit
 $!D$ la disjonction des formules de~$\Delta$,
 la disjonction vide valant~$\lfalse$.
 Le séquent $\Gamma \Sequent \Delta$ est vrai
-dans une structure~$\Struct{M}$ sous une assignation de variables fixée si et seulement
+(dans une structure~$\Struct{M}$) si et seulement
 si $!G \lif !D$ y est vrai. En logique classique,
 cela signifie qu'au moins une formule de~$\Gamma$
 est fausse ou qu'au moins une formule de~$\Delta$
@@ -64,11 +64,11 @@ Si $\Gamma$ est un multiensemble de formules,
 on note $\Gamma, !A$, ou $!A, \Gamma$, le
 résultat de l'ajout d'une occurrence de $!A$
 à~$\Gamma$. Si $\Delta$ est aussi un multiensemble,
-$\Gamma, \Delta$ désigne leur union additive :
-si $!A$ a multiplicité~$n$ dans $\Gamma$,
-c'est-à-dire s'il y figure $n$ fois, et multiplicité~$m$
-dans $\Delta$, alors sa multiplicité dans
-$\Gamma, \Delta$ est $n+m$.
+$\Gamma, \Delta$ est la réunion multiensembliste des deux suites
+--- si $\Gamma$ contient $!A$ avec la \emph{multiplicité}~n
+(c'est-à-dire qu'il contient $n$ copies de~$!A$) et $\Delta$
+avec la multiplicité~$m$, alors $\Gamma, \Delta$ contient $!A$
+avec la multiplicité~$n+m$.
 Un membre vide est généralement laissé en blanc.
 Ainsi, $\Sequent !A$ a un antécédent vide
 et un conséquent contenant $!A$ avec multiplicité~$1$.
@@ -106,14 +106,9 @@ la contraction, \LeftR{\Contraction}
 et \RightR{\Contraction}, et l'affaiblissement,
 \LeftR{\Weakening} et \RightR{\Weakening}.
 
-Dans ces calculs de théorie de la démonstration, $\ltrue$ abrège
-$\lnot\lfalse$ et $!A\liff!B$ abrège $(!A\lif!B)\land(!B\lif!A)$.
-Développer récursivement ces abréviations avant d'appliquer les règles ou
-de calculer les mesures syntaxiques et les sous-formules.
-
 Les systèmes \Log{G1c} et \Log{G3c} sont
-corrects et complets pour la logique classique du premier ordre sans égalité,
-restreinte aux séquents de phrases : tout tel séquent qu'ils prouvent est vrai dans
+corrects et complets pour la logique classique :
+tout séquent qu'ils prouvent est vrai dans
 toute structure, et tout séquent vrai dans
 toute structure possède une preuve.
 La question de l'existence d'une preuve
@@ -154,20 +149,5 @@ de \Log{G3c}, avec~\Cut{}, en une preuve
 qui n'utilise que les règles du calcul
 initial. Cette méthode \emph{élimine}
 donc les coupures.
-
-Les résultats classiques du premier ordre présentés
-ici concernent les séquents de formules closes sans
-égalité logique. Les règles quantifiées emploient des
-termes clos et des constantes propres. Le modèle de
-termes et la recherche de preuves suivent ces
-conventions. Pour des formules à variables libres,
-il faut aussi préciser les affectations et leurs
-effets sur l'instanciation.
-
-La validité caractérise les séquents prouvables.
-Au premier ordre, la recherche peut se poursuivre
-%
-%
-indéfiniment sur un séquent invalide.
 
 \end{document}

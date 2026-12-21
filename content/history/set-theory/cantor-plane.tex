@@ -9,7 +9,7 @@ Certaines circonstances entourant la démonstration du théorème de
 Schr\"oder--Bernstein se rattachent à l'histoire évoquée dans la
 \olref[his][set][pathology]{sec}. Rappelons qu'en 1877, Cantor
 démontra qu'un carré contient exactement autant de points que
-l'un de ses côtés. Nous allons présenter une version binaire de sa première tentative
+l'un de ses côtés. Nous allons présenter sa première tentative
 de démonstration.
 
 Soit $\unitline$ le segment unité, c'est-à-dire l'ensemble de
@@ -23,10 +23,8 @@ $\cardeq{\unitline}{\unitsquare}$
 \end{thm}
 
 \begin{proof}[Première partie de la démonstration]
-Fixons $a,b\in\unitline$. Pour chaque $x<1$, choisissons le développement
-binaire de~$x$ qui n'est pas ultimement constitué uniquement de~$1$ ; pour
-$x=1$, prenons $0.111\ldots$. Ces choix donnent des suites infinies,
-déterminées de manière unique, de~$0$ et de~$1$, $a_1$, $a_2$, \dots, et
+Fixons $a, b \in \unitline$. Écrivons-les en notation binaire, de sorte
+que nous avons des suites infinies de~$0$ et de~$1$, $a_1$, $a_2$, \dots, et
 $b_1$, $b_2$, \dots, telles que :
 \begin{align*}
 a &= 0.a_1a_2a_3a_4\dots\\
@@ -34,28 +32,28 @@ b &= 0.b_1b_2b_3b_4\dots
 \intertext{Considérons l'application $f \colon \unitsquare \to \unitline$ définie par}
 f(a, b) & = 0.a_1b_1a_2b_2a_3b_3a_4b_4\dots
 \end{align*}
-Le développement entrelacé n'est ultimement constitué uniquement
-de~$1$ que si $a=b=1$, auquel cas $f(a,b)=1$. Les images sont donc
-écrites selon la même convention. Par conséquent, $f$ est
-!!a{injection} : si $f(a, b) = f(c,d)$, l'unicité de ces
-développements donne $a_n = c_n$ et $b_n = d_n$ pour tout
-$n\geq1$, d'où $a = c$ et $b = d$.
+Or $f$ est !!a{injection}, puisque si $f(a, b) = f(c,d)$, alors
+$a_n = c_n$ et $b_n = d_n$ pour tout $n \in \Nat$, d'où $a = c$ et $b = d$.
 \end{proof}
 
-Malheureusement, cette injection ne suffit pas à
-répondre à la question initiale. Les développements binaires doivent être choisis de manière cohérente, y
-compris aux extrémités : la notation fractionnaire employée ci-dessus exige
-$1=0.111\ldots$, et non $1.000\ldots$. En particulier, $0.101010\ldots$ est
-atteint, puisque c'est $f(1,0)$.
+Malheureusement, comme Dedekind le fit remarquer à Cantor, cela ne
+répond pas à la question initiale. Considérons
+$0.\dot{1}\dot{0} = 0.1010101010\ldots$. Nous voulons que
+$f(a,b) = 0.\dot{1}\dot{0}$, où :
+\begin{align*}
+a&= 0.\dot{1}\dot{1} = 0.111111\ldots\\
+b&= 0
+\end{align*}
+Mais $a = 0.\dot{1}\dot{1} = 1$. Ainsi, lorsque nous disons «~écrivons
+$a$ et $b$ en notation binaire~», nous devons choisir \emph{quelle}
+notation employer ; et, puisque $f$ doit être une \emph{fonction}, nous
+ne pouvons employer que l'\emph{une} des deux notations possibles. Mais
+si, par exemple, nous employons la notation simple et écrivons $a$ sous
+la forme «~$1.000\ldots$~», alors nous n'avons aucun couple
+$\tuple{a, b}$ tel que $f(a, b) = 0.\dot{1}\dot{0}$.
 
-Il y a néanmoins des valeurs manquantes. Considérons $0.00101010\ldots$.
-Ses chiffres de rang impair sont $0,1,1,1,\ldots$ et ses chiffres de rang
-pair sont tous~$0$. Tout antécédent exigerait donc le développement
-$0.01111\ldots$ pour $a=1/2$. Or notre développement canonique de~$1/2$ est
-$0.10000\ldots$ : un tel antécédent n'existe pas.
-
-Le problème signalé par Dedekind tient aux deux développements
-possibles d'un même nombre dyadique : l'application $f$
+En résumé : Dedekind fit remarquer que, compte tenu de la possibilité de
+certains développements périodiques, l'application $f$
 de Cantor est !!a{injection}, mais \emph{pas} !!a{surjection}.
 Cantor avait seulement montré que
 $\cardle{\unitsquare}{\unitline}$, et \emph{non} que
@@ -78,9 +76,9 @@ $\cardeq{\unitline}{\unitsquare}$.
 Bien sûr, Cantor ne pouvait pas formuler la dernière étape en ces
 termes, puisque le théorème de Schr\"{o}der--Bernstein n'avait
 pas encore été démontré. Cantor l'énonça ensuite comme une
-conjecture générale, mais Dedekind en possédait une démonstration
-inédite en 1887, qui ne fut publiée qu'en 1932. Plus tard en 1877, il donna donc une autre
+conjecture générale, mais il ne fut démontré de façon satisfaisante qu'en
+1897. (C'est pourquoi, plus tard en 1877, Cantor proposa une autre
 démonstration du \olref{thm:cantorplane}, qui ne passait pas par
-Schr\"{o}der--Bernstein.
+Schr\"{o}der--Bernstein.)
 
 \end{document}

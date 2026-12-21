@@ -32,7 +32,6 @@ des cas suivants se présente :
 \end{enumerate}
 \end{defn}
 
-\iftag{notprvNot,notprvAnd,notprvIf}{}{%
 \begin{ex}
 \[
 \tuple{
@@ -59,7 +58,6 @@ Comme le montre le second exemple, une suite de formation peut
 contenir des éléments superflus : des formules redondantes ou
 qui ne contribuent pas à la construction.
 \end{ex}
-}
 
 \begin{prop}
 \ollabel{prop:formed}
@@ -126,10 +124,10 @@ il reste à démontrer l'inclusion réciproque.
 
 Supposons que $!A$ admette une suite de formation
 $\tuple{!A_0,\dotsc,!A_n}$. Montrons que $!A \in \Frm[L_0]$ par
-récurrence forte sur le dernier indice~$n$. L'hypothèse de récurrence
-est la suivante : toute chaîne de symboles admettant une suite de
-formation $\tuple{!B_0,\dotsc,!B_m}$ avec $m < n$ appartient à
-$\Frm[L_0]$. Par définition, $!A_n$ est atomique, ou bien il existe
+récurrence forte sur~$n$. L'hypothèse de récurrence
+est que toute chaîne de symboles admettant une suite de
+formation de longueur $m < n$ appartient à~$\Frm[L_0]$.
+Par définition d'une suite de formation, $!A_n$ est atomique, ou bien il existe
 $j,k < n$ tels que l'un des cas suivants se présente :
 \begin{enumerate}
     \tagitem{prvNot}{$!A_n \ident \lnot !A_j$.}{}%
@@ -138,25 +136,17 @@ $j,k < n$ tels que l'un des cas suivants se présente :
     \tagitem{prvIf}{$!A_n \ident (!A_j \lif !A_k)$.}{}%
     \tagitem{prvIff}{$!A_n \ident (!A_j \liff !A_k)$.}{}%
 \end{enumerate}
-Si $!A_n$ est atomique, alors $!A_n \in \Frm[L_0]$. C'est en
-particulier le seul cas possible lorsque $n=0$. Dans les autres cas,
-d'après le \olref[pl][syn][fseq]{lem:fseq-init},
-$\tuple{!A_0,\dotsc,!A_j}$ est une suite de formation de $!A_j$.
-Si le connecteur est binaire, $\tuple{!A_0,\dotsc,!A_k}$ est de
-même une suite de formation de $!A_k$. Ces préfixes ont pour derniers
-indices $j$ et, le cas échéant, $k$, strictement inférieurs à~$n$.
-Les constituants immédiats de $!A_n$ appartiennent donc à $\Frm[L_0]$
-par l'hypothèse de récurrence. Ainsi, si $!A_n \ident (!A_j \land !A_k)$,
-la clause de formation de la conjonction donne
-$(!A_j \land !A_k)\in\Frm[L_0]$. Les autres clauses s'appliquent de même,
-avec un seul constituant dans le cas de la négation. Comme
-$!A\ident !A_n$, on obtient bien $!A\in\Frm[L_0]$.
+Raisonnons maintenant par cas. Si $!A_n$ est atomique, alors
+$!A_n \in \Frm[L_0]$. Supposons plutôt que $!A \equiv
+(!A_j \land !A_k)$. D'après le \olref[pl][syn][fseq]{lem:fseq-init},
+$\tuple{!A_0,\dotsc,!A_j}$ et $\tuple{!A_0,\dotsc,!A_k}$ sont
+respectivement des suites de formation de $!A_j$ et~$!A_k$. Comme
+ce sont des sous-suites initiales propres de la suite de formation
+de~$!A$, elles ont toutes deux une longueur inférieure à~$n$.
+Donc, par l'hypothèse de récurrence, $!A_j$ et~$!A_k$ appartiennent
+à~$\Frm[L_0]$, et par définition d'une !!{formula}, il en est de
+même de $(!A_j \land !A_k)$. Les autres cas se traitent par un
+raisonnement analogue.
 \end{proof}
-%
-%
-%
-%
-%
-%
 
 \end{document}

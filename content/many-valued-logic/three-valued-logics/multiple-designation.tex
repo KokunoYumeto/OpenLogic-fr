@@ -27,7 +27,7 @@ dans sa matrice.
 La \emph{logique du paradoxe}~$\LogLP$
 est définie par la matrice suivante :
 \begin{enumerate}
-  \item Le sous-langage de $\Lang L_0$ contenant seulement $\lnot$,
+  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
   $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
@@ -44,8 +44,8 @@ La \emph{logique du non-sens}
 de Halld\'en~$\LogHal$ est définie
 par la matrice suivante :
 \begin{enumerate}
-  \item Le sous-langage de $\Lang L_0$ contenant seulement $\lnot$,
-  $\land$, $\lor$, $\lif$, étendu par un connecteur unaire~$+$.
+  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
+  $\land$, $\lor$, $\lif$ et un connecteur d'arité~$1$~$+$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
   \item $\True$ et $\Undef$ sont
@@ -75,8 +75,7 @@ tautologies.
 \begin{prop}\ollabel{prop:LP-taut-CL}
 Les tautologies de~$\LogLP$ sont
 exactement celles de la logique
-propositionnelle classique, sur leur
-langage commun.
+propositionnelle classique.
 \end{prop}
 
 \begin{proof}
@@ -85,25 +84,19 @@ langage commun.
   $\Entails[\LogCL] !A$. Pour établir
   la réciproque, montrons que, s'il
   existe une valuation
-  $\pAssign{v}\colon\PVar\to
-  \{\False,\True,\Undef\}$ telle que
-  $\pValue{v}(!A)[\LogKs]=\False$,
-  il existe une valuation classique
-  $\pAssign{v'}\colon\PVar\to
-  \{\False,\True\}$ telle que
-  $\pValue{v'}(!A)[\LogCL]=\False$.
-  Cela suffit pour~$\LogLP$ : elle a
-  les mêmes fonctions de vérité que
-  $\LogKs$, et $\False$ est sa seule
-  valeur non désignée. En effet, si
-  $\Entails/[\LogLP] !A$, une valuation
-  $\pAssign{v}$ donne
-  $\pValue{v}(!A)[\LogLP]
-  =\pValue{v}(!A)[\LogKs]=\False$.
-  L'affirmation à démontrer fournit
-  alors une valuation classique
-  $\pAssign{v'}$ pour laquelle
-  $\pValue{v'}(!A)[\LogCL]=\False$;
+  $\pAssign v\colon \PVar \to \{\False, \True, \Undef\}$ telle que
+  $\pValue v(!A)[\LogKs] = \False$,
+  il existe une valuation
+  $\pAssign {v'}\colon \PVar \to \{\False, \True\}$ telle que
+  $\pValue {v'}(!A)[\LogCL] = \False$.
+  Cela établit le résultat pour~$\LogLP$, puisque $\LogKs$ et $\LogLP$ ont
+  les mêmes fonctions de vérité caractéristiques, et que $\False$ est la seule
+  valeur de vérité de $\LogLP$ qui ne soit pas désignée (c'est la seule différence entre $\LogLP$ et~$\LogKs$). Ainsi, si
+  $\Entails/[\LogLP] !A$, pour une valuation
+  $\pAssign v$,
+  $\pValue v(!A)[\LogLP] = \pValue v[\LogKs](!A) = \False$.
+  Par l'affirmation que nous démontrons,
+  $\pValue{v'}[\LogCL](!A) = \False$;
   par conséquent,
   $\Entails/[\LogCL] !A$.
 
@@ -120,45 +113,36 @@ langage commun.
   \]
   Nous montrons par induction sur~$!A$
   que (a) si
-  $\pValue{v}(!A)[\LogKs]=\False$,
+  $\pValue v(!A)[\LogKs] = \False$,
   alors
-  $\pValue{v'}(!A)[\LogCL]=\False$,
+  $\pValue {v'}(!A)[\LogCL] = \False$,
   et que (b) si
-  $\pValue{v}(!A)[\LogKs]=\True$,
+  $\pValue v(!A)[\LogKs] = \True$,
   alors
   $\pValue{v'}(!A)[\LogCL]=\True$.
   \begin{enumerate}
     \item Cas de base : $!A\ident p$.
     D'après la \olref[syn][val]{defn:pValue},
-    $\pValue{v}(p)[\LogKs]
-    =\pAssign{v}(p)$ et
-    $\pValue{v'}(p)[\LogCL]
-    =\pAssign{v'}(p)$. Si la première
-    valeur est $\False$, la seconde
-    l'est aussi par définition de
-    $\pAssign{v'}$; si elle est
-    $\True$, la seconde l'est aussi.
-    Ainsi (a) et (b) sont établies.
+    $\pValue v(!A)[\LogKs] = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$,
+    ce qui implique à la fois (a) et~(b).
 
     Pour l'hérédité, examinons les cas
     suivants.
     \item $!A\ident\lnot !B$.
     \begin{enumerate}
       \item Supposons que
-      $\pValue{v}(\lnot !B)[\LogKs]
-      =\False$. D'après la définition
+      $\pValue v(\lnot!B)[\LogKs] = \False$. D'après la définition
       de $\tf{\lnot}[\LogKs]$,
-      $\pValue{v}(!B)[\LogKs]=\True$.
+      $\pValue v(!B)[\LogKs] = \True$.
       L'hypothèse d'induction~(b)
       donne
-      $\pValue{v'}(!B)[\LogCL]=\True$,
+      $\pValue {v'}(!B)[\LogCL] = \True$,
       donc
-      $\pValue{v'}(\lnot !B)[\LogCL]
-      =\False$.
+      $\pValue {v'}(\lnot !B)[\LogCL] = \False$.
       \item Supposons que
-      $\pValue{v}(\lnot !B)[\LogKs]
-      =\True$. Alors
-      $\pValue{v}(!B)[\LogKs]=\False$.
+      $\pValue v(\lnot!B)[\LogKs] = \True$. D'après la définition
+      de $\tf{\lnot}[\LogKs]$,
+      $\pValue v(!B)[\LogKs] = \False$.
       L'hypothèse d'induction~(a)
       donne
       $\pValue{v'}(!B)[\LogCL]=\False$,
@@ -170,25 +154,24 @@ langage commun.
     \item $!A\ident(!B\land !C)$.
     \begin{enumerate}
       \item Supposons que
-      $\pValue{v}(!B\land !C)[\LogKs]
-      =\False$. Alors
-      $\pValue{v}(!B)[\LogKs]=\False$
+      $\pValue v(!B \land !C)[\LogKs] = \False$. D'après la définition
+      de $\tf{\land}[\LogKs]$,
+      $\pValue v(!B)[\LogKs] = \False$
       ou
-      $\pValue{v}(!C)[\LogKs]=\False$.
+      $\pValue v(!B)[\LogKs] = \False$.
       L'hypothèse d'induction~(a)
-      donne, respectivement,
-      $\pValue{v'}(!B)[\LogCL]=\False$
+      donne
+      $\pValue {v'}(!B)[\LogCL] = \False$
       ou
-      $\pValue{v'}(!C)[\LogCL]=\False$;
+      $\pValue {v'}(!C)[\LogCL] = \False$;
       ainsi
-      $\pValue{v'}(!B\land !C)[\LogCL]
-      =\False$.
+      $\pValue {v'}(!B \land !C)[\LogCL] = \False$.
       \item Supposons que
-      $\pValue{v}(!B\land !C)[\LogKs]
-      =\True$. Alors
-      $\pValue{v}(!B)[\LogKs]=\True$
+      $\pValue v(!B \land !C)[\LogKs] = \True$. D'après la définition
+      de $\tf{\land}[\LogKs]$,
+      $\pValue v(!B)[\LogKs] = \True$
       et
-      $\pValue{v}(!C)[\LogKs]=\True$.
+      $\pValue v(!B)[\LogKs] = \True$.
       L'hypothèse d'induction~(b)
       donne
       $\pValue{v'}(!B)[\LogCL]=\True$
@@ -207,13 +190,9 @@ langage commun.
   établit le résultat pour les formules
   ne contenant que $\lnot$ et~$\land$.
   Dans $\LogKs$ comme dans $\LogCL$,
-  et pour toute valuation~$\pAssign{v}$,
-  $\pValue{v}(!B\lor !C)
-  =\pValue{v}(\lnot(\lnot !B\land
-  \lnot !C))$ et
-  $\pValue{v}(!B\lif !C)
-  =\pValue{v}(\lnot(!B\land
-  \lnot !C))$.
+  et pour toute valuation~$\pAssign v$,
+  $\pValue v(!B \lor !C) = \pValue v(\lnot(\lnot!B \land \lnot !C))$ et
+  $\pValue v(!B \lif !C) = \pValue v(\lnot(!B \land \lnot !C))$.
 \end{proof}
 
 \begin{prob}
@@ -231,16 +210,15 @@ est une tautologie de~$\LogHal$.
 \end{prob}
 
 Bien qu'elles aient les mêmes
-tautologies que la logique classique
-sur le langage commun des quatre
-connecteurs, leurs relations de
+tautologies que la logique classique,
+leurs relations de
 conséquence diffèrent. Ainsi,
 $\LogLP$ est \emph{paraconsistante} :
 $\lnot p,p\Entails/ q$. Le principe
 d'explosion
 $\lnot !A,!A\Entails !B$
 ne vaut donc pas en général. Il vaut
-dans certains cas, par exemple si
+pour certains cas de $!A$ et~$!B$, par exemple si
 $!B$ est une tautologie.
 
 \begin{prob}
@@ -258,7 +236,7 @@ $!B$ est une tautologie.
   \end{enumerate}
 \end{prob}
 
-Une autre logique désigne à la fois $\True$ et $\Undef$ :
+Que se passe-t-il si l'on désigne $\Undef$ dans $\LogLuk[3]$?
 
 \begin{defn}
   La \emph{logique R-Mingle à trois valeurs}~$\LogRM[3]$ est définie
@@ -272,18 +250,8 @@ Une autre logique désigne à la fois $\True$ et $\Undef$ :
     \item $\True$ et $\Undef$ sont
     désignées, c'est-à-dire
     $V^+=\{\True,\Undef\}$.
-    \item Le conditionnel a pour table de vérité :
-\[
-\begin{array}{c|ccc}
-\tf{\lif} & \True & \Undef & \False\\
-\hline
-\True & \True & \False & \False\\
-\Undef & \True & \Undef & \False\\
-\False & \True & \True & \True
-\end{array}
-\]
-    Les fonctions de vérité des autres connecteurs sont celles de la
-    logique de \L ukasiewicz~$\LogLuk[3]$, et $\tf{\lfalse}=\False$.
+    \item Les fonctions de vérité sont les mêmes que celles de la
+    logique de \L ukasiewicz~$\LogLuk[3]$.
   \end{enumerate}
 \end{defn}
 
@@ -313,7 +281,7 @@ au lieu de~$\{\True\}$.
   $V=\{\False,\Undef,\True\}$,
   $V^+=\{\True,\Undef\}$ et les
   fonctions de vérité de la logique
-  de G\"odel à trois valeurs définit
+  de G\"odel à $3$ valeurs définit
   la logique classique.
 \end{prop}
 
@@ -334,12 +302,11 @@ au lieu de~$\{\True\}$.
   \olref[mvl][thr][mul]{prop:LP-taut-CL},
   mais montrer, au lieu des propriétés
   (a) et (b), que
-  $\pValue{v}(!A)[\LogGod]=\False$
+  $\pValue v(!A)[\LogGod] = \False$
   si et seulement si
-  $\pValue{v'}(!A)[\LogCL]=\False$;
+  $\pValue {v'}(!A)[\LogCL] = \False$;
   il s'ensuit que
-  $\pValue{v}(!A)[\LogGod]
-  \in\{\True,\Undef\}$ si et
+  $\pValue v(!A)[\LogGod] \in \{\True,\Undef\}$ si et
   seulement si
   $\pValue{v'}(!A)[\LogCL]=\True$.
   Expliquer pourquoi cela établit

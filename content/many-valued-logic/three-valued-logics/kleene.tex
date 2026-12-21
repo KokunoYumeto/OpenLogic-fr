@@ -54,7 +54,7 @@ l'autre membre est indéfini. De même,
 pour une disjonction calculée en
 parallèle, nous pouvons nous arrêter
 dès que l'une des procédures renvoie
-$\True$ : le résultat doit être vrai.
+vrai : le résultat doit être vrai.
 Dans cette approche, nous pouvons
 donc connaître la valeur d'un énoncé
 composé même si celle d'un de ses
@@ -65,7 +65,7 @@ plutôt que comme «~indéfinie~».
 L'évaluation qui attend les deux résultats correspond aux tables
 de la logique faible de Kleene. Celle qui peut s'arrêter dès
 qu'un résultat suffit correspond aux tables de la logique forte.
-Dans les deux cas, le conditionnel $!A\lif !B$ se définit par
+Dans les deux cas, le conditionnel se définit comme équivalent à
 $\lnot !A\lor !B$.
 
 \begin{defn}
@@ -73,7 +73,7 @@ La \emph{logique forte de Kleene}
 $\LogKs$ est définie par la matrice
 suivante :
 \begin{enumerate}
-  \item Le fragment de $\Lang L_0$ dont les connecteurs sont $\lnot$,
+  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
   $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
@@ -123,7 +123,7 @@ La \emph{logique faible de Kleene}
 $\LogKw$ est définie par la matrice
 suivante :
 \begin{enumerate}
-  \item Le fragment de $\Lang L_0$ dont les connecteurs sont $\lnot$,
+  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
   $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
@@ -169,15 +169,14 @@ suivante :
 \end{defn}
 
 \begin{prop}
-  $\LogKs$ et $\LogKw$ n'ont aucune tautologie dans le langage sans
-  constantes des deux matrices.
+  $\LogKs$ et $\LogKw$ n'ont aucune tautologie.
 \end{prop}
 
 \begin{proof}
-  Si $\pAssign{v}(p)=\Undef$ pour
+  Si $\pAssign v(p) = \Undef$ pour
   toute variable propositionnelle~$p$,
   alors toute formule~$!A$ a la
-  valeur $\pValue{v}(!A)=\Undef$,
+  valeur $\pValue v(!A) = \Undef$,
   car, dans les deux logiques,
   \[
     \tf{\lnot}(\Undef)

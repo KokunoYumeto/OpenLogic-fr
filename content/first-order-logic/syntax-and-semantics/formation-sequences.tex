@@ -24,8 +24,8 @@ d'abord une chaîne quelconque de symboles d'un langage~$\Lang L$.
 \ollabel{defn:string}
 Soit $\Lang L$ un langage du premier ordre. Une \emph{chaîne sur
 $\Lang L$} est une suite finie de symboles de~$\Lang L$. Lorsque
-le contexte fixe clairement ce langage, nous parlerons simplement
-de \emph{chaîne}.
+le contexte fixe clairement le langage~$\Lang L$, nous parlerons
+souvent d'une chaîne sur~$\Lang L$ simplement comme d'une \emph{chaîne}.
 \end{defn}
 
 \begin{ex}
@@ -42,8 +42,8 @@ $\tuple{t_0,\dotsc,t_n}$, est une \emph{séquence de formation}
 d'un terme~$t$ si $t \ident t_n$ et si, pour tout $i \leq n$, soit
 $t_i$ est !!a{variable} ou !!a{constant}, soit $\Lang L$ contient
 un !!{function}~$f$ à $k$ places et il existe des indices
-$m_1,\dotsc,m_k < i$ tels que
-$t_i \ident f(t_{m_1},\dotsc,t_{m_k})$. Au besoin, nous parlerons
+$m_0,\dotsc,m_k < i$ tels que
+$t_i \ident f(t_{m_0},\dotsc,t_{m_k})$. Au besoin, nous parlerons
 de \emph{séquence de formation d'un terme} pour distinguer ce cas.
 \end{defn}
 
@@ -172,7 +172,7 @@ Démontrer le \olref[fol][syn][fseq]{lem:fseq-init}.
 \begin{thm}
 \ollabel{thm:fseq-frm-equiv}
 $\Frm[L]$ est l'ensemble des chaînes~$!A$ sur~$\Lang L$ pour
-lesquelles il existe une séquence de formation d'une formule.
+lesquelles il existe une séquence de formation de formule pour~$!A$.
 \end{thm}
 
 \begin{proof}
@@ -185,7 +185,7 @@ Supposons que $!A$ possède une séquence de formation
 $\tuple{!A_0,\dotsc,!A_n}$. Nous montrons que $!A \in \Frm[L]$
 par induction forte sur~$n$. Notre hypothèse d'induction affirme
 que toute chaîne de symboles ayant une séquence de formation de longueur
-$m \leq n$ appartient à~$\Frm[L]$. Par la définition d'une séquence de
+$m < n$ appartient à~$\Frm[L]$. Par la définition d'une séquence de
 formation, soit $!A \ident !A_n$ est atomique, soit il existe
 $j,k < n$ tels que l'un des cas suivants se présente :
 \begin{enumerate}
@@ -198,13 +198,13 @@ $j,k < n$ tels que l'un des cas suivants se présente :
     \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
 \end{enumerate}
 Raisonnons par cas. Si $!A$ est atomique, alors
-$!A_n \in \Frm[L]$. Supposons plutôt que
-$!A \ident (!A_j \land !A_k)$. D'après le
+$!A_n \in \Frm[L_0]$. Supposons plutôt que
+$!A \equiv (!A_j \land !A_k)$. D'après le
 \olref[fol][syn][fseq]{lem:fseq-init},
 $\tuple{!A_0,\dotsc,!A_j}$ et $\tuple{!A_0,\dotsc,!A_k}$
 sont des séquences de formation de $!A_j$ et~$!A_k$. Comme ce sont des sous-suites initiales propres de la séquence de
-formation de~$!A$, chacune est de longueur au plus~$n$. Par l'hypothèse
-d'induction, $!A_j$ et~$!A_k$ appartiennent donc à~$\Frm[L]$ et, par la
+formation de~$!A$, chacune est de longueur inférieure à~$n$. Par l'hypothèse
+d'induction, $!A_j$ et~$!A_k$ appartiennent donc à~$\Frm[L_0]$ et, par la
 définition des !!{formula}s, $(!A_j \land !A_k)$ aussi. Les autres cas se traitent
 de la même façon.
 \end{proof}
@@ -215,7 +215,7 @@ analogues à celles des !!{formula}s.
 \begin{prop}
 \ollabel{prop:fseq-trm-equiv}
 $\Trm[L]$ est l'ensemble des chaînes~$t$ sur~$\Lang L$ pour
-lesquelles il existe une séquence de formation d'un terme.
+lesquelles il existe une séquence de formation de terme pour~$t$.
 \end{prop}
 
 \begin{proof}
@@ -235,13 +235,15 @@ les deux sortes en considérant les séquences de formation minimales.
 
 \begin{defn}[Séquences de formation minimales]
 \ollabel{defn:minimal-fseq}
-Une séquence $\tuple{!A_0, \ldots, !A_n}$ de formation de~$!A$
-est \emph{minimale} si toute autre séquence de
-formation~$s$ de~$!A$ a une longueur supérieure ou égale à~$n+1$.
+Une séquence de formation $\tuple{!A_0, \ldots, !A_n}$ pour une
+formule~$!A$ est une \emph{séquence de formation minimale} pour~$!A$
+si, pour toute autre séquence de formation~$s$ de~$!A$, la longueur
+de~$s$ est supérieure ou égale à~$n+1$.
 
 De même, une séquence de formation $\tuple{t_0, \ldots, t_n}$
-d'un terme~$t$ est \emph{minimale} si toute autre séquence de
-formation~$s$ de~$t$ a une longueur supérieure ou égale à~$n+1$.
+pour un terme~$t$ est une \emph{séquence de formation minimale}
+pour~$t$ si, pour toute autre séquence de formation~$s$ de~$t$, la
+longueur de~$s$ est supérieure ou égale à~$n+1$.
 \end{defn}
 
 Une formule ou un terme peut posséder plusieurs séquences de formation

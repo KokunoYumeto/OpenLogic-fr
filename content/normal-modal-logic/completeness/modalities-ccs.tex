@@ -50,9 +50,9 @@ obtenons :
   l'implication de droite à gauche : si $!A \in \Delta'$, alors
   $\Diamond!A \in \Delta$, pour tout $!A$ et tout $\Delta'$ tels que
   $R^\Sigma\Delta\Delta'$. Si nous stipulons que
-  $R^\Sigma\Delta\Delta'$ vaut si et seulement si $\Diamond!A \in \Delta$ pour
+  $R^\Sigma\Delta\Delta'$ vaut dès que $\Diamond!A \in \Delta$ pour
   tout $!A \in \Delta'$, cette implication est satisfaite. La
-  condition à droite de « si et seulement si » s'écrit plus brièvement
+  condition à droite de « dès que » s'écrit plus brièvement
   $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$.}
 
 La question est donc de savoir si cette définition de $R^\Sigma$
@@ -95,8 +95,8 @@ commencent par~$\Box$.
 \begin{proof}
   Si $\Gamma \Proves[\Sigma] !A$, il existe $!B_1$, \dots, $!B_k
   \in \Gamma$ tels que $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
-  (!B_k \lif !A)\cdots)$. Puisque la logique~$\Sigma$ est normale, la règle \RK{}
-  donne $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_k \lif
+  (!B_n \lif !A)\cdots)$. Puisque la logique~$\Sigma$ est normale, la règle \RK{}
+  donne $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
   \Box!A)\cdots)$. Or $\Box!B_1$, \dots, $\Box!B_k \in
   \Box\Gamma$. Par définition, $\Box\Gamma \Proves[\Sigma] \Box
   !A$.
@@ -109,7 +109,7 @@ commencent par~$\Box$.
 
 \begin{proof}
   Supposons $\Box^{-1}\Gamma \Proves[\Sigma] !A$ ; d'après le
-  \olref{lem:box1}, $\Box\Box^{-1}\Gamma \Proves[\Sigma] \Box!A$.
+  \olref{lem:box1}, $\Box\Box^{-1}\Gamma \Proves \Box!A$.
   Puisque $\Box\Box^{-1}\Gamma \subseteq \Gamma$, la monotonie donne
   aussi $\Gamma \Proves[\Sigma] \Box!A$.
 \end{proof}
@@ -250,11 +250,4 @@ $\Sigma$-cohérent complet $\Delta$ tel que $\Diamond\Delta \subseteq
     $!A \in \Delta$.} \emph{Le faire sans utiliser le
     \olref[nml][com][mod]{lem:box-iff-diamond}}.
 \end{prob}
-\begin{explain}
-Dans la présentation où seule la possibilité est primitive,
-$R^\Sigma\Delta\Delta'$ équivaut à l'inclusion
-$\Diamond\Delta'\subseteq\Delta$. L'inclusion est donc à la
-fois nécessaire et suffisante pour que $\Delta'$ soit
-accessible depuis~$\Delta$.
-\end{explain}
 \end{document}

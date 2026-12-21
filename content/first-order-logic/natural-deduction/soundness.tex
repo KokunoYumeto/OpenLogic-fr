@@ -84,8 +84,7 @@ Par hypothèse de récurrence, $\lfalse$ est une conséquence des
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$, c'est-à-dire que
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Nous aurions alors
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$, ce qui
-  contredit l'hypothèse de récurrence, puisque $\lfalse$ ne peut
-  être satisfait. Donc
+  contredit l'hypothèse de récurrence. Donc
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$.
 
 \item La dernière inférence est \Elim{\land}. Il y a deux
@@ -101,14 +100,14 @@ Par hypothèse de récurrence, $\lfalse$ est une conséquence des
 Par hypothèse de récurrence, $!A \land !B$ est une conséquence
   des hypothèses !!{undischarged}s~$\Gamma$ de~$\delta_1$.
   Considérons
-  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
+  !!a{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}.
   Il faut montrer que, si
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, alors
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
   Supposons $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$.
   Par hypothèse de récurrence, $\Gamma \Entails !A \land !B$;
   nous avons donc $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
-  Par définition, cette dernière condition équivaut à
+  Par définition, $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ si et seulement si
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ et
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$.
   Le cas où l'on conclut $!B$ à partir de $!A \land !B$ se traite
@@ -149,7 +148,8 @@ Par hypothèse de récurrence, $!A$ est une conséquence des
   \end{prooftree}
 Par hypothèse de récurrence, $!B$ est une conséquence des
   hypothèses !!{undischarged}s de~$\delta_1$, c'est-à-dire que
-  $\Gamma \cup \{!A\} \Entails !B$.
+  $\Gamma \cup \{!A\} \Entails !B$. Considérons
+  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
   Les hypothèses !!{undischarged}s de~$\delta$ sont simplement
   celles de~$\Gamma$, puisque $!A$ est déchargée à la dernière
   inférence. Montrons que
@@ -177,9 +177,8 @@ Par hypothèse de récurrence, $!B$ est une conséquence des
   \end{prooftree}
 Par hypothèse de récurrence, $\Gamma \Entails \lfalse$.
   Il faut montrer que $\Gamma \Entails !A$.
-  Sinon, il existerait
-  \iftag{FOL}{une structure~$\Struct{M}$}{une valuation~$\pAssign{v}$}
-  telle que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ et
+  Sinon, pour un certain~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$,
+  nous aurions $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ et
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$.
   Or $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ dans tous les
   cas; on aurait donc $\Gamma \Entails/ \lfalse$, contrairement
@@ -205,11 +204,10 @@ Par hypothèse de récurrence, la prémisse $!A(a)$ est une
   Puisque $\lforall[x][!A(x)]$ est un !!{sentence}, cela revient
   à montrer que $\Sat{M}{!A(x)}[s]$ pour toute assignation de
   variables~$s$ (\olref[syn][ass]{prop:sat-quant}).
-  Fixons $s$. Les éléments de $\Gamma$ étant des énoncés, on a
-  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$, d'après la \olref[syn][ass]{defn:sat} et la
-\olref[syn][ass]{defn:satisfaction}.
+  Les éléments de $\Gamma$ étant des énoncés, on a
+  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$, d'après la \olref[syn][sat]{defn:satisfaction}.
   Soit $\Struct{M'}$ la structure qui ne diffère de $\Struct{M}$
-  que par l'interprétation de $a$, avec $\Assign{a}{M'} = s(x)$.
+  que par $\Assign{a}{M'} = s(x)$.
   Puisque $a$ ne figure pas dans~$\Gamma$, on a
   $\Sat{M'}{\Gamma}$ par le
   \olref[syn][ext]{cor:extensionality-sent}.
@@ -233,8 +231,8 @@ $\Subst{!A(x)}{a}{x}$). On a donc $\Sat{M'}{!A(x)}[s]$.
 \end{enumerate}
 
 Considérons maintenant les inférences à plusieurs prémisses :
-\Elim{\lor}, \Intro{\land}, \Elim{\lnot},
-\iftag{FOL}{\Elim{\lif} et \Elim{\lexists}}{\Elim{\lif}}.
+\Elim{\lor}, \Intro{\land},
+\iftag{FOL}{\Elim{\lif} et \Elim{\lexists}}{et \Elim{\lif}}.
 \begin{enumerate}
 
 \item La dernière inférence est \Intro{\land}. On dérive

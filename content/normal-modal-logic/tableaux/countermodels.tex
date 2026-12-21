@@ -38,10 +38,10 @@
 
   Dès qu'une branche ouverte complète est obtenue, la preuve du
   \olref[cpl]{thm:tableau-completeness} donne un modèle explicite qui
-  satisfait l'ensemble initial des !!{formula}s préfixées. Pour décider une conséquence à partir d’un ensemble fini~$\Gamma$, si
-  $\Gamma \Entails !A$, il existe un !!{tableau} fermé et
-  $\Gamma \Proves !A$. Si la recherche d'un !!{tableau} fermé aboutit plutôt
-  à un !!{tableau} complet et ouvert, nous savons que
+  satisfait l'ensemble initial des !!{formula}s préfixées. Si
+  $\Gamma \Entails !A$, il existe un !!{tableau} fermé, donc
+  $\Gamma \Proves !A$. Si nous obtenons plutôt un !!{tableau} complet
+  en essayant de construire un !!{tableau} fermé, nous savons que
   $\Gamma \Entails/ !A$ et pouvons construire un contre-modèle.
 \end{explain}
 
@@ -75,7 +75,7 @@
   Le !!{tableau} n'est pas encore terminé. Examinons la seule ligne
   non cochée : la !!{formula} préfixée
   $\sFmla{\True}{\Box(p \lor q)}[1]$ à la ligne~$2$. La construction
-  systématique impose d'appliquer $\TRule{\True}{\Box}$ à chaque
+  du tableau fermé impose d'appliquer $\TRule{\True}{\Box}$ à chaque
   préfixe successeur déjà utilisé sur cette branche, donc à $1.1$
   et à $1.2$ :
   \begin{oltableau}
@@ -205,12 +205,12 @@
   \end{oltableau}
   Le !!{tableau} n'est pas encore terminé. Examinons la seule ligne
   non cochée : la !!{formula} préfixée
-  $\sFmla{\False}{\Diamond(p \land q)}[1]$ à la ligne~$3$. La
-  construction systématique impose d'appliquer
-  $\TRule{\False}{\Diamond}$ à chaque préfixe successeur déjà utilisé
+  $\sFmla{\True}{\Diamond(p \land q)}[1]$ à la ligne~$3$. La
+  construction du tableau fermé impose d'appliquer
+  $\TRule{\True}{\Diamond}$ à chaque préfixe successeur déjà utilisé
   sur cette branche, donc à $1.1$ et à $1.2$ :
   \begin{oltableau}
-    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
+    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
@@ -247,7 +247,7 @@
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
         [\pFmla{\False}{\Diamond(p \land q)}{1},
-          just = {\TRule{\False}{\lif}[1]}, checked
+          just = {\TRule{\False}{\lif}[1]}
           [\pFmla{\True}{\Diamond p}{1},
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
@@ -286,7 +286,7 @@
   $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$. Sa valuation est $V(p) =
   \{1.1\}$, car la ligne~6 contient $\sFmla{\True}{p}[1.1]$, et
   $V(q) = \{1.2\}$, car la ligne~7 contient
-  $\sFmla{\True}{q}[1.2]$. Le modèle est représenté dans la
+  $\sFmla{\True}{q}[1.1]$. Le modèle est représenté dans la
   \olref{fig:counter-Diamond} ; on peut vérifier qu'il réfute
   $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$.
   \begin{figure}
@@ -307,13 +307,4 @@
 \end{figure}
 \end{ex}          
 }
-\begin{explain}
-Dans les deux exemples, les mondes du contre-modèle sont
-les trois préfixes de la branche ouverte complète. Pour
-déterminer la valuation d'une variable, on relève les
-préfixes auxquels cette variable figure avec le signe
-$\True$ sur la branche. Les formules signées au préfixe~$1$
-donnent alors la valeur des hypothèses et de la conclusion
-au monde initial.
-\end{explain}
 \end{document}

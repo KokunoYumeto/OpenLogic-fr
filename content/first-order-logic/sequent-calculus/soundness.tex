@@ -59,7 +59,7 @@ $\Theta \Sequent \Xi$ est valide.
 Soit $\pi$ une !!{derivation} de $\Theta \Sequent \Xi$.
 Procédons par récurrence sur le nombre $n$ d'inférences de $\pi$.
 
-Si ce nombre est nul, $\pi$ se réduit à un séquent initial.
+Si ce nombre est~$0$, $\pi$ se réduit à un séquent initial.
 Tout séquent initial $!A \Sequent !A$ est valide : pour toute
 \iftag{FOL}{$\Struct M$}{$\pAssign{v}$}, on a soit
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, soit
@@ -101,8 +101,7 @@ Considérons d'abord les inférences possibles à une seule prémisse.
 
   Si $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ pour un certain
   $!C \in \Gamma$, alors $!C \in \Theta$ aussi, puisque
-  $\Theta = !A, \Gamma$ pour l'affaiblissement à gauche et
-  $\Theta = \Gamma$ pour l'affaiblissement à droite ; donc
+  $\Theta = !A, \Gamma$ ; donc
   $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ pour un certain
   $!C \in \Theta$. De même, si $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$
   pour un certain $!C \in \Delta$, alors, comme $!C \in \Xi$, on a
@@ -363,8 +362,7 @@ Considérons maintenant les inférences à deux prémisses.
   ne satisfasse pas $\Gamma, \Pi \Sequent \Delta, \Lambda$.
   Il faut montrer $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$.
   Si \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ne satisfait pas
-  $\Gamma, \Pi \Sequent \Delta, \Lambda$, alors
-  \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} ne satisfait ni
+  $\Gamma, \Pi \Sequent \Delta, \Lambda$, elle ne satisfait ni
   $\Gamma \Sequent \Delta$ ni $\Pi \Sequent \Lambda$.
   Puisque $\Gamma \Sequent \Delta, !A$ est valide,
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
@@ -416,14 +414,14 @@ Si $\Gamma$ est satisfaisable, alors il est cohérent.
 Raisonnons par contraposition. Supposons $\Gamma$ incohérent.
 Il existe alors une partie finie $\Gamma_0 \subseteq \Gamma$
 et une !!{derivation} de $\Gamma_0 \Sequent \quad$.
-D'après le \olref{thm:sequent-soundness}, ce séquent est valide.
+D'après le \olref{thm:sequent-soundness}, $\Gamma_0 \Sequent \quad$ est valide.
 Autrement dit, pour toute
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$},
 il existe $!C \in \Gamma_0$ tel que
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$.
 Puisque $\Gamma_0 \subseteq \Gamma$, cet énoncé $!C$ appartient
 aussi à $\Gamma$. Aucune \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}
-ne satisfait donc $\Gamma$, qui est ainsi insatisfaisable.
+ne satisfait donc $\Gamma$, et $\Gamma$ n'est pas satisfaisable.
 \end{proof}
 
 \end{document}

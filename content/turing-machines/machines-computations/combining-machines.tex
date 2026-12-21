@@ -28,8 +28,8 @@ servira de configuration de départ pour~$M'$.
 Pour obtenir une seule machine $M\frown M'$ ayant ce
 comportement, procédons comme suit :
 \begin{enumerate}
-    \item Renumérotons, ou renommons, tous les états de~$M'$
-    de sorte que les deux machines n'aient aucun état en
+    \item Renumérotons, ou renommons, tous les états~$Q'$ de~$M'$
+    de sorte que $M$ et~$M'$ n'aient aucun état en
     commun : $Q\cap Q'=\emptyset$.
     \item Les états de $M\frown M'$ sont ceux de $Q\cup Q'$.
     \item Son alphabet de ruban est $\Sigma\cup\Sigma'$.
@@ -37,8 +37,7 @@ comportement, procédons comme suit :
     \item Sa fonction de transition est la fonction~$\delta''$ donnée par :
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{si $q\in Q$ et
-      $\delta(q,\sigma)$ est définie}\\
+      \delta(q,\sigma) & \text{si $q\in Q$}\\
       \delta'(q,\sigma) & \text{si $q\in Q'$}\\
       \tuple{q_0',\sigma,\TMstay} & \text{si $q\in Q$ et
       $\delta(q,\sigma)$ est indéfinie}
@@ -52,9 +51,9 @@ $\sigma$ pour lequel~$M$ ne possède aucune transition
 dans l'état initial de~$M'$ sans modifier le ruban ni
 la position de la tête.
 
-Si~$M$ n'est pas disciplinée, nous ne savons pas où se
-trouve la tête à son arrêt : elle ne lit pas
-nécessairement la case~$1$. Il faut en tenir compte
+Remarquons que, si~$M$ n'est pas disciplinée, nous ne savons pas où se
+trouve la tête lorsque $M$ s'arrête, de sorte que la configuration
+d'arrêt de~$M$ ne place pas nécessairement la tête sur la case~$1$. Il faut en tenir compte
 lorsque l'on combine des machines.
 \end{explain}
 
@@ -62,7 +61,7 @@ lorsque l'on combine des machines.
 \emph{Combinaison de machines} : concevons une machine qui,
 sur une entrée composée de deux blocs de symboles
 $\TMstroke$ de longueurs $n$ et~$m$, s'arrête avec un
-seul bloc de $2(m+n)$ de ces symboles sur le ruban.
+seul bloc de $2(m+n)$ symboles $\TMstroke$ sur le ruban.
 Nous pouvons combiner deux machines déjà rencontrées :
 la machine d'addition et la machine doubleuse.
 Commençons par tracer le diagramme d'états de l'addition.
@@ -76,7 +75,7 @@ Commençons par tracer le diagramme d'états de l'addition.
   \node[state]         (C) [right of=B] {$q_2$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
@@ -101,7 +100,7 @@ la machine d'addition.
   \node[state]         (E) [below left of=D] {$q_4$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
@@ -117,7 +116,7 @@ Le diagramme complet est donné dans la
 \olref{fig:combined}.
 \begin{figure}
 \[
-\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.62cm,
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
   \tikzstyle{every state}=[fill=none,draw=black,text=black]
   \node[initial,state] (A)              {$q_0$};
@@ -132,7 +131,7 @@ Le diagramme complet est donné dans la
   \node[state]         (6) [left of=5]  {$q_9$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
@@ -160,8 +159,7 @@ Le diagramme complet est donné dans la
     Si~$M$ et~$M'$ sont disciplinées et calculent respectivement
     $f\colon\Nat^k\to\Nat$ et
     $f'\colon\Nat\to\Nat$, alors $M\frown M'$
-    calcule~$\comp{f}{f'}$. Si les deux machines ont le même alphabet
-    de ruban, $M\frown M'$ est aussi disciplinée.
+    est disciplinée et calcule~$\comp{f}{f'}$.
 \end{prop}
 
 \begin{proof}
@@ -170,7 +168,7 @@ Le diagramme complet est donné dans la
     la case~$1$. Si l'on passe alors à l'état initial
     de~$M'$, la machine s'arrête avec la sortie
     $f'(m)$, de nouveau sur la case~$1$.
-    Si les alphabets de ruban coïncident, les autres conditions de la
+    Les autres conditions de la
     \olref[dis]{defn:disciplined} sont également satisfaites.
 \end{proof}
 

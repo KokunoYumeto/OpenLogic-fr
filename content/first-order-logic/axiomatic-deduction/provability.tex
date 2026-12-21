@@ -8,8 +8,8 @@
 \begin{document}
 
 \iftag{FOL}
-      {\olfileid[fr]{fol}{axd}{pva}}
-      {\olfileid[fr]{pl}{axd}{pva}}
+      {\olfileid[fr]{fol}{axd}{prv}}
+      {\olfileid[fr]{pl}{axd}{prv}}
 
 \olsection{Propriétés de la \usetoken{s}{derivability}}
 
@@ -73,11 +73,8 @@ $\Gamma \Proves !A \lif !B$.}{}
 \end{prop}
 
 \begin{proof}
-Dans chaque cas, choisissons les sous-ensembles finis de~$\Gamma$
-qui contiennent les hypothèses effectivement utilisées.
 \begin{enumerate}
-\item Supposons que $\Gamma_0 \cup \{!A\} \Proves \lfalse$
-et que $\Gamma_1 \Proves !A$.
+\item Supposons que $\Gamma_0 \cup \{!A\} \Proves \lfalse$.
 
 \begin{derivation}
 1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\
@@ -89,18 +86,16 @@ Comme $\Gamma_0 \subseteq \Gamma$ et $\Gamma_1 \subseteq \Gamma$,
 on a $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, d'où
 $\Gamma \Proves \lfalse$.
 
-\item Supposons que $\Gamma_0 \cup\{!A\} \Proves \lfalse$.
+\item Supposons que $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
 
 \begin{derivation}
-1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\
-2. & $\Gamma_0 \Proves !A \lif \lfalse$ & théorème de la déduction \\
-3. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0 \\
-4. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 3 \\
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & théorème de la déduction \\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0 \\
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\
 \end{derivation}
 
-La monotonie donne $\Gamma \Proves \lnot !A$.
-
-\item Supposons que $\Gamma_0 \cup \{!A\} \Proves \lfalse$
+\item Supposons que $\Gamma \cup \{ !A \} \Proves \lfalse$
 et que $\Gamma_1 \cup \{\lnot !A\} \Proves \lfalse$.
 
 \begin{derivation}
@@ -140,7 +135,7 @@ Supposons que $\Gamma_0 \Proves !A \land !B$.
 \begin{derivation}
 1. & $\Gamma_0 \Proves !A \land !B$ & hyp. \\
 2. & $\Gamma_0 \Proves (!A\land !B) \lif !A$ & Ax0 \\
-3. & $\Gamma_0 \Proves !A$ & MP 1, 2 \\
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
 \end{derivation}
 
 La monotonie donne $\Gamma \Proves !A$. Une !!{derivation}
@@ -151,8 +146,7 @@ analogue établit $\Gamma \Proves !B$.}}
 
 % prop:provability-mp
 \tagitem{defIf}{}{\iftag{probIf}{Exercice.}{
-Choisissons une partie finie commune $\Gamma_0 \subseteq \Gamma$ telle que
-$\Gamma_0 \Proves !A$ et $\Gamma_0 \Proves !A \lif !B$.
+Supposons à la fois que $\Gamma_0 \Proves !A$ et $\Gamma_0 \Proves !A \lif !B$.
 
 \begin{derivation}
 1. & $\Gamma_0 \Proves !A$ & hyp. \\
@@ -160,7 +154,7 @@ $\Gamma_0 \Proves !A$ et $\Gamma_0 \Proves !A \lif !B$.
 3. & $\Gamma_0 \Proves !B$ & MP 1, 2 \\
 \end{derivation}
 
-Comme $\Gamma_0 \subseteq \Gamma$, nous obtenons
+Comme $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, cela signifie que
 $\Gamma \Proves !B$.}}
 
 % prop:provability-lif
@@ -186,7 +180,7 @@ Le cas $\Gamma \Proves !B$ est analogue :
 
 \begin{probtag}{probOr,probAnd,probIf}
 Achever la démonstration de la
-\olref[fol][axd][pva]{prop:provability-properties}.
+\olref[fol][axd][prv]{prop:provability-properties}.
 \end{probtag}
 
 \begin{thm}[Généralisation]\ollabel{thm:Generalization}
@@ -196,9 +190,8 @@ $\Gamma \Proves \lforall[x][!A]$.
 \end{thm}
 
 \begin{proof}
-Procédons par récurrence sur la construction de
-$\mathsf{Thm}_\Gamma$, l'ensemble des formules déductibles
-de~$\Gamma$. Si $!A$ est un axiome, sa clôture
+Procédons par récurrence sur $\mathsf{Thm}_\Gamma$ : si $!A$ est un
+axiome, sa clôture
 $\lforall[x][!A]$ est également un axiome. Si $!A\in\Gamma$,
 alors $x$ n'est pas libre dans $!A$ ; par \textbf{Ax3},
 $!A\lif\lforall[x][!A]$ est un axiome, et le modus ponens
@@ -237,9 +230,9 @@ $\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}$.
 Elle démontre $\Subst{!A}{x}{c}$ à partir de $\Gamma$.
 En effet, pour chaque $i=1,\ldots,n$ :
 \begin{itemize}
-\item si $!A_i$ est un axiome, alors
+\item si $!A$ est un axiome, alors
 $\Subst{!A_i}{x}{c}$ en est un également ;
-\item si $!A_i\in\Gamma$, alors $c$ n'y figure pas, donc
+\item si $!A_i\in\Gamma$, alors comme $c$ ne figure pas dans $\Gamma$, nous avons
 $\Subst{!A_i}{x}{c}=!A_i\in\Gamma$ ;
 \item si $!A_i$ s'obtient par modus ponens à partir de
 $!A_j$ et de $!A_j\lif !A_i$, alors
@@ -277,14 +270,13 @@ $\Subst{!A}{y}{c}$.
 
 \begin{proof}
 Si $x$ n'était pas !!{free for} $y$ dans
-$\Subst{!A}{y}{c}$, une occurrence libre de $y$ dans
+$\Subst{!A}{y}{x}$, une occurrence libre de $y$ dans
 $\Subst{!A}{y}{c}$ se trouverait dans la portée d'un
-quantificateur liant $x$. Or, par hypothèse, $y$ n'est
+quantificateur $\lforall[x]$. Or, par hypothèse, $y$ n'est
 pas libre dans $!A$ : toutes ces occurrences proviennent
 donc de la substitution $\Subst{}{y}{c}$. Une occurrence
-de $c$ dans $!A$ se trouve alors dans la portée de ce
-quantificateur, ce qui contredit le fait que $x$ est
-!!{free for} $c$ dans $!A$.
+de $c$ se trouve alors dans la portée de $\lforall[x]$ et
+$x$ n'est pas !!{free for} $c$ dans $!A$.
 \end{proof}
 
 \begin{lem}[Changement de variable liée]
@@ -300,12 +292,9 @@ ne fait pas intervenir $c$.
 Par hypothèse, $y$ est !!{free for} $c$ dans $!A$ et
 $x$ n'est pas libre dans $!A$. Le lemme précédent,
 \olref{lem:free-for}, montre donc que $y$ est !!{free for}
-$x$ dans $\Subst{!A}{x}{c}$. Par \textbf{Ax1},
-\[
-\lforall[x][\Subst{!A}{x}{c}]
-\lif\Subst{!A}{x}{c}\Subst{}{y}{x}
-\]
-est un axiome.
+$x$ dans $\Subst{!A}{x}{c}$. Il s'ensuit que
+$\lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{x}{c} \Subst{}{y}{x}$
+est un axiome (\textbf{Ax1}).
 Puisque $x$ n'est pas libre dans $!A$,
 $\Subst{!A}{x}{c}\Subst{}{y}{x}=\Subst{!A}{y}{c}$.
 Ainsi,
@@ -343,9 +332,10 @@ Puisque $\Gamma\Proves !A$ et que $c$ ne figure pas dans
 $\Gamma$, la généralisation faible donne !!a{variable} $y$
 ne figurant pas dans $!A$ telle que
 $\Gamma\Proves\lforall[y][\Subst{!A}{y}{c}]$.
-La variable $y$ n'est donc pas libre dans $!A$ et est aussi
-!!{free for} $c$ dans $!A$. Par hypothèse, $x$ satisfait ces
-mêmes conditions. Le lemme de changement de variable liée
+Puisque $y$ ne figure pas dans $!A$ (du tout), elle n'est pas libre
+dans $!A$ et est aussi !!{free for} $c$ dans $!A$ ; si de plus (par
+hypothèse) $x$ n'est pas libre dans $!A$ et est !!{free for} $c$ dans
+$!A$, alors les conditions d'un changement de variable liée sont
 s'applique, et donne
 $\Proves\lforall[x][\Subst{!A}{x}{c}]
 \equiv\lforall[y][\Subst{!A}{y}{c}]$.
@@ -353,7 +343,6 @@ On en déduit $\Gamma\Proves\lforall[x][\Subst{!A}{x}{c}]$.
 \end{proof}
 
 \begin{thm}\ollabel{thm:provability-quantifiers}
-On suppose que $t$ est libre pour $x$ dans $!A(x)$.
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{Si $\Gamma\Proves !A(t)$, alors
 $\Gamma\Proves\lexists[x][!A(x)]$.}{}
@@ -373,8 +362,7 @@ $\Gamma_0\Proves\lforall[x][!A(x)]$.
 1. & $\Gamma_0\Proves\lforall[x][!A(x)]$ & hyp. \\
 2. & $\Gamma_0\Proves\lforall[x][!A(x)]\lif\Subst{!A}{t}{x}$ & Ax1 \\
 3. & $\Gamma_0\Proves\Subst{!A}{t}{x}$ & MP 1, 2 \\
-\end{derivation}
-La monotonie permet de conclure pour~$\Gamma$.}{}
+\end{derivation}}{}
 \end{tagenumerate}
 \end{proof}
 

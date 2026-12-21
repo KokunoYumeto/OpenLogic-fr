@@ -146,10 +146,8 @@ $\eq[(x'+\num n')][(x+\num n')']$.
 La chaîne d'égalités suivante est démontrable dans $\Th{Q}$ :
 \begin{eqnarray*}
 (x' + \num n') & \eq & (x' + \num n)' \quad \text{axiome 5} \\
-& \eq & (x + \num n')' \quad \text{hypothèse d'induction et axiome 5}
+& \eq & (x + \num n')' \quad \text{d'après l'hypothèse d'induction}
 \end{eqnarray*}
-La dernière ligne utilise aussi l'axiome 5 pour réécrire
-le successeur de la somme.
 \end{proof}
 
 \begin{lem}
@@ -176,14 +174,12 @@ Voici l'idée : supposons que $\eq[(y'+x)][0]$.
 Si $x$ vaut 0, nous avons $\eq[(y'+0)][0]$.
 Mais l'axiome 4 de $\Th{Q}$ donne $\eq[(y'+0)][y']$,
 tandis que l'axiome 2 donne $\eq/[y'][0]$ :
-nous obtenons une contradiction.
-Si $x$ est différent de $0$, l'axiome 3 fournit un $z$
-tel que $\eq[x][z']$. Nous avons alors
+nous obtenons une contradiction. Donc
+$\lforall[y][\eq/[(y'+x)][0]]$. Si $x$ est différent de $0$,
+l'axiome 3 fournit un $z$ tel que $\eq[x][z']$. Nous avons alors
 $\eq[(y'+z')][0]$ ; l'axiome 5 donne
 $\eq[(y'+z)'][0]$, ce qui contredit de nouveau
-l'axiome 2. Les deux cas conduisent donc à une contradiction,
-et nous pouvons conclure
-$\lforall[y][\eq/[(y'+x)][0]]$.
+l'axiome 2.
 
 Pour le point 2, procédons par induction sur $n$.
 Considérons le cas de base, $n=0$.
@@ -210,11 +206,9 @@ L'argument a, en réalité, une portée plus générale.
 D'après la définition de la représentabilité, toute théorie
 qui étend $\Th{Q}$, ou dans laquelle on peut interpréter
 $\Th{Q}$, peut représenter les fonctions calculables.
-Réciproquement, si une théorie est cohérente, distingue
-démontrablement les numéraux distincts et dispose d'un système
-de !!{derivation}s dont les preuves sont effectivement
-vérifiables, toute fonction qu'elle représente est
-calculable.
+Mais, réciproquement, dans tout système de !!{derivation}
+où la notion de preuve est calculable, toute fonction représentable
+est calculable.
 Ainsi, les fonctions calculables peuvent aussi être
 caractérisées comme celles qui sont représentables dans
 l'arithmétique de Peano, ou même dans la théorie des
@@ -223,8 +217,7 @@ Comme Gödel l'a remarqué, ce résultat peut surprendre.
 Nous verrons que les questions de démontrabilité dépendent
 étroitement de la théorie considérée : en gros, des axiomes
 plus forts permettent de démontrer davantage.
-Pourtant, dans une large classe de théories axiomatiques
-satisfaisant les conditions précédentes, les fonctions
+Pourtant, dans une large classe de théories axiomatiques, les fonctions
 représentables sont exactement les fonctions calculables.
 \end{explain}
 

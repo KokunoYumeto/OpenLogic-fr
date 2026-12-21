@@ -23,230 +23,120 @@ entraînent
 $\Struct{N}\models_L !E$.
 Alors~$!E$ est équivalent à un
 !!{sentence}~$!D$ du premier ordre :
-$\Mod(L){!E}=\Mod(F){!D}$.
+$\Mod(L){!E} = \Mod(L){!D}$.
 \end{lem}
 
 \begin{proof}
-Fixons un tel~$n$. La
-\olref[bas][pis]{prop:qr-finite}
-montre que, dans un langage
-relationnel fini, les énoncés
-du premier ordre de rang de
-quantification au plus~$n$
-ont seulement un nombre fini
-de classes d'équivalence logique.
-Pour toute !!{structure}~$\Struct{M}$,
-choisissons des représentants de
-ces classes et notons
-$!D_{\Struct{M}}$ la conjonction
-de ceux qui sont vrais dans
-$\Struct{M}$. Ainsi,
-$\Struct{N}\models !D_{\Struct{M}}$
-si et seulement si
-$\Struct{N}\equiv_n\Struct{M}$.
+Soit $n$ tel que deux !!{structure}s $n$-équivalentes
+$\Struct{M}$ et $\Struct{N}$ quelconques s'accordent sur
+la valeur assignée à~$!E$. Rappelons la
+\olref[bas][pis]{prop:qr-finite} : il n'existe qu'un
+nombre fini de !!{sentence}s du premier ordre dans un
+!!{language} fini dont le rang de quantification ne
+dépasse pas~$n$, à équivalence logique près. Maintenant,
+pour chaque !!{structure} fixée~$\Struct{M}$, soit
+$!D_{\Struct{M}}$ la conjonction de tous les !!{sentence}s
+du premier ordre~$!E$ vrais dans~$\Struct{M}$ tels que
+$\QuantRank{!E} \le n$ (cette conjonction est finie), de
+sorte que $\Struct{N} \models !D_{\Struct{M}}$ si et
+seulement si $\Struct{N} \equiv_n \Struct{M}$. Posons
+ensuite $!D = \textstyle\bigvee \Setabs{!D_{\Struct{M}}}{\Struct{M} \models_L !E}$ ;
+cette disjonction est également finie (à équivalence
+logique près).
 
-Parmi les types ainsi obtenus,
-retenons ceux des structures qui
-satisfont~$!E$, puis prenons la
-disjonction finie correspondante :
-\[
-!D=\bigvee
-  \Setabs{!D_{\Struct{M}}}{
-    \Struct{M}\models_L !E},
-\]
-où l'on ne garde qu'un représentant
-par classe; la disjonction vide
-désigne une contradiction. Si
-$\Struct{N}\models !D$, elle
-est $n$-équivalente à une
-structure satisfaisant~$!E$;
-l'hypothèse donne donc
-$\Struct{N}\models_L !E$.
-Réciproquement, si
-$\Struct{N}\models_L !E$, son
-type est l'un des disjoints de
-$!D$, et $\Struct{N}\models !D$.
-Les deux classes de modèles
-coïncident.
+La conclusion $\Mod(L){!E} = \Mod(L){!D}$ s'ensuit. En
+effet, si $\Struct{N} \models_L !D$, alors pour une
+certaine $\Struct{M} \models_L !E$ nous avons
+$\Struct{N} \models !D_{\Struct{M}}$, d'où aussi
+$\Struct{N} \models_L !E$ (par l'hypothèse du lemme).
+Réciproquement, si $\Struct{N} \models_L !E$, alors
+$!D_\Struct{N}$ est un disjoint dans $!D$, et comme
+$\Struct{N} \models !D_\Struct{N}$, on a aussi
+$\Struct{N} \models_L !D$.
 \end{proof}
 
 \begin{thm}[Théorème de Lindström]
 \ollabel{thm:lindstrom}
-Si une logique abstraite
-\emph{normale} $\tuple{L,\models_L}$
-possède la propriété de compacité
-et la propriété de Löwenheim--Skolem
-descendante dénombrable, alors
-$\tuple{L,\models_L}\leq
-\tuple{F,\models}$. Comme la
-normalité donne l'inégalité
-inverse, les deux logiques
-sont équivalentes.
+Supposons que $\tuple{L, \models_L}$
+possède les propriétés de compacité et
+de Löwenheim--Skolem. Alors
+$\tuple{L, \models_L} \le \tuple{F, \models}$
+(donc $\tuple{L, \models_L}$ est équivalente
+à la logique du premier ordre).
 \end{thm}
 
 \begin{proof}
-Par la dépendance finie, il
-suffit de traiter un énoncé
-$!E\in L(\Lang{L})$ dans un
-langage relationnel \emph{fini}.
-Le \olref{lem:lindstrom} ramène
-la preuve à l'existence d'un
-rang~$n$ tel que deux structures
-$n$-équivalentes s'accordent
-sur~$!E$. Pour un langage fini
-et relationnel, le
-\olref[bas][pis]{thm:b-n-f}
-exprime cette équivalence par
-le va-et-vient de rang~$n$,
-$I_n(\emptyset,\emptyset)$, en incluant les constantes dans toutes les clauses atomiques de base.
+Par le \olref{lem:lindstrom}, il suffit de montrer que pour tout
+$!E \in L(\Lang{L})$, avec $\Lang{L}$ fini, il existe $n \in \Nat$
+tel que pour deux !!{structure}s $\Struct{M}$ et~$\Struct{N}$
+quelconques : si $\Struct{M} \equiv_n \Struct{N}$, alors
+$\Struct{M}$ et $\Struct{N}$ s'accordent sur~$!E$. Car alors $!E$
+est équivalent à un !!{sentence} du premier ordre, d'où
+$\tuple{L, \models_L} \le \tuple{F, \models}$ s'ensuit. Comme nous
+travaillons dans un !!{language} fini et purement relationnel,
+par le \olref[bas][pis]{thm:b-n-f} nous pouvons remplacer
+l'énoncé $\Struct{M} \equiv_n \Struct{N}$ par l'énoncé algébrique
+correspondant $I_n(\emptyset,\emptyset)$.
 
-Supposons par l'absurde qu'aucun
-rang ne suffise. Pour tout
-$n\in\Nat$, choisissons des
-structures $\Struct{M}_n$ et
-$\Struct{N}_n$ telles que
-$I_n(\emptyset,\emptyset)$,
-$\Struct{M}_n\models_L !E$ et
-$\Struct{N}_n\not\models_L !E$.
-Nous allons coder simultanément
-deux structures et la hauteur
-disponible du va-et-vient dans
-un langage auxiliaire au plus
-dénombrable.
+Étant donné $!E$, supposons par l'absurde que pour chaque $n$
+il existe des !!{structure}s $\Struct{M}_n$ et $\Struct{N}_n$
+telles que $I_n(\emptyset, \emptyset)$, mais (disons)
+$\Struct{M}_n \models_L !E$ tandis que $\Struct{N}_n \not\models_L !E$.
+Par la propriété d'isomorphisme, nous pouvons supposer que toutes
+les $\Struct{M}_n$ interprètent les constantes du langage par les
+mêmes objets ; de plus, comme il n'y a qu'un nombre fini de
+!!{sentence}s atomiques dans le langage, nous pouvons aussi supposer
+qu'elles satisfont les mêmes !!{sentence}s atomiques (nous pouvons
+prendre une sous-suite des $\Struct{M}_n$ autrement). Soit
+$\Struct{M}$ la réunion de toutes les $\Struct{M}_n$, c'est-à-dire
+l'unique !!{structure} minimale ayant chaque $\Struct{M}_n$ comme
+sous-structure. Comme dans la preuve du
+\olref[lsp]{thm:abstract-p-isom}, soit $\Struct{M}^*$ l'extension
+de $\Struct{M}$ de !!{domain} $\Domain{M} \cup \Domain{M}^{<\omega}$,
+dans le !!{language} étendu comprenant les prédicats de concaténation
+$P$ et~$Q$.
 
-Ce langage comporte deux copies disjointes renommées
-de~$\Lang{L}$, des !!{predicate}s
-unaires $U,V,T$ pour les deux
-domaines et les hauteurs, une
-relation d'ordre~$<$ sur~$T$,
-des constantes $0,t^*$, et,
-pour chaque $k\geq0$, un
-!!{predicate}~$H_k$ à $1+2k$
-places. L'énoncé
-$H_k(t,\mathbf a,\mathbf b)$
-signifie que les $k$-uplets
-$\mathbf a\in U^k$ et
-$\mathbf b\in V^k$ disposent
-encore d'une hauteur~$t$
-de va-et-vient. Pour $k=0$,
-$H_0(t)$ concerne les deux
-uplets vides. Le renommage et
-la relativisation fournissent
-des énoncés $!E_U,!E_V$
-signifiant que les structures
-des côtés~$U,V$ satisfont~$!E$. Ces structures sont prises dans
-les réduits aux copies respectives de~$\Lang{L}$, en rétablissant
-les noms d'origine lors de la comparaison.
+Définissons de même $\Struct{N}_n$, $\Struct{N}$ et $\Struct{N}^*$.
+Soit maintenant $\Struct{M}$ la !!{structure} dont le !!{domain}
+comprend les !!{domain}s de $\Struct{M}^*$ et $\Struct{N}^*$
+ainsi que les entiers naturels~$\Nat$ munis de leur ordre naturel~$\le$,
+dans le !!{language} muni de prédicats supplémentaires représentant
+les !!{domain}s $\Domain{M}$, $\Domain{N}$, $\Domain{M}^{<\omega}$
+et $\Domain{N}^{<\omega}$ ainsi que de prédicats codant les domaines
+de $\Struct{M}_n$ et $\Struct{N}_n$ au sens où :
+\begin{align*}
+  \Domain{M_n} & = \Setabs{a \in \Domain{M}}{R(a, n)}; & 
+  \Domain{N_n} & = \Setabs{a \in \Domain{N}}{S(a,n)}; \\
+  \Domain{M}^{<\omega}_n & = \Setabs{a \in \Domain{M}^{<\omega}}{R(a,n)}; &
+  \Domain{N}^{<\omega}_n & = \Setabs{a \in \Domain{N}^{<\omega}}{S(a,n)}. 
+\end{align*}
+La !!{structure}~$\Struct{M}$ possède aussi une relation ternaire $J$
+telle que $J(n, \mathbf{a}, \mathbf{b})$ vaut si et seulement si
+$I_n(\mathbf{a}, \mathbf{b})$.
 
-Considérons la théorie~$\Theta$
-qui contient $!E_U$ et
-$\lnot !E_V$, ainsi que les
-clauses suivantes, toutes
-représentables dans la logique
-normale par des énoncés du
-premier ordre :
-\begin{enumerate}
-\item $U,V,T$ sont des parties non vides
-  disjointes, avec $0,t^*\in T$; les constantes et
-  relations des deux copies
-  donnent des sous-structures
-  sur~$U$ et~$V$.
-\item $(T,<,0)$ est un ordre
-  linéaire discret de premier
-  élément~$0$, sans dernier
-  élément; chaque hauteur possède
-  un successeur immédiat et
-  chaque hauteur non nulle un
-  prédécesseur immédiat unique.
-\item Pour chaque entier naturel
-  usuel~$m$, $t^*$ se trouve
-  au-delà du $m$-ième successeur
-  de~$0$; cette condition est
-  un schéma dénombrable d'%
-  !!{sentence}s du premier ordre.
-  On ajoute $H_0(t^*)$.
-\item Pour tout~$k$ et toute
-  hauteur~$t$, $H_k(t,\mathbf a,
-  \mathbf b)$ impose $t\in T$, $\mathbf a\in U^k$ et $\mathbf b\in V^k$, ainsi que la
-  correspondance des égalités,
-  des constantes et des formules
-  atomiques du langage fini.
-  Si $t>0$ et~$s$ est son
-  prédécesseur immédiat, il
-  impose aussi les deux clauses
-  de va-et-vient :
-  \begin{align*}
-  (\forall a\in U)(\exists b\in V)
-    H_{k+1}(s,\mathbf a a,\mathbf b b),\\
-  (\forall b\in V)(\exists a\in U)
-    H_{k+1}(s,\mathbf a a,\mathbf b b).
-  \end{align*}
-\end{enumerate}
-Chaque clause du dernier type
-est du premier ordre. Comme
-$\Lang{L}$ est fini, les
-conditions atomiques pour une
-longueur de tuple fixée sont
-finies; $\Theta$ est donc
-une théorie dénombrable.
+Or il existe un !!{sentence}~$!D$ dans le !!{language}~$\Lang{L}$
+augmenté de $R$, $S$, $J$, etc., exprimant que $\le$ est un ordre
+linéaire discret avec un premier élément mais sans dernier élément
+et tel que $\Struct{M}_n \models !E$, $\Struct{N}_n \not\models !E$,
+et pour chaque $n$ dans l'ordre, $J(n, \mathbf{a}, \mathbf{b})$
+vaut si et seulement si $I_n(\mathbf{a}, \mathbf{b})$.
 
-Montrons qu'elle est finiment
-satisfaisable. Une partie finie
-ne demande que $t^*$ soit
-au-delà d'un nombre fini de
-successeurs de~$0$. Choisissons
-$n$ plus grand que ces bornes,
-prenons $T=\Nat$, $t^*=n$,
-et plaçons les copies de
-$\Struct{M}_n,\Struct{N}_n$
-sur~$U,V$. Pour $t\leq n$,
-interprétons $H_k(t,\mathbf a,
-\mathbf b)$ par la relation
-de va-et-vient de rang~$t$
-sur ces $k$-uplets; pour
-$t>n$, déclarons-la fausse.
-Les définitions récursives
-des relations de va-et-vient
-vérifient toutes les clauses,
-et $H_0(n)$ vaut par le choix
-des deux structures. Cette
-interprétation satisfait même
-toutes les clauses de~$\Theta$
-à l'exception éventuelle des
-bornes $t^*>m$ non retenues.
-
-Par compacité, $\Theta$ possède
-un modèle~$\Struct{C}$. Sa
-hauteur~$t^*$ a plus de
-prédécesseurs que tout entier
-usuel. Partant de
-$t_0=t^*$, définissons, pour
-chaque entier usuel~$k$,
-$t_{k+1}$ comme le prédécesseur
-immédiat de~$t_k$.
-Aucun~$t_k$ n'est nul : sinon
-$t^*$ serait le $k$-ième
-successeur de~$0$, contrairement
-aux bornes de~$\Theta$.
-Pour chaque~$k$, retenons les
-couples de $k$-uplets tels que
-$H_k(t_k,\mathbf a,\mathbf b)$.
-Ils décrivent des isomorphismes
-partiels, contiennent la paire
-vide par $H_0(t^*)$, et les
-clauses de~$\Theta$ donnent
-le va-et-vient de chaque paire
-vers la longueur suivante.
-Les deux sous-structures sur
-$U,V$ sont donc partiellement
-isomorphes. Par le
-\olref[lsp]{thm:abstract-p-isom},
-elles s'accordent sur~$!E$.
-Mais $\Struct{C}\models_L !E_U$
-et $\Struct{C}\models_L\lnot !E_V$,
-contradiction. Le rang~$n$
-recherché existe; le lemme
-conclut la preuve.
+À l'aide de la propriété de compacité, nous pouvons trouver un modèle
+$\Struct{M}^*$ de $!D$ dans lequel l'ordre contient un élément non
+standard~$n^*$. En particulier, $\Struct{M^*}$ contiendra alors des
+sous-!!{structure}s $\Struct{M_{n^*}}$ et $\Struct{N_{n^*}}$ telles
+que $\Struct{M_{n^*}} \models_L !E$ et
+$\Struct{N_{n^*}} \not\models_L !E$. Mais nous pouvons maintenant
+définir un ensemble $\mathcal{I}$ de paires de $k$-uplets tirés de
+$\Domain{M_{n^*}}$ et $\Domain{N_{n^*}}$ en posant
+$\tuple{\mathbf{a}, \mathbf{b}} \in \mathcal{I}$ si et seulement si
+$J(n^*-k, \mathbf{a}, \mathbf{b})$, où $k$ est la longueur de
+$\mathbf{a}$ et $\mathbf{b}$. Puisque $n^*$ est non standard, pour
+chaque $k$ standard nous avons $n^* - k >0$, et l'ensemble
+$\mathcal{I}$ témoigne du fait que
+$\Struct{M_{n^*}} \simeq_p \Struct{N_{n^*}}$. Mais par le
+\olref[lsp]{thm:abstract-p-isom}, $\Struct{M_{n^*}}$ est
+$L$-équivalente à $\Struct{N_{n^*}}$, ce qui est une contradiction.
 \end{proof}
 
 \end{document}

@@ -15,40 +15,38 @@
       {\olfileid[fr]{pl}{com}{ccs}}
 
 \Needspace{7\baselineskip}
-\iftag{FOL}
-{\olsection{Ensembles cohérents et complets d'\usetoken{p}{sentence}}}
-{\olsection{Ensembles cohérents et complets de formules}}
+\olsection{Ensembles cohérents et complets d'\usetoken{p}{sentence}}
 
 \begin{defn}[Ensemble complet]
 \ollabel{def:complete-set} Un ensemble~$\Gamma$
-\iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} est
+d'!!{sentence}s est
 \emph{!!{complete}} si et seulement si, pour
-\iftag{FOL}{tout !!{sentence}}{toute !!{formula}}~$!A$,
+tout !!{sentence}~$!A$,
 on a $!A\in\Gamma$ ou $\lnot !A\in\Gamma$.
 \end{defn}
 
 \begin{explain}
-Les ensembles !!{complete}s \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} ne laissent aucune
-question en suspens : pour chaque \iftag{FOL}{!!{sentence}}{!!{formula}}~$!A$, $\Gamma$ « dit » si $!A$ est \iftag{FOL}{vrai ou faux}{vraie ou fausse}. L'intérêt des ensembles !!{complete}s
+Les ensembles !!{complete}s d'!!{sentence}s ne laissent aucune
+question en suspens : pour chaque !!{sentence}~$!A$, $\Gamma$ « dit » si $!A$ est vrai ou faux. L'intérêt des ensembles !!{complete}s
 dépasse la démonstration du théorème de complétude. Par exemple, une théorie complète et axiomatisable est toujours décidable.
 \end{explain}
 
 \begin{explain}
 Les ensembles cohérents et !!{complete}s jouent un rôle important
 dans la démonstration de complétude : nous pouvons garantir que tout
-ensemble cohérent \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}~$\Gamma$ est inclus dans un
+ensemble cohérent d'!!{sentence}s~$\Gamma$ est inclus dans un
 ensemble cohérent et !!{complete}~$\Gamma^*$. Celui-ci contient,
-pour chaque \iftag{FOL}{!!{sentence}}{!!{formula}}~$!A$, soit $!A$, soit sa négation
+pour chaque !!{sentence}~$!A$, soit $!A$, soit sa négation
 $\lnot !A$, mais non les deux. C'est notamment vrai pour les
 \iftag{FOL}{!!{sentence}s atomiques}{!!{propositional variable}s}.
-À partir d'un ensemble cohérent et !!{complete}\iftag{FOL}{ et saturé
-dans un langage convenablement enrichi en !!{constant}s}{}, nous pouvons donc construire
+À partir d'un ensemble cohérent et !!{complete}\iftag{FOL}{ dans un
+langage convenablement enrichi en !!{constant}s}{}, nous pouvons donc construire
 \iftag{FOL}{!!a{structure}}{!!a{valuation}} dont
 \iftag{FOL}{l'interprétation des !!{predicate}s}{la valeur de vérité
 attribuée aux variables propositionnelles} est définie d'après les
 \iftag{FOL}{!!{sentence}s atomiques}{!!{propositional variable}s}
 appartenant à~$\Gamma^*$. Nous montrerons ensuite que cette
-\iftag{FOL}{!!{structure}}{!!{valuation}} satisfait \iftag{FOL}{tous les !!{sentence}s}{toutes les !!{formula}s}
+\iftag{FOL}{!!{structure}}{!!{valuation}} satisfait tous les !!{sentence}s
 de~$\Gamma^*$, et donc aussi chaque élément de~$\Gamma$.
 Pour cela, il nous faut notamment les équivalences
 $\lnot !A\in\Gamma^*$ si et seulement si
@@ -98,7 +96,7 @@ $\lnot !A\in\Gamma$. D'après les
     prfND/{pl:ntd:prv:prop:explicit-inc},
     prfAX/{pl:axd:prv:prop:explicit-inc},
     prfTab/{pl:tab:prv:prop:explicit-inc}}},
-$\Gamma$ est incohérent, contrairement à l'hypothèse. Ainsi,
+$\Gamma$ est incohérent, ce qui contredit l'hypothèse que $\Gamma$ est cohérent. Ainsi,
 $!A\notin\Gamma$ est impossible et $!A\in\Gamma$.
 
 \tagitem{defAnd}{}{%
@@ -106,8 +104,7 @@ $!A\notin\Gamma$ est impossible et $!A\in\Gamma$.
 $!A\land !B\in\Gamma$ si et seulement si $!A\in\Gamma$ et
 $!B\in\Gamma$.
 
-Pour le sens direct, supposons $!A\land !B\in\Gamma$. Par
-réflexivité, $\Gamma\Proves !A\land !B$. D'après les
+Pour le sens direct, supposons $!A\land !B\in\Gamma$. D'après les
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
     prfND/{fol:ntd:ppr:prop:provability-land},
@@ -118,10 +115,9 @@ réflexivité, $\Gamma\Proves !A\land !B$. D'après les
     prfAX/{pl:axd:ppr:prop:provability-land},
     prfTab/{pl:tab:ppr:prop:provability-land}}}, point~(1),
 $\Gamma\Proves !A$ et $\Gamma\Proves !B$. Par
-\olref{prop:ccs}\olref{prop:ccs-prov-in}, $!A\in\Gamma$ et $!B\in\Gamma$.
+\olref{prop:ccs-prov-in}, $!A\in\Gamma$ et $!B\in\Gamma$.
 
-Réciproquement, supposons $!A\in\Gamma$ et $!B\in\Gamma$.
-Par réflexivité, $\Gamma\Proves !A$ et $\Gamma\Proves !B$. D'après les
+Réciproquement, supposons $!A\in\Gamma$ et $!B\in\Gamma$. D'après les
 \iftag{FOL}{%
   \tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
     prfND/{fol:ntd:ppr:prop:provability-land},
@@ -131,8 +127,8 @@ Par réflexivité, $\Gamma\Proves !A$ et $\Gamma\Proves !B$. D'après les
     prfND/{pl:ntd:ppr:prop:provability-land},
     prfAX/{pl:axd:ppr:prop:provability-land},
     prfTab/{pl:tab:ppr:prop:provability-land}}}, point~(2),
-$\Gamma\Proves !A\land !B$. La
-\olref{prop:ccs}\olref{prop:ccs-prov-in} donne $!A\land !B\in\Gamma$.}}
+$\Gamma\Proves !A\land !B$. D'après
+\olref{prop:ccs-prov-in}, $!A\land !B\in\Gamma$.}}
 
 \tagitem{defOr}{}{%
 \iftag{probOr}{Exercice.}{%
@@ -164,8 +160,8 @@ $!B\in\Gamma$. Par réflexivité et d'après les
     prfND/{pl:ntd:ppr:prop:provability-lor},
     prfAX/{pl:axd:ppr:prop:provability-lor},
     prfTab/{pl:tab:ppr:prop:provability-lor}}}, point~(2),
-$\Gamma\Proves !A\lor !B$. La
-\olref{prop:ccs}\olref{prop:ccs-prov-in} donne $!A\lor !B\in\Gamma$.}}
+$\Gamma\Proves !A\lor !B$. D'après
+\olref{prop:ccs-prov-in}, $!A\lor !B\in\Gamma$.}}
 
 \tagitem{defIf}{}{%
 \iftag{probIf}{Exercice.}{%
@@ -181,9 +177,9 @@ hypothèses, $!A\lif !B\in\Gamma$ et $!A\in\Gamma$. D'après les
     prfND/{pl:ntd:ppr:prop:provability-lif},
     prfAX/{pl:axd:ppr:prop:provability-lif},
     prfTab/{pl:tab:ppr:prop:provability-lif}}}, point~(1),
-$\Gamma\Proves !B$. La
-\olref{prop:ccs}\olref{prop:ccs-prov-in} donne $!B\in\Gamma$, contrairement à
-l'hypothèse.
+$\Gamma\Proves !B$. Mais alors, d'après
+\olref{prop:ccs-prov-in}, $!B\in\Gamma$, ce qui contredit
+l'hypothèse que $!B\notin\Gamma$.
 
 Pour la réciproque, considérons d'abord le cas
 $!A\notin\Gamma$. Puisque $\Gamma$ est !!{complete},
@@ -197,8 +193,8 @@ $\lnot !A\in\Gamma$. D'après les
     prfND/{pl:ntd:ppr:prop:provability-lif},
     prfAX/{pl:axd:ppr:prop:provability-lif},
     prfTab/{pl:tab:ppr:prop:provability-lif}}}, point~(2),
-$\Gamma\Proves !A\lif !B$. La
-\olref{prop:ccs}\olref{prop:ccs-prov-in} donne $!A\lif !B\in\Gamma$.
+$\Gamma\Proves !A\lif !B$. D'après
+\olref{prop:ccs-prov-in}, $!A\lif !B\in\Gamma$.
 
 Considérons maintenant le cas $!B\in\Gamma$. D'après les
 \iftag{FOL}{%
@@ -210,8 +206,8 @@ Considérons maintenant le cas $!B\in\Gamma$. D'après les
     prfND/{pl:ntd:ppr:prop:provability-lif},
     prfTab/{pl:tab:ppr:prop:provability-lif},
     prfAX/{pl:axd:ppr:prop:provability-lif}}},
-point~(2), $\Gamma\Proves !A\lif !B$. La
-\olref{prop:ccs}\olref{prop:ccs-prov-in} donne $!A\lif !B\in\Gamma$.}}
+point~(2), $\Gamma\Proves !A\lif !B$. D'après
+\olref{prop:ccs-prov-in}, $!A\lif !B\in\Gamma$.}}
 \end{enumerate}
 \end{proof}
 

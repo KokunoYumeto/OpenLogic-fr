@@ -34,22 +34,20 @@ prédécesseur.
 
 Il existe une variante
 du principe de récurrence
-dans laquelle, pour
-établir $P(k)$,
-nous ne supposons pas
-seulement que la
-propriété vaut pour
-le prédécesseur
-$k-1$, mais pour
-tous les
-nombres inférieurs
-à~$k$. Cette méthode
+dans laquelle nous
+ne supposons pas
+seulement que l'énoncé
+vaut pour le prédécesseur
+$k-1$ de $k$, mais pour
+tous les nombres inférieurs
+à~$k$, et nous utilisons cette
+hypothèse pour établir l'énoncé pour~$k$. Cette méthode
 établit également
 $P(n)$ pour tout
 $n \in \Nat$.
 En effet, une fois
 $P(0)$ établi,
-la propriété vaut
+$P$ vaut
 pour tous les
 nombres inférieurs
 à~$1$. Si nous
@@ -64,9 +62,9 @@ Nous avons alors
 $P(0)$ et $P(1)$,
 soit $P(l)$ pour
 tout $l<2$.
-La même implication,
-appliquée à $k=2$,
-donne~$P(2)$,
+et puisque nous avons aussi l'implication,
+si $P(l)$ pour tout $l<2$, alors $P(2)$,
+nous pouvons conclure~$P(2)$,
 et ainsi de suite.
 
 En réalité, si nous
@@ -109,7 +107,7 @@ le cas pour $k=0$ :
 il n'existe aucun
 $l<0$. L'énoncé
 «~pour tout
-$l<0$, $P(l)$~»
+$l<0$, $P(0)$~»
 est donc vrai,
 quelle que soit~$P$.
 La démonstration
@@ -123,7 +121,7 @@ $P(0)$.
 Cette variante est
 utile lorsqu'on
 ne peut pas établir
-$P(k)$ à partir
+l'énoncé pour~$k$ à partir
 du seul cas $k-1$,
 mais qu'on a besoin
 de supposer la

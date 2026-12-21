@@ -25,7 +25,7 @@ chaque réel à partir de son développement décimal. Même un nombre
 irrationnel tel que $\sqrt{2}$ possède un développement décimal dont
 le début est :
 \[
-1{,}41421356237\ldots
+1.41421356237\ldots
 \]
 Il est très facile de modéliser les développements décimaux en
 théorie des ensembles : il suffit de les considérer comme des
@@ -33,7 +33,7 @@ fonctions $d \colon \Nat \to \Nat$, où $d(n)$ est la $n$-ième
 décimale qui nous intéresse. Il faudra ensuite une légère adaptation
 pour traiter la partie du nombre réel qui précède la virgule (ici,
 simplement~$1$), et une autre (une relation d'équivalence) pour
-garantir que, par exemple, $0{,}999\ldots = 1$. Mais il n'est pas
+garantir que, par exemple, $0.999\ldots = 1$. Mais il n'est pas
 difficile de donner ainsi, à la manière de Stevin, une construction
 parfaitement rigoureuse des nombres réels en théorie des ensembles.
 %
@@ -48,9 +48,9 @@ Stevin ne sera pas notre sujet principal ; pour en savoir davantage,
 voir \citealt{KatzKatz2012}. Considérons plutôt une idée très proche.
 Au lieu de traiter directement le développement décimal de $\sqrt{2}$,
 on peut considérer une \emph{suite} d'approximations rationnelles de
-plus en plus précises, obtenues en conservant davantage de chiffres :
+plus en plus précises de $\sqrt{2}$, obtenues en conservant davantage de chiffres :
 \[
-1;\ 1{,}4;\ 1{,}414;\ 1{,}4142;\ 1{,}41421;\ldots
+1, 1.4, 1.414, 1.4142, 1.41421,\ldots
 \]
 L'idée de représenter les réels par des « approximations de plus en
 plus précises » conduit à une nouvelle série d'observations, analogues
@@ -94,9 +94,9 @@ $(\exists\ell\in\Nat)(\forall m,n>\ell)|f(m)-f(n)|<\epsilon$.
 L'idée reste celle d'une précision prescrite : pour un degré de
 précision mesuré par $\epsilon$, on trouve un rang $\ell$ au-delà
 duquel les termes sont suffisamment proches les uns des autres.
-Notre suite $(1\,;\,1{,}4\,;\,1{,}414\,;\,1{,}4142\,;\,1{,}41421\,;\,\ldots)$
+Notre suite $1$, $1.4$, $1.414$, $1.4142$, $1.41421$\ldots
 illustre cette idée : pour approcher $\sqrt{2}$ avec une erreur
-inférieure à $\nicefrac{1}{10^n}$, il suffit de considérer les termes
+inférieure à $\nicefrac{1}{10^{n}}$, il suffit de considérer les termes
 situés après celui de rang $n$.
 
 %
@@ -123,14 +123,14 @@ $(\exists\ell\in\Nat)(\forall n>\ell)|h(n)|<\epsilon$.
 \footnote{Comparer avec la définition de
 $\lim_{x\mathord{\rightarrow}\infty}f(x)=0$ dans la
 \olref[his][set][limits]{sec}.}
-Pour deux fonctions $f,g:\Nat\to\Rat$, posons en outre
+Lorsque $f$ et $g$ sont des fonctions $\Nat \to \Rat$, posons en outre
 $(f-g)(n)=f(n)-g(n)$. Définissons alors :
 \[
-f\Realequiv g\quad\text{si et seulement si }(f-g)\text{ tend vers }0.
+f \Realequiv g \text{ si et seulement si $(f-g)$ tend vers $0$}.
 \]
 Il faut vérifier que $\Realequiv$ est une relation d'équivalence ;
 c'est bien le cas. On peut alors définir les réels comme les classes,
-pour $\Realequiv$, de toutes les suites de Cauchy de $\Nat$ dans $\Rat$.
+pour $\Realequiv$, de toutes les suites de Cauchy $\Nat \to \Rat$.
 
 %
 %
@@ -147,7 +147,7 @@ Comme d'habitude, nous noterons $\equivrep{f}{\Realequiv}$ la classe
 d'équivalence ayant $f$ pour !!a{element}. Pour alléger la lecture,
 nous omettrons désormais l'indice et écrirons simplement
 $\equivrep{f}{}$. Pour tout $q\in\Rat$, nous posons aussi
-$q_\Real=\equivrep{c_q}{}$, où $c_q$ est la fonction constante définie
+$q_{\Real} = \equivrep{c_{q}}{}$, où $c_{q}$ est la fonction constante définie
 par $c_q(n)=q$ pour tout $n\in\Nat$. Nous définissons alors les
 relations et les opérations de base sur les réels, par exemple :
 \begin{align*}
@@ -169,9 +169,6 @@ On pose $\equivrep{f}{}<\equivrep{g}{}$ si et seulement si
 $\equivrep{(g-f)}{}$ est strictement positive. Il faut vérifier que
 cette définition ne dépend pas du choix de la fonction représentante
 dans chaque classe d'équivalence.
-% Variante inactive conservée de la source. Le cas d'égalité des classes
-% est nécessaire : l'inégalité large terme à terme, seule, ne descend
-% pas au quotient.
 %\begin{align*}
 %\equivrep{f}{}\leq\equivrep{g}{}\text{ ssi }&\equivrep{f}{}=\equivrep{g}{}\text{ ou }\\
 %&( \exists \ell\in\Nat)(\forall n\in\Nat)(\ell<n\lif f(n)\leq g(n))
@@ -183,7 +180,7 @@ donnent les propriétés algébriques voulues :
 %
 %
 \begin{thm}\ollabel{thm:cauchyorderedfield}
-Les classes d'équivalence de suites de Cauchy forment un corps ordonné.
+Les classes d'équivalence de suites de Cauchy pour $\Realequiv$ forment un corps ordonné.
 \end{thm}
 
 \begin{proof}
@@ -191,7 +188,7 @@ En exercice.
 \end{proof}
 
 \begin{prob}
-Démontrer que les classes d'équivalence de suites de Cauchy forment
+Démontrer que les classes d'équivalence de suites de Cauchy pour $\Realequiv$ forment
 un corps ordonné.
 \end{prob}
 
@@ -205,19 +202,19 @@ supérieure.
 
 \begin{proof}[Esquisse de démonstration]
 Soit $S$ un ensemble non vide et majoré de suites de Cauchy. Il existe donc
-$p\in\Rat$ tel que $p_\Real$ majore~$S$. Soit $r\in S$ ; il existe alors
-$q\in\Rat$ tel que $q_\Real<\equivrep{r}{}$. Si une borne supérieure de~$S$
+$p\in\Rat$ tel que $p_{\Real}$ majore~$S$. Soit $r\in S$ ; il existe alors
+$q\in\Rat$ tel que $q_{\Real} < r$. Si une borne supérieure de~$S$
 existe, elle se trouve donc entre $q_\Real$ et $p_\Real$, bornes comprises.
 
 Nous allons nous rapprocher de cette borne supérieure simultanément
 par valeurs inférieures et supérieures. Définissons deux fonctions
-$f,g:\Nat\to\Rat$, destinées à l'approcher respectivement par valeurs
-supérieures et inférieures. Posons d'abord :
+$f, g \colon \Nat \to \Rat$, afin que $f$ s'en approche par valeurs
+supérieures et $g$ par valeurs inférieures. Posons d'abord :
 \begin{align*}
 f(0)&=p\\
 g(0)&=q
 \end{align*}
-Puis, en posant $a_n=\frac{f(n)+g(n)}2$, définissons :
+Puis, en posant $a_n = \frac{f(n) + g(n)}{2}$, définissons :
 \footnote{Il s'agit d'une définition par récurrence. Nous n'avons
 cependant pas encore justifié l'emploi de telles définitions.}
 \begin{align*}
@@ -232,7 +229,7 @@ g(n)&\text{sinon}
 \end{align*}
 Les suites $f$ et $g$ sont toutes deux de Cauchy. (On peut le vérifier assez
 facilement ; nous le laissons en exercice.) Remarquons que la fonction
-$(f-g)$ tend vers~$0$, puisque l'écart entre $f$ et $g$ est au moins divisé
+$(f-g)$ tend vers~$0$, puisque l'écart entre $f$ et $g$ est divisé
 par deux à chaque étape. Donc $\equivrep{f}{}=\equivrep{g}{}$.
 
 Montrons d'abord que $\equivrep{f}{}$ majore~$S$,

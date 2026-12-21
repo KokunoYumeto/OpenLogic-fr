@@ -7,43 +7,39 @@
 \begin{document}
 
 \olfileid[fr]{lam}{int}{pr}
-\olsection{Les fonctions \texorpdfstring{$\lambd$}{λ}-définissables et la récurrence primitive}
+\olsection{Les fonctions lambda-définissables et la récurrence primitive}
 
-Pour la récurrence primitive, un travail supplémentaire s'impose. Nous
-établissons d'abord la construction directe pour des composantes totales;
-le cas partiel général découlera de la fin de la \olref[min]{sec}.
-Nous procéderons par étapes. Supposons donnés des termes $G'$ et~$H'$ qui
-définissent respectivement les fonctions $g$ et~$h$. Nous cherchons un
-terme~$F'$ qui définisse la fonction~$f$ donnée par
+Pour la récurrence primitive, un travail supplémentaire s'impose.
+Nous procéderons par étapes. Comme auparavant, en supposant que nous
+disposons déjà de termes $G$ et $H$ qui lambda-définissent
+respectivement les fonctions $g$ et~$h$, nous voulons un terme $H$
+qui lambda-définisse la fonction~$f$ définie par
 \begin{align*}
 f(0, \vec z) & = g(\vec z) \\
-f(x+1, \vec z) & = h(x, f(x,\vec z), \vec z).
+f(x+1, \vec z) & = h(z, f(x,\vec z), \vec z).
 \end{align*}
-Nous cherchons donc~$F'$ tel que, pour tout entier naturel~$n$,
+Ainsi, en général, étant donnés des lambda-termes $G'$ et~$H'$, il
+suffit de trouver un terme~$F$ tel que
 \begin{align*}
-F'(\num{0}, \vec z) & \equiv G'(\vec z) \\
-F'(\num{n+1}, \vec z) & \equiv
-  H'(\num{n}, F'(\num{n}, \vec z), \vec z).
+F(\num{0}, \vec z) & \equiv G(\vec z) \\
+F(\overline{n+1}, \vec z) & \equiv H(\num{n}, F(\num{n}, \vec z), \vec z)
 \end{align*}
-Ici et dans la suite, $\equiv$ désigne l'équivalence~$\beta$.
-Pour $g$ et~$h$ totales, une récurrence sur~$n$ montre alors que remplacer
-$\vec z$ par des numéraux $\num{\vec m}$ fait normaliser
-$F'(\num{n},\num{\vec m})$ vers la valeur attendue.
+pour tout entier naturel~$n$ ; le fait que $G'$ et~$H'$
+lambda-définissent $g$ et~$h$ signifie que, chaque fois que nous
+remplaçons $\vec z$ par des numéraux $\num{\vec m}$,
+$F(\num{n+1}, \num{\vec m})$ se normalise vers la bonne réponse.
 
-Nous pouvons absorber les paramètres supplémentaires
-$\vec z$ dans des abstractions. Posons
+Mais pour cela, il suffit de trouver un terme~$F$ satisfaisant
 \begin{align*}
-G & = \lambd[\vec z][G'(\vec z)], \\
-H(u,v) & = \lambd[\vec z][H'(u,v(\vec z),\vec z)].
+F(\num 0) & \equiv G \\
+F(\overline {n+1}) & \equiv H(\num{n},F(\num{n}))
+\intertext{pour tout entier naturel $n$, où}
+G & = \lambd[\vec z][G'(\vec z)] \text{ et}\\
+H(u,v) & = \lambd[\vec z][H'(u,v(u,\vec z),\vec z)].
 \end{align*}
-Il suffit alors de trouver~$F$ satisfaisant
-\begin{align*}
-F(\num{0}) & \equiv G, \\
-F(\num{n+1}) & \equiv H(\num{n},F(\num{n}))
-\end{align*}
-pour tout~$n$. Posons $F'(u,\vec z)=F(u)(\vec z)$. Cette curryfication nous dispense
-de manipuler explicitement les paramètres~$\vec z$
-à chaque étape.
+Autrement dit, grâce à un artifice du lambda-calcul, nous pouvons
+éviter de nous soucier des paramètres supplémentaires~$\vec z$ : ils
+sont simplement absorbés dans la notation lambda.
 
 Avant de définir~$F$, construisons un terme qui
 représente les couples ordonnés.
@@ -60,7 +56,7 @@ Définissons d'abord le terme~$K$ par
 \[
 K(y)=\lambd[x][y].
 \]
-Autrement dit, $K=\lambd[y][\lambd[x][y]]$.
+Autrement dit, $K$ est le terme $\lambd[y][\lambd[x][y]]$.
 Pour tout~$M$, $K(M)$ est donc la fonction
 constante qui renvoie~$M$ quel que soit son
 argument.
@@ -68,31 +64,26 @@ argument.
 Définissons maintenant $D(x,y,z)$ par
 $D(x,y,z)=z(K(y))x$. Alors
 \begin{align*}
-D(M,N,\num{0}) & \red \num{0}(K(N))M \red M,
-  \quad\text{et}\\
-D(M,N,\num{1}) & \red \num{1}(K(N))M
-  \red K(N)M \red N,
+D(M,N,\num 0) & \red \num 0 (K(N)) M \red M \text{ et}\\
+D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
 \end{align*}
 comme voulu.
 \end{proof}
 
 Le terme $D(M,N)$ représente donc le couple
 $\tuple{M,N}$. Si $P$ représente un tel couple,
-$P(\num{0})$ et $P(\num{1})$ en donnent les
+$P(\num 0)$ et $P(\num 1)$ en donnent les
 projections gauche et droite. Nous noterons
 celles-ci $(P)_0$ et $(P)_1$.
 
 \begin{lem}
-Les fonctions partielles $\lambd$-définissables sont
+Les fonctions lambda-définissables sont
 fermées par récurrence primitive.
 \end{lem}
 
 \begin{proof}
-Pour les composantes totales considérées, il suffit de construire
-l'itérateur suivant. Ses équations valent pour tous termes $G$ et~$H$,
-mais ne garantissent pas à elles seules l'indéfinition stricte : une étape
-qui ignore la valeur précédente peut effacer une base indéfinie.
-Nous cherchons un terme~$F$ tel que
+Nous devons montrer qu'étant donnés des termes quelconques $G$ et
+$H$, nous pouvons trouver un terme~$F$ tel que
 \begin{align*}
 F(\num{0}) & \equiv G, \\
 F(\num{n+1}) & \equiv H(\num{n},F(\num{n}))
@@ -101,35 +92,33 @@ pour chaque entier naturel~$n$. L'idée est de
 calculer, en utilisant les numéraux comme
 itérateurs, la suite de \emph{couples}
 \[
-\tuple{\num{0},F(\num{0})},
-\tuple{\num{1},F(\num{1})},\dots.
+\tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots,
 \]
-Le premier couple est $\tuple{\num{0},G}$.
+Le premier couple est $\tuple{\num 0, G}$.
 À partir de $\tuple{\num{n},F(\num{n})}$,
-le couple suivant doit être équivalent à
+le couple suivant, $\tuple{\num{n+1}, F(\num{n+1})}$, doit être équivalent à
 $\tuple{\num{n+1},H(\num{n},F(\num{n}))}$.
 Nous allons définir un terme~$T$ qui effectue
 cette transition.
 
-Posons
+Les détails sont les suivants. Définissons $T(u)$ par
 \[
-T(u)=\tuple{\fn{Succ}((u)_0),H((u)_0,(u)_1)}.
+T(u) = \tuple{S((u)_0), H((u)_0,(u)_1)}.
 \]
-Pour tout~$n$ et tout terme~$M$, on vérifie que
+Il est maintenant facile de vérifier que, pour tout nombre~$n$,
 \[
 T(\tuple{\num{n},M})
 \red\tuple{\num{n+1},H(\num{n},M)}.
 \]
 Étant donnés $G$ et~$H$, définissons~$F(u)$ par
 \[
-F(u)=(u(T,\tuple{\num{0},G}))_1.
+F(u) = (u(T,\tuple{\num 0, G}))_1.
 \]
 Sur l'entrée~$\num{n}$, $F$ applique donc~$T$
-$n$~fois au couple $\tuple{\num{0},G}$, puis
+$n$~fois au couple $\tuple{\num 0, G}$, puis
 renvoie la seconde composante. Au départ,
 \begin{enumerate}
-\item $\num{0}(T,\tuple{\num{0},G})
-  \equiv\tuple{\num{0},G}$;
+\item $\num{0} (T, \tuple{\num 0, G}) \equiv \tuple{\num{0}, G}$;
 \item $F(\num{0})\equiv G$.
 \end{enumerate}
 Par récurrence sur~$n$, montrons les deux
@@ -143,39 +132,27 @@ relations suivantes :
 Pour la seconde, nous avons
 \begin{align*}
 F(\num{n+1})
-&\red(\num{n+1}(T,\tuple{\num{0},G}))_1 \\
-&\equiv(T(\num{n}(T,\tuple{\num{0},G})))_1 \\
+&\red(\num{n+1}(T,\tuple{\num 0,G}))_1 \\
+&\equiv(T(\num{n}(T,\tuple{\num 0,G})))_1 \\
 &\equiv(T(\tuple{\num{n},F(\num{n})}))_1 \\
 &\equiv(\tuple{\num{n+1},H(\num{n},F(\num{n}))})_1 \\
 &\equiv H(\num{n},F(\num{n})).
 \end{align*}
-Le remplacement de l'itération par le couple utilise
-l'hypothèse de récurrence. Pour la première
+Ici, nous avons utilisé l'hypothèse d'induction à
+l'avant-dernière ligne. Pour la première
 relation, nous avons
 \begin{align*}
-\num{n+1}(T,\tuple{\num{0},G})
-&\equiv T(\num{n}(T,\tuple{\num{0},G})) \\
+\num{n+1}(T,\tuple{\num 0,G})
+&\equiv T(\num{n}(T,\tuple{\num 0,G})) \\
 &\equiv T(\tuple{\num{n},F(\num{n})}) \\
 &\equiv\tuple{\num{n+1},H(\num{n},F(\num{n}))} \\
 &\equiv\tuple{\num{n+1},F(\num{n+1})}.
 \end{align*}
 La dernière ligne utilise la seconde relation.
-Nous avons ainsi établi $F(\num{0})\equiv G$
+Nous avons ainsi établi $F(\num 0) \equiv G$
 et, pour tout~$n$,
-$F(\num{n+1})\equiv H(\num{n},F(\num{n}))$,
+$F(\num {n+1}) \equiv H(\num n, F(\num{n}))$,
 comme souhaité.
 \end{proof}
-
-La construction ci-dessus donne la valeur attendue dès que tous
-les calculs intermédiaires sont définis. Avec des fonctions
-partielles, la récurrence stricte peut être indéfinie même si le
-terme obtenu possède une forme normale. Si $g$ est partout
-indéfinie et $h$ constante zéro, $f(1,\vec z)$ est indéfinie.
-Pourtant, le terme~$H$ de la construction peut effacer le résultat
-de $F(\num{0},\vec z)$ et renvoyer~$\num{0}$.
-Pour la fermeture de la classe des fonctions partielles
-$\lambd$-définissables, on utilise leur caractérisation par les
-fonctions récursives partielles et la clôture de cette dernière
-classe par récurrence primitive.
 
 \end{document}

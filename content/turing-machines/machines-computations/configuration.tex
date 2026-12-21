@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\olfileid[fr]{tur}{mac}{con}
+\olfileid[fr]{cmp}{tur}{con}
 \olsection{Configurations et calculs}
 
 \begin{explain}
@@ -31,7 +31,7 @@ $\tuple{C,m,q}$ tel que :
 \begin{enumerate}
 \item $C\in\Sigma^*$ est une suite finie de
   symboles de~$\Sigma$;
-\item $m\in\Nat$ et $m<\len{C}$;
+\item $m\in\Nat$ est un nombre $<\len{C}$;
 \item $q\in Q$.
 \end{enumerate}
 Intuitivement, la suite~$C$ représente le contenu
@@ -57,7 +57,7 @@ désigné~$q_0$.
 La \emph{configuration initiale} de~$M$ pour
 l'entrée $I\in\Sigma^*$ est
 \[
-\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
+\tuple{\TMendtape \frown I, 1, q_0}.
 \]
 
 \end{defn}
@@ -65,8 +65,7 @@ l'entrée $I\in\Sigma^*$ est
 \begin{explain}
 Le symbole~$\frown$ désigne la \emph{concaténation} :
 la chaîne d'entrée commence immédiatement à droite
-du marqueur de début du ruban. Le~$\TMblank$ final assure que la case~$1$ existe même si l'entrée est
-vide.
+du marqueur de début du ruban.
 \end{explain}
 
 \begin{defn}
@@ -104,8 +103,8 @@ On dit que~$M$ \emph{s'arrête sur l'entrée~$I$
 après $k$ étapes} si $C_k=\tuple{C,m,q}$,
 si le symbole de rang~$m$ dans~$C$ est~$\sigma$
 et si $\delta(q,\sigma)$ n'est pas définie.
-Dans ce cas, la \emph{sortie} de~$M$ sur~$I$
-est la chaîne~$O$ ne se terminant pas par
+Dans ce cas, la \emph{sortie} de~$M$ sur~$I$ est~$O$,
+où $O$ est une chaîne de symboles ne se terminant pas par
 $\TMblank$ et telle que $C=\TMendtape\concat O\concat\TMblank^j$ pour un
 certain~$j\in\Nat$. ($\TMblank^j$ désigne une suite de $j$
 symboles~$\TMblank$.)
@@ -114,8 +113,8 @@ symboles~$\TMblank$.)
 \begin{explain}
 Selon cette définition, la sortie~$O$ de~$M$
 se termine toujours par un symbole autre que
-$\TMblank$; si, à l'étape~$k$, toutes les cases
-représentées après la première sont blanches,
+$\TMblank$; ou, si à l'étape~$k$ tout le ruban est
+rempli de~$\TMblank$ (à l'exception du~$\TMendtape$ le plus à gauche),
 $O$ est la chaîne vide.
 \end{explain}
 

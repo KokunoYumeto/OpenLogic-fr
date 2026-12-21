@@ -7,7 +7,7 @@
 \begin{document}
 
 \olfileid[fr]{sfr}{set}{pai}
-\olsection[Couples, n-uplets et produits cartésiens]{Couples, $n$-uplets et produits cartésiens}
+\olsection[Couples, n-uplets et produits cartésiens]{Couples, \emph{n}-uplets et produits cartésiens}
 
 \begin{explain}
 L'extensionnalité implique que les éléments d'un ensemble ne
@@ -129,16 +129,12 @@ $A = \{a, b, c\}$, la suite «~$bac$~» peut être considérée
 comme le triplet~$\tuple{b, a, c}$.
 Les mots, c'est-à-dire les suites de symboles, jouent un rôle essentiel
 en informatique.
-Pour distinguer les mots de longueurs différentes, représentons un mot de
-longueur $n$ par $\tuple{n,w}$, où $w \in A^n$, et posons
-$A^0 = \{\emptyset\}$. Ainsi, $\tuple{0,\emptyset}$ représente le mot vide
-et $\tuple{1,a}$ le mot d'une lettre~$a$. L'ensemble de \emph{tous} les
-mots sur~$A$ est alors
+Par convention, nous comptons les !!{element}s de~$A$ comme des
+suites de longueur~$1$, et $\emptyset$ comme la suite de longueur~$0$.
+L'ensemble de \emph{tous} les mots sur~$A$ est alors
 \[
-A^* = \bigcup_{n \in \Nat} (\{n\} \times A^n)
+A^* = \{\emptyset\} \cup A \cup A^2 \cup A^3 \cup \dots
 \]
-%
-%
 \end{ex}
 
 \end{document}

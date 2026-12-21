@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\olfileid[fr]{lam}{syn}{bet}
+\olfileid[fr]{lam}{int}{bet}
 \olsection{\texorpdfstring{$\beta$}{β}-réduction}
 
 Devant $(\lambd[m][(\lambd[y][y]) m])$,
@@ -15,11 +15,6 @@ $\lambd[m][m]$ : le second terme semble
 résulter d'une « simplification » du premier.
 La notion de \emph{$\beta$-réduction}
 formalise cette intuition.
-
-Dans la suite, nous considérons les termes à
-$\alpha$-équivalence près. La substitution sur
-ces classes est bien définie par le
-\olref[lam][syn][alp]{cor:sub}.
 
 \begin{defn}[Contraction~$\beta$, $\bredone$]
 \ollabel{defn:betacontr}
@@ -59,8 +54,8 @@ transformé en $N$ par zéro ou plusieurs
 contractions~$\beta$.
 
 \begin{defn}[$\beta$-normal]
-Un terme qui ne contient plus aucun rédex
-à contracter est dit \emph{$\beta$-normal}.
+Un terme qui ne peut plus être $\beta$-contracté
+est dit \emph{$\beta$-normal}.
 \end{defn}
 
 Si $M \bred N$ et si $N$ est $\beta$-normal,
@@ -115,7 +110,7 @@ profonde du lambda-calcul, dite
 \emph{propriété de Church--Rosser}.
 
 \begin{digress}
-En général, on peut réduire un terme de
+En général, on peut $\beta$-réduire un terme de
 plusieurs manières. On a donc proposé
 différentes stratégies; la plus courante
 est la \emph{stratégie naturelle}. Elle
@@ -154,11 +149,10 @@ la dernière y inclut la contraction~$\beta$.
 De manière informelle, deux termes sont
 $\beta$-équivalents si l'on peut passer de
 l'un à l'autre par zéro ou plusieurs
-contractions~$\beta$ ou par des étapes
-inverses. Par définition, $M$ se contracte
-en sens inverse par~$\beta$ vers $N$ si et
-seulement si $N$ se contracte par~$\beta$
-vers $M$.
+contractions~$\beta$, ou «~d'inverses~» de la contraction~$\beta$.
+L'inverse de la contraction~$\beta$ est défini de sorte que $M$ se
+contracte en sens inverse par~$\beta$ vers $N$ si et seulement si
+$N$ se contracte par~$\beta$ vers $M$.
 
 Nous étendrons encore cette relation par
 d'autres règles et noterons l'équivalence

@@ -34,14 +34,15 @@ par définition et d'après (a), tout !!{element} de~$D$ est
 Chose peut-être déroutante, il nous arrive de donner la
 justification d'une inférence \emph{avant} de la faire plutôt
 qu'au moment où nous la faisons. Supposons que nous n'ayons pas
-encore démontré $D = E$, mais que ce soit notre objectif. En
-appliquant la définition, nous pouvons reformuler cet objectif :
-il faut démontrer que tout !!{element} de~$D$ est !!a{element}
+encore démontré $D = E$, mais que nous voulions le faire. Si $D = E$ est
+la conclusion visée, nous pouvons reformuler cet objectif en
+appliquant la définition : pour démontrer $D = E$, il faut démontrer
+que tout !!{element} de~$D$ est !!a{element}
 de~$E$, et réciproquement. La démonstration aurait donc la forme
 suivante : (a) démontrer que tout !!{element} de~$D$ est
 !!a{element} de~$E$ ; (b) démontrer que tout !!{element} de~$E$
 est !!a{element} de~$D$ ; (c) en déduire, de (a) et de (b), que
-$D = E$ par définition. Cependant, nous ne l'écririons
+par définition de $=$, $D = E$. Cependant, nous ne l'écririons
 généralement pas ainsi. Nous pourrions plutôt écrire :
 \begin{quote}
 Nous voulons montrer que $D = E$. Par définition de~$=$, cela
@@ -141,14 +142,14 @@ propriété, puis on montre qu'il possède aussi la seconde.
 Autrement dit, pour démontrer quelque chose concernant
 \emph{tous} les $P$, on le démontre pour un $P$
 \emph{arbitraire}. Le nom introduit désigne précisément
-un tel objet. Nous utilisons habituellement une seule
+un $P$ arbitraire. Nous utilisons habituellement une seule
 lettre, choisie selon certaines conventions : $n$ pour
 un nombre naturel, $!A$ pour une !!{formula}, $A$ pour
 un ensemble, $f$ pour une fonction, etc.
 
 Le point délicat est de conserver cette généralité pendant
 toute la démonstration. On suppose qu'un objet arbitraire
-(«~$x$~») possède la propriété~$P$, puis on établit qu'il
+(«~$x$~») possède la propriété~$P$, puis on établit que $x$
 possède la propriété~$Q$, en n'utilisant que les définitions
 et les hypothèses permises. Puisque nous n'avons rien
 stipulé de particulier au sujet de $x$, hormis la propriété
@@ -168,7 +169,7 @@ les objets qui ont la propriété~$P$.
   un !!{element} arbitraire de~$A$. Nous devons montrer
   que $x \in A \cup B$. Puisque $x \in A$, nous avons
   $x \in A$ ou $x \in B$. Donc
-  $x \in \Setabs{z}{z \in A \lor z \in B}$.
+  $x \in \Setabs{x}{x \in A \lor x \in B}$.
   Par définition de $\cup$, cela signifie
   $x \in A \cup B$.
 \end{proof}
@@ -184,14 +185,14 @@ démontrons~$r$ ; supposons ensuite $q$ et démontrons
 ou supposons que l'une des deux possibilités se réalise.
 Chaque étape établit qu'une possibilité suffit à rendre
 $r$ vrai. Si les deux sont vraies, nous avons deux raisons,
-et non une seule, de conclure~$r$ : il n'est pas nécessaire
-de traiter séparément l'hypothèse conjointe $p$ et~$q$.
+et non une seule, pour lesquelles $r$~est vrai : il n'est pas nécessaire
+de démontrer séparément que $r$~est vrai en supposant à la fois $p$ et~$q$.
 Pour annoncer cette méthode, nous disons que nous
 «~distinguons des cas~».
 
 Supposons, par exemple, savoir que $x \in B \cup C$.
 L'ensemble $B \cup C$ est défini comme
-$\Setabs{z}{z \in B \text{ ou } z \in C}$.
+$\Setabs{x}{x \in B \text{ ou } x \in C}$.
 Autrement dit, par définition, $x \in B$ ou $x \in C$.
 Pour en déduire $x \in A$, nous supposerions d'abord
 $x \in B$ et démontrerions $x \in A$ sous cette
@@ -213,8 +214,8 @@ Alors $B \cup C \subseteq D \cup E$.
 
 \begin{proof}
   Supposons (a) $B \subseteq D$ et (b) $C \subseteq E$.
-  Par définition, tout $x \in B$ appartient aussi à $D$
-  (c), et tout $x \in C$ appartient aussi à $E$ (d).
+  Par définition, tout $x \in B$ est aussi $\in D$
+  (c), et tout $x \in C$ est aussi $\in E$ (d).
   Pour montrer $B \cup C \subseteq D \cup E$, nous devons
   établir que, si $x \in B \cup C$, alors
   $x \in D \cup E$ (par définition de $\subseteq$).
@@ -248,7 +249,7 @@ Alors $B \cup C \subseteq D \cup E$.
   Cas 1 : $x \in B$. D'après (c), $x \in D$.
   Donc $x \in D$ ou $x \in E$. (Nous venons
   d'utiliser l'inférence étudiée dans la
-  sous-section «~Démontrer une disjonction~» !)
+  sous-section précédente !)
 
   Cas 2 : $x \in C$. D'après (d), $x \in E$.
   Donc $x \in D$ ou $x \in E$.
@@ -273,7 +274,7 @@ définition proposée désigne effectivement un objet !{}
 En général, vous commencez par désigner l'objet :
 «~soit $x$ \dots~», où les points de suspension
 précisent l'objet envisagé. Au besoin, vous montrez
-que cette description définit bien un objet existant.
+que $\dots$ décrit bien un objet existant.
 Vous établissez ensuite que $x$ possède la
 propriété~$Q$. Voici un exemple simple.
 
@@ -297,7 +298,7 @@ propriété~$Q$. Voici un exemple simple.
   \end{quote}
   Puisque $x \in A$, nous avons $A \neq \emptyset$.
   \begin{quote}
-    Nous utilisons ici la définition $A = \{x\}$,
+    Nous utilisons ici la définition de $A$ comme $\{x\}$,
     ainsi que les faits évidents $x \in \{x\}$ et
     $x \notin \emptyset$.
   \end{quote}
@@ -319,7 +320,7 @@ l'un des objets dont il affirme l'existence.
 Puisque $A$ contient au moins un objet, ce nom
 peut en désigner un, même si vous ne savez pas
 le choisir concrètement ni le décrire autrement
-que par son appartenance à~$A$. Aux fins de la
+(autrement que par le fait qu'il est $\in A$). Aux fins de la
 démonstration, nommez-en donc un. Il est essentiel
 de choisir un nom qui n'a pas encore servi et
 qui n'apparaît pas dans vos hypothèses : sinon,
@@ -327,10 +328,9 @@ le raisonnement risque d'être erroné. Vous passez
 ainsi de «~pour un certain $x$, $x \in A$~» à
 «~soit $a \in A$~». Vous pouvez alors raisonner
 sur~$a$, utiliser d'autres hypothèses, puis
-aboutir à une conclusion~$p$. Si $a$ ne figure ni dans $p$
-ni dans les hypothèses encore ouvertes autres que $a \in A$,
-on peut conclure $p$ à partir de «~pour un certain $x$, $x \in A$~»
-et des autres hypothèses utilisées.
+aboutir à une conclusion~$p$. Si $p$ ne mentionne plus~$a$,
+$p$ est indépendant de l'hypothèse que $a \in A$, et vous avez montré
+qu'il découle de la seule hypothèse «~pour un certain $x$, $x \in A$~».
 
 \begin{prop}
 Si $A \neq \emptyset$, alors $A \cup B \neq \emptyset$.
@@ -346,18 +346,17 @@ Si $A \neq \emptyset$, alors $A \cup B \neq \emptyset$.
     que l'on découvre en dépliant plusieurs
     définitions. Selon la définition de $=$,
     $A = \emptyset$ si et seulement si tout
-    $x \in A$ appartient aussi à $\emptyset$
-    et que tout $x \in \emptyset$ appartient
-    aussi à $A$. En niant les deux membres, on obtient :
+    $x \in A$ est aussi $\in \emptyset$
+    et tout $x \in \emptyset$ est
+    aussi $\in A$. En niant les deux membres, on obtient :
     $A \neq \emptyset$ si et seulement si
-    un certain $x \in A$ n'appartient pas
-    à $\emptyset$, ou un certain
-    $x \in \emptyset$ n'appartient pas à~$A$.
-    Comme rien n'appartient à $\emptyset$,
-    le second terme de la disjonction est
-    toujours faux ; le premier se réduit
-    à «~$x \in A$~». Ainsi,
-    $A \neq \emptyset$ si et seulement s'il
+    un certain $x \in A$ est $\notin \emptyset$,
+    ou un certain $x \in \emptyset$ est $\notin A$.
+    Comme rien n'est $\in \emptyset$,
+    le second terme de la disjonction ne peut jamais être
+    vrai, et «~$x \in A$ et $x \notin \emptyset$~» se réduit
+    simplement à $x \in A$. Ainsi,
+    $x \neq \emptyset$ si et seulement s'il
     existe un $x$ tel que $x \in A$.
     Voilà un énoncé d'existence. Utilisons-le
     en donnant un nom à l'un des !!{element}s
@@ -365,7 +364,7 @@ Si $A \neq \emptyset$, alors $A \cup B \neq \emptyset$.
   \end{quote}
   Soit $a \in A$.
   \begin{quote}
-    Nous avons nommé l'un des objets de~$A$.
+    Nous avons nommé l'un des objets~$\in A$.
     Nous allons raisonner sur~$a$, en veillant
     à ne rien supposer de plus que $a \in A$ :
   \end{quote}
@@ -398,8 +397,8 @@ de $\cup$, $x \in A \cup B$. Donc
 $A \cup B \neq \emptyset$.
 \end{quote}
 Dans ce cas, il faut toutefois faire très
-attention à employer des lettres distinctes
-pour les témoins de différents énoncés
+attention à employer des $x$ et des $y$ distincts
+pour différents énoncés
 d'existence. Par exemple, ce qui suit
 n'est \emph{pas} une démonstration correcte
 de «~si $A \neq \emptyset$ et

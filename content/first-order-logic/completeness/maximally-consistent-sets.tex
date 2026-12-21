@@ -15,8 +15,7 @@ Un ensemble~$\Gamma$ d'!!{sentence}s est
 \emph{maximalement cohérent} si et seulement si :
 \begin{enumerate}
 \item $\Gamma$ est cohérent ;
-\item tout ensemble $\Gamma'$ d'!!{sentence}s du même langage
-tel que $\Gamma\subsetneq\Gamma'$ est incohérent.
+\item si $\Gamma \subsetneq \Gamma'$, alors $\Gamma'$ est incohérent.
 \end{enumerate}
 \end{defn}
 
@@ -26,11 +25,11 @@ $\Gamma$ d'énoncés est \emph{maximalement cohérent} si et
 seulement si :
 \begin{enumerate}
 \item $\Gamma$ est cohérent ;
-\item pour tout énoncé $!A$, si $\Gamma\cup\{!A\}$ est
+\item si $\Gamma\cup\{!A\}$ est
 cohérent, alors $!A\in\Gamma$.
 \end{enumerate}
 Autrement dit, on ne peut ajouter à un ensemble maximalement
-cohérent~$\Gamma$ des !!{sentence}s qui n'y figurent pas déjà
+cohérent~$\Gamma$ des !!{sentence}s qui ne figurent pas déjà dans~$\Gamma$
 sans rendre le nouvel ensemble incohérent.
 \end{explain}
 
@@ -89,7 +88,7 @@ $!A\notin\Gamma$. La maximalité de $\Gamma$ implique que
 $\Gamma\cup\{!A\}$ est incohérent, donc que
 $\Gamma\cup\{!A\}\Proves\lfalse$. D'après les
 \tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}},
-$\Gamma$ est incohérent, contrairement à l'hypothèse.
+$\Gamma$ est incohérent, ce qui contredit l'hypothèse que $\Gamma$ est cohérent.
 Ainsi, $!A\notin\Gamma$ est impossible et $!A\in\Gamma$.
 
 \item Pour tout énoncé $!A$, soit $!A\in\Gamma$, soit
@@ -97,7 +96,7 @@ $\lnot !A\in\Gamma$.
 
 Supposons, par l'absurde, qu'un énoncé~$!A$ vérifie
 $!A\notin\Gamma$ et $\lnot !A\notin\Gamma$.
-Par maximalité, $\Gamma\cup\{!A\}$ et
+Comme $\Gamma$ est maximalement cohérent, $\Gamma\cup\{!A\}$ et
 $\Gamma\cup\{\lnot !A\}$ sont alors tous deux incohérents.
 Ainsi, $\Gamma\cup\{!A\}\Proves\lfalse$ et
 $\Gamma\cup\{\lnot !A\}\Proves\lfalse$. D'après les
@@ -114,7 +113,7 @@ $!A\in\Gamma$ et $!B\in\Gamma$.
 
 Pour le sens direct, supposons que $(!A\land !B)\in\Gamma$.
 Alors $\Gamma\Proves !A\land !B$. D'après les
-\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},prfND/{fol:ntd:ppr:prop:provability-land}}, point~(1),
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}},
 $\Gamma\Proves !A$ et $\Gamma\Proves !B$.
 La \olref{prop:mcs-prov-in} donne $!A\in\Gamma$ et
 $!B\in\Gamma$, comme souhaité.
@@ -122,7 +121,7 @@ $!B\in\Gamma$, comme souhaité.
 Réciproquement, supposons que $!A\in\Gamma$ et
 $!B\in\Gamma$. Alors $\Gamma\Proves !A$ et
 $\Gamma\Proves !B$. D'après les
-\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},prfND/{fol:ntd:ppr:prop:provability-land}}, point~(2),
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}},
 $\Gamma\Proves !A\land !B$. La \olref{prop:mcs-prov-in}
 donne donc $(!A\land !B)\in\Gamma$.}}
 
@@ -136,16 +135,15 @@ $!A\notin\Gamma$ et $!B\notin\Gamma$. Nous voulons
 montrer que $(!A\lor !B)\notin\Gamma$.
 Par maximalité de $\Gamma$,
 $\Gamma\cup\{!A\}\Proves\lfalse$ et
-$\Gamma\cup\{!B\}\Proves\lfalse$. De plus, la \olref{prop:mcs-either-or}
-donne $\lnot !A,\lnot !B\in\Gamma$. Par transitivité et d'après les
-\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}, point~(1),
+$\Gamma\cup\{!B\}\Proves\lfalse$. D'après les
+\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}},
 $\Gamma\cup\{(!A\lor !B)\}$ est incohérent.
 Par conséquent, $(!A\lor !B)\notin\Gamma$, comme souhaité.
 
 Réciproquement, supposons que $!A\in\Gamma$ ou
 $!B\in\Gamma$. Alors $\Gamma\Proves !A$ ou
 $\Gamma\Proves !B$. D'après les
-\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}, point~(2),
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}},
 $\Gamma\Proves !A\lor !B$. La \olref{prop:mcs-prov-in}
 donne donc $(!A\lor !B)\in\Gamma$, comme souhaité.}}
 
@@ -158,21 +156,21 @@ Pour le sens direct, supposons que $(!A\lif !B)\in\Gamma$.
 Supposons, par l'absurde, que $!A\in\Gamma$ et
 $!B\notin\Gamma$. Alors $\Gamma\Proves !A\lif !B$
 et $\Gamma\Proves !A$. D'après les
-\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif}}, point~(1),
-$\Gamma\Proves !B$. La \olref{prop:mcs-prov-in} donne
-alors $!B\in\Gamma$, contrairement à l'hypothèse.
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}},
+$\Gamma\Proves !B$. Mais alors la \olref{prop:mcs-prov-in} donne
+$!B\in\Gamma$, ce qui contredit l'hypothèse que $!B\notin\Gamma$.
 
 Pour la réciproque, considérons d'abord le cas
 $!A\notin\Gamma$. Par la \olref{prop:mcs-either-or},
 $\lnot !A\in\Gamma$, donc $\Gamma\Proves\lnot !A$.
 D'après les
-\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif}}, point~(2),
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}},
 $\Gamma\Proves !A\lif !B$. La \olref{prop:mcs-prov-in}
 donne de nouveau $(!A\lif !B)\in\Gamma$, comme souhaité.
 
 Considérons maintenant le cas $!B\in\Gamma$.
 Alors $\Gamma\Proves !B$ ; d'après les
-\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif}}, point~(2),
+\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}},
 $\Gamma\Proves !A\lif !B$. La \olref{prop:mcs-prov-in}
 donne donc $(!A\lif !B)\in\Gamma$.}}
 \end{enumerate}

@@ -14,7 +14,6 @@
 
 Établissons plusieurs propriétés de la relation de !!{derivability}.
 Outre leur intérêt propre, elles interviendront toutes dans la démonstration du théorème de complétude.
-\iftag{FOL}{Dans chaque greffe, renommons au besoin les constantes propres comme dans la preuve de la \olref[fol][tab][ptn]{prop:transitivity}.}{}
 
 \begin{prop}\ollabel{prop:provability-contr}
   Si $\Gamma \Proves !A$ et si $\Gamma \cup \{!A\}$ est
@@ -22,9 +21,8 @@ Outre leur intérêt propre, elles interviendront toutes dans la démonstration 
 \end{prop}
 
 \begin{proof}
-Il existe deux parties finies de~$\Gamma$,
-$\Gamma_0 = \{!B_1, \dots, !B_n\}$ et
-$\Gamma_1 = \{!C_1, \dots, !C_m\}$, telles que les deux ensembles
+Il existe des parties finies $\Gamma_0 = \{!B_1, \dots, !B_n\}$ et
+$\Gamma_1 = \{!C_1, \dots, !C_n\} \subseteq \Gamma$ telles que les deux ensembles
   \begin{align*}
     \{\sFmla{\False}{!A}, &
     \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \\
@@ -52,31 +50,34 @@ $\Gamma \cup \{\lnot !A\}$ est incohérent.
 \end{prop}
 
 \begin{proof}
-Supposons d'abord que $\Gamma \Proves !A$. Il existe donc des
-$!B_1,\dots,!B_n \in \Gamma$ et un !!{tableau} fermé pour
+Supposons d'abord que $\Gamma \Proves !A$, c'est-à-dire qu'il existe
+un !!{tableau} fermé pour
 \[
 \{\sFmla{\False}{!A},
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
 \]
-Remplaçons l'hypothèse $\sFmla{\False}{!A}$ par
-$\sFmla{\True}{\lnot !A}$. Après toutes les hypothèses, appliquons
-$\TRule{\True}{\lnot}$ pour retrouver $\sFmla{\False}{!A}$.
-La suite du tableau donne alors un !!{tableau} fermé pour
+À l'aide de la règle $\TRule{\True}{\lnot}$, on peut transformer
+celui-ci en un !!{tableau} fermé pour
 \[
 \{\sFmla{\True}{\lnot !A},
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}.
 \]
 
-Réciproquement, supposons que le dernier ensemble possède un !!{tableau}
-fermé. Partons des premières hypothèses et appliquons \Cut{} à $\lnot !A$.
-Sur la branche contenant $\sFmla{\True}{\lnot !A}$, toutes les hypothèses
-du tableau fermé donné sont disponibles. Greffons sa partie située sous ses
-hypothèses en conservant toutes ses !!{signed formula}s et toutes ses
-applications de règles; chaque branche obtenue se ferme. Sur la branche
-contenant $\sFmla{\False}{\lnot !A}$, appliquons $\TRule{\False}{\lnot}$
-pour obtenir $\sFmla{\True}{!A}$. Cette branche se ferme avec l'hypothèse
-initiale $\sFmla{\False}{!A}$. Le premier ensemble possède donc lui aussi
-un !!{tableau} fermé.
+D'autre part, s'il existe un !!{tableau} fermé pour le dernier ensemble,
+nous pouvons le transformer en un !!{tableau} fermé pour le premier en
+supprimant toute formule résultant de \TRule{\True}{\lnot} appliquée
+à la première hypothèse~$\sFmla{\True}{\lnot !A}$ ainsi que cette
+hypothèse elle-même, et en ajoutant l'hypothèse $\sFmla{\False}{!A}$.
+En effet, si une branche était fermée auparavant parce qu'elle contenait
+la conclusion de \TRule{\True}{\lnot} appliquée à $\sFmla{\True}{\lnot !A}$,
+c'est-à-dire $\sFmla{\False}{!A}$, la branche correspondante dans le
+nouveau !!{tableau} est également fermée. Si une branche de l'ancien
+tableau était fermée parce qu'elle contenait l'hypothèse
+$\sFmla{\True}{\lnot !A}$ ainsi que $\sFmla{\False}{\lnot !A}$,
+nous pouvons la transformer en une branche fermée en appliquant
+$\TRule{\False}{\lnot}$ à $\sFmla{\False}{\lnot !A}$ pour obtenir
+$\sFmla{\True}{!A}$. Cela ferme la branche puisque nous avons ajouté
+$\sFmla{\False}{!A}$ comme hypothèse.
 \end{proof}
 
 \begin{prob}
@@ -91,17 +92,17 @@ $\Gamma \cup \{!A\}$ est incohérent.
 
 \begin{proof}
   Supposons que $\Gamma \Proves !A$ et $\lnot !A \in \Gamma$.
-  Il existe alors $!B_1, \dots, !B_n \in \Gamma$ tels que
+  Il existe alors $!B_1$, \dots, $!B_n \in \Gamma$ tels que
   \[
   \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
   \]
   possède un !!{tableau} fermé. Remplaçons l'hypothèse
   \sFmla{\False}{!A} par \sFmla{\True}{\lnot !A}, puis insérons,
-  après les $n+1$ hypothèses, la conclusion de
-  \TRule{\True}{\lnot} appliquée à \sFmla{\True}{\lnot !A}, à savoir
-  \sFmla{\False}{!A}. Tout !!{sentence} du !!{tableau} dont la
+  après les hypothèses, la conclusion de
+  \TRule{\True}{\lnot} appliquée à \sFmla{\False}{!A}.
+  Tout !!{sentence} du !!{tableau} dont la
   justification renvoyait à la ligne~$1$ de l'ancien !!{tableau}
-  renvoie maintenant à la ligne~$n+2$. Si l'ancien !!{tableau} était
+  renvoie maintenant à la ligne~$n+1$. Si l'ancien !!{tableau} était
   fermé, le nouveau l'est donc aussi. Comme toutes ses hypothèses
   appartiennent à~$\Gamma$, il montre que $\Gamma$ est incohérent.
 \end{proof}
@@ -119,8 +120,8 @@ $\Gamma \cup \{!A\}$ est incohérent.
 \end{prop}
 
 \begin{proof}
-  Supposons qu'il existe $!B_1, \dots, !B_n \in \Gamma$ et
-  $!C_1, \dots, !C_m \in \Gamma$ tels que les deux ensembles
+  Supposons qu'il existe $!B_1$, \dots, $!B_n \in \Gamma$ et
+  $!C_1$, \dots, $!C_m \in \Gamma$ tels que les deux ensembles
   \begin{align*}
     \{\sFmla{\True}{!A}, &
     \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\} \text{ et}\\
@@ -128,7 +129,7 @@ $\Gamma \cup \{!A\}$ est incohérent.
     \sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_m}\}
   \end{align*}
   possèdent chacun un !!{tableau} fermé. Construisons un unique
-  !!{tableau} combiné ayant pour hypothèses
+  !!{tableau} combiné qui montre que $\Gamma$ est incohérent en prenant pour hypothèses
   $\sFmla{\True}{!B_1}$, \dots, $\sFmla{\True}{!B_n}$ ainsi que
   $\sFmla{\True}{!C_1}$, \dots, $\sFmla{\True}{!C_m}$, puis appliquons
   la règle \Cut{}. Nous obtenons deux branches : la première commence
@@ -140,15 +141,27 @@ $\Gamma \cup \{!A\}$ est incohérent.
   compris $\sFmla{\True}{!A}$, sont disponibles. Toutes les branches
   issues de $\sFmla{\True}{!A}$ se ferment donc.
   
-Sur la branche de droite, où $\sFmla{\False}{!A}$ est disponible,
-appliquons \Cut{} à $\lnot !A$. Sur la branche $\sFmla{\True}{\lnot !A}$,
-toutes les hypothèses du second !!{tableau} sont disponibles. Greffons sa
-partie située sous ses hypothèses en conservant toutes les !!{signed formula}s
-et toutes les applications de règles; chaque branche obtenue se ferme.
-Sur la branche $\sFmla{\False}{\lnot !A}$, appliquons
-$\TRule{\False}{\lnot}$ pour obtenir $\sFmla{\True}{!A}$, qui ferme la
-branche avec $\sFmla{\False}{!A}$. Les deux côtés de la coupure initiale
-se ferment donc, ce qui montre que $\Gamma$ est incohérent.
+  Sur le côté droit, ajoutons la partie du second !!{tableau} située
+  sous son hypothèse, en supprimant les résultats de toute application
+  de~$\TRule{\True}{\lnot}$ à $\sFmla{\True}{\lnot !A}$. La
+  conclusion de $\TRule{\True}{\lnot}$ appliquée à
+  $\sFmla{\True}{\lnot !A}$ est $\sFmla{\False}{!A}$, qui reste
+  néanmoins disponible puisqu'elle est la conclusion de la règle \Cut{}
+  du côté droit du !!{tableau} combiné.
+
+  Si une branche du second tableau était fermée parce qu'elle contenait
+  l'hypothèse $\sFmla{\True}{\lnot !A}$ (qui ne figure plus comme
+  hypothèse dans le !!{tableau} combiné) ainsi que
+  $\sFmla{\False}{\lnot !A}$, nous pouvons appliquer
+  $\TRule{\False}{\lnot}$ à $\sFmla{\False}{\lnot !A}$ pour obtenir
+  $\sFmla{\True}{!A}$. La branche correspondante du !!{tableau} combiné
+  se ferme alors aussi, car elle contient la conclusion de droite de la
+  règle \Cut{}, $\sFmla{\False}{!A}$. Si une branche du second
+  !!{tableau} s'est fermée pour toute autre raison, la branche
+  correspondante du !!{tableau} combiné se ferme également, car toute
+  !!{signed formula} autre que $\sFmla{\True}{\lnot !A}$ figurant sur
+  la branche dans l'ancien second !!{tableau} figure aussi sur la
+  branche correspondante du !!{tableau} combiné.
   \end{proof}
 
 \end{document}

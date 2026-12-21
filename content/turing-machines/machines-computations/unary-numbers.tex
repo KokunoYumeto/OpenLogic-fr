@@ -23,7 +23,7 @@ sinon, la suite composée d'exactement $n$ symboles $\TMstroke$.
 
 \begin{defn}[Calcul]
 Une machine de Turing~$M$ \emph{calcule} la fonction
-$f\colon \Nat^k \to \Nat$ si, pour tous $n_1,\dots,n_k\in\Nat$,
+$f\colon \Nat^k \to \Nat$ si et seulement si
 $M$ s'arrête sur l'entrée
 \[
 \TMstroke^{n_1} \TMblank \TMstroke^{n_2} \TMblank \dots \TMblank \TMstroke^{n_k}
@@ -41,8 +41,8 @@ calculer une fonction $f\colon \Nat^k \to \Nat^m$.
 $f(n,m)=n+m$. Elle doit commencer avec deux blocs de symboles
 $\TMstroke$ de longueurs $n$ et~$m$ sur le ruban, puis s'arrêter
 avec un seul bloc de $n+m$ symboles $\TMstroke$. Les deux blocs
-de l'entrée sont séparés par un~$\TMblank$ : une méthode consiste
-à écrire un trait dans cette case, puis à effacer le dernier
+de~$\TMstroke$ de l'entrée sont séparés par un~$\TMblank$ : une méthode consiste
+à écrire un trait dans la case contenant le~$\TMblank$, puis à effacer le dernier
 symbole~$\TMstroke$.
 \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -54,7 +54,7 @@ symbole~$\TMstroke$.
   \node[state]         (C) [right of=B] {$q_2$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+           edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
@@ -73,9 +73,9 @@ Que se passe-t-il si elle calcule $0+0$ ?
 \begin{explain}
 Dans l'\olref[rep]{ex:doubler}, nous avons présenté une machine
 de Turing qui reçoit une suite de symboles $\TMstroke$ et
-s'arrête avec deux fois plus de ces symboles sur le ruban :
-la machine doubleuse. Toutefois, sa sortie comporte des cases
-blanches à gauche du bloc de traits doublé. Contrairement à ce
+s'arrête avec deux fois plus de~$\TMstroke$ sur le ruban :
+la machine doubleuse. Toutefois, sa sortie comporte des~$\TMblank$
+à gauche du bloc doublé de~$\TMstroke$. Contrairement à ce
 qu'on pourrait croire, elle ne calcule donc pas la fonction
 $f(x)=2x$ au sens de la définition précédente. Nous allons
 décrire deux façons de remédier à ce problème.
@@ -83,15 +83,15 @@ décrire deux façons de remédier à ce problème.
 
 \begin{ex}
 La machine de la \olref{fig:doubler-disc} calcule la fonction
-$f(x)=2x$. Au lieu d'effacer l'entrée et d'écrire deux traits
-tout à droite pour chaque trait lu dans l'entrée, comme le fait
-la machine de l'\olref[rep]{ex:doubler}, elle ajoute un seul trait
-à droite pour chacun de ces traits. Elle doit repérer où se
-termine l'entrée : elle laisse donc une case blanche entre
-l'entrée et les traits ajoutés, qu'elle remplit d'un trait à
+$f(x)=2x$. Au lieu d'effacer l'entrée et d'écrire deux $\TMstroke$
+tout à droite pour chaque $\TMstroke$ de l'entrée, comme le fait
+la machine de l'\olref[rep]{ex:doubler}, elle ajoute un seul~$\TMstroke$
+à droite pour chaque~$\TMstroke$ de l'entrée. Elle doit repérer où se
+termine l'entrée : elle laisse donc un~$\TMblank$ entre
+l'entrée et les traits ajoutés, qu'elle remplit d'un~$\TMstroke$ à
 la toute fin. Pour « mémoriser » sa position dans l'entrée,
-elle remplace temporairement un trait du bloc initial par
-une case blanche.
+elle remplace temporairement un~$\TMstroke$ du bloc initial par
+un~$\TMblank$.
   \begin{figure}
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -137,11 +137,11 @@ première machine doubleuse et à lui ajouter, à la fin, des
 états et des instructions qui déplacent le bloc doublé de
 traits tout à gauche du ruban. La machine de la \olref{fig:mover}
 accomplit cette seule dernière tâche : si elle démarre sur un
-ruban comportant un bloc de cases blanches suivi d'un bloc
-de traits, la tête étant placée n'importe où dans le bloc
-de cases blanches, elle efface les traits un à un et les écrit
+ruban comportant un bloc de~$\TMblank$ suivi d'un bloc
+de~$\TMstroke$, la tête étant placée n'importe où dans le bloc
+de~$\TMblank$, elle efface les $\TMstroke$ un à un et les écrit
 au début du ruban. Pour reconnaître qu'elle a terminé, elle
-marque d'abord la fin du bloc de traits avec un symbole
+marque d'abord la fin du bloc de $\TMstroke$ avec un symbole
 $\TMendtape$, qu'elle efface ensuite. Nous avons commencé
 à numéroter ses états à~$q_6$ pour pouvoir les adjoindre à
 ceux de la machine doubleuse. Il suffit d'ajouter l'instruction
@@ -218,13 +218,13 @@ calcule la fonction suivante :
   \text{0} & \text{si~$n \neq m$}
 \end{cases}
 \]
-où $n$ et~$m$ appartiennent à~$\PosInt$.
+où~$n$ et~$m \in \PosInt$.
 \end{prob}
 
 \begin{prob}
 Concevez une machine de Turing qui calcule
 $\min(x,y)$ pour des entiers positifs $x$ et~$y$
-représentés sur le ruban par deux suites de traits
+représentés sur le ruban par des suites de $\TMstroke$
 séparées par un~$\TMblank$. Vous pouvez employer
 d'autres symboles dans l'alphabet de la machine.
 
@@ -241,7 +241,7 @@ $\TMstroke^{n_1}\concat\TMblank\concat
 \dots\concat\TMblank\concat\TMstroke^{n_k}$ :
 \begin{enumerate}
 \item si $f(n_1,\dots,n_k)=m$, alors $M$ s'arrête
-  avec la sortie $\TMstroke^m$;
+  avec la sortie $\TMstroke^{m}$;
 \item si $f(n_1,\dots,n_k)$ n'est pas définie,
   alors $M$ ne s'arrête pas, ou bien elle s'arrête
   sans produire une sortie constituée d'un seul bloc de

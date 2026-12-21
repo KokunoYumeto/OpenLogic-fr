@@ -88,9 +88,9 @@ Il suffit donc de montrer que $D = \emptyset$. Par l'absurde,
 supposons le contraire. Par fondation, il existe
 $B \in D \subseteq A$ tel que $D \cap B = \emptyset$. Si $x \in B$,
 alors $x \in A$ puisque $A$ est transitif ; et, comme $x \notin D$,
-il existe un $\delta$ tel que $x \subseteq V_\delta$. Posons donc
+il s'ensuit que $\exists \delta\ x \subseteq V_\delta$. Posons donc
 \[
-	\beta = \supstrict\Setabs{\delta}{(\exists x \in B)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
+	\beta = \supstrict\Setabs{\delta}{(\exists x \in b)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
 \]
 Comme précédemment, $B \subseteq V_\beta$, ce qui contredit
 $B \in D$.
@@ -102,7 +102,7 @@ La régularité est vraie.
 
 \begin{proof}
 Fixons $A$. Par la \olref{subsetoftrcl}, nous avons
-$A \subseteq \trcl{A}$, et $\trcl{A}$ est transitif. Il existe donc
+$A \subseteq \trcl{A}$, qui est transitif. Il existe donc
 un $\alpha$ tel que
 $A \subseteq \trcl{A} \subseteq V_\alpha$ par le
 \olref{lem:TransitiveWellFounded}.
@@ -113,8 +113,8 @@ $\emph{Fondation}\Rightarrow\emph{Régularité}$. Dans la
 \olref[spine][rank]{zfminusregularityfoundation}, nous montrerons que
 $\ZFminus$ démontre aussi
 $\emph{Régularité}\Rightarrow\emph{Fondation}$. Ainsi, la fondation
-et la régularité sont \emph{équivalentes} modulo $\ZFminus$. Dans
-cette théorie, nous pouvons donc justifier la fondation en remarquant
+et la régularité sont \emph{équivalentes} modulo $\ZFminus$. Étant
+donné $\ZFminus$, nous pouvons donc justifier la fondation en remarquant
 qu'elle équivaut à la régularité. Quant à la régularité, elle se
 justifie immédiatement à partir de \stageshier{}.
 

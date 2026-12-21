@@ -17,7 +17,7 @@ Pour tout ordinal $\alpha$, son \emph{successeur} est
 $\ordsucc{\alpha} =\alpha \cup \{\alpha\}$. Nous disons que
 $\alpha$ est un ordinal \emph{successeur} s'il existe un ordinal
 $\beta$ tel que $\ordsucc{\beta} = \alpha$. Nous disons que
-$\alpha$ est un ordinal \emph{limite} si et seulement s'il n'est ni
+$\alpha$ est un ordinal \emph{limite} si et seulement si $\alpha$ n'est ni
 vide ni successeur.
 \end{defn}
 \noindent
@@ -57,12 +57,12 @@ Soit $\phi(x)$ une formule telle que :
 	\item si $\alpha$ est un ordinal limite et si
 	$(\forall \beta \in \alpha)\phi(\beta)$, alors $\phi(\alpha)$.
 \end{enumerate}
-Alors tout ordinal $\alpha$ vérifie $\phi(\alpha)$.
+Alors $\forall \alpha \phi(\alpha)$.
 \end{thm}
 
 \begin{proof}
-Démontrons la contraposée. Supposons donc qu'un certain ordinal ne vérifie
-pas~$\phi$, et soit $\gamma$ le plus petit ordinal de ce genre. Alors
+Démontrons la contraposée. Supposons donc qu'un certain ordinal vérifie
+$\lnot\phi$, et soit $\gamma$ le plus petit ordinal de ce genre. Alors
 $\gamma=\emptyset$, ou bien $\gamma=\ordsucc{\alpha}$ pour un~$\alpha$ tel
 que $\phi(\alpha)$, ou bien $\gamma$ est un ordinal limite et
 $(\forall \beta \in \gamma)\phi(\beta)$.

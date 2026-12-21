@@ -18,23 +18,18 @@ on obtient des séquents $\Gamma \Sequent M : !A$.
 Nous disons alors que $M$ \emph{témoigne} de~$!A$
 dans le contexte~$\Gamma$.
 Les règles de \Log{tN2i} déterminent le terme à inscrire.
-Les étiquettes des hypothèses sont fixées, y compris
-la variable choisie pour justifier chaque axiome.
 
 \begin{prop}
-Dans le fragment propositionnel décrit ci-dessus, toute preuve~$\delta$
-de $\Gamma \Sequent !A$ dans \Log{N2i} correspond à une preuve~$\delta'$
-de $\Gamma \Sequent N : !A$ dans \Log{tN2i}. Le terme $N$ est déterminé
-par~$\delta$ à renommage cohérent des variables liées près ; fixer toutes
-les étiquettes de décharge, y compris celles des décharges vacantes, fixe
-un représentant.
+Toute preuve~$\delta$ de $\Gamma \Sequent !A$ dans \Log{N2i}
+correspond à une preuve~$\delta'$ de $\Gamma \Sequent N : !A$
+dans \Log{tN2i}. Le terme de preuve $N$ est uniquement déterminé
+par~$\delta$.
 \end{prop}
 
 \begin{proof}
 On raisonne par récurrence sur la hauteur de~$\delta$.
-Si $\delta$ est l'axiome $\Gamma \Sequent !A$, justifié
-par l'hypothèse étiquetée $x:!A$ dans le contexte,
-alors $\delta'$ est l'axiome $\Gamma \Sequent x:!A$.
+Si $\delta$ est l'axiome $x:!A \Sequent !A$,
+alors $\delta'$ est l'axiome~$x:!A \Sequent x:!A$.
 Si $\delta$ se termine par une règle d'inférence,
 l'hypothèse de récurrence fournit, pour chacune de ses
 prémisses, un terme de preuve et une preuve dans \Log{tN2i}
@@ -80,7 +75,7 @@ respectivement $\proj{2}{x}$ et~$\proj{1}{x}$.
 La règle \Intro{\land} réunit ces termes en
 $\pair{\proj{2}{x}}{\proj{1}{x}}$.
 Enfin, \Intro{\lif} effectue une $\lambd$-abstraction :
-elle lie $x$ et enregistre que cette variable étiquetait
+elle lie $x$ et enregistre que $x$ étiquetait
 l'hypothèse~$!A \land !B$. On obtient
 $\lambd[\typeof{x}{!A \land !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]$.
 La preuve dans \Log{tN2i} est donc :

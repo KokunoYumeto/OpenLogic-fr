@@ -88,18 +88,18 @@ $g(x,y)\simeq\fn{Un}(f(x),y)$.
 L'énoncé (1) fournit un indice~$e$ tel que,
 pour tout~$y$,
 \begin{align*}
-\cfind{e}(y) & \simeq \fn{Un}(f(e),y) \\
-& \simeq \cfind{f(e)}(y).
+\cfind{e}(y) & = \fn{Un}(f(e),y) \\
+& = \cfind{f(e)}(y).
 \end{align*}
 
 $(2)\Rightarrow(1)$ : étant donnée~$g$,
-le théorème $s$-$m$-$n$ fournit une fonction récursive primitive, donc totale calculable,~$f$
+le théorème $s$-$m$-$n$ fournit une fonction~$f$
 telle que, pour tous $x$ et~$y$,
 $\cfind{f(x)}(y)\simeq g(x,y)$.
 Appliquons (2) pour obtenir un indice~$e$ tel que
 \begin{align*}
-\cfind{e}(y) & \simeq \cfind{f(e)}(y) \\
-& \simeq g(e,y).
+\cfind{e}(y) & = \cfind{f(e)}(y) \\
+& = g(e,y).
 \end{align*}
 La démonstration est achevée.
 \end{proof}
@@ -131,15 +131,15 @@ présents dans la discussion du problème de
 l'arrêt. Soit $\fn{diag}(x)$ une fonction
 calculable qui, pour chaque~$x$, renvoie un
 indice de la fonction
-$f_x(y)\simeq\cfind{x}[2](x,y)$, soit
+$f_x(y) \simeq \cfind{x}(x,y)$, soit
 \[
-\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}[2](x,y).
+\cfind{\fn{diag}(x)}(y) \simeq \cfind{x}(x,y).
 \]
 La fonction~$\fn{diag}$ transforme donc le
 programme d'une fonction binaire en programme
 d'une fonction unaire, en fixant le premier
 argument égal au code du programme initial.
-On peut la définir formellement. Posons d'abord
+La fonction $\fn{diag}$ peut être définie formellement comme suit : posons d'abord $s$ par
 \[
 s(x,y) \simeq \fn{Un}^2(x,x,y),
 \]
@@ -160,7 +160,7 @@ Soit $\gn{l}$ un indice de~$l$, et posons
 $e=\fn{diag}(\gn{l})$. Pour tout~$y$, on a
 \begin{align*}
 \cfind{e}(y) & \simeq \cfind{\fn{diag}(\gn{l})}(y) \\
-& \simeq \cfind{\gn{l}}[2](\gn{l}, y) \\
+& \simeq \cfind{\gn{l}}(\gn{l}, y) \\
 & \simeq l(\gn{l}, y) \\
 & \simeq g(\fn{diag}(\gn{l}),y) \\
 & \simeq g(e, y),
@@ -175,7 +175,7 @@ affiche son propre texte. Imaginons un langage
 doté d'une bibliothèque de fonctions sur les
 chaînes de caractères particulièrement riche.
 La fonction $\fn{diag}$ y fonctionne ainsi :
-à partir d'une chaîne~$s$, elle repère chaque
+à partir d'une chaîne~$s$, $\fn{diag}$ repère chaque
 occurrence du symbole `x' dans~$s$ et la
 remplace par une copie entre guillemets de
 la chaîne d'origine. Par exemple, appliquée à
@@ -214,7 +214,7 @@ $y$ fois. Alors le « programme »
 getinput(y); print(diag('getinput(y); print(diag(x), y)'), y)
 \end{verbatim}
 \end{quote}
-affiche son propre texte, à l'espacement de présentation près, $y$ fois sur
+affiche son propre texte $y$ fois sur
 l'entrée~$y$. En remplaçant le squelette
 $\fn{getinput}$--$\fn{print}$--$\fn{diag}$
 par une fonction arbitraire~$g(x,y)$, on obtient
@@ -241,7 +241,7 @@ d'autres façons de comprendre le mécanisme.
 \begin{digress}
 La même idée permet d'obtenir un combinateur
 de point fixe. Soit un terme~$g$ du lambda-calcul;
-on cherche un terme~$k$ qui soit $\beta$-équivalent
+on cherche un autre terme~$k$ ayant la propriété que $k$ soit $\beta$-équivalent
 à~$gk$. Définissons, selon nos conventions de
 notation, les termes
 \[
@@ -251,8 +251,8 @@ et
 \[
 l(x) = g(\fn{diag}(x))
 \]
-On choisit $x$ sans occurrence libre dans $g$ ; autrement dit, $l=\lambd[x][g(xx)]$. Posons
-$k=ll$. On a alors
+autrement dit, $l$ est le terme $\lambd[x][g(xx)]$. Soit $k$ le terme $ll$.
+On a alors
 \begin{align*}
 k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
 & \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\

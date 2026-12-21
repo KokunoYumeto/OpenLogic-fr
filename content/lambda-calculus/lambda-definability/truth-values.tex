@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\olfileid[fr]{lam}{rep}{tvr}
+\olfileid[fr]{lam}{ldf}{tvr}
 \olsection{Valeurs de vérité et relations}
 
 Dans le lambda-calcul pur, on peut coder
@@ -20,39 +20,38 @@ Ces valeurs sont des \emph{sélecteurs} :
 elles reçoivent deux arguments et
 renvoient l'un d'eux. Le terme
 $\fn{true}$ sélectionne le premier,
-$\fn{false}$ le second. Ainsi,
-$\fn{true}\,M N\bred M$ et
-$\fn{false}\,M N\bred N$.
+$\fn{false}$ le second. Par exemple,
+$\fn{true}\, M N$ se réduit toujours à $M$, tandis que
+$\fn{false}\, M N$ se réduit toujours à~$N$.
 
 \begin{defn}
-Une relation $R\subseteq\Nat^k$ est
-\emph{$\lambda$-définissable} s'il existe
-un lambda-terme~$T_R$ tel que
+Nous disons qu'une relation $R\subseteq\Nat^k$ est
+lambda-définissable s'il existe
+un terme~$R$ tel que
 \begin{align*}
-  T_R\,\num{n_1}\dots\num{n_k}
+  R\,\num{n_1}\dots\num{n_k}
     & \bred \fn{true}
-  \intertext{lorsque $R(n_1,\dots,n_k)$
-    est vraie, et}
-  T_R\,\num{n_1}\dots\num{n_k}
+  \intertext{lorsque $R(n_1,\dots,n_k)$ et}
+  R\,\num{n_1}\dots\num{n_k}
     & \bred \fn{false}
 \end{align*}
 sinon.
 \end{defn}
 
-Par exemple, la relation $\{0\}$,
-vraie exactement pour~$0$, est
-$\lambda$-définie par le terme
+Par exemple, la relation $\fn{IsZero} = \{0\}$, qui vaut pour~$0$
+et pour~$0$ seulement, est lambda-définissable par
 \[
   \fn{IsZero} \ident
   \lambd[n][n (\lambd[x][\fn{false}])\,\fn{true}].
 \]
-En effet, un numéral de Church est un
-itérateur : nous partons de $\fn{true}$
-et chaque itération renvoie $\fn{false}$,
-quel que soit le résultat précédent.
-Si $n=0$, aucune itération n'a lieu et
-le résultat est $\fn{true}$; si $n>0$,
-le résultat est $\fn{false}$.
+Comment cela fonctionne-t-il ? Puisque les numéraux de Church sont
+définis comme des itérateurs (des fonctions qui appliquent leur
+premier argument $n$~fois au second), nous fixons la valeur initiale
+à $\fn{true}$ et, à chaque étape d'itération, nous renvoyons
+$\fn{false}$ quel que soit le résultat de l'itération précédente.
+Cette étape est appliquée à la valeur initiale $n$~fois, et le
+résultat sera $\fn{true}$ si et seulement si l'étape n'est pas
+appliquée du tout, c'est-à-dire lorsque $n = 0$.
 
 Avec ce codage, nous pouvons définir
 des fonctions de vérité. Voici la
@@ -63,18 +62,20 @@ négation et la conjonction :
   \fn{And} & \ident
     \lambd[x][\lambd[y][xy\,\fn{false}]].
 \end{align*}
-La fonction $\fn{Not}$ renvoie
-$\fn{true}$ sur l'entrée $\fn{false}$,
-et $\fn{false}$ sur l'entrée $\fn{true}$.
-La fonction $\fn{And}$ reçoit deux
-valeurs de vérité $x$ et~$y$, et doit
-renvoyer $\fn{true}$ exactement lorsque
-les deux sont $\fn{true}$. Comme $x$
-est un sélecteur, l'application
-$xy\,\fn{false}$ renvoie~$y$ si
-$x=\fn{true}$, et $\fn{false}$ si
-$x=\fn{false}$. C'est bien la
-conjonction voulue.
+La fonction «~$\fn{Not}$~» reçoit un argument et renvoie
+$\fn{true}$ si l'argument est $\fn{false}$, et $\fn{false}$ si
+l'argument est~$\fn{true}$. La fonction «~$\fn{And}$~» reçoit deux
+valeurs de vérité comme arguments et doit renvoyer $\fn{true}$ si et
+seulement si les deux arguments sont~$\fn{true}$. Les valeurs de
+vérité étant représentées comme des sélecteurs (décrits ci-dessus),
+lorsque $x$ est une valeur de vérité et est appliqué à deux
+arguments, le résultat sera le premier argument si $x$ est
+$\fn{true}$ et le second argument sinon. Or $\fn{And}$ prend ses
+deux arguments $x$ et $y$, et passe en retour $y$ et $\fn{false}$ à
+son premier argument~$x$. En supposant que $x$ est une valeur de
+vérité, le résultat s'évaluera en~$y$ si $x$ est $\fn{true}$, et en
+$\fn{false}$ si $x$ est $\fn{false}$, ce qui est exactement ce que
+l'on souhaite.
 
 Nous supposons ici que les arguments de
 $\fn{And}$ sont des valeurs de vérité.
@@ -88,14 +89,7 @@ Définir $\fn{Or}$ et $\fn{Xor}$,
 qui représentent respectivement la
 disjonction inclusive et la disjonction
 exclusive avec ce codage des valeurs
-de vérité en lambda-termes.
+de vérité en $\lambd$-termes.
 \end{prob}
-
-Pour représenter une relation à $k$ arguments, on applique
-son terme représentant aux $k$ numéraux de l'entrée.
-Par exemple, $\fn{IsZero}$ reçoit un seul numéral.
-Le terme $\fn{IsZero}\,\num{0}$ se réduit à $\fn{true}$.
-Pour $n>0$, le terme $\fn{IsZero}\,\num{n}$ se réduit à
-$\fn{false}$.
 
 \end{document}

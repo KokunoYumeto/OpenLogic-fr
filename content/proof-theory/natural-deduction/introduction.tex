@@ -34,7 +34,7 @@ Certaines règles permettent de conclure sans dépendre de certaines
 hypothèses : elles les \emph{déchargent}. Ainsi, \Intro{\lif}
 prend une preuve de la conclusion~$!B$ sous l'hypothèse~$!A$
 et conclut à $!A \lif !B$. La preuve se terminant par $!A \lif !B$
-ne dépend plus de l'hypothèse $!A$, qui a été déchargée.
+ne dépend plus de~$!A$ ; l'hypothèse $!A$ est déchargée.
 Dans les systèmes de Gentzen, les preuves sont des arbres de formules,
 les hypothèses figurent en haut, et des étiquettes portées par
 les règles telles que~\Intro{\lif} désignent les hypothèses
@@ -81,7 +81,7 @@ $!A$ découle de~$\Gamma$, c'est-à-dire que
 $\Gamma \Entails !A$. On peut donc lire les règles de déduction
 naturelle comme des règles portant sur ces conséquences logiques.
 Ainsi, \Intro{\lif} exprime que, si
-$\Gamma \cup \{!A\} \Entails !B$, alors
+$\Gamma + !A \Entails !B$, alors
 $\Gamma \Entails !A \lif !B$.
 
 Il est naturel de formuler directement les règles de façon

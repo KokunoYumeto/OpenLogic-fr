@@ -16,22 +16,21 @@ Le théorème de complétude est l'un des résultats fondamentaux de la
 logique. Il admet deux formulations dont nous démontrerons
 l'équivalence. Dans la première, il exprime un lien essentiel entre
 la conséquence sémantique et notre système de !!{derivation}s : si
-\iftag{FOL}{!!a{sentence}}{!!a{formula}}~$!A$ est une conséquence \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}~$\Gamma$,
+!!a{sentence}~$!A$ est une conséquence d'!!{sentence}s~$\Gamma$,
 il existe aussi !!a{derivation} établissant
 $\Gamma\Proves !A$. Le système de !!{derivation}s est donc aussi
-puissant qu'il peut l'être sans démontrer de \iftag{FOL}{énoncés}{formules} qui ne découlent
-pas des hypothèses.
+puissant qu'il peut l'être sans démontrer de choses qui ne découlent
+pas réellement des hypothèses.
 
 Selon la seconde formulation, le théorème affirme l'existence de
-modèles : tout ensemble cohérent \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} est satisfaisable.
+modèles : tout ensemble cohérent d'!!{sentence}s est satisfaisable.
 La cohérence est une notion de théorie de la démonstration.
 Elle dit que notre système de !!{derivation} est incapable de produire
 certaines !!{derivation}s. Mais qui nous dit que la simple absence de
 !!{derivation}s d'une certaine sorte à partir de~$\Gamma$ garantit qu'il
 existe
-\iftag{FOL}{!!a{structure}~$\Struct{M}$ telle que
-$\Sat{M}{\Gamma}$}{!!a{valuation}~$\pAssign{v}$ telle que
-$\pSat{v}{\Gamma}$} ? Avant la première démonstration du théorème
+\iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
+telle que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ ? Avant la première démonstration du théorème
 de complétude, et même avant l'apparition des systèmes de
 !!{derivation}s que nous utilisons aujourd'hui, le grand mathématicien allemand David Hilbert défendait l'idée que la cohérence des théories
 mathématiques garantit l'existence des objets dont elles parlent.
@@ -51,8 +50,8 @@ Ce ne sont pas les seules raisons de l'importance du théorème de
 complétude ou, plus exactement, de sa démonstration. Celle-ci a
 plusieurs conséquences importantes, dont certaines seront étudiées
 séparément. Par exemple, toute !!{derivation} qui établit
-$\Gamma\Proves !A$ n'utilise qu'un nombre fini \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}
-de~$\Gamma$. Par complétude, puis par correction,
+$\Gamma\Proves !A$ n'utilise qu'un nombre fini d'!!{sentence}s
+de~$\Gamma$. Par le théorème de complétude,
 si $!A$ est une conséquence de~$\Gamma$, elle est déjà une
 conséquence d'un sous-ensemble fini de~$\Gamma$. C'est la
 \emph{compacité}. De manière équivalente, si tout sous-ensemble
@@ -62,10 +61,9 @@ Bien que le théorème de compacité découle ainsi de la complétude par
 l'intermédiaire des !!{derivation}s, on peut aussi l'établir
 directement au moyen de la \emph{démonstration} du théorème de
 complétude. Cette démonstration part d'un ensemble cohérent
-\iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} et construit
-\iftag{FOL}{une !!{structure}}{une !!{valuation}} qui le satisfait.
+d'!!{sentence}s et construit !!a{structure} qui le satisfait.
 Presque la même construction établit directement la compacité en
-partant d'un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s} \emph{finiment satisfaisable}.
+partant d'un ensemble d'!!{sentence}s \emph{finiment satisfaisable}.
 \iftag{FOL}{La construction a d'autres conséquences. Elle montre par
 exemple que tout ensemble satisfaisable d'!!{sentence}s possède un
 modèle fini ou infini dénombrable. Ce résultat est appelé le théorème de

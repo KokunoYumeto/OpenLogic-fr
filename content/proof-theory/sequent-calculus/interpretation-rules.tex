@@ -12,10 +12,10 @@
 
 Rappelons l'interprétation d'un séquent :
 $\Gamma \Sequent \Delta$ est vrai dans une
-structure~$\Struct{M}$ sous une assignation de variables fixée si au moins une formule
+structure~$\Struct{M}$ si au moins une formule
 $!A \in \Gamma$ est fausse ou si au moins une formule
 $!A \in \Delta$ est vraie.
-Les règles propositionnelles de~\Log{G3c}
+Les règles logiques de~\Log{G3c}
 expriment les conditions de vérité de leurs
 formules principales. Considérons \RightR{\lif}.
 Sa principale $!A \lif !B$ est vraie si $!A$
@@ -34,11 +34,9 @@ exactement quand $\ \Sequent !A$ et
 $!B \Sequent \ $ sont tous deux vrais.
 La conclusion de \LeftR{\lif} est équivalente
 à la conjonction de ses prémisses.
-Cette équivalence garantit que les règles propositionnelles préservent
-la vérité dans chaque interprétation fixée et sont donc correctes.
-Les règles de quantification préservent la validité grâce à leurs conditions
-sur les constantes propres. La décomposition des conditions de vérité
-intervient aussi dans la preuve de complétude du calcul.
+Ce schéma garantit que les règles de~\Log{G3c} sont correctes
+(si toutes les prémisses sont vraies, la conclusion est vraie).
+Elles assurent aussi la complétude.
 
 Les conditions de vérité de tout connecteur
 défini par une fonction de vérité se décrivent de cette façon par
@@ -49,7 +47,7 @@ de formules atomiques ou de leurs négations.
 Prenons, par exemple, $!A \oplus !B$, vraie
 exactement quand une seule des formules $!A$
 et $!B$ est vraie : le \emph{ou exclusif}.
-Elle est vraie exactement quand
+Alors $!A \oplus !B$ est vraie exactement quand
 $(!A \lor !B) \land (\lnot !A \lor \lnot !B)$
 est vraie, et fausse exactement quand
 $(\lnot !A \lor !B) \land (!A \lor \lnot !B)$
@@ -86,8 +84,8 @@ $!A \downarrow !B$ est fausse :
 il donne la règle \LeftR{\downarrow}.
 \end{prob}
 
-Dans \Log{G3c}, chaque connecteur primitif non constant et chaque quantificateur
-a une règle gauche et une règle droite. L'absurde relève plutôt de son axiome.
+Dans \Log{G3c}, chaque connecteur et chaque quantificateur
+a exactement deux règles : une règle gauche et une règle droite.
 Dans \Log{G1c}, on a cependant deux règles
 \LeftR{\land} et deux règles \RightR{\lor}.
 Le système original de Gentzen, \Log{LK},
@@ -101,10 +99,8 @@ contient $!A$ et~$!B$ dans le conséquent.
 Gentzen a donc employé deux règles
 \RightR{\lor} dans \Log{LJ}, et les mêmes
 dans~\Log{LK}.
-De même, \Log{G1i} a au plus une formule
-dans chaque conséquent et adapte les règles
-de~\Log{G1c}, notamment l'implication gauche : sa première prémisse devient
-$\Gamma\Sequent !A$, sans conséquent latéral.
+La version intuitionniste~\Log{G1i} est de même simplement~\Log{G1c}
+avec tous les conséquents restreints à au plus une formule.
 La variante intuitionniste de \Log{G3c}
 modifie aussi certaines règles ; elle emploie
 elle aussi deux règles \RightR{\lor}.
@@ -121,17 +117,16 @@ La réciproque ne vaut pas : la conclusion
 peut être vraie seulement parce que $!A$
 est vraie, sans que la prémisse soit vraie.
 
-À quoi servent les règles structurelles ? Pour un atome prédicatif~$!A$,
-la contraction, \RightR{\Contraction}
-ou \LeftR{\Contraction}, permet notamment
-de construire une preuve de
+À quoi servent les règles structurelles ?
+La contraction (\RightR{\Contraction}, \LeftR{\Contraction})
+est nécessaire par exemple pour prouver
 $\ \Sequent !A \lor \lnot !A$.
-Partant de $!A \Sequent !A$, on obtient
+En partant de $!A \Sequent !A$, on obtient d'abord
 $\Sequent !A, \lnot !A$ par~\RightR{\lnot}.
-On applique ensuite successivement les deux
-versions de \RightR{\lor}, en remplaçant
-d'abord $\lnot !A$, puis~$!A$, par
-$!A \lor \lnot !A$.
+On peut ensuite utiliser successivement les deux
+versions de \RightR{\lor}, une fois pour obtenir
+$!A \lor \lnot !A$ à partir de $\lnot !A$, et une
+fois pour obtenir $!A \lor \lnot !A$ à partir de~$!A$.
 Il reste le séquent
 $\ \Sequent !A \lor \lnot !A, !A \lor \lnot !A$.
 Pour finir cet arbre dans~\Log{G1c} par
@@ -152,19 +147,11 @@ les deux occurrences :
 
 Certains séquents valides ne se prouvent pas
 dans~\Log{G1c} sans affaiblissement ni contraction.
-Prenons $!A$ et $!B$ comme deux variables
-propositionnelles distinctes, et considérons
-$!A \Sequent !B \lif !A$.
-En l'absence de règles structurelles, la dernière
-inférence devrait être \RightR{\lif} :
-seule $!B \lif !A$ pourrait être principale.
-Sa prémisse serait $!B, !A \Sequent !A$,
-qui n'est pas un axiome et ne peut être
-la conclusion d'aucune règle logique,
-puisque toutes ses formules sont atomiques.
-Les règles structurelles sont donc indispensables
-dans cet exemple. Avec \LeftR{\Weakening},
-on obtient la prémisse à partir de
+Par exemple, une preuve du séquent $!A \Sequent !B \lif !A$
+dans~\Log{G1c} doit se terminer par \RightR{\lif} (puisque
+seule $!B \lif !A$ peut être principale), et cela exige
+$!B, !A \Sequent !A$ comme prémisse. Cela exige à son tour
+\LeftR{\Weakening} pour l'obtenir à partir de l'axiome
 $!A \Sequent !A$ :
 \[
 \Axiom$!A \fCenter !A$
@@ -195,16 +182,5 @@ La contraction y joue donc un rôle encore
 plus important que dans~\Log{G1c}.
 
 \subfile{rules-G2c}
-
-Pour les règles à constante propre, la preuve de
-correction fait varier l'interprétation de cette constante.
-Par exemple, si la conclusion de \RightR{\lforall}
-est fausse dans une structure, un élément du domaine
-réfute la formule universelle. On donne cet élément
-pour valeur à la constante propre, absente de la
-conclusion. La prémisse est alors fausse dans la
-%
-%
-structure ainsi obtenue.
 
 \end{document}

@@ -22,8 +22,8 @@ nécessaire de s'y attarder : nous obtiendrons bientôt
 un résultat plus fort. Nous présentons surtout celui-ci
 pour des raisons historiques. L'article original de
 Gödel employait la $\omega$-cohérence, mais son résultat
-a rapidement été renforcé en ne supposant que la
-cohérence ordinaire.
+a rapidement été renforcé en remplaçant la $\omega$-cohérence par
+la cohérence ordinaire.
 \end{explain}
 
 \begin{defn}
@@ -32,36 +32,27 @@ Une théorie~$\Th{T}$ est \emph{$\omega$-cohérente} si,
 pour tout !!{sentence} de la forme
 $\lexists[x][!A(x)]$, lorsque $\Th{T}$ démontre
 $\lnot !A(\num 0)$, $\lnot !A(\num 1)$,
-$\lnot !A(\num 2)$, \dots, elle ne démontre pas
+$\lnot !A(\num 2)$, \dots, alors $\Th{T}$ ne démontre pas
 $\lexists[x][!A(x)]$.
 \end{defn}
 
 \begin{thm}\ollabel{thm:oconsis-q}
-Toute théorie~$\Th{T}$ qui contient~$\Th{Q}$ et qui
-est $\omega$-cohérente est indécidable.
+Soit $\Th{T}$ une théorie $\omega$-cohérente qui contient~$\Th{Q}$.
+Alors $\Th{T}$ n'est pas décidable.
 \end{thm}
 
 \begin{proof}
-Puisque $\Th{T}$ contient~$\Th{Q}$, elle représente
-les fonctions et les relations calculables.
-Reprenons la réduction précédente. Si $x\in K$,
-$\Th{T}$ démontre
-$\lexists[s][!A_T(\num x,\num x,s)]$.
-Réciproquement, supposons qu'elle démontre cet
-!!{sentence}. Si $x\notin K$, la machine de code~$x$
-ne s'arrête pas sur l'entrée~$x$. Comme $!A_T$
-représente la relation de Kleene~$T$,
-$\Th{Q}$, et donc $\Th{T}$, démontre chacune
-des !!{sentence}s
-$\lnot !A_T(\num x,\num x,\num 0)$,
-$\lnot !A_T(\num x,\num x,\num 1)$, \dots.
-En démontrant aussi l'existentielle, $\Th{T}$
-serait $\omega$-incohérente. Donc $x\in K$
-si et seulement si $\Th{T}$ démontre
-$\lexists[s][!A_T(\num x,\num x,s)]$.
-Le code de cet !!{sentence} se calcule à partir
-de~$x$; si $\Th{T}$ était décidable, $K$ le
-serait aussi, ce qui est impossible.
+Si $\Th{T}$ contient~$\Th{Q}$, alors $\Th{T}$ représente
+les fonctions et les relations calculables. Il nous suffit de modifier
+la preuve précédente. Comme ci-dessus, si $x\in K$, alors
+$\Th{T}$ démontre $\lexists[s][!A_T(\num x,\num x,s)]$.
+Réciproquement, supposons que $\Th{T}$ démontre
+$\lexists[s][!A_T(\num x,\num x,s)]$. Alors $x$ doit appartenir à~$K$ :
+sinon, il n'existe aucun calcul de la machine~$x$ sur l'entrée~$x$
+qui s'arrête; puisque $!A_T$ représente la relation $T$ de Kleene,
+$\Th{T}$ démontre $\lnot !A_T(\num x,\num x,\num 0)$,
+$\lnot !A_T(\num x,\num x,\num 1)$, \dots, ce qui rend $\Th{T}$
+$\omega$-incohérente.
 \end{proof}
 
 \end{document}

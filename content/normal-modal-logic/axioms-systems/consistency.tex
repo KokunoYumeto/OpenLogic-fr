@@ -14,7 +14,7 @@ La cohérence est une propriété importante des ensembles de
 !!{formula}s. Un ensemble de !!{formula}s est incohérent si l'on peut
 en !!{derive} une contradiction, telle que~$\lfalse$ ; sinon, il est
 cohérent. Si un ensemble est incohérent, ses !!{formula}s ne peuvent
-pas être toutes vraies en un même monde d'un modèle où toutes les instances des axiomes du système sont vraies. Pour le théorème
+pas être toutes vraies en un même monde d'un modèle. Pour le théorème
 de complétude, nous démontrerons la réciproque : tout ensemble cohérent
 est vrai en un monde d'un modèle, à savoir le « modèle canonique ».
 
@@ -41,8 +41,8 @@ $\{ \Diamond p, \Box\Diamond p \lif q, \lnot q \}$ n'est pas
     \lnot!A \}$ n'est pas $\Sigma$-cohérent.
   \item \ollabel{prop:consistencyfacts-c}%
     Si $\Gamma$ est $\Sigma$-cohérent, alors, pour toute !!{formula}
-    $!A$, au moins l'un des deux ensembles $\Gamma \cup \{ !A \}$
-    et $\Gamma \cup \{ \lnot!A \}$ est $\Sigma$-cohérent.
+    $!A$, soit $\Gamma \cup \{ !A \}$ est $\Sigma$-cohérent,
+    soit $\Gamma \cup \{ \lnot!A \}$ est $\Sigma$-cohérent.
   \end{enumerate}
 \end{prop}
 
@@ -50,8 +50,8 @@ $\{ \Diamond p, \Box\Diamond p \lif q, \lnot q \}$ n'est pas
   Ces faits découlent aisément de la logique propositionnelle
   classique. Démontrons le point \olref{prop:consistencyfacts-c} par
   contraposition. Supposons que ni $\Gamma \cup \{ !A \}$ ni
-  $\Gamma \cup \{ \lnot!A \}$ ne soient $\Sigma$-cohérents. Par la
-  définition de la cohérence, on a alors à la fois
+  $\Gamma \cup \{ \lnot!A \}$ ne soient $\Sigma$-cohérents. Alors,
+  d'après \olref{prop:consistencyfacts-b}, on a à la fois
   $\Gamma, !A \Proves[\Sigma] \lfalse$ et
   $\Gamma, \lnot !A \Proves[\Sigma] \lfalse$. Le théorème de
   déduction donne $\Gamma \Proves[\Sigma] !A \to \lfalse$ et

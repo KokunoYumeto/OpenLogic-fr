@@ -15,16 +15,15 @@
 Nous pouvons démontrer directement le théorème de compacité, sans
 invoquer celui de complétude, en reprenant les idées de la
 démonstration de ce dernier. Nous étions partis d'un ensemble
-cohérent~$\Gamma$ \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}, l'avions étendu en un ensemble
+cohérent~$\Gamma$ d'!!{sentence}s, l'avions étendu en un ensemble
 $\Gamma^*$ cohérent\iftag{FOL}{,
-saturé}{} et !!{complete}, puis avions montré que
-\iftag{FOL}{le modèle des termes~$\Struct{M(\Gamma^*)}$ construit à
-partir de~$\Gamma^*$ satisfait tous les !!{sentence}s
-de~$\Gamma$}{la !!{valuation}~$\pAssign{v(\Gamma^*)}$ construite à
-partir de~$\Gamma^*$ satisfait toutes les !!{formula}s
-de~$\Gamma$}. Ainsi, $\Gamma$ est satisfaisable.
+saturé}{} et !!{complete} d'!!{sentence}s, puis avions montré que dans
+\iftag{FOL}{le modèle des termes~$\Struct{M(\Gamma^*)}$}{la
+!!{valuation}~$\pAssign{v(\Gamma^*)}$} dont la construction repose sur
+$\Gamma^*$, tous les !!{sentence}s de~$\Gamma$ sont vrais ; ainsi,
+$\Gamma$ est satisfaisable.
 
-La même méthode permet de montrer qu'un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}
+La même méthode permet de montrer qu'un ensemble d'!!{sentence}s
 finiment satisfaisable est satisfaisable. Il suffit de démontrer les
 versions correspondantes des résultats menant au lemme de vérité, en
 remplaçant « cohérent » par « finiment satisfaisable ».
@@ -124,7 +123,7 @@ satisfaisable.
 \begin{proof}
 Si $\Gamma$ est satisfaisable, il existe
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
-telle que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ pour \iftag{FOL}{tout !!{sentence}}{toute !!{formula}}
+telle que $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ pour tout
 $!A\in\Gamma$. Cette
 \iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$} satisfait évidemment aussi
 chaque sous-ensemble fini de~$\Gamma$ ; $\Gamma$ est donc finiment
@@ -143,21 +142,6 @@ Construisons
 \olref[mod]{prop:quant-termmodel} ne reposait pas sur le fait que
 $\Gamma^*$ est cohérent (ni d'ailleurs complet ou saturé), mais seulement
 sur le fait que $\Struct{M(\Gamma^*)}$ est couvert.}{}
-\iftag{FOL}{Si l'identité intervient, on utilise à la place la
-construction du quotient de la \olref[ide]{defn:term-model-factor}, avec
-$t\approx t'$ si et seulement si $\eq[t][t']\in\Gamma^*$ pour les termes
-clos. La complétude et la satisfaisabilité finie de~$\Gamma^*$
-établissent la réflexivité, la symétrie, la transitivité et la
-compatibilité avec les fonctions et les prédicats : si l'une de ces
-propriétés était en défaut, $\Gamma^*$ contiendrait les identités
-concernées, en nombre fini, et la négation de leur conséquence
-sémantique, donc un sous-ensemble fini non satisfaisable. Les
-interprétations dans le quotient sont ainsi bien définies. Le quotient
-est couvert par les termes clos et, pour les identités atomiques, on a
-exactement $\equivrep{t}{\approx}=\equivrep{t'}{\approx}$ si et seulement
-si $\eq[t][t']\in\Gamma^*$. Le lemme de vérité du
-\olref[ide]{lem:truth} s'obtient ensuite par les mêmes remplacements que
-ci-dessous.}{}
 La démonstration du lemme de vérité (\olref[mod]{lem:truth}) reste
 valable si l'on remplace les références à la
 \olref[ccs]{prop:ccs}\iftag{FOL}{ et à la

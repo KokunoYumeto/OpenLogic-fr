@@ -16,11 +16,11 @@ Alors que de nombreux systèmes de !!{derivation} manipulent des
 agencements d'!!{sentence}s, le calcul des séquents manipule des
 \emph{séquents}. Un séquent est une expression de la forme
 \[
-!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_n,
+!A_1, \dots, !A_m \Sequent !B_1, \dots, !B_m,
 \]
 c'est-à-dire un couple de suites d'!!{sentence}s, séparées par le
-symbole de séquent~$\Sequent$. Leurs longueurs $m$ et $n$ sont indépendantes
-et peuvent être nulles. Une !!{derivation} est un arbre de séquents
+symbole de séquent~$\Sequent$. L'une ou l'autre suite peut être vide.
+Une !!{derivation} est un arbre de séquents
 dont ceux qui figurent tout en haut ont une forme particulière (on les
 appelle « séquents initiaux » ou « axiomes »), tandis que tout autre
 séquent se déduit de ceux qui se trouvent immédiatement au-dessus de
@@ -42,7 +42,7 @@ $\Delta$, $!A$ et~$!B$. En particulier, $\Gamma$ et~$\Delta$ peuvent
 
 La relation $\Proves$ fondée sur le calcul des séquents se définit
 ainsi : $\Gamma \Proves !A$ si et seulement s'il existe une suite
-$\Gamma_0$ dont tous les termes appartiennent à~$\Gamma$, et une
+$\Gamma_0$ telle que chaque $!A$ de $\Gamma_0$ appartient à~$\Gamma$, et une
 !!{derivation} ayant le séquent~$\Gamma_0 \Sequent !A$ à sa racine.
 $!A$ est un théorème du calcul des séquents si le séquent
 $\Sequent !A$ admet une !!{derivation}. Par exemple, la

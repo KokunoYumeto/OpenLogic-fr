@@ -43,15 +43,14 @@ indiquée à gauche.
     sur~$\mModel{F}$ et $w \in W$. Il faut trouver un monde
     $v$ tel que~$Rwv$. Supposons qu'il n'en existe aucun.
     Alors, pour toute~$!A$, y compris~$p$,
-    $\mSat{M}{\Box !A}[w]$ et
+    $\mSat{M}{\Box !A}$ et
     $\mSat/{M}{\Diamond !A}[w]$. Il s'ensuit
     $\mSat/{M}{\Box p \lif \Diamond p}[w]$,
     contrairement à $\mModel{F} \Entails \Box p \lif \Diamond p$.
   \item Supposons \Ax{T} valide dans $\mModel{F}$,
     c'est-à-dire $\mModel{F} \Entails \Box p \lif p$.
     Soit $w \in W$ quelconque; montrons $Rww$.
-    Choisissons $V$ de sorte que, pour tout monde~$u$,
-    $u \in V(p)$ si et seulement si $Rwu$
+    Posons $u \in V(p)$ si et seulement si $Rwu$
     (pour toute variable $q$ distincte de~$p$, $V(q)$ est
     arbitraire; prenons, par exemple, $V(q) = \emptyset$).
     Posons $\mModel{M} = \tuple{W, R, V}$. Par construction,
@@ -60,15 +59,14 @@ indiquée à gauche.
     Or, par hypothèse, $\Box p \lif p$ est vraie en~$w$;
     ainsi $\mSat{M}{p}[w]$. Par définition de~$V$,
     cela n'est possible que si~$Rww$.
-  \item Raisonnons par contraposition. Supposons
-    $\mModel{F}= \tuple{W, R}$ non symétrique; montrons
-    que \Ax{B}, soit $p \lif \Box\Diamond p$, n'y est pas
-    valide. Il existe alors $u$, $v \in W$ tels que $Ruv$,
-    mais pas $Rvu$. Définissons $V$ par la condition
-    suivante : pour tout monde~$w$, $w \in V(p)$ si et
-    seulement si $Rvw$ ne vaut pas (et choisissons
-    arbitrairement les valeurs des autres
-    variables). Soit $\mModel{M} =\tuple{W, R, V}$.
+  \item Raisonnons par contraposition. Supposons $\mModel{F}$
+    non symétrique; montrons que \Ax{B}, soit
+    $p \lif \Box\Diamond p$, n'est pas valide dans
+    $\mModel{F}= \tuple{W, R}$. Si $\mModel{F}$ n'est pas
+    symétrique, il existe $u$, $v \in W$ tels que $Ruv$,
+    mais pas $Rvu$. Définissons $V$ de sorte que $w \in V(p)$
+    si et seulement si $Rvw$ ne vaut pas (et $V$ est arbitraire
+    par ailleurs). Soit $\mModel{M} =\tuple{W, R, V}$.
     Par définition de~$V$, $\mSat{M}{p}[w]$ pour tout
     $w$ tel que $Rvw$ ne vaut pas; en particulier,
     $\mSat{M}{p}[u]$, car $Rvu$ ne vaut pas.
@@ -78,15 +76,14 @@ indiquée à gauche.
     $\mSat/{M}{\Diamond p}[v]$. Puisque~$Ruv$,
     $\mSat/{M}{\Box\Diamond p}[u]$ également. Par
     conséquent, $\mSat/{M}{p \lif \Box\Diamond p}[u]$,
-    et \Ax{B} n'est pas valide dans~$\mModel{F}$.
+    et $\Ax{B}$ n'est pas valide dans~$\mModel{F}$.
   \item Supposons \Ax{4} valide dans
     $\mModel{F} = \tuple{W,R}$, autrement dit
     $\mModel{F} \Entails \Box p \lif \Box\Box p$.
     Soient $u$, $v$, $w \in W$ tels que $Ruv$ et $Rvw$;
-    montrons $Ruw$. Définissons $V$ de sorte que,
-    pour tout monde~$z$, $z \in V(p)$ si et seulement si
-    $Ruz$ (et choisissons
-    arbitrairement les valeurs des autres variables). Soit
+    montrons $Ruw$. Définissons $V$ de sorte que
+    $z \in V(p)$ si et seulement si $Ruz$ (et $V$ est
+    arbitraire par ailleurs). Soit
     $\mModel{M} =\tuple{W, R, V}$. Par définition de~$V$,
     $\mSat{M}{p}[z]$ pour tout $z$ tel que $Ruz$,
     et donc $\mSat{M}{\Box p}[u]$. Mais, par hypothèse,
@@ -117,7 +114,7 @@ indiquée à gauche.
 
 La preuve pour \Ax{D} diffère des autres cas : elle n'utilise
 aucune propriété de l'attribution~$V$. Nous avons en effet montré
-que, si $\mSat{M}{\Box p \lif \Diamond p}$, alors la relation
+que, si $\mSat{M}{\Ax{D}}$, alors la relation
 du modèle~$\mModel{M}$ est sérielle. \Ax{D} caractérise donc
 également les \emph{modèles} sériels, et pas seulement les cadres
 sériels.
@@ -141,14 +138,14 @@ possèdent la propriété correspondante indiquée à gauche.
   dans~$\mModel{F}$. Le
   \olref{thm:fullCorrespondence} établit la réciproque :
   si la !!{formula} indiquée à droite est valide
-  dans~$\mModel{F}$, ce cadre possède la propriété
+  dans~$\mModel{F}$, alors $\mModel{F}$ possède la propriété
   indiquée à gauche.
 \end{proof}
 
 \begin{prob}
 Montrez que, si une !!{formula} indiquée à droite dans la
 \olref[nml][frd][acc]{tab:anotherfive} est valide dans un
-cadre~$\mModel{F}$, alors ce cadre possède la propriété
+cadre~$\mModel{F}$, alors $\mModel{F}$ possède la propriété
 correspondante indiquée à gauche. Pour cela, considérez un
 cadre qui ne possède \emph{pas} cette propriété et
 choisissez une attribution~$V$ telle que la !!{formula}
@@ -177,8 +174,8 @@ les définissent. Par exemple, toute relation réflexive est
 sérielle : si \Ax{T} est valide dans un cadre, \Ax{D} y est
 donc valide aussi. (Il ne s'agit \emph{pas} ici d'une relation
 de conséquence logique entre ces formules : il peut arriver que
-$\mSat{M}{\Box p \lif p}[w]$ sans que
-$\mSat{M}{\Box p \lif \Diamond p}[w]$.) Voici quelques
+$\mSat{M}{\Ax{T}}[w]$ sans que
+$\mSat{M}{\Ax{D}}[w]$.) Voici quelques
 relations de ce type.
 
 \begin{prop}\ollabel{prop:relation-facts}

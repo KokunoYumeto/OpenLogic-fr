@@ -22,7 +22,7 @@ lui sont directement reliés sont ses \emph{sous-arbres immédiats}.
 
 Nous codons récursivement un arbre par une suite
 $\tuple{k,d_1,\dots,d_k}$, où $k$ est le nombre de
-sous-arbres immédiats et où $d_1,\dots,d_k$ sont leurs
+sous-arbres immédiats et où $d_1$, \dots,~$d_k$ sont leurs
 codes. Si les nœuds portent des étiquettes, nous pouvons
 placer celles-ci après les codes des sous-arbres immédiats.
 Un arbre réduit à un nœud d'étiquette~$l$ a ainsi pour
@@ -43,42 +43,36 @@ $\tuple{2,\tuple{0,l_2},\tuple{0,l_3},l_1}$.
   $\fn{ISubtrees}(t)=\fn{subseq}(t,1,(t)_0)$
   est récursive primitive et renvoie la suite des codes
   des sous-arbres immédiats de l'arbre~$t$.
-  Définissons une fonction auxiliaire
-  $\fn{hSubtreeSeq}(t,n)$ qui donne une suite de tous les
-  sous-arbres situés à une distance \emph{au plus}~$n$
-  de la racine. Pour $n=0$, cette suite ne contient que~$t$.
-  Pour passer de~$n$ à~$n+1$, on conserve les sous-arbres
-  déjà énumérés et on leur adjoint les sous-arbres immédiats
-  de chacun d'eux.
-
-  Si $f(x)$ est récursive primitive et renvoie des codes de
-  suites, la fonction qui concatène les images des $k$
-  premiers éléments de~$s$ est également récursive primitive :
-  $g_f(s,k)=f((s)_0)\concat\dots\concat f((s)_{k-1})$,
-  avec la convention $g_f(s,0)=\emptyseq$. En écrivant
-  $g$ pour~$g_f$, elle se définit par récurrence primitive :
+  Nous pouvons maintenant définir une fonction auxiliaire
+  $\fn{hSubtreeSeq}(t,n)$ qui calcule la suite de tous les
+  sous-arbres situés à $n$ nœuds de la racine. La suite des
+  sous-arbres de~$t$ situés à $0$ nœud de la racine --- autrement
+  dit, qui commencent à la racine de~$t$ --- est la suite formée
+  uniquement de~$t$. Pour obtenir une suite de tous les sous-arbres
+  de niveau~$n+1$ de~$t$, nous concaténons les sous-arbres de
+  niveau~$n$ avec une suite constituée de tous les sous-arbres
+  immédiats des sous-arbres de niveau~$n$. Pour en obtenir la liste,
+  remarquons que si $f(x)$ est une fonction récursive primitive
+  renvoyant des codes de suites, alors
+  $g_f(s, k) = f((s)_0) \concat \dots \concat f((s)_k)$ est aussi
+  récursive primitive :
   \begin{align*}
-    g(s, 0) & = \emptyseq\\
-    g(s, k+1) & = g(s, k) \concat f((s)_k).
+    g(s, 0) & = f((s)_0)\\
+    g(s, k+1) & = g(s, k) \concat f((s)_{k+1})
   \end{align*}
-  Si $s$ est une suite de codes d'arbres,
-  $h(s)=g_{\fn{ISubtrees}}(s,\len{s})$ concatène donc
-  exactement les listes de leurs sous-arbres immédiats,
-  y compris lorsque $s$ est vide. Nous pouvons définir
+  Par exemple, si $s$ est une suite d'arbres, alors
+  $h(s)=g_{\fn{ISubtrees}}(s,\len{s})$ donne la suite des
+  sous-arbres immédiats des éléments de~$s$. Nous pouvons l'utiliser
+  pour définir
   $\fn{hSubtreeSeq}$ par
   \begin{align*}
     \fn{hSubtreeSeq}(t, 0) & = \tuple{t} \\
     \fn{hSubtreeSeq}(t, n+1) & = \fn{hSubtreeSeq}(t, n) \concat
       h(\fn{hSubtreeSeq}(t, n)).
   \end{align*}
-  Le code d'un sous-arbre immédiat est strictement inférieur
-  au code de l'arbre qui le contient : il figure comme
-  élément de la suite qui code cet arbre, et le facteur
-  premier élevé à une puissance qui représente cet élément
-  est strictement supérieur à lui. Les codes
-  décroissent donc strictement le long de tout chemin
-  de la racine à une feuille. La distance maximale de la
-  racine à une feuille est ainsi bornée par~$t$.
+  Le niveau maximal des sous-arbres dans un arbre codé par~$t$,
+  c'est-à-dire la distance maximale entre la racine et une feuille,
+  est borné par le code~$t$.
   Par conséquent $\fn{hSubtreeSeq}(t,t)$ fournit une suite
   contenant les codes de tous les sous-arbres de l'arbre
   codé par~$t$.

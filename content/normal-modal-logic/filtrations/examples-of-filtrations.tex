@@ -11,9 +11,9 @@
 \olsection{Exemples de filtrations}
 
 Nous n'avons pas encore montré qu'il existe des filtrations. Pourtant,
-pour tout modèle $\mModel{M}$, il existe au moins une filtration par
-$\Gamma$. Nous définirons deux filtrations extrêmes : la plus fine et
-la plus grossière, qui peuvent coïncider. Les filtrations d'un même modèle
+pour tout modèle $\mModel{M}$, il existe en fait de nombreuses
+filtrations de~$\mModel{M}$ par $\Gamma$, et nous pouvons en définir
+deux : la plus fine et la plus grossière. Les filtrations d'un même modèle
 diffèrent par leur relation d'accessibilité (puisque
 la \olref[fil]{defn:filtration} fixe directement $W^*$ et~$V^*$). Dans la
 filtration la plus fine, aussi peu de mondes que possible sont reliés ;
@@ -104,7 +104,7 @@ dans la plus grossière, autant que possible le sont.
 \begin{ex}
   Soit $W = \PosInt$, soit $Rnm$ si et seulement si $m = n + 1$, et
   soit $V(p) = \Setabs{2n}{n \in
-    \PosInt}$. Le modèle $\mModel{M} = \tuple{W, R, V}$ est représenté
+    \Nat}$. Le modèle $\mModel{M} = \tuple{W, R, V}$ est représenté
   dans la \olref{fig:ex-filtration}. Ses mondes sont $1$, $2$, etc. ;
   chaque monde accède à un seul autre monde, son successeur, et $p$
   est vraie exactement aux nombres pairs.
@@ -140,11 +140,7 @@ dans la plus grossière, autant que possible le sont.
   \end{figure}
 
   Soit maintenant $\Gamma$ l'ensemble des sous-!!{formula}s de~$\Box p \lif p$,
-  en développant d'abord les connecteurs définis. Si $\Box$ et $\lif$ sont
-  primitifs, il s'agit de $\{p, \Box p, \Box p \lif p\}$. Les sous-formules
-  supplémentaires des autres présentations dépendent des mêmes valeurs
-  de vérité de $p$ et de $\Box p$; les classes ci-dessous restent donc
-  inchangées. $p$ est vraie exactement
+  c'est-à-dire $\{p, \Box p, \Box p \lif p\}$. $p$ est vraie exactement
   aux nombres pairs, tandis que $\Box p$ est vraie exactement aux
   nombres impairs. Ainsi, $\Box p \lif p$ est vraie exactement aux
   nombres pairs. Autrement dit, tout nombre impair rend $\Box p$
@@ -163,9 +159,7 @@ dans la plus grossière, autant que possible le sont.
   peut pas contenir $\tuple{[1],[1]}$ : sinon, on aurait
   $R^*[1][1]$, $\mSat{M}{\Box p}[1]$ mais
   $\mSat/{M}{p}[1]$, en contradiction avec
-  \iftag{prvBox}{\olref[fil]{defn:filtration-R2}}{\olref[fil]{defn:filtration-R3}
-  appliquée à $\Diamond\lnot p$ : $\lnot p$ est vraie en~$1$, mais
-  $\Diamond\lnot p$ y est fausse}. Rien n'impose ni n'interdit
+  \olref[fil]{defn:filtration-R2}. Rien n'impose ni n'interdit
   $R^*[2][2]$. Il y a donc deux filtrations possibles de~$\mModel{M}$,
   correspondant aux deux relations d'accessibilité
   \[
@@ -182,9 +176,9 @@ dans la plus grossière, autant que possible le sont.
   $W = \Setabs{0\sigma}{\sigma \in \Bin^*}$ est l'ensemble des suites
   de $0$ et de~$1$ commençant par~$0$, où $R\sigma\sigma'$ si et
   seulement si $\sigma' = \sigma 0$ ou $\sigma' = \sigma 1$, et où
-  $V(p) = W \cap \Setabs{\sigma
+  $V(p) = \Setabs{\sigma
     0}{\sigma \in \Bin^*}$ et
-  $V(q) = W \cap \Setabs{\sigma 1}{\sigma \in
+  $V(q) = \Setabs{\sigma 1}{\sigma \in
     \Bin^* \setminus \{1\}}$. Voici une représentation :
   \begin{center}
     \begin{tikzpicture}[modal,
@@ -237,10 +231,4 @@ dans la plus grossière, autant que possible le sont.
   relation d'accessibilité de la filtration la plus fine de~$\mModel{M}$ ?
   Et de la plus grossière ?
 \end{prob}
-\begin{explain}
-La filtration la plus fine conserve les flèches héritées
-du modèle. La plus grossière ajoute toutes les flèches que
-permettent les conditions de filtration. Elles coïncident
-lorsque les flèches héritées épuisent les flèches permises.
-\end{explain}
 \end{document}

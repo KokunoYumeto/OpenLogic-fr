@@ -13,21 +13,15 @@
 La méthode de la \olref[acc]{sec} ne fonctionne pas pour les modèles
 euclidiens, ni pour les modèles à la fois sériels et euclidiens.
 Considérons le modèle en haut de la \olref{fig:ser-eucl} : il est à la
-fois euclidien et sériel. Soit $\Gamma$ la clôture par sous-formules de $\{p,\Box p\}$, après
-développement des connecteurs définis. Si $\Box$ est primitif, c'est
-simplement $\{p,\Box p\}$; sinon, les formules supplémentaires $\lnot p$
-et $\Diamond\lnot p$ ne changent pas les classes d'équivalence. Dans une
+fois euclidien et sériel. Soit $\Gamma = \{p, \Box p \}$. Dans une
 filtration par $\Gamma$, on a $[w_1] = [w_3]$, car $w_1$ et $w_3$
 sont les seuls mondes qui s'accordent sur~$\Gamma$. Toute filtration
 doit aussi conserver les flèches héritées de $\mModel{M}$, comme dans la
-\olref{fig:ser-eucl2}. Les classes $[w_2]$ et $[w_4]$ ont le prédécesseur
-commun $[w_1]$. Dans une relation euclidienne, chacune
-devrait donc accéder à l'autre. En particulier, $[w_4]$
-accéderait à $[w_2]$ et à $[w_5]$, de sorte que $[w_2]$
-devrait accéder à $[w_5]$. Or la filtration doit rendre
-$\Box p$ vraie en~$[w_2]$ et $p$ fausse en~$[w_5]$.
-Cette flèche est donc interdite par la condition de filtration.
-Aucune relation euclidienne ne convient.
+\olref{fig:ser-eucl2}. Ce modèle n'est pas euclidien. De plus, nous ne
+pouvons pas lui ajouter des flèches pour le rendre euclidien. Il
+faudrait ajouter des doubles flèches entre $[w_2]$ et $[w_4]$, puis
+aussi entre $w_2$ et~$w_5$. Or $\Box p$ est censée être vraie en~$w_2$,
+tandis que $p$ est fausse en~$w_5$.
 
 \begin{figure}[htpb]
   \centering
@@ -75,7 +69,6 @@ Aucune relation euclidienne ne convient.
            label = {below: $\mSat{{}}{\Box p}$},
            right=of w1, yshift=1.5cm] {$[w_2]$};
     \draw[->] (w1) to (w2);
-    \draw[reflexive above] (w2) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
@@ -98,7 +91,7 @@ En particulier, pour obtenir une filtration euclidienne, il ne suffit
 pas de filtrer par un ensemble $\Gamma$ quelconque clos par
 sous-!!{formula}s. Il faut plutôt considérer des ensembles $\Gamma$
 \emph{modalement clos} (voir la \olref[pre]{defn:modallyclosed}). Ces
-ensembles de formules, s’ils sont non vides, sont infinis et ne donnent donc pas immédiatement
+ensembles de formules sont infinis et ne donnent donc pas immédiatement
 la propriété du modèle fini ni la décidabilité du système correspondant.
 
 \begin{thm}\ollabel{thm:modal-closed-filt}
@@ -142,12 +135,4 @@ la propriété du modèle fini ni la décidabilité du système correspondant.
 \begin{prob}
   Complétez la démonstration du \olref[nml][fil][euc]{thm:modal-closed-filt}.
 \end{prob}
-\begin{explain}
-Dans la \olref{fig:ser-eucl}, le monde~$w_2$ a pour seul
-successeur lui-même. Ce successeur suffit à satisfaire la
-sérialité en~$w_2$ et impose sa boucle par la propriété
-euclidienne appliquée à la flèche de~$w_1$ vers~$w_2$.
-La flèche héritée figure aussi sur la classe de~$w_2$
-dans la \olref{fig:ser-eucl2}.
-\end{explain}
 \end{document}

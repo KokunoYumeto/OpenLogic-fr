@@ -40,7 +40,7 @@ $\alpha$ est un ordinal, car c'est un
 ensemble transitif d'ordinaux. En effet,
 si $\gamma \in \beta \in \alpha$, alors
 $\beta = \ordtype{B, R}$ pour un certain
-$B \subseteq A$ ; de plus,
+$B \subseteq R$ ; de plus,
 $\gamma = \ordtype{B_b, R_b}$ pour un
 $b \in B$ par le
 \olref[ordinals][iso]{wellordinitialsegment},
@@ -51,8 +51,8 @@ qu'il existe !!a{injection}
 $f \colon \alpha \to A$. Posons :
 \begin{align*}
 	B &= \ran{f}\\
-	R &= \Setabs{\tuple{f(\gamma), f(\delta)} \in A \times A}
-	{\gamma \in \delta}.
+	R &= \Setabs{\tuple{f(\alpha), f(\beta)} \in A \times A}
+	{\alpha \in \beta}.
 \end{align*}
 Il est clair que
 $\alpha = \ordtype{B, R}$ et que
@@ -87,11 +87,11 @@ des isomorphismes. D'après la
 \olref[sth][ordinals][basic]{ordinalsaresubsets},
 soit $\alpha \subseteq \beta$, soit
 $\beta \subseteq \alpha$.
-Dans le premier cas,
+Si $\alpha \subseteq \beta$, alors
 $\comp{f^{-1}}{g} \colon A \to B$
 est !!a{injection}, et donc
-$\cardle{A}{B}$ ; dans le second,
-on obtient de même $\cardle{B}{A}$.
+$\cardle{A}{B}$ ; de même, si
+$\beta \subseteq \alpha$, alors $\cardle{B}{A}$.
 
 \emph{\olref{equivcompare} $\Rightarrow$
 \olref{equivwo}.}

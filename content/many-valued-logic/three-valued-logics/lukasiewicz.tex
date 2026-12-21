@@ -13,7 +13,7 @@
 L'une des premières propositions de
 logique plurivalente élaborées et
 publiées est due au philosophe
-polonais Jan \L ukasiewicz, en 1920.
+polonais Jan \L ukasiewicz, en 1921.
 Il s'inspirait du problème de la
 bataille navale d'Aristote : il semble
 que, \emph{aujourd'hui}, la phrase
@@ -81,11 +81,7 @@ vraie ou fausse. Nous posons donc
 En revanche, si l'autre membre est
 faux, la conjonction ne pourra pas
 devenir vraie; ainsi,
-\[
-  \tf{\land}(\False,\Undef)
-  =\tf{\land}(\Undef,\False)
-  =\False.
-\]
+\[\tf{\land}(\False, \Undef) = \tf{\land}(\False, \Undef) = \False.\]
 Lorsque les arguments ont déjà une
 valeur fixée, $\True$ ou $\False$,
 les autres valeurs coïncident avec
@@ -124,7 +120,7 @@ La logique à trois valeurs de
 \L ukasiewicz est définie par la matrice
 suivante :
 \begin{enumerate}
-  \item Le fragment de $\Lang L_0$ dont les connecteurs sont $\lnot$,
+  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
   $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
@@ -180,34 +176,29 @@ $\lnot(p\land\lnot p)$ ne sont
 pas des tautologies de~$\LogLuk[3]$ :
 pour chacune d'elles,
 $\pValue{v}(!A)=\Undef$ lorsque
-$\pAssign{v}(p)=\Undef$.
+$\pAssign v(p) = \Undef$.
 
-Lorsque toutes les variables
-propositionnelles de~$!A$ reçoivent
-$\True$ ou $\False$, sa valeur
-coïncide avec la valeur classique.
+Pour les valuations où $\pAssign v(p) = \True$
+ou $\False$, $\pValue v(!A)$
+coïncide avec sa valeur de vérité classique.
 
 \begin{prop}
-  Si $\pAssign{v}(p)\in
-  \{\True,\False\}$ pour toute
+  Si $\pAssign v(p) \in \{\True, \False\}$ pour toute
   variable propositionnelle~$p$
   de~$!A$, alors
-  $\pValue{v}(!A)[\LogLuk[3]]
-  =\pValue{v}(!A)[\LogCL]$.
+  $\pValue v(!A)[\LogLuk[3]] = \pValue v(!A)[\LogCL]$.
 \end{prop}
 
 \begin{prob}\label{mvl:thr:luk:prob:luk-iff}
   Supposons que nous définissions
-  $\pValue{v}(!A\liff !B)
-  =\pValue{v}((!A\lif !B)\land
-  (!B\lif !A))$ dans~$\LogLuk[3]$.
+  $\pValue v(!A \liff !B) = \pValue v((!A \lif !B) \land (!B \lif !A))$ dans~$\LogLuk[3]$.
   Quelle serait la table de vérité
   de~$\liff$?
 \end{prob}
 
 De nombreuses tautologies classiques
 \emph{sont} aussi des tautologies de
-$\LogLuk[3]$, par exemple
+\LogLuk[3], par exemple
 $\lnot p\lif(p\lif q)$. Comme en
 logique classique, nous pouvons le
 vérifier par une table de vérité :
@@ -228,7 +219,7 @@ vérifier par une table de vérité :
 
 \begin{prob}
   Montrer que les formules suivantes
-  sont des tautologies de~$\LogLuk[3]$ :
+  sont des tautologies de~\LogLuk[3] :
   \begin{enumerate}
     \item $p\lif(q\lif p)$;
     \item\label{mvl:thr:luk:prob:luk-taut-2}
@@ -249,7 +240,7 @@ vérifier par une table de vérité :
 \begin{prob}
   Montrer que les tautologies classiques
   suivantes ne sont pas des tautologies
-  de~$\LogLuk[3]$ :
+  de~\LogLuk[3] :
   \begin{enumerate}
     \item $(\lnot p\land p)\lif q$;
     \item $((p\lif q)\lif p)\lif p$;
@@ -320,7 +311,7 @@ si et seulement si sa vérité est déjà
   Montrer que
   $\Box p\liff\lnot\Diamond\lnot p$
   et $\Diamond p\liff\lnot\Box\lnot p$
-  sont des tautologies de~$\LogLuk[3]$
+  sont des tautologies de~\LogLuk[3]
   étendue par les tables de vérité de
   $\Box$ et de~$\Diamond$.
 \end{prob}
@@ -335,12 +326,11 @@ indéterminé, cet énoncé devrait être
 impossible : $\lnot\Diamond
 (p\land\lnot p)$ devrait donc être
 une tautologie. Pourtant, si
-$\pAssign{v}(p)=\Undef$, alors
-$\pValue{v}(\lnot\Diamond
-(p\land\lnot p))=\False$. La conjonction vaut alors $\Undef$,
-sa possibilité vaut $\True$ et la négation de celle-ci vaut $\False$.
-Le codage vérifonctionnel proposé ne rend donc pas compte de
-l'impossibilité d'une contradiction, même avec cette troisième
-valeur de vérité.
+$\pAssign v(p) = \Undef$, alors
+$\pValue v(\lnot \Diamond(p \land \lnot p)) = \Undef$.
+Bien que \L ukasiewicz eût raison de penser que deux valeurs de vérité
+ne suffisent pas pour rendre compte des distinctions modales telles que
+la possibilité et la nécessité, introduire une troisième valeur de vérité
+ne suffit pas non plus.
 
 \end{document}

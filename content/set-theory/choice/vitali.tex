@@ -37,9 +37,8 @@ essentielle est que Banach--Tarski
 considère une décomposition \emph{finie},
 tandis que le paradoxe de Vitali en
 considère une \emph{infinie dénombrable}.
-Décrivant son exemple du cercle muni
-de rayons, \citet[p.~2]{Weston2003-fr}
-observe qu'il est «~certainement
+Comme le dit \citet{Weston2003-fr},
+le paradoxe de Vitali «~est certainement
 loin d'être aussi frappant que celui
 de Banach--Tarski, mais il montre que
 des paradoxes géométriques peuvent
@@ -52,8 +51,8 @@ Nous travaillerons donc dans le plan,
 $\Real^2$. Soit $\rotationsgroup$
 l'ensemble des rotations, dans le sens
 horaire, autour de l'origine, d'angle
-$2\pi q$ radians avec
-$q\in\mathbb{Q}\cap[0,1)$.
+de valeur \emph{rationnelle} en radians
+dans $[0,2\pi)$.
 Voici quelques faits algébriques
 sur $\rotationsgroup$ ; la démonstration
 éclairera l'énoncé si celui-ci
@@ -67,7 +66,7 @@ composition des fonctions.
 
 \begin{proof}
 Notons $0_{\rotationsgroup}$ la rotation
-d'angle nul. C'est l'élément neutre
+de $0$ radians. C'est l'élément neutre
 de $\rotationsgroup$, puisque
 $\comp{0_{\rotationsgroup}}{\rho}
 = \comp{\rho}{0_{\rotationsgroup}}
@@ -76,11 +75,10 @@ $\rho \in \rotationsgroup$.
 
 Chaque élément a un inverse. Si
 $\rho \in \rotationsgroup$ tourne
-d'un angle $2\pi q$, alors
+de $r$ radians, alors
 $\rho^{-1} \in \rotationsgroup$
-tourne d'un angle
-$2\pi(1-q)$, pris modulo
-$2\pi$ ; ainsi
+tourne de $2\pi - r$ radians,
+de sorte que
 $\rho \circ \rho^{-1}
 = 0_\rotationsgroup$.
 
@@ -98,7 +96,7 @@ pour tous
 $\rho, \sigma \in \rotationsgroup$.
 \end{proof}
 
-Nous pouvons même partager ce groupe
+Nous pouvons même partager notre groupe $\rotationsgroup$
 en deux et reconstituer le groupe
 entier à partir de chacune des moitiés :
 
@@ -112,8 +110,8 @@ et $\rotationsgroup_{2}$, dont chacun est une base de~$\rotationsgroup$.
 \begin{proof}
 Soit $\rotationsgroup_{1}$
 l'ensemble des rotations d'angle
-$2\pi q$ pour
-$q\in\mathbb{Q}\cap[0,\nicefrac{1}{2})$ ;
+de valeur rationnelle en radians
+dans $[0, \pi)$ ;
 posons
 $\rotationsgroup_{2}
 = \rotationsgroup\setminus
@@ -135,7 +133,7 @@ distance exactement~$1$ de l'origine,
 soit
 $\Setabs{\tuple{r,s} \in \Real^2}
 {\sqrt{r^2+s^2}=1}$.
-Pour le partager en parties,
+Pour partager $\onesphere$ en parties,
 considérons la relation suivante
 sur $\onesphere$ :
 \[
@@ -143,12 +141,11 @@ sur $\onesphere$ :
 	(\exists \rho \in \rotationsgroup)
 	\rho(r) = s.
 \]
-Deux points du cercle sont donc
-reliés si et seulement si l'on
-peut passer de l'un à l'autre
-par une rotation d'un nombre
-rationnel de tours autour de
-l'origine. Sans surprise :
+Les points de $\onesphere$ sont donc
+reliés par cette relation si et seulement
+si l'on peut passer de l'un à l'autre
+par une rotation de valeur rationnelle
+autour de l'origine. Sans surprise :
 
 \begin{lem}
 $\sim$ est une relation d'équivalence.
@@ -217,19 +214,19 @@ $\funimage{\rho_1}{C}
 
 \begin{proof}
 Supposons que
-$s\in\funimage{\rho_1}{C}
-\cap\funimage{\rho_2}{C}$.
+$s \in \funimage{\rho_{1}}{C}
+\cap \funimage{\rho_{2}}{C}$.
 Alors
-$s=\rho_1(r_1)=\rho_2(r_2)$
-pour certains $r_1,r_2\in C$.
+$s = \rho_{1}(r_{1}) = \rho_{2}(r_{2})$
+pour certains $r_{1}, r_{2} \in C$.
 Il s'ensuit que
-$\rho_2^{-1}(\rho_1(r_1))=r_2$.
+$\rho^{-1}_2(\rho_1(r_1)) = r_2$.
 Comme
-$\comp{\rho_1}{\rho_2^{-1}}
-\in\rotationsgroup$,
-on a $r_1\sim r_2$.
+$\comp{\rho_1}{\rho^{-1}_2}
+\in \rotationsgroup$,
+on a $r_{1} \sim r_{2}$.
 Puisque $C$ contient exactement
-un représentant de chaque classe,
+un représentant de chaque classe d'équivalence selon $\sim$,
 $r_1=r_2$. Par conséquent
 $s=\rho_1(r_1)=\rho_2(r_1)$.
 Donc $\rho_1=\rho_2$.
@@ -241,17 +238,17 @@ nos résultats algébriques.
 \begin{lem}\ollabel{pseudobanachtarski}
 Il existe une partition de
 $\onesphere$ en deux ensembles
-disjoints $D_1$ et $D_2$,
-chacun pouvant être partagé
+disjoints, $D_{1}$ et $D_{2}$,
+tels que $D_{1}$ puisse être partagé
 en une infinité dénombrable
 de parties que l'on peut
 faire tourner pour former
-une copie de $\onesphere$.
+une copie de $\onesphere$ (et de même pour $D_{2}$).
 \end{lem}
 
 \begin{proof}
-Avec $\rotationsgroup_1$ et
-$\rotationsgroup_2$ du
+Avec $\rotationsgroup_{1}$ et
+$\rotationsgroup_{2}$ du
 \olref{disjointgroup}, posons :
 \begin{align*}
 	D_{1}
@@ -263,14 +260,14 @@ $\rotationsgroup_2$ du
 \end{align*}
 C'est une partition de
 $\onesphere$ par le \olref{vitalicover},
-et $D_1,D_2$ sont disjoints
+et $D_1$ et $D_2$ sont disjoints
 par le \olref{vitalinooverlap}.
 Par construction, $D_1$
 se partage en un nombre
 dénombrable d'ensembles
 $\funimage{\rho}{C}$,
 avec
-$\rho\in\rotationsgroup_1$.
+$\rho \in R_1$.
 On peut les faire tourner pour
 former une copie de $\onesphere$,
 car
@@ -289,7 +286,7 @@ Il en découle immédiatement
 le paradoxe de Vitali :
 à partir de $\onesphere$,
 nous obtenons \emph{deux}
-copies du cercle en le partageant
+copies de $\onesphere$ en le partageant
 en un nombre dénombrable de
 parties — les différents
 $\funimage{\rho}{C}$ —
@@ -339,8 +336,7 @@ rapidement.
 Pour démontrer Banach--Tarski,
 on établit d'abord un analogue
 du \olref{disjointgroup} :
-tout \emph{groupe libre à au moins
-deux générateurs} peut
+tout \emph{groupe libre} peut
 être partagé en quatre parties
 que l'on peut, intuitivement,
 «~déplacer~» de manière à
@@ -372,17 +368,12 @@ un point dans chaque classe
 d'équivalence de points
 «~semblables~».
 En appliquant notre partage de~$F$ à la surface de la sphère, comme
-dans le \olref{pseudobanachtarski}, nous divisons cette surface
-(privée des points, en nombre dénombrable, que laisse fixes une
-rotation non triviale de~$F$ et qui doivent être traités à part) en
+dans le \olref{pseudobanachtarski}, nous divisons cette surface en
 quatre parties, que nous pouvons «~déplacer~» pour obtenir deux
-copies de la surface de la sphère privée de ces points exceptionnels.
-C'est le paradoxe de Hausdorff \citep{Hausdorff1914}. Un argument
-distinct absorbe ces points et donne le résultat suivant
-\citep[Theorem 5.1]{Weston2003-fr} :
+copies de la surface de la sphère. Et cela établit
+\citep{Hausdorff1914} :
 
-\begin{thm}[Paradoxe de Banach--Tarski
-pour la sphère (dans $\ZFC$)]
+\begin{thm}[Paradoxe de Hausdorff (dans $\ZFC$)]
 La surface de toute sphère
 peut être décomposée en un
 nombre fini de parties que
@@ -441,16 +432,14 @@ cela en exercice.
 
 Une dernière remarque. Dans la
 \olref[banach]{sec}, nous avons
-noté que les parties d'une décomposition
-paradoxale ne pouvaient pas être
-\emph{toutes mesurables}.
-Pour les parties particulières de la
-construction de Vitali utilisée dans le
-\olref{pseudobanachtarski}, on peut montrer
-que chacune est non mesurable relativement
-à la mesure de longueur normalisée et
-invariante par rotation sur le cercle.
-Expliquons pourquoi.
+indiqué que les «~parties~» de la sphère
+que l'on obtient ne peuvent pas être
+\emph{mesurables}, mais doivent être des
+«~dispersions infinies~» impossibles à
+se représenter. Il en va de même de
+notre usage du choix dans le
+\olref{pseudobanachtarski}. Tout cela
+mérite une explication.
 
 Il nous faut encore esquisser
 quelques notions préalables :
@@ -462,7 +451,7 @@ sur un ensemble $X$ associe
 à chaque $E$ d'une certaine
 «~$\sigma$-algèbre~» de
 parties de $X$ une valeur
-$\mu(E)\in\Real$, avec $\mu(E)\geq0$.
+$\mu(E)\in\Real$.
 Les détails importent peu ici,
 si ce n'est que $\mu$ doit
 être dénombrablement additive :
@@ -485,15 +474,10 @@ $\rotationsgroup$ défini
 plus haut, nous obtenons :
 
 \begin{cor}[Vitali]
-Soit $\mu$ une mesure sur
-une $\sigma$-algèbre de
-parties de $\onesphere$
-stable sous les rotations,
-telle que
-$\mu(\onesphere)=1$ et
-$\mu(\funimage{\rho}{X})=\mu(X)$
-pour toute partie mesurable $X$
-et toute rotation $\rho$.
+Soit $\mu$ une mesure telle que
+$\mu(\onesphere)=1$ et telle que
+$\mu(X) = \mu(Y)$ si $X$ et $Y$
+sont congruents.
 Alors $\funimage{\rho}{C}$
 n'est pas mesurable pour
 tout $\rho\in\rotationsgroup$.
@@ -507,14 +491,14 @@ pour un certain
 $\sigma\in\rotationsgroup$
 et un certain $r\in\Real$.
 Pour chaque
-$\rho\in\rotationsgroup$,
+$\rho \in C$,
 les ensembles
 $\funimage{\rho}{C}$ et
 $\funimage{\sigma}{C}$
 sont congruents ; donc
 $\mu(\funimage{\rho}{C})=r$
 pour tout
-$\rho\in\rotationsgroup$.
+$\rho \in C$.
 D'après le \olref{vitalicover}
 et le \olref{vitalinooverlap},
 $\onesphere=
@@ -533,11 +517,10 @@ des $\funimage{\rho}{C}$ :
 	\mu(\funimage{\rho}{C})
 	=\sum_{\rho\in\rotationsgroup}r.
 \]
-Mais si $r=0$, cette somme
-vaut $0$ ; si $r>0$, elle
-vaut $\infty$. Dans les
-deux cas, elle ne vaut
-pas $1$.
+Mais si $r=0$, alors
+$\sum_{\rho \in \rotationsgroup}r = 0$,
+et si $r>0$, alors
+$\sum_{\rho \in \rotationsgroup}r = \infty$.
 \end{proof}
 
 \end{document}

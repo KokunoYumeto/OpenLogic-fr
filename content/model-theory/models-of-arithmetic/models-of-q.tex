@@ -14,13 +14,15 @@ Nous savons qu'il existe des !!{structure}s non standards
 qui rendent vrais les mêmes !!{sentence}s que~$\Struct{N}$,
 c'est-à-dire des modèles de~$\Th{TA}$. Puisque
 $\Sat{N}{\Th{Q}}$, tout modèle de~$\Th{TA}$ est
-aussi un modèle de~$\Th{Q}$. Cette dernière théorie
-est beaucoup plus faible : par exemple,
+aussi un modèle de~$\Th{Q}$. $\Th{Q}$ est beaucoup
+plus faible que~$\Th{TA}$, par exemple
 $\Th{Q}\Proves/
 \lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$.
-Une théorie plus faible a davantage de modèles.
-Certains modèles de~$\Th{Q}$ rendent fausse la
-commutativité de l'addition et ne peuvent donc
+Une théorie plus faible est plus facile à satisfaire :
+elle a davantage de modèles. Par exemple, $\Th{Q}$
+possède des modèles qui rendent faux
+$\lforall[x][\lforall[y][\eq[(x + y)][(y+x)]]]$,
+mais ceux-ci ne peuvent
 être des modèles de~$\Th{TA}$, ni d'ailleurs
 de~$\Th{PA}$. Les modèles de~$\Th{Q}$ sont
 aussi assez simples pour que nous puissions
@@ -41,14 +43,14 @@ suivantes :
   \end{cases}\\
   \Assign{+}{K}(x,y) & =
   \begin{cases}
-    x+y & \text{si $x,y\in\Nat$}\\
+    x+y & \text{si $x$, $y \in\Nat$}\\
     a & \text{sinon}
   \end{cases}\\
   \Assign{\times}{K}(x,y) & =
   \begin{cases}
-    xy & \text{si $x,y\in\Nat$}\\
+    xy & \text{si $x$, $y \in\Nat$}\\
     0 & \text{si $x=0$ ou $y=0$}\\
-    a & \text{sinon}
+    a & \text{sinon}\\
   \end{cases}\\
   \Assign{<}{K} & =
   \Setabs{\tuple{x,y}}{x,y\in\Nat\text{ et }x<y}
@@ -60,12 +62,13 @@ vrais dans~$\Struct{K}$. Écrivons
 $x^\nssucc$ pour $\Assign{\prime}{K}(x)$,
 le « successeur » de~$x$ dans~$\Struct{K}$;
 $x\nsplus y$ pour $\Assign{+}{K}(x,y)$,
-sa « somme »; $x\nstimes y$ pour
-$\Assign{\times}{K}(x,y)$, son « produit »;
+la « somme » de $x$ et $y$ dans~$\Struct{K}$;
+$x\nstimes y$ pour $\Assign{\times}{K}(x,y)$,
+le « produit » de $x$ et~$y$ dans~$\Struct{K}$;
 et $x\nsless y$ pour
 $\tuple{x,y}\in\Assign{<}{K}$.
 Ces abréviations permettent de présenter
-plus clairement les opérations :
+plus clairement les opérations dans~$\Struct{K}$ :
 \[
 \begin{array}{c|c}
   x & x^\nssucc \\
@@ -79,7 +82,7 @@ plus clairement les opérations :
   \hline
   0 & 0 & m & a \\
   n & n & n+m & a \\
-  a & a & a & a
+  a & a & a & a \\
 \end{array}
 \qquad
 \begin{array}{c|ccc}
@@ -87,10 +90,10 @@ plus clairement les opérations :
   \hline
   0 & 0 & 0 & 0 \\
   n & 0 & nm & a \\
-  a & 0 & a & a
+  a & 0 & a & a \\
 \end{array}
 \]
-Dans les tableaux de l'addition et de la multiplication ci-dessus, $n,m$ désignent des entiers strictement positifs. Pour $n,m\in\Nat$, on a $n\nsless m$
+Pour $n$, $m \in \Nat$, on a $n\nsless m$
 si et seulement si $n<m$; de plus,
 $x\nsless a$ pour tout $x\in\Domain{K}$.
 
@@ -110,23 +113,24 @@ et $a=a^\nssucc$.
 On a aussi
 $\Sat{K}{\lforall[x][\eq[(x+\Obj 0)][x]]}$,
 puisque $n\nsplus 0=n+0=n$ et
-$a\nsplus 0=a$. Pour l'axiome
+$a\nsplus 0=a$ par définition de~$\nsplus$. Pour l'axiome
 $\Sat{K}{\lforall[x][\lforall[y][
 \eq[(x+y')][(x+y)']]]}$, distinguons les cas.
-Si $n,m$ sont standards, alors
+Si $n$, $m$ sont tous deux standards, alors
 \begin{align*}
 (n\nsplus m^\nssucc)
   &=(n+(m+1))=(n+m)+1
-   =(n\nsplus m)^\nssucc\\
+   =(n\nsplus m)^\nssucc
 \intertext{En effet, $\nsplus$ et $^\nssucc$
   coïncident avec $+$ et $\prime$ sur les
   nombres standards. Pour tout
   $x\in\Domain{K}$, on a aussi}
 (x\nsplus a^\nssucc)
   &=(x\nsplus a)=a=a^\nssucc
-   =(x\nsplus a)^\nssucc\\
-\intertext{Il reste le cas $x=a$ et $y$ standard,
-  ainsi que le cas $x=y=a$ :}
+   =(x\nsplus a)^\nssucc
+\intertext{Le cas restant est celui où $y \in \Domain{K}$
+  mais $x = a$. Ici nous devons aussi distinguer les cas
+  selon que $y = n$ est standard ou $y = b$ :}
 (a\nsplus n^\nssucc)
   &=(a\nsplus(n+1))=a=a^\nssucc
    =(a\nsplus n)^\nssucc\\
@@ -175,9 +179,8 @@ dans~$\Struct{K}$.
 \begin{ex}
 \ollabel{ex:model-L-of-Q}
 Considérons maintenant la !!{structure}~$\Struct{L}$
-de domaine $\Domain{L}=\Nat\cup\{a,b\}$.
-L'interprétation de $\Obj{0}$ est $\Assign{\Obj{0}}{L}=0$.
-Les interprétations
+de domaine $\Domain{L}=\Nat\cup\{a,b\}$
+et les interprétations
 $\Assign{\prime}{L}=\nssucc$ et
 $\Assign{+}{L}=\nsplus$ sont données par
 \[
@@ -198,9 +201,9 @@ $\Assign{+}{L}=\nsplus$ sont données par
 \end{array}
 \]
 La fonction $\nssucc$ est !!{injective},
-$0$ n'est pas dans son image, et tous les
-éléments de~$\Domain{L}$ autres que~$0$
-y figurent. Les axiomes $!Q_1$--$!Q_3$
+$0$ n'est pas dans son image, et tout
+$x \in \Domain{L}$ autre que~$0$
+y figure. Les axiomes $!Q_1$--$!Q_3$
 sont donc vrais dans~$\Struct{L}$.
 Comme $x\nsplus 0=x$ pour tout~$x$,
 $!Q_4$ l'est également.
@@ -209,12 +212,12 @@ Pour $!Q_5$, comparons
 $x\nsplus y^\nssucc$ et
 $(x\nsplus y)^\nssucc$.
 Ils sont égaux si $x$ et $y$ sont
-standards, car les opérations y sont
-les opérations usuelles. Si $x$ est
+standards, puisque alors $\nssucc$ et $\nsplus$
+coïncident avec $\prime$ et $+$. Si $x$ est
 non standard et $y$ standard,
 $x\nsplus y^\nssucc=x=x^\nssucc
 =(x\nsplus y)^\nssucc$.
-Si les deux sont non standards,
+Si $x$ et $y$ sont tous deux non standards,
 il y a quatre cas :
 \begin{align*}
 & a\nsplus a^\nssucc
@@ -222,11 +225,10 @@ il y a quatre cas :
 & b\nsplus b^\nssucc
    =a=a^\nssucc=(b\nsplus b)^\nssucc\\
 & b\nsplus a^\nssucc
-   =b=b^\nssucc=(b\nsplus a)^\nssucc\\
+   =b=b^\nssucc=(b\nsplus y)^\nssucc\\
 & a\nsplus b^\nssucc
    =a=a^\nssucc=(a\nsplus b)^\nssucc\\
-\intertext{Enfin, si $x=n$ est standard et
-  $y$ non standard,}
+\intertext{Si $x$ est standard, mais $y$ non standard, nous avons}
 & n\nsplus a^\nssucc
    =n\nsplus a=b=b^\nssucc
    =(n\nsplus a)^\nssucc\\
@@ -274,21 +276,18 @@ modèles de~$\Th{Q}$ où les !!{element}s
 non standards se trouvent « au-delà »
 des éléments standards. Les axiomes
 l'imposent : un !!{element} non standard~$x$
-ne peut satisfaire $x\nsless 0$,
+ne peut être ${} \nsless 0$,
 car $\Th{Q}\Proves
 \lforall[x][\lnot x<0]$
 (voir le \olref[inc][req][min]{lem:less-zero}).
 De plus, pour tout~$n$,
-\[
-\Th{Q}\Proves
+$\Th{Q}\Proves
 \lforall[x][(x<\num{n}'\lif
 (\eq[x][\num{0}]\lor\eq[x][\num{1}]
-\lor\dots\lor\eq[x][\num{n}]))]
-\]
-(voir le \olref[inc][req][min]{lem:less-nsucc});
-aucun élément non standard ne peut donc
-être $\nsless$-inférieur à un numéral
-standard positif.
+\lor\dots\lor\eq[x][\num{n}]))]$
+(\olref[inc][req][min]{lem:less-nsucc}),
+nous ne pouvons donc pas avoir $a \nsless n$
+pour aucun~$n>0$.
 \end{explain}
 
 \end{document}

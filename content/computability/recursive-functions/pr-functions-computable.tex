@@ -15,10 +15,10 @@ h(\vec x, 0)     & = & f(\vec x) \\
 h(\vec x, y + 1) & = & g(\vec x, y, h(\vec x, y))
 \end{eqnarray*}
 et que les fonctions $f$ et $g$ soient calculables. (Nous abrégeons
-par~$\vec x$ la suite $x_0,\dots,x_{k-1}$.) Alors
+par~$\vec x$ la suite $x_0$, \dots, $x_{k-1}$.) Alors
 $h(\vec x,0)$ est calculable : ce n'est autre que $f(\vec x)$,
 que nous supposons calculable. On peut ensuite calculer
-$h(\vec x,1)$ puisque $1=0+1$ et donc
+$h(\vec x,1)$ puisque $1=0+1$ et donc $h(\vec x, 1)$ est simplement
 \begin{align*}
  h(\vec x, 1) & = g(\vec x, 0, h(\vec x, 0)) =  g(\vec x, 0, f(\vec x)).
 \intertext{En poursuivant de la même façon, on calcule}
@@ -29,7 +29,7 @@ h(\vec x, 4) & = g(\vec x, 3, h(\vec x, 3)) = g(\vec x, 3, g(\vec x, 2, g(\vec x
 \end{align*}
 Pour calculer $h(\vec x,y)$ en général, il suffit donc de
 calculer successivement $h(\vec x,0)$, $h(\vec x,1)$,
-$\dots$, jusqu'à $h(\vec x,y)$.
+\dots, jusqu'à $h(\vec x,y)$.
 
 Ainsi, si les fonctions $f$ et~$g$ sont calculables, une
 définition par récurrence primitive fournit une nouvelle

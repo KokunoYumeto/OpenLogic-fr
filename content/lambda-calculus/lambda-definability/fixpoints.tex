@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\olfileid[fr]{lam}{rep}{fp}
+\olfileid[fr]{lam}{ldf}{fp}
 
 \olsection{Points fixes}
 
@@ -15,43 +15,40 @@ factorielle par récurrence au moyen d'un
 terme~$\fn{Fac}$ satisfaisant
 \[
   \fn{Fac} \ident
-  \lambd[n][\fn{IsZero}\,n\,\num{1}\,
+  \lambd[n][\fn{IsZero}\,n\,\num 1\,
     (\fn{Mult}\,n\,(
       \fn{Fac}(\fn{Pred}\,n)))].
 \]
 Autrement dit, la factorielle de~$n$
 vaut~$1$ si $n=0$, et sinon~$n$ fois
-la factorielle de~$n-1$. Mais cette
-égalité ne peut pas servir telle quelle
-de définition d'un lambda-terme :
-$\fn{Fac}$ figure déjà dans son propre
+la factorielle de~$n-1$. Bien sûr, nous ne pouvons
+pas définir ainsi le terme $\fn{Fac}$, puisque
+$\fn{Fac}$ figure lui-même dans son propre
 second membre. Une définition par
 abréviation ordinaire n'emploie, elle,
 que des termes définis auparavant.
-Ainsi, on pourrait poser
+Définir un terme, par exemple, par
 \[
   \fn{Mult} \ident
-  \lambd[ab][a(\fn{Add}\,b)\,\num{0}].
+  \lambd[ab][a (\fn{Add}\, b) 0]
 \]
-On remplacerait ensuite $\fn{Add}$
-par son terme définissant, puis les
-abréviations que ce terme contiendrait
-éventuellement. Le résultat serait
-un lambda-terme pur.
+ne fait intervenir à droite que des termes déjà définis, tels que
+$\fn{Add}$. Nous pouvons toujours éliminer $\fn{Add}$ en le
+remplaçant par son terme définissant, ce qui donnerait le terme
+$\fn{Mult}$ sous forme de lambda-terme pur. Si $\fn{Add}$ faisait
+lui-même intervenir des termes définis (comme c'est le cas, par
+exemple, pour $\fn{Add}'$), nous pourrions poursuivre ce procédé et
+parvenir finalement à un lambda-terme pur.
 
-Cette élimination ne fonctionne pas
-pour la définition récursive envisagée.
-Remplaçons une seule occurrence de
-$\fn{Fac}$ à droite par l'expression
-qui devait la définir :
+Cependant, cela ne vaut pas pour les définitions récursives comme
+celle de $\fn{Fac}$ ci-dessus. Si nous remplaçons l'occurrence de
+$\fn{Fac}$ dans le membre droit par la définition de $\fn{Fac}$
+elle-même, nous obtenons :
 \begin{align*}
-  \fn{Fac} &\ident
-    \lambd[n].\,\fn{IsZero}\,n\,\num{1}\\
-    &\quad(\fn{Mult}\,n\,
-        ((\lambd[m][\fn{IsZero}\,m\,\num{1}\,
-          (\fn{Mult}\,m\,
-            (\fn{Fac}(\fn{Pred}\,m)))])
-          (\fn{Pred}\,n))).
+  \fn{Fac} & \ident \lambd[n][\fn{IsZero}\, n\, \num{1}] \\
+    & \qquad (\fn{Mult}\, n
+  ((\lambd[n][\fn{IsZero} \, n \, \num 1\, (\fn{Mult}\, n\, (\fn{Fac}
+    (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))
 \end{align*}
 Le membre droit contient encore
 $\fn{Fac}$. Répéter la substitution
@@ -68,20 +65,17 @@ alors le terme
 \[
   \fn{Fac}' \ident
   \lambd[g][\lambd[n][
-    \fn{IsZero}\,n\,\num{1}\,
-      (\fn{Mult}\,n\,(g(\fn{Pred}\,n)))]]
+    \fn{IsZero} \, n \, \num 1\,
+      (\fn{Mult} \, n\, (g (\fn{Pred} n)))]]
 \]
-appliqué à~$f$ représenterait aussi
-la factorielle. Nous pouvons voir
-$\fn{Fac}'$ comme un terme qui reçoit
-un terme représentant une fonction et
-en renvoie un autre. Sur les numéraux,
-$\fn{Fac}'\,f$ et~$f$ donnent alors
-les mêmes valeurs factorielles. Cet accord numérique ne suffit pas
-à entraîner l'équivalence~$\beta$ des termes. Un
-terme~$f$ satisfaisant l'équation plus forte $\fn{Fac}'\,f\equal[\beta]f$ est
-un \emph{point fixe} de~$\fn{Fac}'$. La construction ci-dessous fournit
-un tel point fixe et démontre qu'il représente la factorielle.
+appliqué au terme $f$, c'est-à-dire $\fn{Fac}'\,f$, représente
+aussi la factorielle. Autrement dit, si nous regardons $\fn{Fac}'$
+comme une fonction recevant une fonction et renvoyant une fonction,
+la valeur de $\fn{Fac'}\, f$ est simplement~$f$, pourvu que $f$
+soit la factorielle. Une fonction~$f$ ayant la propriété que
+$\fn{Fac}' \, f \equal[\beta] f$ est appelée un \emph{point fixe}
+de $\fn{Fac}'$. Ainsi, la factorielle est un point fixe de
+$\fn{Fac}'$.
 
 Le lambda-calcul contient des termes
 qui produisent un point fixe à partir
@@ -91,7 +85,7 @@ définition de la factorielle.
 
 \begin{defn}
 \ollabel{defn:Turing-Y}
-Le \emph{combinateur de point fixe $Y$}
+Le \emph{combinateur Y}
 est le terme
 \[
   Y \ident
@@ -101,22 +95,21 @@ est le terme
 \end{defn}
 
 \begin{thm}
-Pour tout terme~$g$, on a
-$Yg\red g(Yg)$. Par conséquent,
+$Y$ a la propriété que $Yg\red g(Yg)$
+pour tout terme~$g$. Par conséquent,
 $Yg$ est un point fixe de~$g$.
 \end{thm}
 
 \begin{proof}
-Abrégeons $\lambd[ux][x(uux)]$ par~$U$;
+Abrégeons $(\lambd[ux][x(uux)])$ par~$U$;
 ainsi $Y\ident UU$. Alors
 \begin{align*}
   Yg &\ident (\lambd[ux][x(uux)])U\,g\\
      &\red (\lambd[x][x(UUx)])g\\
      &\red g(UUg)\ident g(Yg).
 \end{align*}
-Les termes $Yg$ et $g(Yg)$ sont donc
-$\beta$-équivalents, ce qui établit
-la propriété de point fixe.
+Puisque $g(Yg)$ et $Yg$ se réduisent tous deux à $g(Yg)$,
+$g(Yg) \equal[\beta] Yg$, donc $Yg$ est un point fixe de~$g$.
 \end{proof}
 
 L'occurrence de~$Yg$ peut toujours
@@ -127,104 +120,85 @@ L'occurrence de~$Yg$ peut toujours
      &\red g(g(g(Yg)))\\
      &\ldots
 \end{align*}
-On peut imaginer~$Yg$ comme une
-application indéfiniment répétée
-de~$g$. Ajouter encore une application
-de~$g$ ne change pas son comportement
-de point fixe. Cette suite de réductions
-est infinie; appliqué à un terme~$N$,
-$(Yg)N$ admet de même les réductions
-successives $(g(Yg))N$,
-$(g(g(Yg)))N$, etc. Une autre suite
-de réductions peut néanmoins atteindre
-une forme normale.
+On peut donc imaginer~$Yg$ comme $g$ appliqué à lui-même une
+infinité de fois. Si nous lui appliquons~$g$ une fois de plus,
+nous ne faisons pour ainsi dire rien de supplémentaire : $g$~
+appliqué à~$g$ appliqué une infinité de fois à~$Yg$ est encore
+$g$~appliqué à~$Yg$ une infinité de fois.
 
-Prenons la factorielle. Définissons
-$\fn{Fac}\ident Y\,\fn{Fac}'$. On a
+Remarquons que la suite ci-dessus d'étapes de $\beta$-réduction
+partant de~$Yg$ est infinie. Ainsi, si nous appliquons $Yg$ à un
+terme, c'est-à-dire si nous considérons $(Yg)N$, ce terme se réduit
+aussi à une infinité de termes différents, à savoir $(g(Yg))N$,
+$(g(g(Yg)))N$, \dots. Il est néanmoins possible qu'une \emph{autre}
+suite d'étapes de réduction aboutisse à une forme normale.
+
+Prenons la factorielle par exemple. Définissons $\fn{Fac}$ comme
+$Y\, \fn{Fac}'$ (c'est-à-dire un point fixe de $\fn{Fac'}$). Alors :
 \begin{align*}
-  \fn{Fac}\,\num{3}
-    &\red Y\,\fn{Fac}'\,\num{3}\\
-    &\red \fn{Fac}'(Y\,\fn{Fac}')\,\num{3}\\
-    &\red \fn{IsZero}\,\num{3}\,\num{1}\,
-      (\fn{Mult}\,\num{3}\,
-        (\fn{Fac}(\fn{Pred}\,\num{3})))\\
-    &\red \fn{Mult}\,\num{3}\,
-      (\fn{Fac}\,\num{2}).
+  \fn{Fac}\,\num 3
+  &\red Y\, \fn{Fac}' \, \num 3 \\
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 3 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 3\\
+  & \red \fn{IsZero} \, \num 3\, \num 1\,
+      (\fn{Mult}\, \num 3\, (\fn{Fac} (\fn{Pred}\, \num 3))) \\
+  &\red  \fn{Mult}\, \num 3 \, (\fn{Fac} \, \num 2).
   \intertext{De même,}
-  \fn{Fac}\,\num{2}
-    &\red \fn{Mult}\,\num{2}\,
-      (\fn{Fac}\,\num{1}),\\
-  \fn{Fac}\,\num{1}
-    &\red \fn{Mult}\,\num{1}\,
-      (\fn{Fac}\,\num{0}).
-  \intertext{En revanche,}
-  \fn{Fac}\,\num{0}
-    &\red \fn{IsZero}\,\num{0}\,\num{1}\,
-      (\fn{Mult}\,\num{0}\,
-        (\fn{Fac}(\fn{Pred}\,\num{0})))\\
-    &\red \num{1}.
-  \intertext{L'ensemble de ces calculs donne}
-  \fn{Fac}\,\num{3}
-    &\red \fn{Mult}\,\num{3}\,
-      (\fn{Mult}\,\num{2}\,
-        (\fn{Mult}\,\num{1}\,\num{1}))
-     \red \num{6}.
+  \fn{Fac}\,\num 2
+  &\red  \fn{Mult}\, \num 2 \, (\fn{Fac} \, \num 1) \\
+  \fn{Fac}\,\num 1
+  &\red  \fn{Mult}\, \num 1 \, (\fn{Fac} \, \num 0)
+  \intertext{mais}
+  \fn{Fac}\,\num 0
+  &\red \fn{Fac}' (Y \,\fn{Fac}') \, \num 0 \\
+  &\ident (\lambd[x][\lambd[n][\fn{IsZero} \, n\, \num 1\,
+      (\fn{Mult}\, n\, (x (\fn{Pred}\, n)))]]) \, \fn{Fac} \, \num 0\\
+  & \red \fn{IsZero} \, \num 0\, \num 1\,
+      (\fn{Mult}\, \num 0\, (\fn{Fac} (\fn{Pred}\, \num 0))).\\
+  &\red \num 1.
+  \intertext{Donc ensemble}
+  \fn{Fac}\,\num 3
+  &\red  \fn{Mult}\, \num 3 \,
+  (\fn{Mult} \, \num 2\, (\fn{Mult} \, \num 1\, \num 1)).
 \end{align*}
-À zéro, le sélecteur $\fn{IsZero}$
-écarte la branche récursive; il n'est
-pas nécessaire de la réduire pour
-obtenir~$\num{1}$.
 
-La même méthode vaut pour une équation
-récursive générale. Supposons
-\[
-  g\,x_1\dots x_n\equal[\beta]N,
-\]
-où~$N$ peut contenir $g$ et les
-variables $x_1,\dots,x_n$. Posons
-\[
-  B\ident\lambd[g][
-    \lambd[x_1\dots x_n][N]],
-  \qquad G\ident YB.
-\]
-Le théorème du point fixe donne
+Ce qui vaut pour $\fn{Fac'}$ vaut pour toute définition récursive.
+Supposons que nous ayons une équation récursive
 \begin{align*}
-  G &\red B G\\
-    &\red \lambd[x_1\dots x_n]
-      [\Subst{N}{G}{g}],\\
-  G\,x_1\dots x_n
-    &\red \Subst{N}{G}{g}.
+g\,x_1\dots x_n & \equal[\beta] N
+\intertext{où $N$ peut contenir~$g$ et $x_1$, \dots,~$x_n$. Alors
+il existe toujours un terme~$G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]])$
+tel que}
+G\,x_1 \dots x_n & \equal[\beta] \Subst{N}{G}{g}.
+\intertext{En effet, par le théorème du point fixe,}
+G \ident (Y \lambd[g][\lambd[x_1\dots x_n][N]]) & \red \lambd[g][\lambd[x_1\dots x_n][N]](Y \lambd[g][\lambd[x_1\dots x_n][N]])\\
+& \ident (\lambd[g][\lambd[x_1\dots x_n][N]])\,G
+\intertext{et par conséquent}
+G\,x_1 \dots x_n
+& \red (\lambd[g][\lambd[x_1\dots x_n][N]])\,G\,x_1\dots x_n\\
+& \red (\lambd[x_1\dots x_n][\Subst{N}{G}{g}])\,x_1\dots x_n\\
+  & \red \Subst{N}{G}{g}.
 \end{align*}
-Le terme~$G$ satisfait donc l'équation
-récursive à $\beta$-équivalence près.
 
-Le combinateur~$Y$ de la
-\olref{defn:Turing-Y} est dû à
-Alan Turing. Le combinateur paradoxal de Curry est
-une autre version, que nous noterons
-$Y_C$ :
+Le combinateur $Y$ de la \olref{defn:Turing-Y} est dû à Alan
+Turing. Alonzo Church avait proposé une version différente que nous
+appellerons~$Y_C$ :
 \[
-  Y_C\ident\lambd[g][
-    (\lambd[x][g(xx)])
-    (\lambd[x][g(xx)])].
+Y_C \ident \lambd[g][(\lambd[x][g(xx)])(\lambd[x][g(xx)])].
 \]
-Le combinateur de Curry donne une
-propriété un peu plus faible :
-$Y_Cg\equal[\beta]g(Y_Cg)$, mais,
-pour un terme~$g$ arbitraire,
-on n'a pas la réduction dirigée
-$Y_Cg\bred g(Y_Cg)$.
-Fixons~$g$ et prenons~$x$ avec $x\notin\FV{g}$. Posons
-$V_g\ident\lambd[x][g(xx)]$.
-On obtient
+Le combinateur de Church est un peu plus faible que celui de Turing,
+en ce que $Y_C g \equal[\beta] g(Y_C g)$ mais pas $Y_C g \bred g(Y_C g)$.
+Soit $V$ le terme $\lambd[x][g(xx)]$, de sorte que
+$Y_C \ident \lambd[g][VV]$. Alors
 \begin{align*}
-  V_gV_g &\red g(V_gV_g),\\
-  Y_Cg &\red V_gV_g\red g(V_gV_g),\\
-  g(Y_Cg) &\red g(V_gV_g).
+  VV & \ident (\lambd[x][g(xx)])V \red g(VV)
+  \text{ et donc}\\
+  Y_C g & \ident (\lambd[g][VV])g \red VV \red g(VV), \text{ mais aussi}\\
+  g(Y_C g) & \ident g((\lambd[g][VV])g) \red g(VV).
 \end{align*}
-Les deux termes ont donc un réduit
-commun et sont $\beta$-équivalents.
-Cette propriété suffit souvent pour
-les applications.
+Autrement dit, $Y_C g$ et $g(Y_C g)$ se réduisent à un terme commun
+$g(VV)$ ; ainsi $Y_C g \equal[\beta] g(Y_C g)$. Cela suffit souvent
+pour les applications.
 
 \end{document}

@@ -11,10 +11,10 @@
 \olsection{Lemme de Maehara et théorème d'interpolation de Craig}
 
 Le théorème d'interpolation, dû à William Craig, affirme que, si
-$!A \Entails !B$, il existe !!a{formula}~$!C$, appelé
-\emph{interpolant}, telle que $!A \Entails !C$ et $!C \Entails !B$.
+$!A \Entails !B$, il existe !!a{sentence}~$!C$, appelé
+\emph{interpolant}, tel que $!A \Entails !C$ et $!C \Entails !B$.
 De plus, on peut choisir l'interpolant~$!C$ de sorte que toutes les
-!!{constant}s et tous les !!{predicate}s qui y apparaissent figurent à la fois
+!!{constant}s et tous les !!{predicate}s qui apparaissent dans~$!C$ figurent à la fois
 dans~$!A$ et dans~$!B$. Nous supposons qu'aucun !!{function} n'intervient.
 Sans cette restriction sur le vocabulaire, $!A$ et $!B$ seraient
 eux-mêmes des interpolants.
@@ -74,8 +74,8 @@ Supposons que $\pi \Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent
 $n=\pheight{\pi}$.
 
 Si $n=0$, le séquent $\maeh{\Gamma_1}{\Gamma_2} \Sequent
-\maeh{\Delta_1}{\Delta_2}$ est un axiome. Considérons d'abord un axiome
-d'identité : une !!{formula} atomique~$!A$ apparaît à la fois dans
+\maeh{\Delta_1}{\Delta_2}$ est un axiome, et une !!{formula}
+atomique~$!A$ apparaît à la fois dans
 $\Gamma_1, \Gamma_2$ et dans $\Delta_1, \Delta_2$.
 Quatre cas se présentent, selon la partie à laquelle appartient
 l'occurrence de~$!A$ de chaque côté.
@@ -84,16 +84,16 @@ l'occurrence de~$!A$ de chaque côté.
 !!{formula}~$!C$ telle que $\Gamma_1 \Sequent \Delta_1, !C$ et
 $!C, \Gamma_2 \Sequent \Delta_2$ soient !!{provable}s. Le premier
 séquent est déjà un axiome, quel que soit le choix de~$!C$, puisque
-$!A$ figure de chaque côté. Un choix qui garantit uniformément que
-le second séquent soit !!{provable} est $!C \ident \lfalse$.
+$!A$ figure de chaque côté. Notre seule option pour garantir que
+$!C, \Gamma_2 \Sequent \Delta_2$ soit !!{provable} est de poser $!C \ident \lfalse$.
 \item $!A \in \Gamma_1$ et $!A \in \Delta_2$. Les séquents
 $\Gamma_1 \Sequent \Delta_1, !A$ et $!A, \Gamma_2 \Sequent \Delta_2$
 sont alors des axiomes ; nous pouvons donc choisir $!C \ident !A$.
 \item $!A \in \Gamma_2$ et $!A \in \Delta_1$. Les séquents
 $!A, \Gamma_1 \Sequent \Delta_1$ et
 $\Gamma_2 \Sequent \Delta_2, !A$ seraient des axiomes, mais~$!A$
-y figure du mauvais côté. Ce choix ne fournit donc pas directement
-l'interpolant voulu. À l'aide de $\RightR{\lnot}$ et
+y figure du mauvais côté. $!A$ n'est donc pas
+l'interpolant. À l'aide de $\RightR{\lnot}$ et
 $\LeftR{\lnot}$, nous pouvons cependant !!{prove}
 $\Gamma_1 \Sequent \Delta_1, \lnot!A$ et
 $\lnot !A, \Gamma_2 \Sequent \Delta_2$.
@@ -107,7 +107,7 @@ Si $n>0$, $\pi$ se termine par une inférence logique. Nous distinguons
 les cas selon la règle appliquée et la partie à laquelle appartient
 la formule principale. L'hypothèse de récurrence s'applique à toutes
 les !!{proof}s~$\pi_1$ telles que $\pheight{\pi_1} < n$, quelle que
-soit la partition en deux parties de leur séquent final.
+soit la partition en deux parties du séquent final de~$\pi_1$.
 Examinons quelques cas.
 \begin{enumerate}
 \item $\pi$ se termine par $\RightR{\lnot}$, de formule principale
@@ -138,9 +138,8 @@ Lorsque la formule principale~$\lnot !A$ appartient à la première
 partie, nous avons placé la formule active~$!A$ dans cette même partie
 de la prémisse. Nous sommes libres de faire ce choix. L'hypothèse
 de récurrence s'appliquerait aussi en plaçant la formule active dans
-l'autre partie, mais l'interpolant obtenu ne pourrait alors,
-en général, être repris tel quel pour la conclusion
-(exercice : examiner ce placement).
+l'autre partie, mais nous ne pourrions alors pas trouver
+d'interpolant (exercice : essayer).
 
 Dans le premier cas, où $\lnot !A$ appartient à la première partie,
 l'hypothèse de récurrence donne un interpolant du séquent final
@@ -229,7 +228,6 @@ la !!{proof}~$\pi$ se termine par
     \RightLabel{$\pi_2$}
     \Deduce$\maeh{!B, \Gamma_1}{\Gamma_2} \fCenter
       \maeh{\Delta_1}{\Delta_2}$
-    \RightLabel{\LeftR{\lif}}
     \BinaryInf$\maeh{!A \lif !B, \Gamma_1}{\Gamma_2} \fCenter
       \maeh{\Delta_1}{\Delta_2}$
     \DisplayProof
@@ -356,25 +354,22 @@ ou
     \]
 Dans le premier cas, l'hypothèse de récurrence donne des preuves de
 $\Gamma_1 \Sequent \Delta_1, !A(c), !C_1$ et
-$!C_1, \Gamma_2 \Sequent \Delta_2$. Elle donne aussi
-$\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
-\Delta_1, !A(c)) \cap \Lang L(\Gamma_2, \Delta_2)$.
-La constante~$c$ ne peut donc pas apparaître dans~$!C_1$ :
-sinon, l'inclusion ci-dessus imposerait
-$c \in \Lang L(\Gamma_2, \Delta_2)$.
-Or $c$ est absente de cette partie de la conclusion par la
-condition de constante propre de l'inférence $\RightR{\lforall}$.
-
-
-
-Nous pouvons dès lors appliquer $\RightR{\lforall}$ à la première
-preuve et obtenir
-$\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$ :
-la constante~$c$ est absente aussi bien du contexte initial que
-de l'interpolant ajouté. La condition de vocabulaire
+$!C_1, \Gamma_2 \Sequent \Delta_2$. Nous pouvons appliquer
+$\RightR{\lforall}$ au premier séquent pour obtenir
+$\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$.
+(La condition de constante propre est satisfaite, puisqu'elle
+l'était déjà dans la règle \RightR{\lforall} à la fin de~$\pi$.)
+Ainsi, $!C_1$ serait un interpolant si la condition
 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lforall[x][!A(x)])
-\cap \Lang L(\Gamma_2, \Delta_2)$ est également satisfaite.
-La formule~$!C_1$ est donc un interpolant.
+\cap \Lang L(\Gamma_2, \Delta_2)$ était satisfaite. Par l'hypothèse
+de récurrence, nous avons $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
+\Delta_1, !A(c)) \cap \Lang L(\Gamma_2, \Delta_2)$. Il faut donc
+se préoccuper de~$c$ : $c$ peut-elle apparaître dans~$!C_1$ ? Non.
+Si $c$ apparaissait dans $!C_1$, nous aurions à la fois
+$c \in \Lang L(\Gamma_1, \Delta_1, !A(c))$ (ce qui est vrai) et
+$c \in \Lang L(\Gamma_2, \Delta_2)$. Mais alors $c$ apparaîtrait
+dans la conclusion de l'inférence $\RightR{\lforall}$ dans~$\pi$,
+en violation de la condition de constante propre.
 
 Le second cas est analogue.
 
@@ -406,8 +401,7 @@ L'hypothèse de récurrence donne toutefois
 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
 \lexists[x][!A(x)], !A(t)) \cap \Lang L(\Gamma_2, \Delta_2)$.
 
-Rappelons qu'il n'y a aucun !!{function} et que les termes
-d'instanciation de ce calcul sont clos. Le terme~$t$ est donc
+Rappelons qu'il n'y a aucun !!{function}. Le terme~$t$ est donc
 nécessairement une !!{constant}, soit $t \ident b$.
 Si $b \notin \Lang L(!C_1)$ ou si
 $b \in \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)]) \cap
@@ -416,8 +410,7 @@ interpolant. Mais supposons que $b \in \Lang L(!C_1)$ et
 $b \notin \Lang L(\Gamma_1, \Delta_1,
 \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$.
 Remplaçons toutes les occurrences de~$b$ dans~$!C_1$ par une
-variable fraîche~$y$, après renommage des variables liées si
-nécessaire pour éviter toute capture. Nous pouvons alors écrire
+!!{variable}~$y$, nous pouvons écrire
 $!C_1 \ident \Subst{!C_1'}{b}{y}$, où $!C_1'$ ne contient pas~$b$.
 Nous avons soit
 $b \notin \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$,
@@ -524,8 +517,8 @@ R'(x_1, \dots, x_n))]],
 \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
 \dots, x_n))]].
 \end{align*}
-Si $\Gamma$ définit explicitement $R$, elle le définit évidemment
-implicitement. La réciproque est moins immédiate, mais elle est vraie :
+Si $\Gamma$ définit explicitement $R$, elle définit évidemment
+implicitement~$R$. La réciproque est moins immédiate, mais elle est vraie :
 
 \begin{lem}[Théorème de définissabilité de Beth]
 Si $\Gamma$ définit implicitement~$R$, elle le définit aussi explicitement.
@@ -533,31 +526,25 @@ Si $\Gamma$ définit implicitement~$R$, elle le définit aussi explicitement.
 
 \begin{proof}
 Supposons que $\Gamma$ définisse implicitement~$R$.
-Soient $R'$ et $\Gamma'$ comme ci-dessus. La théorie renommée est
-dans le langage $\Lang L' = \Lang L \setminus \{R\} \cup \{R'\}$.
-Par complétude, l'hypothèse donne une preuve du premier séquent
-ci-dessous ; les contextes théoriques désignent ici des sous-ensembles
-finis suffisants pour cette preuve.
+Soient $R'$ et $\Gamma'$ comme ci-dessus et
+$\Lang L' = \Lang L(\Gamma') = \Lang L \setminus \{R\} \cup \{R'\}$.
+Par hypothèse, nous avons
 \begin{align*}
     \Gamma, \Gamma' & 
     \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
     \liff R'(x_1, \dots, x_n))]]
-  \intertext{Soient $c_1$, \dots,~$c_n$ des !!{constant}s distinctes n'apparaissant pas dans~$\Gamma$ et fraîches pour les preuves. Par le lemme d'inversibilité, nous avons}
+  \intertext{Soient $c_1$, \dots,~$c_n$ des !!{constant}s n'apparaissant pas dans~$\Gamma$. Par le lemme d'inversibilité, nous avons}
     \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
   \intertext{Appliquons le lemme de Maehara à}
     \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
       \maeh{\ }{R'(c_1, \dots, c_n)}
-  \intertext{pour obtenir un interpolant. En remplaçant dans cet interpolant les constantes introduites par des variables fraîches, sans capture, nous obtenons une !!{formula}~$!A \ident !A(x_1, \dots, x_n)$ telle que}
+  \intertext{pour trouver une~$!A \ident !A(x_1, \dots, x_n)$ telle que}
     \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
     !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
-  \intertext{soient !!{provable}s. Le langage de l'interpolant $!A(c_1,\dots,c_n)$ est contenu dans $(\Lang L(\Gamma)\setminus\{R\})\cup\{c_1,\dots,c_n\}$. Le vocabulaire commun des deux parties ne contient ni~$R$ ni le nouveau prédicat. Après abstraction des constantes introduites, $\Lang L(!A) \subseteq \Lang L(\Gamma) \setminus \{R\}$. Ainsi, $!A$ ne contient ni le prédicat défini ni son renommage. Remplaçons partout $R'$ par~$R$ dans la preuve du second séquent pour obtenir une preuve de}
+  \intertext{soient !!{provable}s. Puisque $\Lang L(!A) = \Lang L_1 \cap \Lang L_2 = \Lang L(\Gamma) \setminus \{R\}$, $!A$ ne contient pas~$R$. Remplaçons partout $R'$ par~$R$ dans la preuve du second séquent pour obtenir une preuve de}
     !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
   \end{align*}
-Appliquons \RightR{\lif} aux deux séquents obtenus, puis la règle
-de conjonction à droite pour former l'équivalence, et enfin
-\RightR{\lforall} pour fermer universellement les variables.
-Les constantes introduites étant fraîches pour le contexte,
-nous obtenons une preuve de
+Appliquons \RightR{\lif} et \RightR{\lforall} pour obtenir une preuve de
 \[
     \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
   \]
@@ -567,27 +554,26 @@ Ainsi, $!A(x_1, \dots, x_n)$ définit explicitement $R$ dans~$\Gamma$.
 Un troisième résultat, équivalent à l'interpolation et démontrable
 lui aussi à partir du lemme de Maehara, est le suivant.
 Si deux théories cohérentes~$\Gamma_1$ et $\Gamma_2$ contiennent une
-théorie $\Gamma$ complète pour tous les énoncés du langage commun
-$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$,
+théorie complète $\Gamma$ dans le langage~$\Lang L(\Gamma) \subseteq \Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$,
 alors $\Gamma_1 \cup \Gamma_2$ est cohérente.
 
 Rappelons qu'une théorie est complète si, pour tout
 !!{sentence}~$!A$ de son langage, soit $\Gamma \Proves !A$, soit
 $\Gamma \Proves \lnot !A$. Comme $\Gamma_1$ et $\Gamma_2$ sont
-des extensions cohérentes de~$\Gamma$, celle-ci est cohérente.
+des extensions cohérentes de~$\Gamma$, $\Gamma$ doit être cohérente.
 Il s'ensuit que, pour un !!{sentence}~$!A$ du langage
 $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$,
 nous ne pouvons avoir à la fois $\Gamma_1 \Entails !A$ et
 $\Gamma_2 \Entails \lnot !A$.
 
-En effet, supposons qu'un tel énoncé existe. Si
+En effet, supposons qu'un tel~$!A$ existe. Si
 $\Gamma_1 \Entails !A$, alors $\Gamma \Entails !A$ :
 sinon, par complétude de~$\Gamma$, nous aurions
 $\Gamma \Entails \lnot !A$ et, puisque $\Gamma \subseteq \Gamma_1$,
 $\Gamma_1 \Entails \lnot !A$, ce qui rendrait $\Gamma_1$ incohérente.
 Donc $\Gamma \Entails !A$ et, puisque $\Gamma \subseteq \Gamma_2$,
 $\Gamma_2 \Entails !A$. Par conséquent,
-$\Gamma_2 \Entails/ \lnot !A$, faute de quoi $\Gamma_2$
+$\Gamma \Entails/ \lnot !A$, faute de quoi $\Gamma_2$
 serait incohérente.
 
 L'absence d'un !!{sentence}~$!A$ du !!{language} commun

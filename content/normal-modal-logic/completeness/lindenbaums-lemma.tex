@@ -28,7 +28,7 @@ toutes les formules de cet ensemble sont vraies.
 Énumérons toutes les formules du langage sous la forme $!A_0$,
 $!A_1$, \dots{} ; les répétitions sont permises. On peut, par exemple,
 commencer par $\Obj p_0$ et, à chaque étape $n \ge 1$, énumérer les
-formules, en nombre fini, de longueur au plus~$n$ qui n'utilisent que
+formules, en nombre fini, de longueur~$n$ qui n'utilisent que
 les variables parmi $\Obj p_0$, \dots,~$\Obj p_n$. Nous définissons
 des ensembles de !!{formula}s $\Delta_n$ par récurrence sur~$n$, puis
 posons $\Delta = \bigcup_n \Delta_n$. D'abord, $\Delta_0 = \Gamma$.
@@ -69,7 +69,7 @@ $\Delta \Proves[\Sigma] \lfalse$ : il existe des formules $!A_1$,
 \dots,~$!A_k \in \Delta$ telles que $\Sigma \Proves !A_1 \lif (!A_2
 \lif \cdots (!A_k \lif \lfalse)\dots)$. Puisque $\Delta =
 \bigcup_{n=0}^\infty \Delta_n$, chaque $!A_i \in \Delta_{n_i}$ pour un
-certain~$n_i$. Prenons $n=\max(\{0\}\cup\{n_i : 1\le i\le k\})$. Comme $n_i \le
+certain~$n_i$. Soit $n$ le plus grand de ces entiers. Comme $n_i \le
 n$, on a $\Delta_{n_i} \subseteq \Delta_n$. Toutes les $!A_i$
 appartiennent donc à un même~$\Delta_n$. Il s'ensuit que $\Delta_n
 \Proves[\Sigma] \lfalse$, autrement dit que $\Delta_n$ est

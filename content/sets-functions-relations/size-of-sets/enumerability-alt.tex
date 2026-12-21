@@ -12,7 +12,7 @@
 
 \begin{editorial}
   Cette section définit les énumérations comme des bijections avec
-  $\Nat$ ou avec un segment initial de~$\Nat$, selon l'usage de
+  (des segments initiaux) de~$\Nat$, selon l'usage de
   la théorie des ensembles. Cette définition diffère donc légèrement
   de celle de la \olref[enm]{sec}, dont tous les exemples sont repris
   ici. La présentation est aussi un peu plus concise.
@@ -47,8 +47,8 @@ $\Nat$ tout entier.
 \begin{explain}
 L'emploi du mot \emph{énumération} repose sur une idée intuitive :
 énumérer un ensemble $A$, c'est disposer d'une !!{bijection} $f$
-qui permet d'en compter les éléments un à un. L'élément d'indice
-$0$ est $f(0)$, celui d'indice $1$ est $f(1)$, \ldots, celui
+qui permet de compter les éléments de l'ensemble $A$. L'élément d'indice
+$0$ est $f(0)$, le 1er est $f(1)$, \ldots, celui
 d'indice $n$ est $f(n)$, \ldots.\footnote{Nous commençons bien
 à compter à partir de $0$. On pourrait aussi commencer à $1$ :
 cela ne changerait rien d'essentiel. Il suffirait de remplacer
@@ -60,7 +60,7 @@ cette idée.
   \ollabel{defn:enumerable}
   Un ensemble~$A$ est !!{enumerable} si et seulement si
   $A = \emptyset$ ou s'il existe une énumération de~$A$.
-  On dit que $A$ est !!{nonenumerable} si et seulement s'il
+  On dit que $A$ est !!{nonenumerable} si et seulement si $A$
   n'est pas !!{enumerable}.
 \end{defn}
 
@@ -105,8 +105,8 @@ Définir une énumération des nombres carrés $1$, $4$, $9$, $16$, \dots
 \end{prob}
 
 \begin{ex}
-Notons $\lceil x \rceil$ le \emph{plafond} de $x$, c'est-à-dire
-le plus petit entier supérieur ou égal à~$x$. La fonction
+Notons $\lceil x \rceil$ la fonction \emph{plafond}, qui arrondit
+$x$ à l'entier supérieur ou égal le plus proche. La fonction
 $f \colon \Nat \to \Int$ définie par
 \[
   f(n) = (-1)^{n} \left\lceil\tfrac{n}{2}\right\rceil
@@ -121,7 +121,7 @@ f(0) & f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & \dots \\ \\
 \]
 La fonction $f$ produit les valeurs de $\Int$ en « sautant »
 d'un côté à l'autre de zéro, entre entiers positifs et négatifs.
-On peut aussi la définir par cas :
+On peut aussi considérer $f$ comme définie par cas :
 \[
 f(n) = \begin{cases}
   \frac{n}{2} & \text{si $n$ est pair}\\

@@ -45,10 +45,8 @@ $\Proves/[\Sigma] \lnot !A$. C'est une condition minimale :
 \emph{si} $\Proves[\Sigma] \lnot !A$, la correction exclut tout
 modèle de~$!A$ dans lequel $\Sigma$ est vraie. Or
 $\Proves/[\Sigma] \lnot !A$ si et seulement si $!A$ est
-$\Sigma$-cohérente. En effet, le théorème de déduction donne
-l'équivalence entre $\{!A\} \Proves[\Sigma] \lfalse$ et
-$\Proves[\Sigma] !A \lif \lfalse$. Dans ce système, cette dernière
-formule équivaut à $\lnot !A$. Notre tâche est donc de construire
+$\Sigma$-cohérente. (Rappelons que $\Sigma \Proves/[\Sigma] \lnot !A$
+et $!A \Proves/[\Sigma] \lfalse$ sont équivalents.) Notre tâche est donc de construire
 un modèle pour chaque !!{formula} $\Sigma$-cohérente.
 
 L'idée est de trouver un ensemble $\Sigma$-cohérent de !!{formula}s
@@ -56,12 +54,11 @@ qui contienne~$!A$, mais aussi d'autres formules décrivant le
 monde où $!A$ doit être vraie. Ces ensembles sont les ensembles
 $\Sigma$-cohérents \emph{complets}. Un modèle à un seul monde ne suffit
 pas toujours pour rendre~$!A$ vraie : il faut prévoir la possibilité
-de plusieurs mondes et une relation d'accessibilité. Un
-ensemble $\Sigma$-cohérent complet contenant~$!A$ peut également
-contenir des !!{formula}s de la forme $\Box !B$ ou~$\Diamond !C$.
-Dans le premier cas, $!B$ doit être vraie dans tous les mondes
-accessibles ; dans le second, $!C$ doit être vraie dans au
-moins l'un d'eux. Pour assurer ces conditions, nous prendrons
+de plusieurs mondes et une relation d'accessibilité. L'ensemble
+$\Sigma$-cohérent complet contenant~$!A$ contiendra également
+d'autres !!{formula}s de la forme $\Box !B$ et~$\Diamond !C$.
+Dans tous les mondes accessibles, $!B$ doit être vraie ; dans au
+moins l'un d'eux, $!C$ doit être vraie. Pour assurer ces conditions, nous prendrons
 \emph{tous} les ensembles $\Sigma$-cohérents complets possibles comme
 ensemble des mondes. La difficulté sera de déterminer quand l'un de
 ces ensembles $\Sigma$-cohérents complets doit être accessible depuis un autre dans notre modèle.
@@ -71,7 +68,7 @@ un monde --- qui est lui-même un ensemble $\Sigma$-cohérent complet
 --- si et seulement si $!A$ est un !!{element} de cet ensemble. Si
 $!A$ est $\Sigma$-cohérente, elle est un !!{element} d'au moins un ensemble
 $\Sigma$-cohérent complet (ce que nous démontrerons) ; il y aura donc
-un monde où $!A$ est vraie. Pour un système cohérent, nous obtiendrons ainsi un même modèle
+un monde où $!A$ est vraie. Nous obtiendrons ainsi un même modèle
 dans lequel toute !!{formula} $\Sigma$-cohérente~$!A$ est vraie en un
 monde. C'est le modèle \emph{canonique} de~$\Sigma$.
 \end{document}

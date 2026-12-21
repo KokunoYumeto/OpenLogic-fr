@@ -16,12 +16,6 @@
   expliquer.
 \end{editorial}
 
-Les constructions des exemples suivent la forme des formules.
-Un couple fournit les deux constructions d'une conjonction.
-Une disjonction exige le choix d'un membre et une construction
-de ce membre. Une implication demande un procédé qui transforme
-une construction de l'antécédent en une construction du conséquent.
-
 Les connecteurs intuitionnistes admettent une interprétation
 constructive informelle, généralement appelée interprétation de
 Brouwer--Heyting--Kolmogorov. Elle repose sur la notion de
@@ -30,10 +24,7 @@ constructive. Nous évitons toutefois le mot « preuve » dans cette
 interprétation pour ne pas confondre cette notion avec celle d'%
 !!a{derivation} dans un système formel de !!{derivation}.
 À partir de cette notion intuitive, l'interprétation BHK explique
-le sens des connecteurs intuitionnistes. Les fonctions utilisées
-ci-dessous sont des procédés effectifs de transformation des
-constructions ; il ne suffit pas d'affirmer l'existence d'une
-fonction ensembliste quelconque.
+le sens des connecteurs intuitionnistes.
 
 \begin{enumerate}
 \item Nous supposons savoir ce qui constitue une construction
@@ -59,14 +50,10 @@ une fonction qui, recevant une construction de $\lfalse$, renvoie
 une construction de~$\lfalse$. La fonction identité~$\Id{}$
 convient : si l'on lui donne une construction~$M$ de~$\lfalse$,
 alors $\Id{}(M) = M$ fournit une construction de~$\lfalse$.
-Cette condition sur les entrées n'affirme pas qu'une telle entrée
-existe : l'absurde n'a aucune construction.
 \end{ex}
 
 De manière générale, $\lnot !A$ signifie : « Une construction
-de $!A$ est impossible ». Cette impossibilité est établie par un
-procédé conduisant à l'absurde, et ne se réduit pas à l'absence
-d'une construction actuellement connue.
+de $!A$ est impossible ».
 
 \begin{ex}
 Donnons une construction de $!A \lif \lnot \lnot !A$, pour toute
@@ -75,16 +62,15 @@ $!A \lif ((!A \lif \lfalse) \lif \lfalse)$.
 Il faut une fonction~$f$ qui, recevant une construction~$M$
 de $!A$, renvoie une construction~$f(M)$ de
 $(!A \lif \lfalse) \lif \lfalse$.
-Pour définir $f(M)$, qui doit être une construction de
-$(!A \lif \lfalse) \lif \lfalse$, nous définissons
+Voici comment~$f$ construit la construction de
+$(!A \lif \lfalse) \lif \lfalse$ : nous devons définir
 une fonction $g$ qui, recevant une construction~$h$
 de $!A \lif \lfalse$, renvoie une construction de~$\lfalse$.
 La fonction $g$ applique~$h$ à la construction~$M$ de $!A$
 reçue auparavant. Le résultat~$h(M)$ de $h$ est alors une
 construction de $\lfalse$. Ainsi, $f(M)(h) = h(M)$ est une
 construction de~$\lfalse$ dès lors que $M$ est une construction
-de~$!A$. La fonction renvoyée par la première étape attend donc
-la construction d'une négation comme deuxième entrée.
+de~$!A$.
 \end{ex}
 
 \begin{ex}
@@ -125,7 +111,7 @@ fonctions allant des constructions de~$!B$ aux constructions de~$!C$.
 Décomposons cette construction en trois étapes. Nous devons définir
 une fonction $h_g$, qui sera le résultat de $f$ appliqué à~$g$.
 L'entrée de~$h_g$ est une construction~$M$ de~$!A$.
-Le résultat $h_g(M)$ doit être une fonction~$k_{g,M}$
+Le résultat $h_g(M)$ doit être une fonction~$k_M$
 transformant des constructions~$N$ de~$!B$ en constructions
 de~$!C$. Posons $k_{g,M}(N) = g(\tuple{M, N})$.
 Le couple $\tuple{M, N}$ est une construction de~$!A \land !B$.
@@ -135,23 +121,18 @@ Posons ensuite $h_g(M) = k_{g,M}$. Cette fonction associe aux
 constructions~$M$ de~$!A$ des constructions $k_{g,M}$ de
 $!B \lif !C$. Posons enfin $f(g) = h_g$. Cette fonction
 transforme les constructions $g$ de $(!A \land !B) \lif !C$
-en constructions de $!A \lif (!B \lif !C)$.
-Les trois paramètres sont introduits successivement ; les fonctions
-intermédiaires conservent les paramètres déjà reçus.
+en constructions de $!A \lif (!B \lif !C)$. Ouf!{}
 \end{ex}
 
 L'énoncé $!A \lor \lnot !A$ exprime le principe du tiers exclu.
 On peut en construire certaines instances, pour des propositions
 $!A$ particulières, par exemple $\lfalse \lor \lnot \lfalse$,
-mais on ne dispose pas d'une construction intuitionniste uniforme
-de toutes ses instances. La construction d'une disjonction doit
-indiquer quel membre est construit ; on ne peut donc obtenir ce
-principe simplement en affirmant que toute proposition est vraie
-ou fausse. Les énoncés pour lesquels nous ne connaissons ni
-démonstration ni réfutation, comme la conjecture binaire de Goldbach,
-illustrent cette différence, sans constituer à eux seuls une preuve
-de non-dérivabilité. En revanche, la double négation du tiers exclu
-est constructible : $\lnot \lnot (!A \lor \lnot !A)$ est valide.
+mais pas en général. En effet, la disjonction intuitionniste exige
+une construction de l'un des disjoints, mais il existe des énoncés
+qui ne peuvent actuellement être ni démontrés ni réfutés (par exemple
+la conjecture de Goldbach). On ne peut cependant pas non plus réfuter
+le principe du tiers exclu : autrement dit,
+$\lnot \lnot (!A \lor \lnot !A)$ vaut.
 
 \begin{ex}
 Pour construire $\lnot \lnot (!A \lor \lnot !A)$, il nous faut
@@ -174,10 +155,10 @@ Soit $h_2$ la fonction transformant une construction~$M_2$
 de $\lnot !A$ en une construction de $!A \lor \lnot !A$ :
 elle associe à $M_2$ le couple $\tuple{2, M_2}$.
 
-Posons $k = \comp{h_1}{g}$. Cette fonction transforme une
-construction de~$!A$ en une construction de~$\lfalse$ : c'est
-donc une construction de~$!A \lif \lfalse$, ou de $\lnot !A$.
-Posons ensuite $l = \comp{h_2}{g}$. Cette fonction transforme
+Soit $k$ la fonction $\comp{h_1}{g}$ : elle transforme une
+construction de~$!A$ en une construction de~$\lfalse$, c'est-à-dire
+qu'elle est une construction de~$!A \lif \lfalse$ ou de $\lnot !A$.
+Soit maintenant $l$ la fonction $\comp{h_2}{g}$. Elle transforme
 une construction de $\lnot !A$ en une construction de~$\lfalse$.
 Comme $k$ est une construction de $\lnot !A$, le résultat
 $l(k)$ est une construction de~$\lfalse$.

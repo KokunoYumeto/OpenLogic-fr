@@ -41,21 +41,21 @@ l'\olref[prp]{ax:lif1}. Nous obtenons donc la !!{derivation} suivante :
 \end{ex}
 
 \begin{ex}\ollabel{ex:identity}
-Cherchons maintenant une !!{derivation} du schéma $!D \lif !D$,
-valable pour toute !!{formula}~$!D$. Pour appliquer le modus ponens,
-l'\olref[prp]{ax:lif1} nous fournit des implications de la forme
-$!A \lif !B$. Pour obtenir la conclusion recherchée, prenons pour~$!B$
-la formule~$!D \lif !D$. Dans ce schéma d'axiome, le conséquent
-est lui-même une implication dont le conséquent est~$!A$.
-Il faut donc prendre $!A$ égal à~$!D$. Nous pourrions ainsi considérer
-l'instance suivante de l'\olref[prp]{ax:lif1} :
+Cherchons une !!{derivation} de $!D \lif !D$. Elle n'est pas une
+instance d'un axiome ; nous devons donc utiliser~\MP{} pour la !!{derive}.
+L'\olref[prp]{ax:lif1} est un axiome de la forme~$!A \lif !B$ auquel
+nous pourrions appliquer~\MP. Pour être utile, bien entendu, le $!B$ que
+\MP{} justifierait comme étape correcte dans ce cas devrait être
+$!D \lif !D$, puisque c'est ce que nous voulons !!{derive}. Cela
+signifie que $!A$ devrait aussi être $!D$, c'est-à-dire que nous
+pourrions considérer cette instance de l'\olref[prp]{ax:lif1} :
 \[
-!D \lif (!D \lif !D).
+!D \lif (!D \lif !D)
 \]
-Pour appliquer~\MP, il faudrait aussi dériver la seconde prémisse,
-à savoir~$!D$. Or $!D$ peut être fausse dans une interprétation et
-donc, par le \olref[sou]{thm:soundness}, ne pas être dérivable sans
-hypothèses. Cherchons une preuve qui convienne à toute formule~$!D$.
+Pour appliquer~\MP, nous aurions aussi besoin de justifier la seconde
+prémisse correspondante, à savoir~$!A$. Mais dans notre cas, ce serait
+$!D$, et nous ne pourrons pas !!{derive}~$!D$ à lui seul. Il nous faut
+donc une autre stratégie.
 
 L'autre axiome qui ne fait intervenir que~$\lif$ est donné par
 l'\olref[prp]{ax:lif2}, c'est-à-dire

@@ -15,27 +15,23 @@ Un ensemble~$M$ est \emph{infini au sens de
 Dedekind} si et seulement s'il existe une
 fonction !!{injective}~$f\colon M\to M$ qui
 n'est pas !!{surjective}, c'est-à-dire telle
-que $\ran{f}\neq M$. Dans le cadre usuel où
-l'on admet l'axiome du choix dénombrable,
-cette propriété équivaut à l'infinitude.
+que $\ran{f}\neq M$.
 En logique du premier ordre, nous pouvons
 considérer un !!{function}
 unaire~$f$ et affirmer que la fonction
 $\Assign{f}{M}$ qui lui est attribuée dans
 une !!{structure}~$\Struct{M}$ est
 !!{injective} et que
-$\ran{\Assign{f}{M}}\neq\Domain{M}$ :
+$\ran{f}\neq\Domain{M}$ :
 \[
 \lforall[x][\lforall[y][(\eq[f(x)][f(y)]
 \to\eq[x][y])]]\land
 \lexists[y][\lforall[x][\eq/[y][f(x)]]].
 \]
 Si $\Struct{M}$ satisfait cet énoncé,
-$\Assign{f}{M}\colon\Domain{M}\to\Domain{M}$
-est !!{injective} sans être !!{surjective};
-le !!{domain} est donc infini.
-Réciproquement, dans le cadre précisé ci-dessus,
-si $\Domain{M}$ est infini, une telle fonction
+$\Assign{f}{M}:\Domain{M}\to\Domain{M}$
+est !!{injective}, et donc $\Domain{M}$ doit être infini.
+Si $\Domain{M}$ est infini, une telle fonction
 existe. Nous pouvons alors prendre cette fonction
 pour $\Assign{f}{M}$, et $\Struct{M}$ satisfera
 l'énoncé. Il faut toutefois que notre langage
@@ -52,11 +48,9 @@ de la logique pure du second ordre :
 \land\lexists[y][\lforall[x][\eq/[y][u(x)]]])].
 \]
 $\Sat{M}{\fn{Inf}}$ si et seulement si
-$\Domain{M}$ est infini au sens de Dedekind;
-dans le cadre usuel précisé ci-dessus, si et
-seulement s'il est infini. Posons ensuite
-$\fn{Fin}\ident\lnot\fn{Inf}$; dans ce
-même cadre, $\Sat{M}{\fn{Fin}}$ si et seulement
+$\Domain{M}$ est infini. Nous pouvons ensuite définir
+$\fn{Fin}\ident\lnot\fn{Inf}$ ;
+$\Sat{M}{\fn{Fin}}$ si et seulement
 si $\Domain{M}$ est fini. Aucun énoncé unique
 de la logique pure du premier ordre ne peut
 exprimer que le !!{domain} est infini,
@@ -67,34 +61,24 @@ exactement dans les !!{structure}s de
 !!{domain} fini.
 
 \begin{prop}
-En présence de l'axiome du choix dénombrable,
 $\Sat{M}{\fn{Inf}}$ si et seulement si
 $\Domain{M}$ est infini.
 \end{prop}
 
 \begin{proof}
-$\Sat{M}{\fn{Inf}}$ si et seulement si,
-pour une certaine assignation~$s$,
-\[
-\Sat{M}{\lforall[x][\lforall[y]
-[(\eq[u(x)][u(y)]\lif\eq[x][y])]]
-\land\lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s].
-\]
-Dans ce cas, $s(u)$ est une fonction
-!!{injective}, et il existe un élément
-$y\in\Domain{M}$ qui n'appartient pas à son
-image. Réciproquement, s'il existe une fonction
+$\Sat{M}{\fn{Inf}}$ si et seulement si
+$\Sat{M}{\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]]
+  \land \lexists[y][\lforall[x][\eq/[y][u(x)]]]}[s]$
+pour une certaine~$s$. Dans ce cas, $s(u)$ est une fonction
+!!{injective}, et un certain $y\in\Domain{M}$ n'appartient
+pas à l'image de~$s(u)$. Réciproquement, s'il existe une fonction
 !!{injective}
 $f\colon\Domain{M}\to\Domain{M}$
-avec $\ran{f}\neq\Domain{M}$, nous pouvons
-choisir l'assignation~$s$ de sorte que
-$s(u)=f$. Cela établit directement l'équivalence
-avec l'infinitude au sens de Dedekind; l'axiome
-du choix dénombrable donne celle avec
-l'infinitude ordinaire.
+avec $\ran{f}\neq\Domain{M}$, alors $s(u)=f$ est une telle
+assignation de variables.
 \end{proof}
 
-Un ensemble non vide~$M$ est !!{enumerable}
+Un ensemble~$M$ est !!{enumerable}
 s'il existe une énumération de ses !!{element}s
 \[
 m_0,m_1,m_2,\dots
@@ -108,10 +92,9 @@ les !!{element}s de~$M$.
 Dans un sens, si l'énumération existe,
 prenons $z=m_0$ et $f(m_k)=m_{k+1}$,
 en posant $f(m_k)=m_k$ si $m_k$ est le dernier
-!!{element}. Dans l'autre sens, l'orbite
-$z$, $f(z)$, $f(f(z))$, \dots, couvre~$M$;
-en supprimant les répétitions éventuelles,
-elle en fournit une énumération.
+!!{element}. D'autre part, si de tels $z$ et~$f$
+existent, alors $z$, $f(z)$, $f(f(z))$, \dots, est
+une énumération de~$M$, et $M$ est !!{enumerable}.
 Nous pouvons exprimer l'existence de~$z$ et
 de~$f$ en logique du second ordre par un
 énoncé vrai dans une !!{structure} si et
@@ -132,61 +115,51 @@ $\Domain{M}$ est !!{enumerable}.
 
 \begin{proof}
 Supposons $\Domain{M}$ !!{enumerable}, et
-soit $m_0,m_1,\dots$ une énumération sans
-répétition. Définissons
-$f(m_k)=m_{k+1}$, en fixant le dernier
-!!{element} si l'énumération est finie,
-et prenons $s(z)=m_0$, $s(u)=f$.
+soit $m_0$, $m_1$, \dots, une énumération. En supprimant
+les répétitions, nous pouvons garantir qu'aucun $m_k$
+n'apparaît deux fois. Définissons $f(m_k)=m_{k+1}$
+et prenons $s(z)=m_0$ et $s(u)=f$.
 Montrons que
 \[
 \Sat{M}{\lforall[X][((X(z)\land
 \lforall[x][(X(x)\lif X(u(x)))])
-\lif\lforall[x][X(x)])]}[s].
+\lif\lforall[x][X(x)])]}[s]
 \]
-Soit $S\subseteq\Domain{M}$ quelconque et
-supposons
-$\Sat{M}{(X(z)\land\lforall[x]
-[(X(x)\lif X(u(x)))])}
-[\Subst{s}{S}{X}]$.
-Alors $m_0=s(z)\in S$, et si $a\in S$,
-on a aussi $f(a)=s(u)(a)\in S$.
-Par récurrence,
-$m_0,m_1=f(m_0),m_2=f(f(m_0)),\dots$
-appartiennent tous à~$S$. Puisqu'ils épuisent
-$\Domain{M}$, on a $S=\Domain{M}$, donc
-$\Sat{M}{\lforall[x][X(x)]}
-[\Subst{s}{S}{X}]$. Comme~$S$ était
-arbitraire, $\Sat{M}{\fn{Count}}$.
+Supposons $M \subseteq \Domain{M}$ arbitraire. Supposons de plus que
+$\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif
+X(u(x)))])}[\Subst{s}{M}{X}]$. Alors $\Subst{s}{M}{X}(z) \in M$ et
+chaque fois que $x \in M$, on a aussi $(\Subst{s}{M}{X}(u))(x) \in M$.
+Autrement dit, puisque $\varAssign{\Subst{s}{M}{X}}{s}{X}$, $m_0 \in M$
+et si $x \in M$ alors $f(x) \in M$, de sorte que $m_0 \in M$,
+$m_1 = f(m_0) \in M$, $m_2 = f(f(m_0)) \in M$, etc. Ainsi,
+$M = \Domain{M}$, et donc
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Puisque
+$M \subseteq \Domain{M}$ était arbitraire, c'est terminé :
+$\Sat{M}{\fn{Count}}$.
 
-Réciproquement, supposons
-$\Sat{M}{\fn{Count}}$, c'est-à-dire que,
-pour une certaine assignation~$s$,
+Supposons maintenant que
+$\Sat{M}{\fn{Count}}$, c'est-à-dire
 \[
 \Sat{M}{\lforall[X][((X(z)\land
 \lforall[x][(X(x)\lif X(u(x)))])
-\lif\lforall[x][X(x)])]}[s].
+\lif\lforall[x][X(x)])]}[s]
 \]
-Posons $m=s(z)$, $f=s(u)$ et
-$S=\{m,f(m),f(f(m)),\dots\}$.
-Par construction, $S$ est !!{enumerable}.
-L'hypothèse donne
+pour une certaine~$s$. Posons $m=s(z)$ et $f=s(u)$ et considérons
+$M = \{m, f(m), f(f(m)), \dots\}$. $M$ ainsi défini est clairement
+!!{enumerable}. Alors
 \[
-\Sat{M}{(X(z)\land\lforall[x]
-[(X(x)\lif X(u(x)))])
-\lif\lforall[x][X(x)]}
-[\Subst{s}{S}{X}].
+\Sat{M}{(X(z) \land \lforall[x][(X(x) \lif X(u(x)))])
+    \lif \lforall[x][X(x)]}[\Subst{s}{M}{X}]
 \]
-Or $\Sat{M}{X(z)}[\Subst{s}{S}{X}]$,
-car $m=s(z)\in S$; et
-$\Sat{M}{\lforall[x][(X(x)\lif X(u(x)))]}
-[\Subst{s}{S}{X}]$, car $S$ est stable
-par~$f$. L'antécédent de l'implication est
-donc satisfait et, par l'hypothèse, son
-conséquent l'est également :
-$\Sat{M}{\lforall[x][X(x)]}
-[\Subst{s}{S}{X}]$. Il s'ensuit que
-$S=\Domain{M}$. Le !!{domain} est donc
-!!{enumerable}, puisque $S$ l'est.
+par hypothèse. De plus, $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$ puisque
+$M \ni m = \Subst{s}{M}{X}(z)$, et aussi
+$\Sat{M}{\lforall[x][(X(x) \lif X(u(x)))]}[\Subst{s}{M}{X}]$ puisque
+chaque fois que $x \in M$ on a aussi $f(x) \in M$. Donc, puisque
+l'antécédent et le conditionnel sont tous deux satisfaits, le
+conséquent doit l'être aussi :
+$\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Mais cela signifie que
+$M = \Domain{M}$, et donc $\Domain{M}$ est !!{enumerable}
+puisque $M$ l'est, par définition.
 \end{proof}
 
 \begin{prob}

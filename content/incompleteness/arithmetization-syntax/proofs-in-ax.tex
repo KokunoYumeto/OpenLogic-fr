@@ -14,8 +14,7 @@ Pour arithmétiser les !!{derivation}s axiomatiques, nous devons les
 représenter par des nombres. Comme ces !!{derivation}s sont de
 simples suites de !!{formula}s, il est naturel de coder chacune
 d'elles par le code de la suite des codes des !!{formula}s qu'elle
-contient. Les tests de cette section portent sur les dérivations
-dont toutes les lignes sont des énoncés.
+contient.
 \end{explain}
 
 \begin{defn}
@@ -87,11 +86,11 @@ récursives primitives.
   $!B$ et~`$))$'. Nous pouvons tester cette propriété sur le
   numéro de G\"odel~$n$ de~$!A$ : la concaténation des suites
   est récursive primitive et les numéros de G\"odel de $!B$ et
-  de $!C$ sont inférieurs à celui de~$!A$ lorsqu'il s'agit de
-  sous-!!{formula}s de~$!A$. Nous définissons donc
+  de $!C$ sont inférieurs à celui de~$!A$, puisque, lorsque la relation vaut,
+  $!B$ et $!C$ sont toutes deux des sous-!!{formula}s de~$!A$. Nous définissons donc
   \begin{multline*}
   \fn{IsAx}_{!B \lif (!C \lif !B)}(n) \defiff \bexists{b< n}{
-    \bexists{c < n}{(\fn{Frm}(b) \land \fn{Frm}(c) \land {}}}\\ n =
+    \bexists{c < n}{(\fn{Sent}(b) \land \fn{Sent}(c) \land {}}}\\ n =
   \Gn{(} \concat b \concat \Gn{\lif} \concat \Gn{(} \concat c \concat
   \Gn{\lif} \concat b \concat \Gn{))}).
   \end{multline*}
@@ -99,7 +98,7 @@ récursives primitives.
   par disjonction, de définir $\fn{IsAx}(n)$ : « $n$ est le
   numéro de G\"odel d'un axiome ».
 \item La ligne~$i$ de~$\delta$ est justifiée par modus ponens si
-  et seulement s'il existe deux lignes antérieures $j,k<i$ telles
+  et seulement s'il existe deux lignes antérieures $j$ et $k < i$ telles
   que la ligne~$j$ porte une !!{formula}~$!A$, la ligne~$k$
   porte $!A \lif !B$ et la ligne~$i$ porte~$!B$.
   \begin{multline*}
@@ -107,61 +106,54 @@ récursives primitives.
     (d)_k = \Gn{(} \concat (d)_j
       \concat \Gn{\lif} \concat (d)_i \concat \Gn{)}
   \end{multline*}
-  La quantification bornée, la concaténation et l'égalité étant
+  La quantification bornée, la concaténation et~$=$ étant
   récursives primitives, cette formule définit une relation
   récursive primitive.
 \item Une ligne de~$\delta$ est justifiée par \QR{} si elle est de
   la forme $!B \lif \lforall[x][!A(x)]$, si une ligne antérieure
-  porte $!B \lif !A(c)$ pour une !!{constant}~$c$ et si $c$
-  n'apparaît ni dans~$!B$ ni dans~$!A(x)$. Cela revient aux conditions suivantes :
+  est $!B \lif !A(c)$ pour une !!{constant}~$c$, et si $c$
+  n'apparaît pas dans~$!B$. C'est le cas si et seulement si
   \begin{enumerate}
-  \item il existe !!a{formula}~$!B$ et
-  \item !!a{formula}~$!A(x)$ et une variable~$x$, tels que
-  \item la ligne~$i$ porte $!B \lif \lforall[x][!A(x)]$,
-  \item une ligne~$j<i$ porte $!B \lif \Subst{!A}{c}{x}$ pour une
-    constante~$c$,
-  \item et $c$ n'apparaît ni dans~$!B$ ni dans~$!A(x)$.
+  \item il existe !!a{sentence}~$!B$ et
+  \item !!a{formula}~$!A(x)$ avec une seule variable libre~$x$, de sorte que
+  \item la ligne~$i$ contienne $!B \lif \lforall[x][!A(x)]$,
+  \item une ligne~$j < i$ contienne $!B \lif \Subst{!A}{c}{x}$ pour une
+    constante~$c$
+  \item qui n'apparaît pas dans~$!B$.
   \end{enumerate}
-  Toutes ces conditions sont récursives primitives : les numéros
-  de G\"odel de $!B$, de $!A(x)$ et de $x$ sont inférieurs à celui
-  de la !!{formula} de la ligne~$i$. Pour borner le code de $c$,
-  posons $N(d)=\sum_{r<\len{d}}\len{(d)_r}$ et
-  $K(d,j)=1+\max((d)_j,\Gn{\Obj c_{N(d)}})$. Si $x$ a une occurrence
-  libre dans $!A(x)$, la constante choisie figure à la ligne~$j$ et son
-  numéro de G\"odel est inférieur à $(d)_j$. Sinon, la substitution
-  laisse $!A(x)$ inchangée. Parmi les $N(d)+1$ premières constantes,
-  l'une au moins est absente de toutes les lignes, puisque celles-ci
-  contiennent au total $N(d)$ symboles. Dans les deux cas, une
-  constante convenable, si elle existe, a un code inférieur à $K(d,j)$.
-  On obtient
+  Toutes ces conditions peuvent être testées de façon récursive
+  primitive, puisque les numéros de G\"odel de $!B$, de $!A(x)$ et de
+  $x$ sont inférieurs au numéro de G\"odel de la formule de la
+  ligne~$i$, et celui de $a$ est inférieur au numéro de G\"odel de la
+  formule de la ligne~$j$ :
   \begin{multline*}
-    \fn{QR}_1(d, i) \defiff \bexists{j < i}{}\bexists{b < (d)_i}{}\bexists{x <
-        (d)_i}{}\\ \bexists{a < (d)_i}{}\bexists{c < K(d,j)}{(}
-    \fn{Var}(x) \land \fn{Const}(c) \land {} \\
+    \fn{QR}_1(d, i) \defiff \bexists{b < (d)_i}{\bexists{x <
+        (d)_i}{\bexists{a < (d)_i}{\bexists{c < (d)_j}{(}}}}
+    \\ \fn{Var}(x) \land \fn{Const}(c) \land {} \\
     (d)_i = \Gn{(} \concat
     b \concat \Gn{\lif} \concat \Gn{\lforall} \concat x \concat a
     \concat \Gn{)} \land {}\\
     (d)_j = \Gn{(} \concat b \concat
-    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Frm}(b)
-    \land {} \bforall{k <
-      \len{b}}{(b)_k \neq (c)_0}\land{}\\ \fn{Frm}(a)\land\bforall{k<\len{a}}{(a)_k\neq(c)_0})
+    \Gn{\lif} \concat \fn{Subst}(a,c,x) \concat \Gn{)} \land {}\\ \fn{Sent}(b)
+    \land \fn{Sent}(\fn{Subst}(a,c,x)) \land {} \bforall{k <
+      \len{b}}{(b)_k \neq (c)_0})
   \end{multline*}
   Nous supposons ici que $c$ et $x$ sont les numéros de G\"odel
-  de la constante et de la variable considérées comme des termes,
-  et non les codes de leurs seuls symboles. Nous vérifions que $!B$
-  et $!A(x)$ sont des formules et que chaque symbole des deux formules
-  diffère du symbole de code~$(c)_0$, ce qui garantit que~$c$
-  n'apparaît dans aucune d'elles.
+  de la variable et de la constante considérées comme des termes
+  (c'est-à-dire non pas les codes de leurs symboles). Nous vérifions
+  que $x$ est la seule variable libre de~$!A(x)$ en testant si
+  $\Subst{!A(x)}{c}{x}$ est !!a{sentence}, et nous assurons que $c$
+  n'apparaît pas dans $!B$ en exigeant que chaque symbole de~$!B$ soit
+  différent de~$c$.
 
   Nous laissons en exercice l'autre version de~\QR.
 \item $d$ est le numéro de G\"odel d'!!a{derivation} correcte si et
   seulement si chacune de ses lignes est un axiome ou se justifie
   par modus ponens ou par~\QR. Ainsi,
-  \begin{multline*}
-  \fn{Deriv}(d) \defiff \fn{SeqCode}(d)\land0<\len{d}\land{}\\
-  \bforall{i<\len{d}}{\bigl(\fn{Frm}((d)_i)\land
-    (\fn{IsAx}((d)_i)\lor\fn{MP}(d,i)\lor\fn{QR}(d,i))\bigr)}
-  \end{multline*}
+  \[
+  \fn{Deriv}(d) \defiff \bforall{i < \len{d}}{(\fn{IsAx}((d)_i) \lor
+    \fn{MP}(d,i) \lor \fn{QR}(d, i))}
+  \]
 \end{enumerate}
 \end{proof}
 
@@ -178,83 +170,60 @@ Définissez les relations suivantes sur le modèle de la
 \begin{prop}
 Supposons que $\Gamma$ soit un ensemble récursif primitif
 d'!!{sentence}s. Alors la relation $\Prf[\Gamma](x, y)$, qui
-exprime « $x$ est le code d'!!a{derivation}~$\delta$, sans hypothèses,
-d'un conditionnel emboîté dont les antécédents appartiennent à~$\Gamma$
-et dont le conséquent est~$!A$, et $y$ est le numéro de G\"odel de~$!A$ »,
-est récursive primitive.
+exprime « $x$ est le code d'!!a{derivation}~$\delta$ de~$!A$ à partir
+de~$\Gamma$ et $y$ est le numéro de G\"odel de~$!A$ », est récursive
+primitive.
 \end{prop}
 
 \begin{proof}
-Supposons que l'appartenance $y \in \Gamma$ soit exprimée par le
-prédicat récursif primitif~$R_\Gamma(y)$. Nous devons montrer que
-$\Prf[\Gamma](x, y)$ est récursive primitive, avec $y$ numéro de
-G\"odel d'!!a{sentence}~$!A$ et $x$ code d'une !!{derivation} sans
-hypothèses d'un conditionnel emboîté dont les antécédents sont dans
-$\Gamma$ et le conséquent est~$!A$. Le test de correction sans hypothèses
-et le test borné des antécédents donnent ce prédicat, comme le détaille
-la construction ci-dessous.
+Supposons que « $y \in \Gamma$ » soit donnée par le prédicat récursif
+primitif~$R_\Gamma(y)$. Nous devons montrer que la relation
+$\Prf[\Gamma](x, y)$ est récursive primitive, où $\Prf[\Gamma](x, y)$
+est vraie si et seulement si $y$ est le numéro de G\"odel
+d'!!a{sentence}~$!A$ et $x$~est le code d'!!a{derivation} de~$!A$ à
+partir de~$\Gamma$.
 
-On peut aussi tester directement les dérivations à partir d'un support
-fini d'hypothèses. Pour ce test distinct, exigeons que $y$ code un énoncé
-et que $x$ code une suite non vide de formules dont la dernière a pour code~$y$. On cherche
-un ensemble $I$ de positions dans cette suite. Les ensembles
-possibles se codent par les masques binaires inférieurs à
-$2^{\len{x}}$. Pour $i\in I$, on vérifie $R_\Gamma((x)_i)$.
-Pour $i\notin I$, on vérifie que la ligne est un axiome ou
-qu'elle est justifiée par modus ponens ou par~\QR{} à partir de
-lignes antérieures. Dans les deux cas de~\QR, on impose à
-la constante témoin d'être absente de toutes les lignes
-dont la position appartient à~$I$. Le même $I$ sert à toutes
-les vérifications. Les recherches bornées et les tests
-récursifs primitifs de la proposition précédente donnent ainsi
-un test récursif primitif des dérivations directes utilisant ce support fini.
-\end{proof}
+D'après la proposition précédente, la propriété $\fn{Deriv}(x)$, qui
+est vraie si et seulement si $x$ est le code d'!!a{derivation}
+correcte~$\delta$, est récursive primitive. Toutefois, cette
+définition ne prenait pas en compte l'ensemble $\Gamma$ comme moyen
+supplémentaire de justifier des lignes dans la !!{derivation}. Notre
+test récursif primitif déterminant si une ligne est justifiée par
+\QR{} ne tenait pas compte non plus de l'exigence que la
+constante~$c$ ne doit pas apparaître dans~$\Gamma$. Il est possible de
+modifier notre définition pour qu'elle tienne directement compte de
+$\Gamma$, mais il est plus simple d'utiliser $\fn{Deriv}$ et le
+théorème de la déduction. On a $\Gamma \Proves !A$ si et seulement
+s'il existe une liste finie d'!!{sentence}s $!B_1$, \dots, $!B_n \in
+\Gamma$ telle que $\{!B_1, \dots, !B_n\} \Proves !A$. Et par le
+théorème de la déduction, c'est le cas si $\Proves (!B_1 \lif (!B_2
+\lif \cdots (!B_n \lif !A)\cdots))$. On peut tester de façon
+récursive primitive si !!a{sentence} de numéro de G\"odel~$z$ est de
+cette forme. Ainsi, au lieu de considérer $x$ comme le numéro de
+G\"odel d'!!a{derivation} de l'!!{sentence} de numéro de G\"odel~$y$
+\emph{à partir de $\Gamma$}, nous considérons $x$ comme le numéro de
+G\"odel d'!!a{derivation} d'un conditionnel emboîté de la forme
+ci-dessus à partir de~$\emptyset$.
 
-\begin{explain}
-Le théorème de la déduction donne une autre manière de coder
-les témoins de la dérivabilité à partir de~$\Gamma$. On a
-$\Gamma \Proves !A$ si et seulement s'il existe une liste finie
-d'!!{sentence}s $!B_1$, \dots, $!B_n$ appartenant à~$\Gamma$
-telle que $\{!B_1, \dots, !B_n\} \Proves !A$. Par le théorème de
-déduction, cela équivaut à
-$\Proves (!B_1 \lif (!B_2 \lif \cdots (!B_n \lif !A)\cdots))$.
-On peut vérifier par un test récursif primitif si un énoncé de
-numéro de G\"odel~$z$ possède cette forme. Dans
-$\Prf[\Gamma](x,y)$, $x$ est le code d'une !!{derivation}
-du conditionnel emboîté à partir de~$\emptyset$ et $y$ est
-le code de son conséquent final.
-
-À partir d'une suite d'!!{sentence}s et d'un !!{sentence} destiné
-à être le conséquent, la récurrence primitive suivante construit
-un conditionnel qui prend tous les éléments de la suite pour
-antécédents :
+Tout d'abord, si nous avons une suite d'!!{sentence}s, nous pouvons
+former de façon récursive primitive le conditionnel ayant tous ces
+énoncés pour antécédents et l'!!{sentence} donné pour conséquent :
 \begin{align*}
   \fn{hCond}(s, y, 0) & = y \\
   \fn{hCond}(s, y, n+1) & = \Gn{(} \concat (s)_{n} \concat \Gn{\lif}
-  \concat \fn{hCond}(s, y, n) \concat \Gn{)}\\
+  \concat \fn{Cond}(s, y, n) \concat \Gn{)}\\
   \fn{Cond}(s, y) & = \fn{hCond}(s, y, \len{s})\\
-  \intertext{La récurrence place les antécédents dans l'ordre inverse de la liste. On pose}
-  \Prf[\Gamma](x,y) & \defiff \fn{Sent}(y)\land\fn{Deriv}(x)\land{} \\
-  &\quad\bexists{s < \fn{sequenceBound}(x,x)}{(} \\
+  \intertext{Nous pouvons donc définir $\Prf[\Gamma](x, y)$ par}
+  \Prf[\Gamma](x, y) & \defiff \bexists{s < \fn{sequenceBound}(x,x)}{(} \\
   &\qquad (x)_{\len{x}-1} = \fn{Cond}(s,y) \land {} \\
-  &\qquad\fn{SeqCode}(s)\land\bforall{i<\len{s}}{R_\Gamma((s)_i)}).
+  &\qquad\bforall{i<\len{s}}{(s)_i \in \Gamma} \land {} \\
+  &\qquad\fn{Deriv}(x)).
 \end{align*}
 La borne portant sur~$s$ vient du fait que chaque $(s)_i$ est le
-numéro de G\"odel d'une sous-!!{formula} de la dernière ligne de
-la !!{derivation} et est donc inférieur à $(x)_{\len{x}-1}$.
-Le nombre d'antécédents $!B$ appartenant à~$\Gamma$, autrement
-dit la longueur de~$s$, est inférieur à la longueur de la
-!!{formula} inscrite sur la dernière ligne de la !!{derivation}
-codée par~$x$. On peut donc prendre $\fn{sequenceBound}(x,x)$
-comme borne stricte : les codes des antécédents sont inférieurs
-à~$x$ et leur nombre est inférieur à~$x$.
-Si $y=\Gn{!A}$ pour un énoncé~$!A$, l'existence d'un
-$x$ satisfaisant $\Prf[\Gamma](x,y)$ équivaut à
-$\Gamma \Proves !A$. Dans un sens, on applique le modus ponens
-successivement avec les antécédents appartenant à~$\Gamma$.
-Dans l'autre, on applique le théorème de la déduction aux
-hypothèses de la dérivation, en choisissant l'ordre de la liste~$s$
-pour produire le conditionnel obtenu.
-\end{explain}
+numéro de G\"odel d'une sous-!!{formula} de la dernière ligne de la
+!!{derivation}, c'est-à-dire qu'il est inférieur à $(x)_{\len{x}-1}$.
+Le nombre d'antécédents $!B \in \Gamma$, autrement dit la longueur
+de~$s$, est inférieur à la longueur de la dernière ligne de~$x$.
+\end{proof}
 
 \end{document}

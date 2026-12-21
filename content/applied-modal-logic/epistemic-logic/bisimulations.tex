@@ -13,8 +13,7 @@
 Une question subsiste sur le pouvoir expressif du langage épistémique :
 comment les modèles sont-ils liés aux formules qui y sont vraies ?
 Les résultats de correspondance montrent que la validité de certaines
-formules sur un cadre impose à celui-ci certaines propriétés. Mais,
-à valuations propositionnelles identiques en tous les mondes, notre
+formules sur un cadre impose à celui-ci certaines propriétés. Mais notre
 langage modal permet-il de distinguer un modèle réduit à un monde
 muni d'une boucle réflexive d'une chaîne infinie de mondes dont chacun
 n'a que le suivant pour successeur ? Existe-t-il une formule $A$ qui
@@ -28,7 +27,7 @@ n'exige pas que les graphes des modèles soient identiques.
 
 \begin{defn}[Bisimulation]
 Soient $M_1 = \tuple{W_1, R_1, V_1}$ et $M_2 = \tuple{W_2, R_2, V_2}$
-deux modèles relationnels pour le même ensemble d'agents, et
+deux modèles relationnels, et
 $\mathcal{R} \subseteq W_1 \times W_2$ une relation binaire.
 On dit que $\mathcal{R}$ est une \emph{bisimulation} si, pour chaque
 $\tuple{w_1, w_2} \in \mathcal{R}$, les conditions suivantes sont vérifiées :
@@ -36,11 +35,11 @@ $\tuple{w_1, w_2} \in \mathcal{R}$, les conditions suivantes sont vérifiées :
 \begin{enumerate}
   \item $w_1 \in V_1(p)$ si et seulement si $w_2 \in V_2(p)$,
   pour toute !!{propositional variable}~$p$.
-  \item Pour tout agent $a \in G$ et tout monde $v_1 \in W_1$, si
+  \item Pour tout agent $a \in A$ et tout monde $v_1 \in W_1$, si
   $R_{1_a} w_1 v_1$, il existe un monde $v_2 \in W_2$ tel que
   $R_{2_a} w_2 v_2$ et $\tuple{v_1, v_2} \in
   \mathcal{R}$.
-  \item Pour tout agent $a \in G$ et tout monde $v_2 \in W_2$, si
+  \item Pour tout agent $a \in A$ et tout monde $v_2 \in W_2$, si
    $R_{2_a} w_2 v_2$, il existe un monde $v_1 \in W_1$ tel que
    $R_{1_a} w_1 v_1$ et $\tuple{v_1, v_2} \in
    \mathcal{R}$.
@@ -89,13 +88,11 @@ seulement si $\mSat{M_2}{!A}[w_2]$.
       \draw[-,dotted,bend left=30] (w3) to (v2) ;
     \end{tikzpicture}
   \end{center}
-  \caption{Deux modèles bisimilaires, si les valuations concordent
-    aux mondes reliés par les pointillés.}
+  \caption{Deux modèles bisimilaires.}
   \ollabel{fig:bisimilar}
 \end{figure}
 
-Les modèles de la \olref{fig:bisimilar} sont différents, mais, sous
-la condition d'accord des valuations indiquée dans la légende,
+Les modèles de la \olref{fig:bisimilar} sont différents, mais
 une bisimulation relie les mondes $w_1$ et~$v_1$. Elle relie aussi
 chacun des mondes $w_2$ et $w_3$ au monde~$v_2$ : rien dans notre
 langage modal ne permet de distinguer ces mondes ainsi appariés.

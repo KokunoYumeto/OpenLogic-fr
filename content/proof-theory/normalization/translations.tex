@@ -12,9 +12,8 @@
 
 Les preuves de \Log{N2i} et celles de \Log{G2i}
 peuvent être traduites les unes dans les autres.
-En particulier, une preuve \emph{sans coupure}
-de \Log{G2i} donne une preuve normale de
-\Log{N2i}.
+Tout d'abord, la traduction des !!{proof}s sans coupure
+de \Log{2i} donne des !!{proof}s normales de \Log{N2i}.
 
 Rappelons la correspondance des contextes.
 Un ensemble~$\Gamma'$ de formules étiquetées
@@ -25,41 +24,28 @@ $\Gamma'$ de la forme $x : !A$ est inférieur
 ou égal à la multiplicité de~$!A$ dans~$\Gamma$.
 
 \begin{cor}
-Si $\Gamma \Sequent \Delta$ admet une preuve
-sans coupure dans \Log{G2i}, sa traduction
-est une preuve normale~$\delta$ de
-$\Gamma' \Sequent !C$ dans \Log{N2i}.
-Le contexte~$\Gamma'$ correspond au
-multiensemble~$\Gamma$. Si le conséquent
-est un singleton, sa formule est~$!C$.
-Si le conséquent est vide, $!C$ est l'absurde.
-Chaque formule~$!A$ a dans~$\Gamma'$ au plus
-autant de classes étiquetées que
-d'occurrences dans~$\Gamma$.
+Si $\Log{G2i} \Proves \Gamma \Sequent \Delta$, alors il existe une
+!!{proof} normale~$\delta$ dans \Log{N2c} de $\Gamma' \Sequent !C$,
+où l'ensemble~$\Gamma'$ de !!{formula}s étiquetées correspond au
+multiensemble~$\Gamma$, c'est-à-dire que pour toute !!{formula}~$!A$,
+le nombre d'!!{element}s de~$\Gamma'$ de la forme $x : !A$ est inférieur
+ou égal à la multiplicité de~$!A$ (c'est-à-dire au nombre de copies de~$!A$)
+dans~$\Gamma$.
 \end{cor}
 
 \begin{proof}
-Examinons la traduction de la
-\olref[nat][tgi]{prop:G2i-to-N2i}.
-Les introductions sont ajoutées à la fin
-des sous-preuves. Les prémisses majeures
-des éliminations proviennent des axiomes
-des classes désignées, y compris lorsque
-l'élimination réunit des branches déjà
-traduites. Renommer ou fusionner des
-classes ne change pas les inférences.
-Ainsi, sans traduction de \Cut, aucune
-élimination ne prend pour majeure la
-conclusion d'une introduction, de~\FalseInt,
-ni la dernière occurrence d'un segment
-de longueur supérieure à un.
+Par inspection de la preuve de la \olref[nat][tgi]{prop:G2i-to-N2i} :
+nous ajoutons les règles d'!!{introduction} à la fin des !!{proof}s, et
+les règles d'!!{elimination} seulement au sommet des !!{proof}s, de sorte
+que nous n'introduisons jamais une règle d'!!{introduction} au-dessus d'une
+règle d'!!{elimination}.
 \end{proof}
 
 La traduction de \Cut{} dans la
 \olref[nat][tgi]{prop:G2i-to-N2i} peut,
 en revanche, créer une coupure dans
 la preuve~$\delta$ de \Log{N2i}.
-Si une preuve de $\Log{G2i}+\Cut$ se termine par
+Si une preuve de \Log{G2i} se termine par
 une coupure dont les sous-preuves
 $\pi_1$ et~$\pi_2$ concluent
 $\Gamma_1 \Sequent !A$ et
@@ -71,176 +57,84 @@ désignée dans la traduction~$\delta_2$
 de~$\pi_2$. Si~$\delta_1$ se termine
 par une introduction de formule
 principale~$!A$, et si l'axiome
-$x:!A \Sequent !A$ est une prémisse
-majeure d'élimination, le greffage
-crée un détour.
-Les étiquettes et les constantes propres
-sont préalablement rendues fraîches.
+$x:!A \Sequent !A$ dans~$\delta_2$ est la prémisse
+majeure d'une règle d'élimination, cela entraînerait une coupure
+dans~$\delta$.
 
-Dans l'autre sens, la traduction générale
-de \Log{N2i} vers $\Log{G2i}+\Cut$ donnée dans la
+Il est également possible de traduire les !!{proof}s de \Log{N2i} en
+!!{proof}s de~\Log{G2i}. Dans la preuve de la
 \olref[nat][tni]{prop:N2-to-G2} emploie
 des coupures pour \Elim{\land},
 \Elim{\lif}, \Elim{\lnot} et
 \Elim{\lforall}. Si la preuve initiale
 est normale, on peut les éviter.
 
-Une \emph{branche} d'une preuve~$\delta$
-de \Log{N2i} est une suite maximale $S_1$, \dots,
-$S_n$ d'occurrences de séquents,
-commençant par un axiome, telle que
-chaque $S_i$, avant le dernier, est
-une prémisse majeure d'une inférence
-dont $S_{i+1}$ est la conclusion.
-La branche s'arrête au séquent final ou lorsqu'elle atteint
-une prémisse mineure d'élimination.
-Elle est \emph{principale} si $S_n$
-est le séquent final.
-Toute preuve~$\delta$ possède au moins
-une branche principale : chaque règle
-a une prémisse majeure, et seule
-\Intro{\land} en a deux.
-
-Pour \Log{N2c}, une preuve sans coupure de \Log{G2c} existe même sans
-hypothèse de normalité : on combine la \olref[nat][tni]{prop:N2-to-G2}
-avec l'élimination classique des coupures. Les simulations structurelles
-entre \Log{G2c} et \Log{G3c} permettent d'utiliser ce dernier théorème
-ici ; elles introduisent des affaiblissements et des contractions, mais
-aucune coupure. Donnons maintenant la construction directe pour les
-preuves normales intuitionnistes.
+Appelons une liste $S_1$, \dots,~$S_n$ d'occurrences de séquents dans
+une !!{proof}~$\delta$ de \Log{N2i} une \emph{branche} si $S_1$ est
+un axiome et si, chaque fois que $S_i$ est une prémisse majeure d'une
+inférence, $S_{i+1}$ en est la conclusion. Autrement dit, une branche suit
+les séquents vers le bas dans~$\delta$ à partir des axiomes, mais s'arrête
+aux prémisses mineures des règles d'!!{elimination}. Une \emph{branche
+principale} de~$\delta$ est une branche dont $S_n$ est le séquent final.
+Toute !!{proof}~$\delta$ possède au moins une branche principale, puisque
+chaque règle a au moins une prémisse majeure (seule \Intro{\land} en a deux).
 
 \begin{prop}\ollabel{prop:normal-N2i-to-G2i}
-Si $\delta$ est une preuve normale
-de $\Log{N2i}$ de~$\Gamma \Sequent !A$, il existe une preuve sans coupure
-de $\Log{G2i}$
-de~$\Gamma' \Sequent \Delta$.
-Le multiensemble~$\Gamma'$ est obtenu
-en effaçant les étiquettes de~$\Gamma$,
-avec une copie par classe d'hypothèses.
-On prend $\Delta = \{!A\}$ si~$!A$
-n'est pas~$\lfalse$, et
+Si $\delta$ est une !!{proof} normale de $\Log{N2c}$ ou $\Log{N2i}$
+de~$\Gamma \Sequent !A$, alors il existe une !!{proof} (sans coupure)~$\pi$
+de $\Log{G2c}$ (de $\Log{G2i}$) de $\Gamma' \Sequent \Delta$, où $\Gamma'$
+est le multiensemble de !!{formula}s obtenu en effaçant les étiquettes de
+$\Gamma$, et $\Delta = \{!A\}$ si $!A$ n'est pas~$\lfalse$, et
 $\Delta = \emptyset$ sinon.
 \end{prop}
 
 \begin{proof}
-Nous donnons d'abord la transformation
-directe pour la version intuitionniste.
-La récurrence porte sur le nombre
-d'inférences de la preuve~$\delta$
-de~$\Gamma \Sequent !A$.
-Avant de remplacer une branche principale, attribuons des étiquettes
-fraîches distinctes aux occurrences séparées des hypothèses globalement
-ouvertes de~$\delta$, puis recalculons les contextes à partir des prémisses.
-Les occurrences déchargées et leurs lieurs restent inchangés. Cela ne
-change ni les formules ni le nombre d'inférences et préserve la normalité.
-À la fin, contractons les copies non étiquetées supplémentaires issues
-d'occurrences qui partageaient initialement une étiquette, pour rétablir
-exactement~$\Gamma'$.
-Sans inférence, celle-ci est un axiome
-$x:!A \Sequent !A$. Sa traduction~$\pi$
-est $!A \Sequent !A$, ou
-$\lfalse \Sequent \ $ si
+Cette fois, la récurrence porte sur le nombre d'inférences dans la
+!!{proof}~$\delta$ de $\Gamma \Sequent !A$. S'il n'y a aucune inférence
+dans~$\delta$, c'est un axiome $x:!A \Sequent !A$, et $\pi$ est l'axiome
+correspondant $!A \Sequent !A$ ou $\lfalse \Sequent \ $ si
 $!A \ident \lfalse$.
 
-Dans les constructions qui suivent,
-le conséquent final reste vide lorsque
-la conclusion naturelle est l'absurde.
-On rétablit une formule $\lfalse$ à
-droite par \RightR{\Weakening} seulement
-si une prémisse logique l'exige.
-On n'a jamais besoin de \Cut{} pour
-retirer un absurde du conséquent final.
-Les contextes naturels sont des ensembles
-de classes ; les contextes des séquents
-sont des multiensembles. Lorsque deux
-prémisses utilisent la même classe
-ouverte, leurs traductions donnent deux
-copies de sa formule : on les contracte
-pour en garder une par classe.
-Des classes distinctes de même formule
-demeurent, elles, des copies distinctes.
-
-Supposons que la dernière inférence
-soit une règle~$R$.
+Si $\delta$ se termine par une règle d'inférence, nous distinguons les cas :
 \begin{enumerate}
-  \item Si $R$ est une introduction
-  ou~\FalseInt, la traduction suit celle de la
-  \olref[nat][tni]{prop:N2-to-G2},
-  sans coupure. Une décharge vacante
-  demande, au besoin, un affaiblissement
-  gauche. Pour une introduction dont
-  une prémisse est l'absurde, on rétablit
-  cette formule à droite si le schéma
-  l'exige. L'introduction de négation
-  utilise directement le conséquent vide.
-  Pour~\FalseInt, on conserve ce
-  conséquent vide si la conclusion est
-  encore l'absurde ; sinon, on applique
-  l'affaiblissement droit avec la formule
-  finale. Les contextes communs sont
-  contractés comme indiqué.
+  \item Si $R$ est une règle d'!!{introduction} ou~\FalseInt, la traduction
+  procède exactement comme dans la preuve de la \olref[nat][tni]{prop:N2-to-G2},
+  et ne nécessite pas~\Cut.
 
-  \item Si $R$ est une élimination, nous
-  utiliserons les observations suivantes.
+  \item Si la dernière règle~$R$ de~$\delta$ est une règle d'!!{elimination},
+  observons ce qui suit :
   \begin{enumerate}
-    \item Aucune branche principale
-    ne contient d'introduction ni
-    de~\FalseInt : une telle règle,
-    suivie sur cette branche d'une
-    élimination, formerait un segment
-    de coupure.
-    \item La branche principale est
-    donc unique. Une bifurcation de
-    branches principales ne pourrait
-    provenir que de \Intro{\land}.
-    \item Si elle passe par la prémisse
-    majeure de \Elim{\lor} ou de
-    \Elim{\lexists}, cette règle est
-    nécessairement la dernière, donc~$R$.
-    Sinon, sa conclusion finirait par
-    servir de prémisse majeure d'une
-    autre élimination et formerait un
-    segment de coupure.
-    \item Les éliminations autres que
-    \Elim{\lor} et \Elim{\lexists}
-    ne déchargent aucune hypothèse ; elles peuvent ajouter les
-    hypothèses ouvertes de leurs prémisses mineures. Ces deux règles ne déchargent que
-    des classes de leurs prémisses
-    mineures. Si~$S_i$ sur la branche
-    principale a pour contexte~$\Gamma_1$,
-    le contexte de~$S_{i+1}$
-    contient donc celui-ci :
-    $\Gamma_1' \supseteq \Gamma_1$.
-    \item Si l'axiome initial~$S_1$
-    est $x: !C \Sequent !C$,
-    son hypothèse reste ouverte ;
-    en particulier, $x:!C \in \Gamma$.
+    \item Une branche principale de~$\delta$ ne passe par aucune règle
+    d'!!{introduction}, car sinon il y aurait une règle d'!!{introduction}
+    ou~\FalseInt{} suivie d'une règle d'!!{elimination} le long de la branche
+    principale, et $\delta$ ne serait pas normale.
+    \item Puisqu'il n'y a pas de règles d'!!{introduction} le long des
+    branches principales de~$\delta$, il n'y a qu'une seule branche
+    principale. (Seule \Intro{\land} a deux prémisses majeures, de sorte que
+    plusieurs branches principales devraient passer par les prémisses d'une
+    règle \Intro{\land}.)
+    \item Si la branche principale inclut la prémisse majeure de \Elim{\lor}
+    ou \Elim{\lexists}, il n'y a qu'une seule règle de ce type et c'est la
+    dernière, c'est-à-dire~$R$. (Sinon, la branche principale contiendrait une
+    règle \Elim{\lor} ou \Elim{\lexists} dont la conclusion serait
+    prémisse majeure d'une règle d'!!{elimination}, et la preuve ne serait pas
+    normale car on pourrait appliquer une conversion par permutation.)
+    \item Aucune règle d'!!{elimination} autre que \Elim{\lor} et
+    \Elim{\lexists} ne décharge d'hypothèses, c'est-à-dire ne modifie le
+    contexte gauche des séquents. \Elim{\lor} et \Elim{\lexists} ne
+    déchargent des hypothèses qu'au-dessus d'une prémisse mineure, c'est-à-dire
+    ne modifient que le contexte gauche de leurs prémisses mineures. Autrement
+    dit, si un séquent $S_i$ sur la branche principale de~$\delta$ a pour
+    contexte~$\Gamma_1$, la conclusion~$S_{i+1}$ de l'inférence dont $S_i$
+    est la prémisse majeure a pour contexte $\Gamma_1' \supseteq \Gamma_1$.
+    \item Par conséquent, si $x: !C \Sequent !C$ est le séquent supérieur~$S_1$
+    de la branche principale, alors $x:!C \in \Gamma$.
   \end{enumerate}
-  Nous distinguons maintenant la forme
-  de~$!C$, prémisse majeure de la première
-  élimination.
+  Nous distinguons maintenant les cas selon la forme de~$!C$. Puisque chaque
+  $S_i$ de la branche principale est prémisse majeure d'une règle
+  d'!!{elimination}, cela vaut aussi pour $x:!C \Sequent !C$.
 
-  Avant de remplacer cet axiome, nous
-  isolons son occurrence par une étiquette
-  fraîche, notée~\emph{x} dans les dessins.
-  Les autres occurrences de sa classe
-  initiale, si elles existent dans des
-  branches mineures, gardent une autre
-  étiquette. Cette séparation conserve
-  la validité et le nombre d'inférences,
-  puisque l'occurrence principale ne
-  sera déchargée par aucune règle.
-  Après la traduction, une contraction
-  réunit les copies issues de cette même
-  classe initiale. Lors d'un remplacement,
-  tous les contextes de la continuation
-  sont recalculés à partir des feuilles :
-  une dépendance encore utilisée dans
-  une autre branche n'est pas supprimée.
-
-  \item Si $!C \ident !D \land !E$,
-  la preuve a, pour la première projection,
-  la forme
+  \item $!C \ident !D \land !E$. Alors $\delta$ a la forme
 \[
   \Axiom$x:!D \land !E \fCenter !D \land !E$
   \RightLabel{\Elim{\land}[1]}
@@ -248,21 +142,16 @@ soit une règle~$R$.
   \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
   \DisplayProof
   \]
-  Sur la branche principale, l'hypothèse
-  $x:!D \land !E$ reste ouverte.
-  Le séquent $x:!D \land !E \Sequent !D$
-  se trouve sur cette branche. La nouvelle
-  classe~$x:!D$ remplacera seulement
-  l'occurrence principale isolée.
-  Nous remplaçons la sous-preuve se
-  terminant par cette projection par
-  l'axiome $x:!D \Sequent !D$,
-  et recalculons les contextes dans
-  la continuation. Le contexte résiduel
-  contient toute dépendance des autres
-  branches, y compris une éventuelle
-  autre occurrence de la classe initiale.
-  Schématiquement, nous transformons
+  La branche principale qui inclut $x:!D \land !E \Sequent !D$ ne contient
+  aucune prémisse majeure de \Intro{\lif}, \Intro{\lnot} ni aucune prémisse
+  mineure de \Elim{\lor} ou \Elim{\lexists}, les !!{formula}s de contexte
+  dans $x:!D \land !E$ restent inchangées le long de la branche principale.
+  Cela explique pourquoi le contexte du séquent final doit contenir~$x:!D \land !E$.
+  De plus, nous pouvons transformer la !!{proof} $\delta$ en une
+  !!{proof}~$\delta_1$ en remplaçant la sous-!!{proof} se terminant par
+  \Elim{\land} par $x:!D \Sequent !D$ et en remplaçant $x:!D \land !E$ dans
+  le contexte de chaque séquent le long de la branche principale par $x:!D$,
+  c'est-à-dire transformer
 \[
   \bottomAlignProof
   \Axiom$x:!D \land !E \fCenter !D \land !E$
@@ -276,14 +165,13 @@ soit une règle~$R$.
   \Deduce$x:!D, \Gamma_1 \fCenter !A$
   \DisplayProof
   \]
-  La nouvelle preuve~$\delta_1$ est
-  normale et possède une inférence
-  de moins que~$\delta$.
-  L'hypothèse de récurrence donne
-  une preuve~$\pi_1$ sans coupure,
-  de $!D, \Gamma_1' \Sequent !A$
-  lorsque la conclusion n'est pas l'absurde.
-  On applique \LeftR{\land} :
+  L'hypothèse de récurrence s'applique à $\delta_1$, puisque le nombre
+  d'inférences dans $\delta$ est le nombre d'inférences dans $\delta'$
+  plus~$1$.
+
+  Par hypothèse de récurrence, il existe une !!{proof} $\pi_1$ de \Log{G2i}
+  de $x:!D, \Gamma_1 \Sequent !A$. Nous obtenons la !!{proof}~$\pi$ en
+  appliquant \LeftR{\land} :
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -292,25 +180,21 @@ soit une règle~$R$.
   \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
   \DisplayProof
   \]
-  Si $!A \ident \lfalse$, on garde
-  le conséquent vide :
+  Si $!A \ident \lfalse$, nous insérons un \RightR{\Weakening}, par exemple
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
   \Deduce$!D, \Gamma_1' \fCenter $
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
   \DisplayProof
   \]
-  Les éventuelles copies de la même
-  classe initiale sont ensuite contractées.
-  La seconde projection se traite avec
-  l'autre règle \LeftR{\land}.
 
-  \item Si $!C \ident !D \lor !E$,
-  l'axiome initial est la prémisse majeure
-  de $\Elim{\lor}$, qui est la dernière
-  règle~$R$. La preuve a la forme
+  \item Si $!C \ident !D \lor !E$, elle doit être la prémisse majeure de
+  \Elim{\lor}, et cette inférence doit être la dernière inférence~$R$ sur la
+  branche principale. Autrement dit, $\delta$ a la forme :
 \[
   \Axiom$x:!D \lor !E \fCenter !D \lor !E$
   \AxiomC{}
@@ -323,15 +207,10 @@ soit une règle~$R$.
   \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
   \DisplayProof
   \]
-  La récurrence s'applique aux deux
-  branches~$\delta_1$ et~$\delta_2$.
-  Les contextes résiduels $\Gamma_1$ et~$\Gamma_2$
-  s'obtiennent après la décharge éventuelle
-  de $y:!D$ et de $z:!E$, respectivement.
-  Les traductions~$\pi_1$
-  et~$\pi_2$ sont combinées par la règle
-  intuitionniste $\LeftR{\lor}$ à
-  \emph{conséquent partagé} :
+  L'hypothèse de récurrence s'applique aux !!{proof}s $\delta_1$ et
+  $\delta_2$ ; nous obtenons des !!{proof}s $\pi_1$ et $\pi_2$ de \Log{G2i}
+  de $!D, \Gamma_1' \Sequent !A$ et $!E, \Gamma_2' \Sequent !A$. Nous
+  appliquons $\LeftR{\lor}$ pour obtenir~$\pi$ :
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -343,12 +222,10 @@ soit une règle~$R$.
   \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
   \DisplayProof
   \]
-  Si une classe désignée n'est pas utilisée,
-  un affaiblissement gauche ajoute le
-  disjoint correspondant. Lorsque~$!A$
-  est l'absurde, les deux conséquents
-  partagés sont vides. Par exemple,
-  si les deux décharges sont vacantes :
+  Si $\Elim{\lor}$ ne décharge pas $y: !D$ ou $z: !E$ (c'est-à-dire si elles
+  ne sont pas présentes dans le contexte des prémisses mineures), ou si~$!A$
+  se trouve être $\lfalse$, nous devons ajouter quelques \LeftR{\Weakening}
+  et \RightR{\Weakening}. Par exemple,
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -362,15 +239,12 @@ soit une règle~$R$.
   \UnaryInf$!E, \Gamma_2' \fCenter $
   \RightLabel{\LeftR{\lor}}
   \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
   \DisplayProof
   \]
-  Aucun affaiblissement droit final
-  n'est ajouté. On contracte ensuite
-  seulement les copies issues d'une
-  même classe ouverte.
 
-  \item Si $!C \ident !D \lif !E$,
-  la première élimination donne
+  \item $!C \ident !D \lif !E$. Alors $\delta$ a la forme
 \[
   \Axiom$x:!D \lif !E \fCenter !D \lif !E$
   \AxiomC{}
@@ -382,25 +256,17 @@ soit une règle~$R$.
   \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
   \DisplayProof
   \]
-  Le séquent
-  $x:!D \lif !E, \Gamma_1 \Sequent !E$
-  se trouve sur la branche principale ;
-  son contexte est $x:!D \lif !E, \Gamma_1$.
-  Nous conservons la preuve~$\delta_1$
-  de l'argument et remplaçons la
-  sous-preuve concluant l'élimination
-  par un axiome frais $x:!E \Sequent !E$.
-  La nouvelle classe~$x:!E$ ne porte
-  pas l'étiquette d'une hypothèse
-  conservée dans une autre branche.
-  Dans la continuation, notée
-  $\delta_2'$, les contextes sont
-  recalculés. Le contexte résiduel
-  conserve toutes les
-  hypothèses encore employées par ses
-  autres branches, même si elles
-  figuraient aussi dans~$\Gamma_1$.
-  Le changement est schématisé par
+  Notons ici que puisque la branche principale, qui inclut $x:!D \lif !E,
+  \Gamma_1 \Sequent !E$, ne contient aucune prémisse majeure de \Intro{\lif},
+  \Intro{\lnot} ni aucune prémisse mineure de \Elim{\lor} ou \Elim{\lexists},
+  les !!{formula}s de contexte dans $x:!D \lif !E, \Gamma_1$ restent
+  inchangées le long de la branche principale. Cela explique pourquoi le contexte
+  du séquent final doit contenir~$x:!D \lif !E, \Gamma_1$. De plus, nous
+  pouvons transformer le fragment de !!{proof} $\delta_2$ en une !!{proof}
+  correcte~$\delta_2'$ en remplaçant la sous-!!{proof} se terminant par
+  \Elim{\lif} par $x:!E \Sequent !E$ et en remplaçant $x:!D \lif !E,
+  \Gamma_1$ dans le contexte de chaque séquent le long de la branche principale
+  par $x:!E$, c'est-à-dire transformer
 \[
   \bottomAlignProof
   \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
@@ -414,23 +280,15 @@ soit une règle~$R$.
   \Deduce$x:!E, \Gamma_2 \fCenter !A$
   \DisplayProof
   \]
-  Les deux nouvelles preuves sont
-  normales et plus petites. Le nombre
-  d'inférences de~$\delta$ est la somme
-  de ceux de~$\delta_1$ et de
-  $\delta_2'$, plus~$1$ pour l'élimination
-  supprimée. Si cette élimination était
-  déjà la dernière règle~$R$,
-  c'est~$\delta_2'$ qui contient
-  $0$ inférence ; la preuve de
-  l'argument peut être non triviale.
+  L'hypothèse de récurrence s'applique à $\delta_1$ et $\delta_2'$, puisque
+  le nombre d'inférences dans $\delta$ est la somme des nombres d'inférences
+  dans $\delta_1$ et~$\delta_2$, plus~$1$ pour compter l'inférence \Elim{\lif}
+  au début de la branche principale. (Si cette inférence est aussi la dernière
+  inférence~$R$ dans $\delta$, alors $\delta_1$ contient $0$ inférences.)
 
-  Les traductions~$\pi_1$ et~$\pi_2$
-  concluent $\Gamma_1' \Sequent !D$
-  et $!E, \Gamma_2' \Sequent !A$
-  lorsque ces formules ne sont pas
-  l'absurde. Elles sont combinées par
-  \LeftR{\lif} :
+  Par hypothèse de récurrence, il existe des !!{proof}s $\pi_1$ de \Log{G2i}
+  de $\Gamma_1 \Sequent !D$ et $\pi_2$ de $!E, \Gamma_1' \Sequent !A$.
+  Nous obtenons la !!{proof}~$\pi$ en appliquant \LeftR{\lif} :
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -442,12 +300,8 @@ soit une règle~$R$.
   \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
   \DisplayProof
   \]
-  Si $!D$ est l'absurde, on rétablit
-  cette formule à droite de la première
-  prémisse. Si $!A \ident \lfalse$,
-  la seconde prémisse et la conclusion
-  gardent un conséquent vide.
-  Ainsi, lorsque les deux sont l'absurde :
+  Si $!D$ et/ou $!A \ident \lfalse$, nous insérons un ou deux
+  \RightR{\Weakening}, par exemple
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -457,112 +311,27 @@ soit une règle~$R$.
   \AxiomC{}
   \RightLabel{$\pi_2$}
   \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter !A$
   \RightLabel{\LeftR{\lif}}
-  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter $
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
   \DisplayProof
   \]
-  Des contractions rétablissent une
-  copie par classe du contexte initial.
 \end{enumerate}
-
-Les autres éliminations se traitent de
-la même manière. Pour la négation,
-la première règle est \Elim{\lnot} :
-on traduit sa prémisse mineure, en
-rétablissant l'absurde à droite si
-l'argument est lui-même l'absurde,
-puis on applique \LeftR{\lnot}.
-La conclusion a un conséquent vide.
-Pour l'universelle, on remplace la
-première élimination par l'axiome
-sur son instance, traduit la continuation,
-puis applique \LeftR{\lforall} avec
-le même terme fermé.
-Pour l'existentielle, la première règle
-est aussi la dernière : on traduit sa
-branche mineure, ajoute l'hypothèse
-instanciée par affaiblissement gauche
-en cas de décharge vacante, puis applique
-\LeftR{\lexists}. La régularité et les
-conditions d'élimination garantissent
-la fraîcheur de sa constante propre.
-Les éventuels contextes communs sont
-contractés dans tous ces cas.
-Ces constructions n'emploient aucune
-coupure.
-
-Le résultat classique mentionné plus haut ne
-découle pas de cette analyse de branche,
-car~\FalseCl{} peut décharger une
-hypothèse sur la branche principale.
-Elle s'obtient séparément en combinant
-la traduction générale de \Log{N2c}
-vers \Log{G2c} avec coupures et le
-théorème classique d'élimination des
-coupures. Cette voie donne le séquent
-requis sans exiger la normalité de la
-preuve initiale ; elle n'affirme pas
-que chaque formule de cette preuve
-survit dans la preuve finale.
+Les autres cas se traitent de manière analogue et sont laissés en exercice.
 \end{proof}
 
 \begin{cor}
-Dans une preuve normale de \Log{N1i} ou
-de \Log{N2i}, toute formule autre que
-$\lfalse$ est une sous-formule de la
-conclusion ou d'une hypothèse ouverte,
-au sens qui admet les instances des matrices des sous-formules
-quantifiées, en laissant inchangés les paramètres libres déjà présents.
-La constante logique~$\lfalse$ est également autorisée. Dans \Log{N2i},
-le séquent final contient déjà les hypothèses ouvertes.
+Toute !!{formula} apparaissant dans une !!{proof} normale de \Log{N1i} ou
+\Log{N2i} est une sous-!!{formula} de la !!{formula} finale ou du séquent final.
 \end{cor}
 
 \begin{proof}
-Par la \olref{prop:normal-N2i-to-G2i}, une
-preuve normale de \Log{N2i} se traduit
-en une preuve sans coupure de \Log{G2i}.
-La transformation directe conserve les
-formules de la preuve naturelle, à
-l'exception éventuelle de l'absurde,
-que le conséquent vide peut représenter.
-La propriété de la sous-formule du calcul
-sans coupure s'applique aux autres
-formules, avec les instances requises
-par les règles quantifiées.
-Le passage de \Log{N1i} à \Log{N2i}
-conserve les occurrences de formules
-et explicite leurs hypothèses ouvertes.
+Par la \olref{prop:normal-N2i-to-G2i}, toute !!{proof} normale de \Log{N2i}
+peut être traduite en une !!{proof} de \Log{G2i}. Une inspection de la preuve
+montre que toute !!{formula} apparaissant dans la !!{proof} de \Log{N2i}
+apparaît aussi dans la !!{proof} de \Log{G2i}. \Log{G2i}, étant dépourvu de
+la règle \Cut{}, possède la propriété de la sous-!!{formula}.
 \end{proof}
-
-L'exception est nécessaire lorsque la
-négation est primitive. À partir de
-$!A$ et de $\lnot !A$, on obtient
-$\lfalse$ par élimination de la négation,
-puis un atome $!B$ distinct de~$!A$ par
-\FalseInt. Pour $!A$ atomique, cette
-preuve est normale et $\lfalse$ n'est
-une sous-formule ni de ses hypothèses
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-ni de sa conclusion.
 
 \end{document}

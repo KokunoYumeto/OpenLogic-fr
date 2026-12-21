@@ -57,9 +57,10 @@ conclusion~$!C$, ni dans une hypothèse !!{undischarged} des
 On appelle $a$ l'\emph{eigenvariable} de l'inférence
 \Elim{\lexists}.
 
-Les restrictions que l'on vient d'imposer aux occurrences de la
-constante~$a$, pour chacune des règles \Intro{\lforall} et
-\Elim{\lexists}, constituent la \emph{condition sur l'eigenvariable}.
+La condition selon laquelle une eigenvariable ne figure ni dans les
+prémisses, ni dans aucune hypothèse !!{undischarged} des
+!!{derivation}s menant aux prémisses d'une inférence \Intro{\lforall}
+ou \Elim{\lexists} est appelée la \emph{condition sur l'eigenvariable}.
 
 \begin{explain}
 Rappelons la convention suivante : lorsque $!A$ est !!a{formula}
@@ -101,7 +102,7 @@ Sans cette condition, la dérivation suivante serait permise :
   \AxiomC{$\Discharge{!A(a)}{1}$}
   \RightLabel{*\Intro{\lforall}}
   \UnaryInfC{$\lforall[x][!A(x)]$}
-  \DischargeRule{\Elim{\lexists}}{1}
+  \RightLabel{\Elim{\lexists}}
   \BinaryInfC{$\lforall[x][!A(x)]$}
 \end{prooftree}
 Or $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$.

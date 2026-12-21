@@ -17,15 +17,13 @@ c'est un !!{sentence}~$!G$ tel que
 \Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})
 \liff !G.
 \]
-Il n'est pas démontrable si $\Th{T}$ est
-cohérente. En effet, si $\Th{T}\Proves !G$,
-alors, d'une part, la condition de dérivabilité
-P1 donne
-$\Th{T}\Proves\OProv[\Th{T}](\gn{!G})$;
-d'autre part, l'équivalence ci-dessus et
-$\Th{T}\Proves !G$ donnent
-$\Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})$.
-La théorie serait donc incohérente. Demandons-nous
+Il n'est pas démontrable, car si $\Th{T}\Proves !G$,
+(a) par la condition de dérivabilité~(1),
+$\Th{T}\Proves\OProv[\Th{T}](\gn{!G})$, et
+(b) $\Th{T}\Proves !G$ joint à
+$\Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})\liff !G$ donne
+$\Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})$, de sorte que
+$\Th{T}$ serait incohérente. Demandons-nous
 maintenant ce qu'il en est d'un point fixe de
 $\OProv[\Th{T}](y)$, c'est-à-dire d'un
 !!{sentence}~$!H$ tel que
@@ -33,12 +31,11 @@ $\OProv[\Th{T}](y)$, c'est-à-dire d'un
 \Th{T}\Proves\OProv[\Th{T}](\gn{!H})
 \liff !H.
 \]
-Si $!H$ était démontrable, P1 donnerait
-$\Th{T}\Proves\OProv[\Th{T}](\gn{!H})$;
-mais l'équivalence ci-dessus, appliquée à
-$\Th{T}\Proves !H$, donnerait la même conclusion
-par modus ponens. Nous n'obtenons donc pas de
-contradiction par l'argument utilisé pour
+S'il était démontrable, la condition~(1) donnerait
+$\Th{T}\Proves\OProv[\Th{T}](\gn{!H})$,
+mais la même conclusion suit si l'on applique le modus ponens à
+l'équivalence ci-dessus. Nous n'obtenons donc pas que $\Th{T}$ est
+incohérente, du moins pas par le même argument que pour
 l'!!{sentence} de Gödel. Cela ne prouve évidemment
 pas que $\Th{T}$ \emph{démontre}~$!H$.
 
@@ -66,12 +63,9 @@ montre qu'il n'y en a pas d'autres.
 Soit $\Th{T}$ une théorie !!{axiomatizable}
 étendant~$\Th{Q}$, et supposons que la
 !!{formula}~$\OProv[\Th{T}](y)$ satisfasse les
-conditions P1--P3 de la \olref[prc]{sec}. Pour tout
-!!{sentence}~$!A$, si
-\[
-\Th{T}\Proves\OProv[\Th{T}](\gn{!A})\lif !A,
-\]
-alors $\Th{T}\Proves !A$.
+conditions P1--P3 de la \olref[prc]{sec}. Si $\Th{T}$
+démontre $\OProv[\Th{T}](\gn{!A})\lif !A$,
+alors en fait $\Th{T}$ démontre $!A$.
 \end{thm}
 
 Autrement dit, si $\Th{T}\Proves/ !A$, alors
@@ -102,28 +96,20 @@ n'importe quelle autre. L'argument est le suivant.
 \item Mais alors, par l'argument (2)--(4), le
   Père Noël existe.
 \end{enumerate}
-Ce raisonnement est une forme du paradoxe de Curry. Son
-étape (3) traite la vérité de la phrase comme une autorisation
-d'affirmer ce qu'elle dit. Dans l'arithmétique, passer de la
-démontrabilité d'un énoncé à cet énoncé exige précisément une
-instance du principe de réflexion. Pour rendre l'idée formelle,
-on applique le lemme du point fixe à la !!{formula}
-$\OProv[\Th{T}](y)\lif !A$. Le point fixe joue le rôle de~$X$.
-La preuve utilise P1--P3 et suppose l'instance de réflexion
-pour le seul énoncé~$!A$.
+Une formalisation de cette idée, en remplaçant « est vraie » par
+« est !!{derivable} » et « le Père Noël existe » par~$!A$, donne la
+démonstration du théorème de Löb. L'astuce consiste à appliquer le
+lemme du point fixe à la !!{formula}~$\OProv[\Th{T}](y)\lif !A$. Le
+point fixe de celle-ci correspond à la phrase~$X$ de l'esquisse
+précédente.
 \end{explain}
 
 \begin{proof}[Preuve du \olref{thm:lob}]
-Supposons que $!A$ soit un !!{sentence} et que
-\[
-\Th{T}\Proves\OProv[\Th{T}](\gn{!A})\lif !A.
-\]
-Posons $!B(y)=\OProv[\Th{T}](y)\lif !A$.
-Le lemme du point fixe donne un !!{sentence}~$!D$
-tel que
-\[
-\Th{T}\Proves !D\liff !B(\gn{!D}).
-\]
+Supposons que $!A$ soit un !!{sentence} tel que $\Th{T}$ démontre
+$\OProv[\Th{T}](\gn{!A})\lif !A$.
+Soit $!B(y)$ la !!{formula}~$\OProv[\Th{T}](y)\lif !A$, et utilisons
+le lemme du point fixe pour obtenir un !!{sentence}~$!D$
+tel que $\Th{T}$ démontre $!D\liff !B(\gn{!D})$.
 Chacune des lignes suivantes est démontrable
 dans~$\Th{T}$ :
 \begin{align}
@@ -162,10 +148,9 @@ dont le prédicat de dérivabilité satisfait P1--P3 :
 si $\Th{T}\Proves
 \OProv[\Th{T}](\gn{\lfalse})\lif\lfalse$,
 alors $\Th{T}\Proves\lfalse$.
-Si $\Th{T}$ est cohérente, elle ne démontre pas
-$\lfalse$; elle ne démontre donc pas non plus
-$\OProv[\Th{T}](\gn{\lfalse})\lif\lfalse$,
-c'est-à-dire $\OCon[\Th{T}]$.
+Si $\Th{T}$ est cohérente, $\Th{T} \Proves/ \lfalse$.
+Ainsi, $\Th{T} \Proves/ \OProv[\Th{T}](\gn{\lfalse})\lif\lfalse$,
+c'est-à-dire $\Th{T} \Proves/ \OCon[\Th{T}]$.
 Le même théorème montre que le point fixe~$!H$
 de $\OProv[\Th{T}](x)$ est démontrable. En effet,
 \begin{align*}
@@ -181,15 +166,15 @@ ensemble calculable et soit $\OProv[\Th{T}]$
 un prédicat de dérivabilité pour~$\Th{T}$.
 Considérez les quatre énoncés suivants :
 \begin{enumerate}
-\item Si $\Th{T}\Proves !A$, alors
-  $\Th{T}\Proves\OProv[\Th{T}](\gn{!A})$.
-\item $\Th{T}\Proves !A\lif
+\item Si $T \Proves !A$, alors
+  $T \Proves \OProv[\Th{T}](\gn{!A})$.
+\item $T \Proves !A \lif
   \OProv[\Th{T}](\gn{!A})$.
-\item Si $\Th{T}\Proves
+\item Si $T \Proves
   \OProv[\Th{T}](\gn{!A})$, alors
-  $\Th{T}\Proves !A$.
-\item $\Th{T}\Proves
-  \OProv[\Th{T}](\gn{!A})\lif !A$.
+  $T \Proves !A$.
+\item $T \Proves
+  \OProv[\Th{T}](\gn{!A}) \lif !A$.
 \end{enumerate}
 Sous quelles conditions chacun de ces énoncés
 est-il vrai?

@@ -14,7 +14,7 @@ Un système de !!{derivation} est dit correct si toute !!{formula}
 qu'on peut y !!{derive} est valide. Pour les systèmes modaux, où l'on
 peut employer, outre \Ax{K}, des instances des !!{formula}s
 $!A_1$, \dots,~$!A_n$, on souhaite que chaque !!{formula}
-!!{derivable} soit vraie dans tout modèle où toutes les instances de
+!!{derivable} soit vraie dans tout modèle où
 $!A_1$, \dots, $!A_n$ sont vraies.
 
 \begin{thm}[Théorème de correction]\ollabel{thm:soundness}
@@ -46,7 +46,7 @@ $!A_1$, \dots, $!A_n$ sont vraies.
     \olref[syn][val]{prop:subset-class}.
   \item Étape de récurrence : supposons que $!B$ possède une
     démonstration de longueur $k>1$. Si $!B$ est une instance de
-    tautologie, de~\Ax{K}\iftag{prvDiamond}{ ou de~\Dual{}}{}, ou
+    tautologie ou
     encore de l'une des !!{formula}s $!A_1$, \dots, $!A_n$, on
     raisonne comme dans le cas de base. Supposons donc que $!B$ soit
     obtenu par \MP{} à partir des !!{formula}s précédentes
@@ -56,11 +56,8 @@ $!A_1$, \dots, $!A_n$ sont vraies.
     $\mClass{C}$. D'après la \olref[syn][sch]{prop:soundMP}, $!B$ est
     également valide dans $\mClass{C}$. Supposons enfin que $!B$ soit obtenu par
     \Nec{} à partir de $!C$, de sorte que $!B = \Box!C$. Par
-    hypothèse de récurrence, $!C$ est valide dans $\mClass{C}$.
-    Dans chaque modèle de cette classe, $!C$ est donc vraie en
-    tous les successeurs de chaque monde. Le raisonnement de la
-    \olref[syn][val]{prop:Nec-rule} donne ainsi la validité de~$!B$
-    dans~$\mClass{C}$.
+    hypothèse de récurrence, $!C$ est valide dans $\mClass{C}$, et
+    d'après la \olref[syn][val]{prop:Nec-rule}, $!B$ l'est aussi.
   \end{enumerate}
 \end{proof}
 \end{document}

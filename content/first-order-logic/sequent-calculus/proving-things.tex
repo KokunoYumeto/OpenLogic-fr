@@ -27,7 +27,7 @@ avoir cette forme. Une règle structurelle conviendrait peut-être,
 mais il est judicieux de commencer par chercher une règle logique.
 Dans le schéma du séquent inférieur, le seul connecteur principal
 visible est $\land$ : cherchons donc une règle pour $\land$.
-Comme ce symbole figure dans l'antécédent, examinons la règle
+Comme le symbole $\land$ figure dans l'antécédent, examinons la règle
 \LeftR{\land}.
 \begin{prooftree}
 \AxiomC{}
@@ -36,8 +36,8 @@ Comme ce symbole figure dans l'antécédent, examinons la règle
 \end{prooftree}
 Deux séquents pourraient servir de prémisse à cette inférence
 \LeftR{\land} : $!A \Sequent !A$ ou $!B \Sequent !A$.
-Le premier est un séquent initial, ce qui nous convient, tandis que
-le second n'est pas dérivable en général. Inscrivons donc la prémisse :
+Manifestement, $!A \Sequent !A$ est un séquent initial, ce qui nous convient, tandis que
+$!B \Sequent !A$ n'est pas dérivable en général. Inscrivons donc la prémisse :
 \begin{prooftree}
 \Axiom$!A \fCenter !A$
 \RightLabel{\LeftR{\land}}
@@ -86,7 +86,7 @@ conduit aux deux prémisses suivantes :
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -104,7 +104,7 @@ Nous en sommes proches : un affaiblissement et un échange suffisent
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -125,7 +125,7 @@ l'antécédent. Nous cherchons donc une instance de \LeftR{\lnot}.
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -147,7 +147,7 @@ suffisent à achever cette branche.
 \UnaryInf$!B, !A \fCenter !B$
 \RightLabel{\LeftR{\lor}}
 \BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
@@ -176,8 +176,8 @@ différer la séparation en deux branches :
 \end{prooftree}
 Nous avons maintenant le choix entre \LeftR{\land} et \LeftR{\lor}.
 Essayons \LeftR{\land}. Nous pouvons partir du séquent
-$!A, \lnot !A \lor \lnot !B \Sequent \quad$ ou du séquent
-$!B, \lnot !A \lor \lnot !B \Sequent \quad$.
+$!A, \lnot !A \lor !B \Sequent \quad$ ou du séquent
+$!B, \lnot !A \lor !B \Sequent \quad$.
 La situation étant symétrique en $!A$ et $!B$, choisissons le premier :
 %
 %
@@ -346,6 +346,6 @@ Construire des !!{derivation}s des séquents suivants :
 \item $(!A \lif !B) \lif !A \Sequent !A$.
 \item $\Sequent (!A \lif !B) \lor (!B \lif !C)$.
 \end{enumerate}
-(On pourra utiliser la règle $\RightR{\Contraction}$.)
+(Toutes ces !!{derivation}s exigent la règle~$\RightR{\Contraction}$.)
 \end{prob}
 \end{document}

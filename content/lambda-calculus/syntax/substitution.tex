@@ -73,19 +73,9 @@ correctement, il faudrait d'abord « renommer »
 la variable liée~$y$.
 \end{explain}
 
-\begin{explain}
-La définition donne une opération partielle. Lorsque le lieur
-porte le nom~$x$, la quatrième clause ne s'applique pas, même
-si l'opération usuelle sur les occurrences libres laisserait
-l'abstraction intacte. Lorsqu'un lieur risque de capturer une
-variable libre de~$N$, il faut d'abord renommer ce lieur.
-La section suivante expliquera comment choisir un représentant
-pour lequel la substitution est définie.
-\end{explain}
-
 \begin{prob}
 Quels sont les résultats des substitutions
-suivantes, lorsqu'elles sont définies?
+suivantes?
 \begin{enumerate}
   \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
   \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
@@ -110,26 +100,20 @@ Raisonnons par induction sur la formation de $M$.
   $\lambd[y][\Subst{P}{N}{x}]$.
   La substitution $\Subst{P}{N}{x}$ est donc
   définie; de plus, $x \neq y$ et
-  $x \notin \FV{P}$. Ainsi :
-  \begin{align*}
-    \FV{\Subst{\lambd[y][P]}{N}{x}}
-    &= \FV{\lambd[y][\Subst{P}{N}{x}]}
-       && \text{par \olref{defn:substitution-4}}\\
-    &= \FV{\Subst{P}{N}{x}} \setminus \{y\}
-       && \text{par la \olref[fv]{def:fv}\olref[fv]{def:fv2}}\\
-    &= \FV{P} \setminus \{y\}
-       && \text{par l'hypothèse d'induction}\\
-    &= \FV{\lambd[y][P]}
-       && \text{par la \olref[fv]{def:fv}\olref[fv]{def:fv2}}.
-  \end{align*}
+  $x \notin \FV{Q}$. Ainsi :
+  \begin{multline*}
+    \FV{\Subst{\lambd[y][P]}{N}{x}} \\
+  \begin{aligned}
+    & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+    \text{par \olref{defn:substitution-4}}\\
+    & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+    \text{par la \olref[fv]{def:fv}\olref[fv]{def:fv2}}\\
+    & = \FV{P} \setminus \{y\} && \text{par l'hypothèse d'induction} \\
+    & = \FV{\lambd[y][P]} && \text{par la \olref[fv]{def:fv}\olref[fv]{def:fv2}}
+  \end{aligned}
+  \end{multline*}
 \end{enumerate}
 \end{proof}
-
-\begin{explain}
-Dans le cas de l'abstraction, $x$ et $y$ sont distinctes.
-L'absence de~$x$ parmi les variables libres de l'abstraction
-entraîne alors son absence parmi celles du corps~$P$.
-\end{explain}
 
 \begin{prob}
 Compléter la preuve du
@@ -148,7 +132,7 @@ Raisonnons par induction sur la formation de $M$.
 \begin{enumerate}
 \item $M$ est une variable : exercice.
 \item $M$ est de la forme $PQ$. Puisque
-  $\Subst{(PQ)}{N}{x}$ est définie, elle vaut
+  $\Subst{(PQ)}{N}{y}$ est définie, elle vaut
   $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$,
   les deux substitutions étant définies.
   Comme $x \in \FV{PQ}$, on a soit
@@ -161,29 +145,22 @@ Raisonnons par induction sur la formation de $M$.
   $\lambd[y][\Subst{P}{N}{x}]$,
   avec $\Subst{P}{N}{x}$ définie,
   $x \neq y$ et $y \notin \FV{N}$.
-  Puisque $x \in \FV{\lambd[y][P]}$,
-  on a aussi $x \in \FV{P}$. Dès lors :
-  \begin{align*}
-    \FV{\Subst{(\lambd[y][P])}{N}{x}}
-    &= \FV{\lambd[y][\Subst{P}{N}{x}]}\\
-    &= \FV{\Subst{P}{N}{x}} \setminus \{y\}\\
-    &= ((\FV{P} \setminus \{x\}) \cup \FV{N})
-       \setminus \{y\}
-       && \text{par l'hypothèse d'induction}\\
-    &= (\FV{P} \setminus \{x,y\}) \cup \FV{N}
-       && \text{car }y \notin \FV{N}\\
-    &= (\FV{\lambd[y][P]} \setminus \{x\})
-       \cup \FV{N}.
-  \end{align*}
+  De plus, puisque $y \in \FV{\lambd[x][P]}$,
+  on a aussi $y \in \FV{P}$. Dès lors :
+  \begin{multline*}
+    \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
+    \begin{aligned}
+    & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+    & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+    & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
+     && \text{par l'hypothèse d'induction} \\
+    & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+     && x \notin \FV{N} \\
+    & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+    \end{aligned}
+  \end{multline*}
 \end{enumerate}
 \end{proof}
-
-\begin{explain}
-Dans le calcul sous l'abstraction, $x$ est retirée des variables
-libres du corps lors de la substitution. Le lieur retire
-ensuite~$y$. Comme $y\notin\FV{N}$, il ne retire aucune des
-variables libres apportées par~$N$.
-\end{explain}
 
 \begin{prob}
 Compléter la preuve du
@@ -191,9 +168,8 @@ Compléter la preuve du
 \end{prob}
 
 \begin{thm}\ollabel{thm:clr}
-Si $x \notin \FV{N}$ et si
-$\Subst{M}{N}{x}$ est définie, alors
-$x \notin \FV{\Subst{M}{N}{x}}$.
+$x \notin \FV{\Subst{M}{N}{x}}$, si le membre de droite est défini
+et $x \notin \FV{N}$.
 \end{thm}
 
 \begin{proof}
@@ -220,21 +196,16 @@ Raisonnons par induction sur la formation de $M$.
     &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
     &= (\Subst{\Subst{P}{y}{x}}{x}{y})
        (\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
-    &= (PQ) && \text{par l'hypothèse d'induction}.
+    &= (PQ) \text{ par l'hypothèse d'induction}
   \end{align*}
 \item $M$ est de la forme $\lambd[z][N]$.
   Puisque $\Subst{\lambd[z][N]}{y}{x}$
-  est définie, on a $z \neq x$ et $z \neq y$.
-  De plus, $y \notin \FV{M}$ entraîne
-  $y \notin \FV{N}$. L'hypothèse d'induction
-  assure que la substitution inverse sur~$N$
-  est définie. Ainsi :
+  est définie, nous savons que $z \neq y$. Ainsi :
   \begin{align*}
-    \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}
-    &= \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
-    &= \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
-    &= \lambd[z][N]
-       && \text{par l'hypothèse d'induction}.
+    \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+    & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+    & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+    &= \lambd[z][N] \text{ par l'hypothèse d'induction}
   \end{align*}
 \end{enumerate}
 \end{proof}

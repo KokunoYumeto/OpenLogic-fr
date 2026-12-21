@@ -30,10 +30,10 @@ repose sur la notion mathématique de topologie.
   \end{enumerate}
 \end{defn}
 
-Par abus de notation, nous pouvons écrire $X$ pour désigner l'espace
-topologique lorsque la collection de ses ouverts ressort du contexte.
-Il reste que $X$ désigne l'ensemble sous-jacent, et que la topologie
-est la collection d'ouverts dont il est muni.
+Nous pouvons écrire $X$ pour une topologie lorsque la collection
+des ouverts peut être déduite du contexte ; notons cependant que ce
+n'est qu'une fois muni d'ouverts que $X$ peut être appelé une
+topologie.
 
 \begin{defn}
   Un \emph{modèle topologique} de la logique propositionnelle
@@ -70,16 +70,15 @@ vraie est la proposition exprimée par~$!A$. Tous les ensembles de
 points ne peuvent pas jouer ce rôle : seuls les !!{element}s de
 $\Top{O}$ le peuvent. On a $!A \Entails !B$ si et seulement si $!B$
 est vraie en tout point où~$!A$ est vraie, c'est-à-dire si
-$\Prop{X}{!A} \subseteq \Prop{X}{!B}$ dans chaque modèle sur un
-espace~$X$. L'énoncé absurde~$\lfalse$ n'est vrai en aucun point ;
+$\Prop{X}{!A} \subseteq \Prop{X}{!B}$, pour tout~$X$.
+L'énoncé absurde~$\lfalse$ n'est vrai en aucun point ;
 donc $\Prop{X}{\lfalse} = \emptyset$.
 
 Quel rapport faut-il établir entre les propositions exprimées par
 $!B \land !C$, $!B \lor !C$ et $!B \lif !C$, et celles exprimées par
 $!B$ et~$!C$, pour respecter les lois intuitionnistes valides ? Le
 critère recherché est que $!A \Proves !B$ si et seulement si
-$\Prop{X}{!A} \subseteq \Prop{X}{!B}$ dans tous les modèles
-topologiques. Nous voulons $\lfalse \Proves !A$ pour toute $!A$,
+$\Prop{X}{!A} \subset \Prop{X}{!B}$ ? Nous voulons $\lfalse \Proves !A$ pour toute $!A$,
 ce qui est vérifié puisque $\emptyset \subseteq U$ pour tout $U$.
 Comme $!B \land !C \Proves !B$, il faut
 $\Prop{X}{!B \land !C} \subseteq \Prop{X}{!B}$ et, de même,
@@ -96,25 +95,8 @@ La définition pour $\lif$ est plus délicate : $!A \lif !B$ exprime la
 proposition la plus faible qui, jointe à $!A$, entraîne $!B$. Le fait
 que $!A \lif !B$ joint à $!A$ entraîne~$!B$ découle de
 $(!A \lif !B) \land !A \Proves !B $. Ainsi, $\Prop{X}{!A \lif !B}$
-doit être le plus grand ouvert dont l'intersection avec
-$\Prop{X}{!A}$ est incluse dans $\Prop{X}{!B}$. En effet, pour
-des ouverts $U$ et $V$, la condition $W\cap U\subseteq V$
-équivaut à $W\subseteq (X\setminus U)\cup V$. Si $W$ est ouvert,
-cette dernière condition équivaut à
-$W\subseteq \Interior{(X\setminus U)\cup V}$. L'intérieur est
-donc le plus grand ouvert qui convienne.
-
-\begin{ex}
-  Prenons $X=\Real$ muni de sa topologie usuelle et
-  une valuation telle que $V(p)=(0,+\infty)$. Comme $\lnot p$
-  abrège $p\lif\lfalse$, la clause d'implication donne
-  \[
-    \Prop{X}{\lnot p} = \Interior{(-\infty,0]} = (-\infty,0).
-  \]
-  Par conséquent, $\Prop{X}{p\lor\lnot p} = \Real\setminus\{0\}$.
-  Au point~$0$, ni $p$ ni $\lnot p$ ne sont vraies. Ce modèle
-  montre que le tiers exclu n'est pas valide dans la sémantique
-  topologique.
-\end{ex}
+doit être le plus grand ouvert tel que
+$\Prop{X}{!A \lif !B} \cap \Prop{X}{!A} \subset \Prop{X}{!B}$, ce qui
+conduit à notre définition.
 
 \end{document}

@@ -38,61 +38,45 @@ temps.
   \end{enumerate}
   Pour simplifier, nous supposerons généralement que, si une histoire
   appartient à~$C$, tous ses suffixes y appartiennent aussi. Par
-  exemple, si ($s_1$, $s_2$,~$s_3$) est une suite de~$C$, alors
-  ($s_2$, $s_3$) et la suite à un seul terme~$s_3$ en sont aussi.
-  Dans une histoire $\sigma=(s_1,s_2,\ldots)$, nous distinguons
-  l'occurrence d'indice~$i$ de l'état~$s_i$ qui s'y trouve. Deux
-  indices différents peuvent désigner des occurrences du même
-  état. La variable~$p$ est vraie à l'occurrence~$i$ si
-  $s_i \in V(p)$.
+  exemple, si $s_1$, $s_2$,~$s_3$ est une suite de~$C$, alors
+  $s_2$, $s_3$ et~$s_3$ en sont aussi. De plus, lorsque deux états
+  $s_i$ et~$s_j$ apparaissent dans une suite~$\sigma$, nous disons que
+  $s_i \prec_\sigma s_j$ lorsque $i < j$. Lorsque $t \in V(p)$,
+  nous disons que $p$~est \emph{vrai en}~$t$.
 \end{defn}
 
-Pour la sémantique principale ci-dessous, on suppose qu'aucune histoire
-de~$C$ ne contient deux fois le même état. L'indice d'une occurrence et
-son état se correspondent alors de façon unique dans chaque histoire;
-la notation par occurrences employée ici est donc équivalente à la
-notation par couples état--histoire. La clause atomique dépend seulement
-de l'état~$s_i$, et non du choix de l'histoire.
-
-Dans un modèle~$\mModel M$, la vérité d'!!a{formula} est
-maintenant évaluée à une occurrence~$i$ dans une histoire~$\sigma$.
-Les clauses pour les connecteurs vérifonctionnels gardent la forme
-donnée dans la~\olref[sem]{defn:tmodels} : leurs sous-formules
-sont évaluées à la même occurrence de la même histoire. L'opérateur
-du futur~$\Ftemp$ avance dans cette histoire. L'opérateur
-$\Diamond$ permet de choisir une histoire qui passe par le même état.
+Le seul changement pertinent est que, lorsque nous évaluons la vérité
+d'!!a{formula} à un instant~$t$ dans un modèle~$\mModel M$, nous le
+faisons relativement à une histoire~$\sigma$, dans laquelle $t$
+apparaît comme état. Nous n'avons toutefois pas besoin de modifier la
+sémantique des !!{propositional variable}s ni celle des connecteurs
+vérifonctionnels. Toutes ces clauses restent exactement celles de
+la~\olref[sem]{defn:tmodels}, puisqu'aucune d'elles ne fait référence
+à~$\sigma$. En revanche, nous redéfinissons maintenant notre opérateur
+du futur~$\Ftemp$ et nous ajoutons notre opérateur~$\Diamond$ par
+rapport à ces histoires.
 
 \begin{defn}\ollabel{defn:phmodels}
-  On note $\mSat{M}{!A}[i,\sigma]$ la \emph{vérité
-  d'!!a{formula}~$!A$ à l'occurrence~$i$ de l'histoire~$\sigma$}
-  dans~$\mModel M$. Soit $\sigma=(s_1,s_2,\ldots)\in C$.
+  \emph{Vérité d'!!a{formula}~$!A$ en~$t, \sigma$} dans~$\mModel M$,
+  en symboles : $\mSat{M}{!A}[t, \sigma]$ :
   \begin{enumerate}
   \item\ollabel{defn:sub:phmodels-f} \indcase{!A}{\Ftemp
-    !B}{$\mSat{M}{\indfrm}[i,\sigma]$ si et seulement si
-    $\mSat{M}{!B}[j,\sigma]$ pour au moins un indice~$j$ de
-    $\sigma$ tel que $i<j$.}
+    !B}{$\mSat{M}{\indfrm}[t, \sigma]$ si et seulement si
+    $\mSat{M}{!B}[t', \sigma]$ pour un certain $t' \in T$ tel que
+    $t \prec_\sigma t'$.}
   \item\ollabel{defn:sub:phmodels-diamond} \indcase{!A}{\Diamond
-    !B}{$\mSat{M}{\indfrm}[i,\sigma]$ si et seulement si
-    $\mSat{M}{!B}[j,\sigma']$ pour au moins une histoire
-    $\sigma'=(s'_1,s'_2,\ldots)\in C$ et un indice~$j$ de
-    $\sigma'$ tels que $s'_j=s_i$.}
+    !B}{$\mSat{M}{\indfrm}[t, \sigma]$ si et seulement si
+    $\mSat{M}{!B}[t, \sigma']$ pour une certaine $\sigma' \in C$
+    dans laquelle $t$ apparaît.}
   \end{enumerate}
 \end{defn}
 
 Les autres opérateurs temporels et modaux peuvent être définis de
 façon analogue. Nous pouvons désormais représenter des énoncés qui
-combinent temps verbal et modalité. Par exemple, «~$p$~ne se produira
-pas dans cette histoire, mais pourrait se produire dans une autre histoire possible~» peut être représenté par la formule
-$\lnot \Ftemp p \land \Diamond \Ftemp p$. Cette formule est vraie à une occurrence après laquelle $p$ ne
-vaut jamais dans l'histoire choisie, s'il existe une occurrence
-du même état après laquelle $p$ vaut dans une histoire possible.
-
-En dehors de cette hypothèse d'absence de répétition, la convention
-par occurrences permet aussi de traiter des états répétés.
-Par exemple, prenons une histoire $(t,u,t)$, ses suffixes
-non vides et $V(p)=\{u\}$. Dans l'histoire $(t,u,t)$,
-$\Ftemp p$ est vrai à la première occurrence de~$t$ et faux
-à la dernière. En revanche, $\Diamond\Ftemp p$ est vrai aux
-deux occurrences, car la première occurrence de~$t$ est un
-témoin dans les deux cas.
+combinent temps verbal et modalité. Par exemple, nous pouvons
+symboliser «~$p$~ne se produira pas, mais il aurait pu se produire~»
+par la formule $\lnot \Ftemp p \land \Diamond \Ftemp p$. Cela vaut
+en un instant et une histoire où $p$ ne devient pas vrai à un état
+successeur, mais où il existe une autre histoire dans laquelle $p$
+deviendra vrai.
 \end{document}

@@ -70,12 +70,9 @@ soit l'agent, on dit qu'elle est \emph{sans modalités}.
 \begin{defn}
   L'opérateur $\Knows$ représente la connaissance individuelle,
   tandis que $\EKnows$, souvent lu « chacun sait que », représente la
-  connaissance partagée d'un groupe. Pour un groupe fini $G' \subseteq G$,
+  connaissance partagée d'un groupe. Pour $G' \subseteq G$,
   on définit $\EKnows_{G'} !A$ comme une abréviation de
   \[\bigwedge_{b \in G'} \Knows_b !A.\]
-  La conjonction vide est comprise comme une tautologie. Pour un groupe
-  infini, on conserve la lecture sémantique « chacun sait que », sans
-  traiter la conjonction infinie comme une formule du langage de base.
 \end{defn}
 
 On peut aussi étendre le langage par un opérateur exprimant une notion
@@ -84,13 +81,9 @@ d'agents~$G$. Lorsqu'une information est une connaissance commune,
 chacun des agents la connaît, chacun sait que chacun la connaît,
 chacun sait que chacun sait que chacun la connaît, et ainsi de suite,
 à tous les ordres finis et pour tous les choix d'agents du groupe.
-La connaissance partagée ne porte que sur le premier de ces
-niveaux. Considérons un groupe $G=\{a,b\}$ et trois mondes
-$w,u,v$. Les seules flèches d'accessibilité sont de $w$ vers $u$
-pour $a$, et de $u$ vers $v$ pour $b$. Si $p$ est vrai en~$u$
-et faux en~$v$, chacun sait que $p$ au monde~$w$ : $u$ est le
-seul monde accessible en un pas. Pourtant, en~$w$, $a$ ne sait
-pas que $b$ sait que $p$. Il faut considérer aussi le chemin
-de deux pas qui mène à~$v$. Nous utiliserons $\CKnows_G !A$
+Cela est nettement plus fort que la connaissance partagée, et il est
+facile de construire des modèles relationnels dans lesquels
+!!a{formula} est une connaissance partagée, mais pas une connaissance
+commune. Nous utiliserons $\CKnows_G !A$
 pour exprimer que~$!A$ est une connaissance commune au sein de~$G$.
 \end{document}

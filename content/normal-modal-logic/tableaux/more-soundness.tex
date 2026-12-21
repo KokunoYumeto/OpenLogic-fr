@@ -10,7 +10,7 @@
       
 \olsection{Correction des règles supplémentaires}
 
-Nous considérons les branches dont l’ensemble des préfixes est clos par segments initiaux non vides, comme dans la preuve précédente. Une règle est correcte pour une classe de modèles si, chaque fois
+Une règle est correcte pour une classe de modèles si, chaque fois
 qu'une branche d'!!a{tableau} est satisfaisable dans un modèle de
 cette classe, la branche obtenue en appliquant la règle est également
 satisfaisable dans un modèle de cette classe.
@@ -196,13 +196,13 @@ satisfaisable dans un modèle de cette classe.
     branche dans~$\mModel{M}$, nous avons
     $Rf(\sigma)f(\sigma.n)$. Soit maintenant $w$ un monde quelconque
     tel que $Rf(\sigma)w$. Puisque $R$ est euclidienne,
-    $Rf(\sigma.n)w$. Comme $\mSat{M}{\Box !B}[f(\sigma.n)]$, on a
+    $Rf(\sigma.n)w$. Comme $\mSat{M}{\Box !B}[f(\sigma).n]$, on a
     $\mSat{M}{!B}[w]$. Donc $\mSat{M}{\Box !B}[f(\sigma)]$, et
     $\mModel{M}, f$ satisfait $\sFmla{\True}{\Box !B}[\sigma]$.}}{}
 \tagitem{prvDiamond}{On prolonge la branche en appliquant 4r$\Diamond$ à
   $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
   \iftag{probDiamond}{Exercice.}{Cela ajoute une nouvelle !!{signed
-      formula}~$\sFmla{\False}{\Diamond!B}[\sigma]$ à la branche. Supposons
+      formula}~$\sFmla{\True}{\Box!B}[\sigma]$ à la branche. Supposons
     $\mSat{M}{\Gamma}[f]$, en particulier $\mSat/{M}{\Diamond
       !B}[f(\sigma.n)]$. Comme $f$ interprète les préfixes de la
     branche dans~$\mModel{M}$, nous avons
@@ -226,12 +226,4 @@ satisfaisable dans un modèle de cette classe.
 dans la \olref[mru]{tab:logics-rules} sont corrects pour leurs classes
 de modèles respectives.
 \end{cor}
-\begin{explain}
-Pour les règles euclidiennes, tout monde accessible depuis
-$f(\sigma)$ est aussi accessible depuis $f(\sigma.n)$.
-En effet, $f(\sigma)$ accède à $f(\sigma.n)$ et à chacun de
-ces mondes. Cette inclusion suffit à transmettre vers le
-parent la vérité d'une nécessité et la fausseté d'une
-possibilité.
-\end{explain}
 \end{document}

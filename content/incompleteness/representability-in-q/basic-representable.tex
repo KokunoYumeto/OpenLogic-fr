@@ -22,7 +22,7 @@ représentée par $y=\Obj 0$, le successeur par $x_0'=y$ et
 l'addition par $(x_0+x_1)=y$. Le travail consiste à montrer que
 $\Th{Q}$ démontre les !!{sentence}s requis. Ainsi, pour dire que
 l'addition est représentée par la !!{formula} indiquée, nous
-devons montrer que, pour toute paire d'entiers naturels $m,n$,
+devons montrer que, pour toute paire d'entiers naturels $m$ et~$n$,
 $\Th{Q}$ démontre
 \begin{align*}
 & \eq[\num n + \num m][\num {n+m}] \text{ et}\\
@@ -74,15 +74,15 @@ La preuve utilise le lemme suivant.
 
 \begin{lem}
 \ollabel{lem:q-proves-neq}
-Si les entiers naturels $n,m$ sont distincts, alors
+Étant donnés deux entiers naturels $n$ et $m$, si $n \neq m$, alors
 $\Th{Q}\Proves\eq/[\num n][\num m]$.
 \end{lem}
 
 \begin{proof}
 Par récurrence sur~$n$, montrons que, pour tout~$m$, si $n\neq m$,
-alors $\Th{Q}\Proves\eq/[\num n][\num m]$.
+alors $Q\Proves\eq/[\num n][\num m]$.
 
-Pour l'initialisation, prenons $n=0$. Si $m\neq0$, alors
+Pour l'initialisation, prenons $n=0$. Si $m$ n'est pas égal à~$0$, alors
 $m=k+1$ pour un entier naturel~$k$. L'un des axiomes dit
 $\lforall[x][\eq/[0][x']]$. En y remplaçant $x$ par~$\num k$
 au moyen d'un axiome de quantification, nous obtenons
@@ -90,20 +90,17 @@ $\eq/[0][\num k']$; or $\num k'$ n'est autre que~$\num m$.
 
 Pour l'étape de récurrence, supposons la propriété acquise au
 rang~$n$ et considérons $n+1$. Soit $m$ un entier naturel.
-Ou bien $m=0$, ou bien $m=k+1$ pour un certain~$k$. Si $m=0$,
-l'axiome précédent donne
-$\Th{Q}\Proves\eq/[0][\num{n+1}]$; la symétrie de
-l'égalité fournit alors
-$\Th{Q}\Proves\eq/[\num{n+1}][0]$. Dans l'autre cas,
+Ou bien $m=0$, ou bien $m=k+1$ pour un certain~$k$. Le premier cas
+se traite comme ci-dessus. Dans l'autre cas,
 supposons $n+1\neq k+1$. Alors $n\neq k$ et, par hypothèse de
-récurrence, $\Th{Q}\Proves\eq/[\num n][\num k]$. Un axiome
+récurrence pour~$n$, $\Th{Q}\Proves\eq/[\num n][\num k]$. Un axiome
 affirme $\lforall[x][\lforall[y][\eq[x'][y']\lif\eq[x][y]]]$.
 En instanciant les quantificateurs, nous obtenons
 $\eq[\num n'][\num k']\lif\eq[\num n][\num k]$. La logique
 propositionnelle permet d'en déduire dans~$\Th{Q}$
 $\eq/[\num n][\num k]\lif\eq/[\num n'][\num k']$.
-Par modus ponens, $\Th{Q}\Proves\eq/[\num n'][\num k']$;
-c'est le résultat voulu puisque $\num k'=\num m$.
+Par modus ponens, nous pouvons conclure $\eq/[\num n'][\num k']$,
+ce qui est le résultat voulu puisque $\num k'$ est~$\num m$.
 \end{proof}
 
 \begin{explain}
@@ -117,20 +114,19 @@ récurrence employée dans la preuve est une récurrence
 
 \begin{proof}[Démonstration de la \olref{prop:rep-id}]
 Si $n=m$, les termes $\num{n}$ et $\num{m}$ sont identiques, et
-$\Char{=}(n,m)=1$. La théorie $\Th{Q}$ démontre alors
-$(\eq[\num{n}][\num{m}]\land\eq[\num{1}][\num{1}])$; elle
-démontre donc $!A_{\Char{=}}(\num{n},\num{m},\num{1})$.
-Si $n\neq m$, alors $\Char{=}(n,m)=0$. D'après le
-\olref{lem:q-proves-neq}, $\Th{Q}\Proves\eq/[\num{n}][\num{m}]$;
-elle démontre aussi
-$(\eq/[\num{n}][\num{m}]\land\Obj 0=\Obj 0)$, puis
-$!A_{\Char{=}}(\num{n},\num{m},\num{0})$.
+$\Char{=}(n,m)=1$. Or $\Th{Q} \Proves (\eq[\num{n}][\num{m}]\land\eq[\num{1}][\num{1}])$,
+donc elle démontre $!A_=(\num{n},\num{m},\num{1})$.
+Si $n\neq m$, alors $\Char=(n,m)=0$. D'après le
+\olref{lem:q-proves-neq}, $\Th{Q}\Proves\eq/[\num{n}][\num{m}]$ et
+donc aussi
+$(\eq/[\num{n}][\num{m}]\land\Obj 0=\Obj 0)$. Ainsi,
+$\Th{Q}\Proves !A_=(\num{n},\num{m},\num{0})$.
 
 Pour la seconde condition de représentabilité, distinguons
 également deux cas. Si $n=m$, nous devons montrer que
-$\Th{Q}\Proves\lforall[y][(!A_{\Char{=}}(\num{n},\num{m},y)
+$\Th{Q}\Proves\lforall[y][(!A_=(\num{n},\num{m},y)
 \lif\eq[y][\num{1}])]$. Informellement, supposons
-$!A_{\Char{=}}(\num{n},\num{m},y)$, c'est-à-dire
+$!A_=(\num{n},\num{m},y)$, c'est-à-dire
 \[
 (\eq[\num{n}][\num{n}] \land \eq[y][\num{1}]) \lor
 (\eq/[\num{n}][\num{n}] \land \eq[y][\num{0}])
@@ -141,7 +137,7 @@ $\eq[\num{n}][\num{n}]$, que la logique de l'égalité permet
 de démontrer.
 
 Supposons maintenant $n\neq m$. La formule
-$!A_{\Char{=}}(\num{n},\num{m},y)$ est alors
+$!A_=(\num{n},\num{m},y)$ est alors
 \[
 (\eq[\num{n}][\num{m}] \land \eq[y][\num{1}]) \lor
 (\eq/[\num{n}][\num{m}] \land \eq[y][\num{0}])
@@ -188,21 +184,19 @@ alors $\Th{Q}\Proves !A_\Add(\num{n},\num{m},\num{k})$,
 c'est-à-dire $\Th{Q}\Proves\eq[\num{k}][(\num{n}+\num{m})]$.
 Comme $k=n+m$, le numéral $\num{k}$ est $\num{n+m}$; or
 le \olref{lem:q-proves-add} donne
-$\Th{Q}\Proves\eq[(\num{n}+\num{m})][\num{n+m}]$.
-La symétrie de l'égalité donne le sens requis.
+$\Th{Q}\Proves\eq[(\num{n}+\num{m})][\num{n+m}]$. 
 
 Nous devons aussi montrer que si $\Add(n,m)=k$, alors
 \[
 \Th{Q} \Proves \lforall[y][(!A_\Add(\num{n}, \num{m}, y) \lif
   \eq[y][\num{k}])].
 \]
-Supposons $\eq[y][(\num{n}+\num{m})]$, comme l'impose la
-!!{formula} représentante. Puisque
+Supposons que nous ayons $\eq[(\num{n}+\num{m})][y]$. Puisque
 \[
 \Th{Q} \Proves \eq[(\num{n}+\num{m})][\num{n+m}],
 \]
-la transitivité de l'égalité donne
-$\eq[y][\num{n+m}]$ pour tout~$y$.
+nous pouvons remplacer le membre de gauche par $\num{n+m}$ et obtenir
+$\eq[\num{n+m}][y]$ pour tout~$y$ arbitraire.
 \end{proof}
 
 \begin{prop}
@@ -242,19 +236,11 @@ Démontrez le \olref[inc][req][bre]{lem:q-proves-mult}.
   $(\num{m}\times\num{n})$. Plus déroutant encore, le signe~$+$
   sert à la fois de !!{function} et de signe de
   l'addition ordinaire. Entre des termes, par exemple dans
-  $(\num{n}+\num{m})$, c'est le !!{function} binaire
+  $(\num{n}+\num{m})$, c'est le !!{function} à $2$ places
   du langage de l'arithmétique; entre des nombres, par exemple
   dans $n+m$, c'est l'opération d'addition. Il en va de même
   dans $\num{n+m}$ : ce terme est le numéral standard qui
   correspond au nombre~$n+m$.
-\end{explain}
-
-\begin{explain}
-Pour l'addition, le calcul sur deux numéraux établit une
-égalité dans~$\Th{Q}$. La symétrie donne l'instance où le
-numéral résultat figure à gauche. La transitivité donne
-l'unicité de la valeur : toute valeur égale au terme
-$\num{n}+\num{m}$ est égale au numéral~$\num{n+m}$.
 \end{explain}
 
 \end{document}

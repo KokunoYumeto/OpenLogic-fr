@@ -33,8 +33,8 @@ d'inférence supplémentaires.
 \end{tabular}
 \end{defish}
 Dans ces règles, $t$, $t_1$ et $t_2$ sont des termes clos.
-L'introduction de $\eq$ est une inférence sans prémisse. Elle ajoute
-aux arbres des feuilles de la forme $\eq[t][t]$, sans hypothèse.
+La règle \Intro{\eq} nous permet de !!{derive} directement tout énoncé
+d'égalité de la forme $\eq[t][t]$, sans aucune hypothèse.
 
 \begin{ex}
 Si $s$ et $t$ sont des termes clos, alors
@@ -52,8 +52,8 @@ des égaux », ou loi de Leibniz.
 \begin{prob}
 Démontrer que $=$ est symétrique et transitif : donner des
 !!{derivation}s de $\lforall[x][\lforall[y][(\eq[x][y] \lif
-    \eq[y][x])]]$ et de $\lforall[x][\lforall[y][\lforall[z][((\eq[x][y]
-    \land \eq[y][z]) \lif \eq[x][z])]]]$.
+    \eq[y][x])]]$ et de $\lforall[x][\lforall[y][\lforall[z]((\eq[x][y]
+    \land \eq[y][z]) \lif \eq[x][z])]]$.
 \end{prob}
 
 \begin{ex}
@@ -63,9 +63,7 @@ Nous allons !!{derive} l'!!{sentence}
 \intertext{à partir de l'!!{sentence}}
 & \lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
 \end{align*}
-Choisissons des constantes $a$, $b$ et $c$ deux à deux distinctes
-qui ne figurent ni dans cette hypothèse ni dans~$!A(x)$, puis construisons la
-!!{derivation} en remontant depuis sa conclusion :
+Développons la !!{derivation} en remontant depuis sa conclusion :
 \begin{prooftree}
 \AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
 \quad \Discharge{!A(a) \land !A(b)}{1}$}
@@ -82,7 +80,7 @@ Il faut maintenant utiliser l'hypothèse principale : comme c'est une
 !!{derive} la conclusion intermédiaire $\eq[a][b]$.
 \begin{prooftree}
 \AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]$}
-\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c])]}{2}$}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
 \noLine
 \UnaryInfC{$\Discharge{!A(a) \land !A(b)}{1}$}
 \DeduceC{$\eq[a][b]$}
@@ -100,7 +98,7 @@ utilise ses hypothèses afin d'établir $\eq[a][c]$ et $\eq[b][c]$.
 Il faut deux !!{derivation}s distinctes. Celle de $\eq[a][c]$
 est la suivante :
 \begin{prooftree}
-\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c])]}{2}$}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
 \RightLabel{\Elim{\lforall}}
 \UnaryInfC{$!A(a) \lif \eq[a][c]$}
 \AxiomC{$\Discharge{!A(a) \land !A(b)}{1}$}

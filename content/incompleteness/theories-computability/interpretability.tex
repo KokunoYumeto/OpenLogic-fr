@@ -14,9 +14,9 @@ Nous pouvons renforcer encore ces résultats.
 Informellement, interpréter un langage~$\Lang{L_1}$
 dans un langage~$\Lang{L_2}$ consiste à définir,
 au moyen de !!{formula}s de~$\Lang{L_2}$,
-un domaine non vide ainsi que les symboles de relation et
-de fonction de~$\Lang{L_1}$, par une traduction calculable qui préserve la déduction.
-Les conditions assurant que les fonctions sont bien définies font partie de l'interprétation; nous ne la formaliserons pas ici.
+l'univers, les symboles de relation et les symboles de fonction
+de~$\Lang{L_1}$. Bien que nous ne prenions pas le temps de le faire,
+on peut rendre cette définition précise.
 
 \begin{thm}
 Supposons que $\Th{T}$ soit une théorie dans un
@@ -29,40 +29,19 @@ aucune extension cohérente de~$\Th{T}$ n'est
 décidable.
 \end{thm}
 
-\begin{proof}
-Notons $!A^I$ la traduction d'un énoncé arithmétique~$!A$,
-et soit $!E$ la conjonction des huit axiomes de~$\Th{Q}$.
-Si $\Th{T}$ était décidable, on pourrait décider
-l'appartenance à l'ensemble
-\[
-C=\Setabs{!A}{\Th{T}\Proves !E^I\lif !A^I}
-\]
-des énoncés arithmétiques qui satisfont cette condition.
-En effet, la reconnaissance des énoncés et la traduction
-sont calculables.
-Si $\Th{Q}\Proves !A$, le théorème de la déduction et
-l'interprétation donnent $\Th{T}\Proves !E^I\lif !A^I$.
-Si $\Th{Q}\Proves\lnot !A$, ils donnent
-$\Th{T}\Proves !E^I\lif\lnot !A^I$. Dans ce second cas,
-$!A$ ne peut appartenir à~$C$, car $\Th{T}$ serait alors
-incohérente avec $!E^I$. Ainsi, $C$ séparerait les
-énoncés démontrables dans~$\Th{Q}$ de ses énoncés
-réfutables, contrairement au lemme d'inséparabilité.
-Si les axiomes interprétés sont déjà démontrables dans~$\Th{T}$,
-toute extension cohérente de~$\Th{T}$ reste cohérente
-avec eux. Le premier résultat s'applique donc à cette extension.
-\end{proof}
+La preuve n'est qu'une petite modification de la preuve du théorème
+précédent; on pourrait utiliser un contre-exemple pour obtenir une
+séparation de $\Th{Q}$ et de $\Th{\bar Q}$.
 La théorie des ensembles de Zermelo--Fraenkel avec
 l'axiome du choix, $\Th{ZFC}$, peut servir de
 fondement axiomatique assez puissant pour développer
 une grande partie des mathématiques ordinaires.
-On peut y définir les entiers naturels et y démontrer,
-sous cette interprétation, les axiomes de~$\Th{Q}$.
-Nous obtenons donc les corollaires suivants.
+Dans $\Th{ZFC}$, on peut définir les entiers naturels et,
+sous cette interprétation, les axiomes de~$\Th{Q}$ sont vrais.
+Nous obtenons donc :
 
 \begin{cor}
-Aucune extension cohérente de~$\Th{ZFC}$ n'est
-décidable.
+Il n'existe aucune extension décidable de~$\Th{ZFC}$.
 \end{cor}
 
 \begin{cor}
@@ -73,7 +52,7 @@ calculable.
 
 Le langage de~$\Th{ZFC}$ ne contient qu'un symbole
 de relation binaire, $\in$; l'égalité elle-même
-n'est pas nécessaire. Un résultat de codage des langages donne aussi :
+n'est pas nécessaire. Nous avons donc :
 
 \begin{cor}
 La logique du premier ordre de tout langage qui
@@ -81,13 +60,12 @@ possède un symbole de relation binaire est
 indécidable.
 \end{cor}
 
-Ce résultat s'étend aux langages avec égalité et deux symboles
-de fonction unaires, qui permettent de simuler un
-symbole de relation binaire. Les résultats précédents
-sont précis quant à la frontière : la logique du
-premier ordre, avec égalité, d'un langage dont les seuls symboles non logiques sont
-des relations \emph{unaires}, des constantes et au plus un symbole de
-fonction \emph{unaire} est décidable.
+Ce résultat s'étend à tout langage muni de deux symboles
+de fonction unaires, puisqu'on peut les utiliser pour simuler un
+symbole de relation binaire. Les résultats que nous venons de citer
+sont optimaux : il s'avère que la logique du premier ordre d'un
+langage ne comportant que des symboles de relation \emph{unaires} et
+au plus un symbole de fonction \emph{unaire} est décidable.
 
 Encore une remarque. Nous savons que l'ensemble des
 !!{sentence}s vrais dans le modèle standard, dans
@@ -101,12 +79,5 @@ l'ensemble des !!{sentence}s du langage $\Obj 0$,
 $'$, $+$ vrais dans l'arithmétique standard est
 décidable, bien que le coût du calcul soit très élevé
 dans le pire des cas.
-
-\begin{explain}
-La cohérence exclut le cas où tous les énoncés sont
-démontrables. Pour une extension cohérente, les axiomes
-arithmétiques interprétés restent démontrables, et le résultat
-d'indécidabilité s'applique à cette extension.
-\end{explain}
 
 \end{document}

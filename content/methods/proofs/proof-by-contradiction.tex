@@ -21,10 +21,11 @@ contredire $p$ lui-même ou une autre hypothèse
 de l'énoncé étudié. Par exemple, pour démontrer
 «~si $q$, alors $\lnot p$~», on suppose $q$
 et on en déduit~$\lnot p$. Si l'on établit
-$\lnot p$ par l'absurde, on ajoute
-temporairement l'hypothèse~$p$. Si, avec cette
-hypothèse, on déduit $\lnot q$, cette conclusion
-contredit l'hypothèse~$q$. Il faudra bien sûr aussi utiliser
+$\lnot p$ par l'absurde, cela signifie supposer~$p$
+en plus de~$q$. Si l'on peut démontrer $\lnot q$ à partir de $p$,
+on a montré que l'hypothèse~$p$ conduit à quelque chose qui
+contredit l'autre hypothèse~$q$, puisque $q$~et $\lnot q$ ne peuvent
+pas être tous deux vrais. Il faudra bien sûr aussi utiliser
 d'autres schémas d'inférence et déplier
 des définitions pour parvenir à la
 contradiction. Voici un exemple.
@@ -63,7 +64,7 @@ contradiction. Voici un exemple.
     cette démarche par «~supposons,
     pour obtenir une contradiction,
     que…~», ou simplement par
-    «~supposons le contraire~».
+    «~supposons le contraire~», puis on énonce l'hypothèse~$p$.
   \end{quote}
   Supposons le contraire :
   il existe un $x \in A$.
@@ -171,7 +172,7 @@ $A \subseteq A \cup B$.
     $x \in A$ appartient aussi
     à $A \cup B$. Sa négation
     dit qu'un certain $x \in A$
-    n'appartient pas à $A \cup B$.
+    est $\notin A \cup B$.
     Nous pouvons donc supposer
     cette négation et montrer
     qu'elle mène à une contradiction.
@@ -183,17 +184,16 @@ $A \subseteq A \cup B$.
     Par définition,
     $A \subseteq A \cup B$
     signifie que tout $x \in A$
-    appartient aussi à $A \cup B$.
+    est aussi $\in A \cup B$.
     Pour comprendre
     $A \nsubseteq A \cup B$,
     nions correctement cet
     énoncé universel :
     il est faux que tout
-    $x \in A$ appartienne
-    à $A \cup B$ si et
-    seulement s'il existe
+    $x \in A$ soit aussi $\in A \cup B$
+    si et seulement s'il existe
     \emph{un certain}~$x \in A$
-    tel que $x \notin A \cup B$.
+    qui est $\notin C$.
     Il faut être attentif :
     beaucoup de tentatives de
     démonstration par l'absurde
@@ -249,10 +249,9 @@ $A \subseteq C$.
     $A \nsubseteq C$ signifie
     qu'il n'est pas vrai
     que tout $x \in A$
-    appartienne aussi à~$C$ :
-    il existe donc un
-    $x \in A$ tel que
-    $x \notin C$. Avec
+    soit aussi $\in C$,
+    c'est-à-dire qu'un certain
+    $x \in A$ est $\notin C$. Avec
     l'habitude, ce dépliage
     des négations deviendra
     immédiat.
@@ -325,9 +324,8 @@ alors $A = B$.
   \begin{quote}
     Dans le premier,
     $A \nsubseteq B$ :
-    un certain $x$
-    appartient à~$A$,
-    mais pas à~$B$.
+    pour un certain $x$,
+    $x \in A$ mais $\notin B$.
     L'intersection
     $A \cap B$ contient
     les !!{element}s
@@ -337,8 +335,8 @@ alors $A = B$.
     dans l'un ne
     peut appartenir
     à leur intersection.
-    L'union $A \cup B$
-    contient, elle,
+    L'union $A \cup B$ est
+    $A$ réuni avec $B$, donc
     tout ce qui
     appartient à
     l'un ou l'autre.
@@ -352,9 +350,8 @@ alors $A = B$.
 
   Cas 1 :
   $A \nsubseteq B$.
-  Il existe alors
-  un $x \in A$
-  tel que
+  Alors, pour un certain $x$,
+  $x \in A$ mais
   $x \notin B$.
   Puisque
   $x \notin B$,
@@ -369,9 +366,8 @@ alors $A = B$.
 
   Cas 2 :
   $B \nsubseteq A$.
-  Il existe alors
-  un $y \in B$
-  tel que
+  Alors, pour un certain $y$,
+  $y \in B$ mais
   $y \notin A$.
   Comme précédemment,
   $y \in A \cup B$,

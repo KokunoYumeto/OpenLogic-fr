@@ -15,16 +15,12 @@
   ukasiewicz à une infinité de valeurs.
 \end{editorial}
 
-La matrice de \L ukasiewicz conserve le minimum et le maximum
-pour la conjonction et la disjonction. Le conditionnel dépend
-de l'écart entre les valeurs de son antécédent et de son conséquent.
-
 \begin{defn}\ollabel{def:lukasiewicz}
 La logique de \L ukasiewicz à une
 infinité de valeurs~$\LogLuk[\infty]$
 est définie par la matrice suivante :
 \begin{enumerate}
-  \item Le sous-langage de $\Lang L_0$ contenant seulement $\lnot$,
+  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
   $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V_\infty$.
@@ -51,9 +47,7 @@ valeurs est définie de la même façon,
 \begin{prop}
   La logique $\LogLuk[3]$ définie
   par la \olref[thr][luk]{def:lukasiewicz}
-  coïncide, sous l'identification
-  $\True=1$, $\Undef=1/2$ et
-  $\False=0$, avec la logique
+  est la même que la logique
   $\LogLuk[3]$ définie par la
   \olref{def:lukasiewicz}.
 \end{prop}
@@ -116,38 +110,12 @@ valeurs est définie de la même façon,
   \olref[mvl][inf][luk]{prop:luk-infty-m}.
 \end{prob}
 
-La réciproque vaut lorsque $\Gamma$ est fini. Dans un
-contre-modèle rationnel, les valeurs des variables de $\Gamma$
-et de $!B$ ont alors un dénominateur commun $d$. Les fonctions
-de vérité se restreignent à $V_{d+1}$. En y conservant ces
-valeurs et en donnant $0$ aux autres variables, on obtient
-un contre-modèle dans cette matrice finie.
+En fait, la réciproque vaut également.
 
-Pour des prémisses infinies, prenons des variables distinctes
-$p_0,p_1,\ldots$ et écrivons $!A\liff !B$ pour
-$(!A\lif !B)\land(!B\lif !A)$. Ce biconditionnel vaut $1$
-exactement lorsque les deux valeurs coïncident. La prémisse
-$p_0\liff\lnot p_0$ impose la valeur $1/2$ à $p_0$.
-Pour chaque $i\geq 0$, ajoutons
-\[
- p_i\liff(\lnot p_{i+1}\lif p_{i+1}).
-\]
-Le membre de droite a pour valeur le double de celle de
-$p_{i+1}$, plafonné à $1$. Par récurrence, les prémisses
-imposent donc la valeur $2^{-(i+1)}$ à $p_i$. Elles sont
-satisfaites dans $V_\infty$ et ne le sont dans aucun $V_m$,
-qui ne peut contenir toutes ces valeurs. Elles entraînent
-ainsi $p_0$ dans chaque $V_m$, tandis que dans $V_\infty$
-la valeur de $p_0$ est $1/2$.
-
-La source présente la logique de
-\L ukasiewicz à une infinité de valeurs
-comme la logique floue la plus répandue.
-Si l'on définit plutôt le conditionnel
-par $\lnot !A\lor !B$, en conservant
-les autres fonctions de vérité,
-on obtient une logique forte de Kleene
-à une infinité de valeurs.
+La logique de \L ukasiewicz à une infinité de valeurs est la logique
+floue la plus répandue. Dans la littérature sur la logique floue, le
+conditionnel est souvent défini comme $\lnot !A \lor !B$. Le résultat
+serait une logique forte de Kleene à une infinité de valeurs.
 
 \begin{prob}
   Montrer que

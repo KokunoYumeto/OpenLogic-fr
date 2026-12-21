@@ -13,12 +13,12 @@ Les particularités de $\fn{Tot}$ ne jouent aucun
 rôle dans la preuve de la \olref[tot]{prop:total}.
 Nous avons conçu $h(x,y)$ pour qu'elle coïncide
 avec la fonction constante $j(y)=0$ exactement
-lorsque $x\in K$; nous aurions pu la faire
+lorsque $x$ appartient à~$K$; nous aurions pu la faire
 coïncider, dans ce cas, avec n'importe quelle
 autre fonction calculable partielle. Cette
 observation mène à un théorème plus général :
 grossièrement, aucune propriété non triviale
-des fonctions calculables partielles n'est décidable.
+des fonctions calculables n'est décidable.
 
 Rappelons que $\cfind{0}$, $\cfind{1}$,
 $\cfind{2}$,~\dots est notre énumération
@@ -35,7 +35,7 @@ calculables partielles.
 
 Un \emph{ensemble d'indices} est un ensemble~$A$
 tel que, si les indices $n$ et~$m$ calculent la
-même fonction, ils appartiennent tous deux à~$A$
+même fonction, alors soit $n$ et $m$ appartiennent tous deux à~$A$,
 ou n'y appartiennent ni l'un ni l'autre.
 L'ensemble~$A$ du théorème possède manifestement
 cette propriété. Réciproquement, si $A$ est un
@@ -100,8 +100,8 @@ formellement, on peut écrire
 h(x,y) \simeq \Proj{2}{0}(g(y),\fn{Un}(x,x)).
 \]
 Ici $\Proj{2}{0}(z_0,z_1)=z_0$ est la projection
-calculable à deux arguments qui renvoie le
-premier. La fonction~$h$ est donc une composée
+à $2$~arguments qui renvoie le $0$-ième argument,
+et qui est calculable. La fonction~$h$ est donc une composée
 de fonctions calculables partielles : le membre
 de droite est défini et vaut~$g(y)$ exactement
 lorsque $\fn{Un}(x,x)$ et $g(y)$ sont tous deux
@@ -111,29 +111,27 @@ Pour $x$ fixé, si $\cfind{x}(x)$ n'est pas
 définie, $h(x,y)$ n'est définie pour aucun~$y$;
 si $\cfind{x}(x)$ est définie, alors
 $h(x,y)\simeq g(y)$. Ainsi, selon~$x$,
-la fonction $y\mapsto h(x,y)$ coïncide soit
-avec~$f$, soit avec~$g$. Décider si
-$\cfind{x}(x)$ est définie revient à savoir
+$h(x,y)$ se comporte soit comme~$f$, soit comme~$g$.
+Décider si $\cfind{x}(x)$ est définie revient à savoir
 laquelle de ces deux possibilités se réalise,
-ou encore si la fonction~$h_x$, définie par
-$h_x(y)\simeq h(x,y)$, appartient à~$C$.
-Un test calculable d'appartenance à~$A$
-permettrait de le savoir.
+ce qui revient à décider si $h_x(y)\simeq h(x,y)$
+appartient à~$C$ ou non; si $A$ était calculable,
+nous pourrions précisément le faire.
 
-Plus précisément, $h$ étant calculable partielle,
-elle possède un indice~$e$ tel que
-$h\simeq\cfind{e}[2]$. Le théorème
-$s$-$m$-$n$ fournit une fonction récursive
-primitive~$s$ telle que, pour chaque~$x$,
-$\cfind{s(e,x)}(y)\simeq h_x(y)$.
-Si $\cfind{x}(x)\fdefined$, alors
-$\cfind{s(e,x)}$ coïncide avec~$g$ et
-$s(e,x)\in A$. En revanche, si
-$\cfind{x}(x)\uparrow$, elle coïncide
-avec~$f$ et $s(e,x)\notin A$. Pour tout~$x$,
-on a donc $x\in K$ si et seulement si
+Plus formellement, $h$ étant calculable partielle,
+elle est égale à la fonction $\cfind{e}$ pour un
+certain indice~$e$. Le théorème $s$-$m$-$n$ fournit
+une fonction récursive primitive~$s$ telle que, pour
+chaque~$x$, $\cfind{s(e,x)}(y) = h_x(y)$. Nous avons
+maintenant que, pour chaque~$x$, si $\cfind{x}(x)\fdefined$,
+alors $\cfind{s(e,x)}$ est la même fonction que~$g$, et donc
+$s(e,x)$ appartient à~$A$. En revanche, si
+$\cfind{x}(x)\uparrow$, alors $\cfind{s(e,x)}$ est la même
+fonction que~$f$, et donc $s(e,x)$ n'appartient pas à~$A$.
+Autrement dit, pour tout~$x$, $x\in K$ si et seulement si
 $s(e,x)\in A$. Si $A$ était calculable,
-$K$ le serait aussi, contradiction.
+$K$ le serait aussi, ce qui est une contradiction.
+Donc $A$ n'est pas calculable.
 \end{proof}
 
 Le théorème de Rice a de nombreuses applications.
@@ -150,7 +148,7 @@ Les ensembles suivants sont indécidables :
 \end{cor}
 
 \begin{proof}
-Ce sont tous des ensembles d'indices non triviaux. Dans le quatrième cas, prendre $y'=y+1$ montre que la condition impose la totalité ; elle caractérise donc les fonctions totales strictement croissantes, et non les seules fonctions croissantes sur leur domaine partiel.
+Ce sont tous des ensembles d'indices non triviaux.
 \end{proof}
 
 \end{document}

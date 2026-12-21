@@ -13,34 +13,24 @@
 Un terme de preuve tel que $(MN)$ ne détermine pas, à lui seul,
 les formules de la preuve qu'il encode. Les variables libres,
 c'est-à-dire les termes associés aux axiomes, ne précisent pas
-ces formules. Un contexte~$\Gamma$ fournit cette information.
-Le type du terme, s'il existe, est alors déterminé de manière
-unique. Le terme fixe aussi les règles de la dérivation dans
-la présentation à contexte commun donnée ci-dessous.
-Dans la présentation \Log{tN2i}, les hypothèses inutilisées
-peuvent toutefois être réparties de plusieurs manières entre
-les contextes des prémisses.
+ces formules. Cependant, si nous les précisons dans un
+contexte~$\Gamma$, la preuve \emph{est} uniquement déterminée.
 
 \begin{defn}
 Un \emph{contexte} pour un terme de preuve~$N$ est un ensemble
-fini $\Gamma$ de couples $x : !A$, qui attribue au plus un type
-à chaque variable et exactement un type à chaque variable
-libre de~$N$.
+$\Gamma$ tel que pour chaque variable libre de~$N$, $\Gamma$
+contient exactement un couple $x : !A$.
 \end{defn}
 
-Le contexte peut aussi attribuer des types à des variables
-qui ne sont pas libres dans~$N$.
-Par exemple, $\Gamma = \{x:!A, y:!B, z:!C\}$ est un contexte
+Notons que la définition n'exige pas que $\Gamma$ contienne
+$x:!A$ \emph{uniquement} pour les variables libres de~$N$.
+Ainsi, par exemple, $\Gamma = \{x:!A, y:!B, z:!C\}$ est un contexte
 pour $\pair{x}{y}$.
-Nous renommons au besoin les variables liées pour les choisir
-distinctes des variables du contexte.
 
 \begin{defn}\ollabel{defn:type}
-Soit $\Gamma$ un contexte pour~$N$.
-Le \emph{type} de~$N$ relativement à~$\Gamma$, lorsqu'il existe,
-est défini inductivement par les clauses suivantes.
-Les sous-termes sont typés dans le même contexte,
-sauf pour les extensions explicitement indiquées :
+Supposons que $\Gamma$ soit un contexte pour~$N$.
+Le \emph{type} de~$N$ (relativement à~$\Gamma$) est défini
+inductivement comme suit :
 \begin{enumerate}
 \item La variable $x$ a le type $!A$ si et seulement si
   $x:!A \in \Gamma$.
@@ -64,33 +54,20 @@ sauf pour les extensions explicitement indiquées :
 \end{enumerate}
 \end{defn}
 
-Si les conditions d'une clause ne sont pas satisfaites,
-elle n'attribue aucun type au terme.
-
 \begin{prop}
-Tout terme de preuve~$N$ a au plus un type relativement
-à un contexte~$\Gamma$ pour~$N$.
+Tout terme de preuve~$N$ a exactement un type relativement à un
+contexte~$\Gamma$ pour~$N$, s'il a un type (c'est-à-dire s'il est
+un terme de preuve correct).
 \end{prop}
 
 \begin{proof}
-On raisonne par récurrence sur~$N$.
-Le contexte détermine le type d'une variable.
-Pour chaque autre constructeur, les types de ses sous-termes,
-s'ils existent, sont uniques par l'hypothèse de récurrence.
-Avec les annotations du constructeur, ils déterminent
-au plus un type pour le terme composé.
-Dans une application, les types du domaine et de l'argument
-doivent coïncider ; dans une analyse par cas, les deux branches
-doivent avoir le même type. Si ces conditions échouent,
-le terme n'a pas de type.
+Par récurrence sur~$N$.
 \end{proof}
 
-Un terme bien typé possède donc exactement un type dans
-le contexte fixé. Nous écrivons $\Gamma \Sequent N : !A$
-lorsque $N$ a le type~$!A$ relativement à~$\Gamma$.
-Les clauses de la \olref{defn:type} reprennent les règles
-de \Log{tN2i} avec un contexte de base~$\Gamma$ commun.
-Les règles à lieurs étendent ce contexte dans leurs prémisses.
+Nous écrivons $\Gamma \Sequent N : !A$ si le type de $N$ relativement
+à $\Gamma$ est~$!A$. Les clauses de la \olref{defn:type} devraient
+paraître familières : ce sont précisément les règles de \Log{tN2i}
+avec une légère différence : le contexte~$\Gamma$ est le même partout.
 Elles forment le calcul \Log{tN3i}, présenté dans la
 \olref{tab:tN3ip}.
 
@@ -101,23 +78,22 @@ $\lambd$-calcul : le \emph{$\lambd$-calcul typé avec produits,
 sommes et type vide}. Le $\lambd$-calcul non typé traditionnel
 ne comporte que des variables, des
 \emph{$\lambd$-abstractions}~$\lambd[x][N]$ et des applications
-$(MN)$. Il ne porte pas l'annotation~$!A$ de l'abstraction
+$(MN)$, et il manque l'annotation par~$!A$ de la $\lambd$-abstraction
 typée $\lambd[\typeof{x}{!A}][N]$.
-Le $\lambd$-calcul non typé est un modèle de calcul
-Turing-complet : toute fonction partielle calculable
-peut y être représentée par un terme.
-La variante munie de termes de preuve et de règles de typage
-est un modèle plus restreint, dont les principes de calcul
-restent les mêmes. Seuls les termes \emph{bien typés},
-c'est-à-dire ceux qui possèdent un type relativement
-à un contexte~$\Gamma$, y sont admis.
-Par exemple, $\lambd[x][(xx)]$ est un terme du lambda-calcul
-non typé, mais $\lambd[\typeof{x}{!A}][(xx)]$ n'est bien typé
+Le $\lambd$-calcul est un modèle de calcul
+Turing-complet (c'est-à-dire que toute fonction partielle calculable
+peut y être représentée par un terme).
+La version du $\lambd$-calcul donnée par les termes de preuve et les règles de typage
+est un modèle de calcul restreint, mais les idées de base
+sont les mêmes. Il est restreint par l'attribution des types : seuls les termes \emph{bien typés},
+c'est-à-dire les termes de preuve ayant des types (relativement
+à un contexte~$\Gamma$), sont des termes licites.
+Par exemple, $\lambd[x][(xx)]$ est un terme licite dans le $\lambd$-calcul
+classique non typé, mais $\lambd[\typeof{x}{!A}][(xx)]$ n'est bien typé
 pour aucune formule $!A$.
-Pour typer $(xx)$, la première occurrence de $x$
-devrait avoir le type $!A \lif !B$ et la seconde le type~$!A$.
-Elles ont pourtant la même variable : ces types devraient
-coïncider, ce qui est impossible puisque $!A$ est une
+En effet, les règles de typage exigent que, pour que $(xx)$ ait un type,
+le premier~$x$ ait le type $!A \lif !B$ et le second $x$ le type~$!A$,
+ce qui est impossible puisque $!A$ est une
 sous-formule propre de~$!A \lif !B$.
 
 Intuitivement, on peut interpréter un type comme la sorte
@@ -139,7 +115,7 @@ est cohérente ; elle ne prouve pas~$\lfalse$ sans hypothèse
 ouverte. Il n'existe donc pas de terme de preuve clos,
 c'est-à-dire sans variable libre, de type~$\lfalse$.
 
-Les opérateurs du lambda-calcul typé produisent des termes
+Les opérateurs du $\lambd$-calcul typé produisent des termes
 qui désignent les objets attendus, à condition que leurs
 arguments aient les types requis.
 Ainsi, « si $N_1 : !A$ et $N_2 : !B$, alors

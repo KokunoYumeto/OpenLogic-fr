@@ -12,13 +12,13 @@
 Pour motiver la définition des fonctions récursives, remarquons que
 notre preuve de l'existence de fonctions calculables mais non
 récursives primitives établit bien davantage. Elle n'utilisait
-que la possibilité d'énumérer des fonctions \emph{totales}
+que la possibilité d'énumérer des fonctions
 $f_0,f_1,\dots$ de manière que $f_x(y)$ soit calculable en
 fonction de $x$ et de~$y$. Le raisonnement s'applique donc à
-\emph{toute classe de fonctions totales énumérable de cette
+\emph{toute classe de fonctions énumérable de cette
 manière}. Nous voici devant une difficulté : nous aimerions
-décrire explicitement toutes les fonctions calculables totales,
-mais aucune énumération effective de telles fonctions ne peut
+décrire explicitement les fonctions calculables,
+mais aucune description explicite d'une collection de fonctions calculables ne peut
 être exhaustive.
 
 Pour en sortir, il faut admettre les fonctions \emph{partielles}.
@@ -45,19 +45,20 @@ la composition et la récurrence primitive. Il suffit d'adapter
 ces deux opérations au cas où certains des termes en jeu ne
 sont pas définis. Si $f$ et $g$ sont des fonctions partielles,
 nous écrirons $f(x) \fdefined$ lorsque $f$ est définie en~$x$,
-c'est-à-dire lorsque $x$ appartient à son domaine, et
-$f(x) \fundefined$ dans le cas contraire. La notation
-$f(x) \simeq g(x)$ signifie que les deux valeurs sont
+c'est-à-dire lorsque $x$ appartient au domaine de~$f$, et
+$f(x) \fundefined$ dans le cas contraire, c'est-à-dire lorsque
+$f$ n'est pas définie en~$x$. La notation
+$f(x) \simeq g(x)$ signifie que $f(x)$ et $g(x)$ sont toutes deux
 indéfinies, ou qu'elles sont toutes deux définies et égales.
 Nous emploierons ces notations également pour des termes plus
-complexes. Si $h$ et $g_0,\dots,g_k$ sont des fonctions
+complexes. Si $h$ et $g_0$, \dots,~$g_k$ sont des fonctions
 partielles, nous convenons que
 \[
 h(g_0(\vec x),\dots,g_k(\vec x))
 \]
 est défini si et seulement si chaque $g_i$ est définie
-en~$\vec x$ et si $h$ est définie au tuple de valeurs
-$(g_0(\vec x),\dots,g_k(\vec x))$. Dans ces conditions, les
+en~$\vec x$ et si $h$ est définie en $g_0(\vec x)$, \dots,~$g_k(\vec x)$.
+Dans ces conditions, les
 définitions de la composition et de la récurrence primitive
 restent celles données plus haut, avec « $\simeq$ » à la
 place de « $=$ ».
@@ -72,7 +73,7 @@ $\mu x \; f(x,\vec z)$ comme
   $f(x,\vec z)=0$, s'il existe un tel~$x$.
 \end{quote}
 Dans le cas contraire, $\mu x \; f(x,\vec z)$ est indéfini.
-Cette condition détermine la valeur de manière unique.
+Cela définit $\mu x \; f(x,\vec z)$ de manière unique.
 
 \begin{explain}
 Notre définition ne fait appel ni\iftag{TMs}{ aux machines
@@ -83,18 +84,18 @@ interprétation opératoire. Pour une fonction partielle
 calculable, les arguments hors de son domaine correspondent
 aux calculs qui ne s'arrêtent pas. Pour calculer
 $\mu x \; f(x,\vec z)$, on calcule successivement
-$f(0,\vec z),f(1,\vec z),f(2,\vec z),\dots$ jusqu'à obtenir~$0$.
+$f(0,\vec z), f(1,\vec z), f(2,\vec z)$ jusqu'à obtenir 0.
 Si l'un de ces calculs intermédiaires ne s'arrête pas,
-la recherche ne s'arrête pas non plus.
+le calcul de $\mu x \; f(x,\vec z)$ ne s'arrête pas non plus.
 \end{explain}
 
-Pour toute relation $R(x,\vec z)$, posons
-$\mu x \; R(x,\vec z)=\mu x \; (1 \tsub \Char{R}(x,\vec z))$.
+Pour toute relation $R(x,\vec z)$, on définit
+$\mu x \; R(x,\vec z)$ comme $\mu x \; (1 \tsub \Char{R}(x,\vec z))$.
 Autrement dit, $\mu x \; R(x,\vec z)$ renvoie le plus petit~$x$
-qui satisfait~$R$. Si $f(x,\vec z)$ est totale,
+tel que $R(x,\vec z)$ vaut. Si $f(x,\vec z)$ est totale,
 $\mu x \; f(x,\vec z)$ coïncide donc avec
 $\mu x \; (f(x,\vec z)=0)$. La définition initiale est
-cependant plus générale : $f$ peut n'être pas définie
+cependant plus générale : $f(x,\vec z)$ peut n'être pas définie
 partout, alors que la fonction caractéristique d'une
 relation est toujours totale.
 

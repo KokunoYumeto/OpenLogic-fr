@@ -9,7 +9,7 @@
 \olfileid[fr]{sol}{met}{nax}
 
 \olsection{La logique du second ordre n'est pas
-  effectivement axiomatisable}
+  axiomatisable}
 
 \begin{thm}
 \ollabel{thm:sol-undecidable}
@@ -26,67 +26,29 @@ validité au premier ordre est indécidable.
 \begin{thm}
 \ollabel{cor:sol-not-axiomatizable}
 Il n'existe aucun système de !!{derivation}
-effectif, à la fois correct et complet, pour
-la logique du second ordre sous sa sémantique
-standard.
+correct et complet pour la logique du second ordre.
 \end{thm}
 
 \begin{proof}
-Soit $!A$ un !!{sentence} du premier ordre dans
-le langage de l'arithmétique. Par la catégoricité
-de~$\Th{PA^2}$ établie en
-\olref[sol][met][spa]{cor:sol-pa-categorical},
-\[
-\Sat{N}{!A}\quad\text{si et seulement si}\quad
-\Th{PA^2}\Entails !A.
-\]
-Soit $!P$ la conjonction des neuf axiomes
-de~$\Th{PA^2}$. La dernière condition équivaut
-à $\Entails !P\lif !A$ : pour toute
-!!{structure} arithmétique~$\Struct{M}$,
-on a $\Sat{M}{!P\lif !A}$.
-
-Choisissons $z$, $u$, $u'$, $u''$ et $L$ de leurs sortes
-respectives, absentes de $!P$ et de~$!A$. Remplaçons dans
-$!P\lif !A$ la
-constante~$\Obj{0}$ par la !!{variable}
-individuelle~$z$, le successeur~$\prime$
-par la !!{variable} de fonction unaire~$u$,
-$+$ et $\times$ par les !!{variable}s de
-fonctions binaires $u'$ et~$u''$, et $<$ par la
-!!{variable} de relation binaire~$L$.
-Notons $!P'$ et $!A'$ les résultats de ces
-substitutions. L'!!{sentence} de logique pure
-du second ordre
-\[
-\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P' \lif !A')]]]]]
-\]
-est valide si et seulement si $\Entails !P\lif !A$,
-donc si et seulement si $\Sat{N}{!A}$.
-
-Supposons qu'il existe un système de preuve effectif, correct et
-complet pour la logique du second ordre. Énumérons ses
-démonstrations sans hypothèses et les !!{sentence}s
-arithmétiques. Pour chaque paire constituée d'une démonstration
-et d'un !!{sentence} arithmétique, comparons la conclusion de
-la démonstration à la transformée de l'énoncé. Si elles
-coïncident, renvoyons le code de l'énoncé ; sinon, renvoyons
-celui de $\Obj{0}=\Obj{0}$. La correction garantit que tous les
-codes renvoyés sont ceux d'énoncés vrais. La complétude
-garantit que chaque énoncé vrai apparaît ainsi.
-
-Nous obtenons donc une fonction calculable totale dont l'image
-est l'ensemble des codes des !!{sentence}s vrais dans~$\Struct{N}$.
-La fonction qui associe à chaque indice le code renvoyé est
-représentable dans~$\Th{Q}$ par une !!{formula} du premier
-ordre~$!B_f(x,y)$. Alors $\lexists[x][!B_f(x,y)]$ définirait
-cet ensemble dans~$\Struct{N}$, ce qui contredit le théorème de
-Tarski.
+Soit $!A$ un !!{sentence} dans le langage de l'arithmétique.
+$\Sat{N}{!A}$ si et seulement si $\Th{PA^2} \Entails !A$.
+Soit $!P$ la conjonction des neuf axiomes de~$\Th{PA^2}$.
+$\Th{PA^2} \Entails !A$ si et seulement si $\Entails !P \lif !A$,
+c'est-à-dire $\Sat{M}{!P \lif !A}$. Considérons maintenant l'!!{sentence}
+$\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P' \lif !A')]]]]]$
+obtenu en remplaçant $\Obj{0}$ par $z$, $\prime$ par la variable de fonction
+unaire $u$, $+$ et $\times$ par les variables de fonction binaires
+$u'$ et $u''$, respectivement, et $<$ par la variable de relation binaire~$L$,
+puis en quantifiant universellement. C'est un énoncé valide de la logique pure
+du second ordre si et seulement si l'énoncé initial était valide, si et seulement si
+$\Th{PA^2} \Entails !A$, si et seulement si $\Sat{N}{!A}$. Ainsi, s'il existait
+un système de preuve correct et complet pour la logique du second ordre,
+nous pourrions l'utiliser pour définir une énumération calculable
+$f\colon \Nat \to \Sent[L_A]$ des !!{sentence}s vrais dans~$\Struct{N}$.
+Cette fonction serait représentable dans~$\Th{Q}$ par une !!{formula} du premier
+ordre~$!B_f(x, y)$. Alors la !!{formula}~$\lexists[x][!B_f(x, y)]$ définirait
+l'ensemble des !!{sentence}s du premier ordre vrais dans~$\Struct{N}$,
+ce qui contredit le théorème de Tarski.
 \end{proof}
-
-L'effectivité est essentielle à l'argument. Avec une règle
-autorisant comme axiome tout énoncé valide, on obtiendrait
-un système correct et complet, mais sans énumération
-calculable de ses démonstrations.
 
 \end{document}

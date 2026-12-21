@@ -10,17 +10,20 @@
 
 \olsection{Conversions par réduction}
 
-Une coupure de longueur~$1$ dans une preuve~$\delta$ de
-\Log{N1i} comporte une seule occurrence de formule :
-elle est la conclusion d'une introduction, ou de
-\FalseInt, et la prémisse majeure d'une élimination.
-Une \emph{conversion par réduction} supprime
-ce couple d'inférences. Des coupures peuvent alors
-apparaître ou s'allonger, et des sous-preuves
-peuvent être dupliquées. La diminution de la
-mesure exige donc les conditions de sélection
-de la coupure maximale ; elle ne résulte pas
-de la seule disparition du couple.
+Si une coupure dans une !!{proof} de \Log{N1i} a une longueur~$1$,
+c'est un segment constitué d'une seule occurrence de !!{formula}, et
+cette !!{formula} est à la fois la conclusion d'une inférence
+d'!!{introduction} et la prémisse majeure d'une inférence
+d'!!{elimination}. Dans la preuve de normalisation, ces coupures sont
+«~réduites~» en remplaçant la sous-!!{proof} se terminant par un tel
+couple !!{introduction}/!!{elimination} par une nouvelle !!{proof} dans
+laquelle ce couple d'inférences a été éliminé. Un tel remplacement peut
+créer de nouvelles coupures. Cependant, nous pouvons nous convaincre que
+les nouvelles coupures ont un rang inférieur à celui de la coupure réduite.
+Ainsi, la nouvelle !!{proof} a soit une longueur de coupure plus petite
+(parce qu'une coupure maximale de longueur~$1$ a été supprimée), soit un
+rang de coupure réduit (si la coupure maximale en question était la seule
+coupure maximale).
 
 Prenons le couple \Intro{\lif}, \Elim{\lif},
 avec $!A \ident !B \lif !C$. Une sous-preuve
@@ -38,7 +41,7 @@ $\delta_1$ se termine par
 \BinaryInfC{$!C$}
 \DisplayProof
 \]
-Nous la remplaçons par
+Pour supprimer cette coupure, nous remplaçons la sous-preuve~$\delta_1$ dans~$\delta$ par ce qui suit :
 \[
 \AxiomC{}
 \RightLabel{$\delta_3$}
@@ -47,123 +50,70 @@ Nous la remplaçons par
 \DeduceC{$!C$}
 \DisplayProof
 \]
-La notation $\Subst{\delta_2}{\delta_3}{!B^x}$
-désigne le greffage de toute la preuve~$\delta_3$
-à chacune des occurrences d'hypothèse~$!B$
-de la classe désignée~$x$ dans~$\delta_2$.
-Si cette classe est vide, aucun greffage n'a lieu.
+Par $\Subst{\delta_2}{\delta_3}{!B^x}$, nous entendons la !!{proof}
+qui résulte de~$\delta_2$ en remplaçant chaque hypothèse~$!B$ étiquetée~$x$
+par la !!{proof} entière~$\delta_3$. Cette !!{proof} n'a plus d'hypothèses
+ouvertes de la forme~$!B$ portant l'étiquette~$x$. Elle n'a pas d'autres
+hypothèses étiquetées~$x$, puisque nous supposons, comme d'habitude, que
+deux !!{formula}s n'apparaissent jamais comme hypothèses avec la même
+étiquette. Par conséquent, la nouvelle !!{proof} a les mêmes hypothèses
+ouvertes que~$\delta_1$, chaque inférence de~$\delta_2$ qui décharge des
+hypothèses décharge les mêmes hypothèses dans~$\Subst{\delta_2}{\delta_3}{!B^x}$,
+et chaque inférence de~$\delta_3$ qui décharge des hypothèses donne lieu à
+éventuellement plusieurs copies qui déchargent les hypothèses correspondantes
+dans~$\Subst{\delta_2}{\delta_3}{!B^x}$.
 
-Avant la substitution, nous choisissons les
-étiquettes de façon à éviter toute capture :
-la classe déchargée~$x$ et les autres classes
-déchargées dans la preuve receveuse sont renommées,
-au besoin, pour ne pas rencontrer les hypothèses
-ouvertes de la preuve insérée. Les occurrences
-de la classe désignée sont ainsi supprimées ;
-une hypothèse ouverte de la preuve insérée
-ne se trouve pas déchargée par inadvertance.
-Chaque inférence de décharge de~$\delta_2$
-conserve sa classe correspondante, et chaque
-copie d'une inférence de~$\delta_3$ décharge
-les copies des hypothèses qui lui appartiennent.
-Les constantes propres de la preuve receveuse sont renommées pour
-ne pas apparaître dans les hypothèses ouvertes insérées. Dans chaque
-copie, toutes les étiquettes déchargées internes et toutes les constantes
-propres sont renommées indépendamment, en conservant les étiquettes
-des hypothèses ouvertes, pour rétablir la régularité.
+Toute coupure entièrement contenue dans $\delta_2$, $\delta_3$ ou
+$\delta_4$, ou entièrement extérieure à~$\delta_1$ dans~$\delta$,
+reste inchangée : elle fait encore intervenir les mêmes !!{formula}s,
+passe par les mêmes inférences, et a donc en particulier le même rang
+et la même longueur que la coupure correspondante dans~$\delta$.
+Nous avons supprimé une coupure maximale de longueur~$1$, et avons donc
+soit réduit la longueur de coupure, soit réduit le rang de coupure
+(si la longueur de coupure de~$\delta$ était~$1$ et que c'était la seule
+coupure maximale).
 
-La conclusion reste~$!C$. Les hypothèses
-ouvertes de la nouvelle preuve sont parmi
-celles de~$\delta_1$, mais elles ne sont
-pas nécessairement toutes conservées.
-Si la décharge de~$x$ était vacante, la preuve
-d'argument~$\delta_3$ disparaît ; ses
-dépendances propres peuvent donc disparaître
-également. La projection d'une conjonction
-ou le choix d'une branche de disjonction
-peut aussi supprimer des hypothèses inutiles.
-
-Les coupures entièrement à l'extérieur de
-$\delta_1$ ne sont pas modifiées, sauf celles
-qui traversent la frontière du remplacement,
-qu'il faut examiner séparément.
-À l'intérieur des sous-preuves conservées, chaque copie survivante
-d'une coupure disjointe des frontières de greffage conserve ses
-formules, son rang et sa longueur. Les segments qui rencontrent ces
-frontières peuvent changer.
-Cela n'affirme pas que le \emph{nombre} de
-ces copies demeure le même.
-
-Deux difficultés méritent un examen détaillé.
+Cependant, deux choses peuvent se produire :
 \begin{enumerate}
-  \item Le remplacement des occurrences
-  de~$!B^x$ par~$\delta_3$ peut multiplier
-  les coupures de cette dernière. Si certaines
-  sont maximales, la longueur de coupure
-  de la nouvelle preuve peut augmenter.
-  Utilisons le même ordre de sélection que pour les permutations : parmi
-  les coupures maximales, choisissons celle dont la première occurrence
-  arrive le plus tôt dans le parcours postfixe, en visitant les
-  sous-preuves mineures avant la sous-preuve majeure à chaque élimination.
-  Dans cet exemple, toute la sous-preuve~$\delta_3$ est visitée avant la
-  conclusion de l'introduction choisie. Plus généralement, chaque
-  sous-preuve copiée par une réduction est au-dessus de cette conclusion
-  ou dans une prémisse mineure visitée auparavant. Aucune coupure maximale
-  ne commence donc dans une sous-preuve copiée, même si elle se terminait
-  à l'extérieur. Cela exclut uniformément leur duplication ; les nouvelles
-  coupures aux frontières examinées ensuite ont un rang inférieur.
+  \item En remplaçant toutes les hypothèses $!B^x$ par $\delta_3$, nous
+  avons multiplié toutes les coupures dans~$\delta_3$. Si certaines étaient
+  des coupures maximales, la longueur de coupure de la nouvelle !!{proof}
+  peut être supérieure à celle de l'ancienne !!{proof}. Nous devons garantir
+  que cela ne se produit pas. Nous le faisons en n'appliquant des conversions
+  par réduction qu'aux coupures maximales \emph{les plus à droite},
+  c'est-à-dire aux coupures telles qu'aucune coupure maximale ne se trouve
+  sur une branche de~$\delta$ à droite de la coupure en cours de réduction.
+  S'il y avait une coupure dans~$\delta_3$, elle se trouverait à droite de
+  la coupure réduite ici, et nous ne serions donc pas en train de travailler
+  sur une coupure la plus à droite. En choisissant toujours des coupures les
+  plus à droite, nous garantissons que soit nous diminuons la longueur de
+  coupure de la !!{proof}, soit nous réduisons même le rang de coupure.
 
-  \item Le greffage peut créer une coupure
-  sur~$!B$. Cela arrive si une hypothèse
-  de la classe~$x$ était une prémisse
-  majeure d'élimination et si~$\delta_3$
-  se termine par une introduction,
-  par~\FalseInt, par~\Elim{\lor} ou
-  par~\Elim{\lexists}. Une occurrence
-  qui n'était qu'une hypothèse devient
-  alors un détour immédiat, ou la fin
-  d'un segment plus long. Si~$!B^x$
-  était une prémisse mineure de
-  \Elim{\lor} ou de \Elim{\lexists},
-  le segment déjà présent peut aussi
-  s'allonger. Toutefois,
-  $\depth{!B} < \depth{!B \lif !C}$.
-  Ces coupures sont donc de rang
-  inférieur à celui de la coupure
-  supprimée. Il faut également examiner
-  la frontière inférieure : une
-  éventuelle nouvelle coupure sur le
-  conséquent~$!C$ a elle aussi un rang
-  inférieur à celui de l'implication.
+  \item Si une hypothèse $!B^x$ dans $\delta_2$ est la prémisse majeure
+  d'une inférence d'!!{elimination}, et que la dernière inférence de~$\delta_3$
+  est \Elim{\lor}, \Elim{\lexists} ou une inférence d'!!{introduction},
+  nous avons engendré une nouvelle coupure en greffant~$\delta_3$ sur $\delta_2$
+  à une telle hypothèse. Ce qui n'était qu'une hypothèse dans~$\delta_2$ est
+  maintenant une coupure de longueur~$1$ (conclusion d'une inférence
+  d'!!{introduction} et prémisse majeure d'une inférence d'!!{elimination})
+  ou la dernière occurrence de !!{formula} d'un segment de coupure (prémisse
+  majeure d'une inférence d'!!{elimination} et conclusion de~\Elim{\lor}
+  ou \Elim{\lexists}). Si $!B^x$ était une prémisse mineure de \Elim{\lor}
+  ou \Elim{\lexists}, c'était déjà la première occurrence de !!{formula} d'un
+  segment, et éventuellement d'un segment de coupure. Dans la nouvelle !!{proof},
+  ce segment peut maintenant être plus long. Cependant, observons que la
+  !!{formula} constituant cette nouvelle coupure ou ce segment de coupure
+  existant est~$!B$, et $\depth{!B} < \depth{!B \lif !C}$. Par conséquent,
+  bien que nous ayons potentiellement ajouté des coupures ou augmenté la
+  longueur de coupures, aucune de celles-ci n'est une coupure maximale.
+  Nous avons donc soit diminué le rang de coupure, soit, s'il reste des
+  coupures de même rang, diminué la longueur de coupure.
 \end{enumerate}
 
-Avec ce choix de la coupure, aucune coupure
-maximale n'est dupliquée et les nouvelles
-coupures ont un rang inférieur. Si d'autres
-coupures de l'ancien rang maximal demeurent,
-la longueur de coupure diminue ; sinon,
-le rang de coupure baisse.
-
-Une conversion par réduction est aussi appelée
-\emph{conversion de détour}.
-Quelques schémas sont donnés dans la
-\olref{tab:reduction-conversions} ;
-les autres sont laissés en exercice.
-Pour les schémas quantifiés, les substitutions
-de termes sont effectuées sans capture.
-Les constantes propres intérieures sont
-choisies fraîches par rapport au terme inséré.
-Dans le cas universel, la généralisation
-supprimée permet de substituer le terme
-fermé à sa constante propre dans la
-sous-preuve. Dans le cas existentiel, on
-effectue d'abord cette substitution dans
-la branche mineure, puis le greffage aux
-occurrences désignées de l'hypothèse ainsi
-instanciée. Les conditions de fraîcheur
-préservent les hypothèses restantes et
-la conclusion. Les conventions de greffage sans capture ci-dessus
-s'appliquent aux preuves obtenues et à chaque copie insérée.
+Le procédé consistant à réduire une coupure de longueur~$1$ est appelé une
+\emph{conversion par réduction} (ou \emph{conversion de détour}).
+Les schémas pour quelques paires de règles sont donnés dans la
+\olref{tab:reduction-conversions}. (Les autres sont laissés en exercice.)
 
 \begin{table}
 \begin{multline*}
@@ -316,16 +266,16 @@ Donnez la conversion par réduction pour
 \Intro{\lnot} suivie de \Elim{\lnot}.
 \end{prob}
 
-Il reste le cas où l'occurrence de coupure~$!A$
-provient de~\FalseInt. Il se traite de façon
-analogue au cas d'une introduction.
-Par exemple, on remplace
+Il reste encore un cas à considérer. La définition de coupure inclut le cas
+où la longueur de la coupure est~$1$ et où $!A$ est la conclusion de~\FalseInt{}
+en même temps que la prémisse majeure d'une inférence d'!!{elimination}. Ce cas
+se traite de manière analogue à celui où $!A$ est la conclusion d'une règle
+d'!!{introduction}. Par exemple, on remplace
 \[
 \bottomAlignProof
 \AxiomC{}
 \RightLabel{$\delta_2$}
 \DeduceC{$\lfalse$}
-\RightLabel{\FalseInt}
 \UnaryInfC{$!B \lif !C$}
 \AxiomC{}
 \RightLabel{$\delta_3$}
@@ -338,14 +288,11 @@ Par exemple, on remplace
 \AxiomC{}
 \RightLabel{$\delta_2$}
 \DeduceC{$\lfalse$}
-\RightLabel{\FalseInt}
 \UnaryInfC{$!C$}
 \DisplayProof
 \]
-Une précaution supplémentaire est nécessaire
-si $!A \ident (!B \lor !C)$ ou
-$!A \ident \lexists[x][!B(x)]$.
-Dans le cas disjonctif, le remplacement
+Nous devons être un peu prudents dans les cas où $!A \ident (!B \lor !C)$ ou
+$!A \ident \lexists[x][!B(x)]$. Par exemple, si nous remplacions
 \[
 \bottomAlignProof
 \AxiomC{}
@@ -356,10 +303,10 @@ Dans le cas disjonctif, le remplacement
 \AxiomC{$\Discharge{!B}{x}$}
 \RightLabel{$\delta_3$}
 \DeduceC{$!D$}
-\AxiomC{$\Discharge{!C}{y}$}
+\AxiomC{$\Discharge{!C}{x}$}
 \RightLabel{$\delta_4$}
 \DeduceC{$!D$}
-\DischargeRule{\Elim{\lor}}{x\,y}
+\RightLabel{\Elim{\lor}}
 \TrinaryInfC{$!D$}
 \DisplayProof
 \quad\text{par}\quad
@@ -371,18 +318,10 @@ Dans le cas disjonctif, le remplacement
 \UnaryInfC{$!D$}
 \DisplayProof
 \]
-pourrait créer une coupure sur~$!D$ ;
-rien ne garantit
-$\depth{!D} < \depth{!B \lor !C}$.
-Il faut donc procéder comme dans la
-réduction \Intro{\lor}/\Elim{\lor} :
-on produit l'un des deux disjoints par
-absurdité, puis on greffe sa preuve dans
-la branche correspondante.
-Notons les deux preuves prolongées de
-l'absurde par le disjoint choisi à l'aide
-d'un exposant sur le nom de la sous-preuve.
-On obtient alors l'un des deux schémas :
+nous pourrions introduire une nouvelle coupure de !!{formula} de coupure~$!D$,
+et rien ne garantit que $\depth{!D} < \depth{!B \lor !C}$ ! Nous devons donc
+procéder ici de la même manière que pour une réduction \Intro{\lor}/\Elim{\lor}
+et remplacer par
 \[
 \bottomAlignProof
 \AxiomC{}
@@ -390,7 +329,7 @@ On obtient alors l'un des deux schémas :
 \DeduceC{$\lfalse$}
 \RightLabel{\FalseInt}
 \UnaryInfC{$!B$}
-\RightLabel{$\Subst{\delta_3}{\delta_2^{!B}}{!B^x}$}
+\RightLabel{$\delta_3$}
 \DeduceC{$!D$}
 \DisplayProof
 \quad\text{ou}\quad
@@ -400,30 +339,10 @@ On obtient alors l'un des deux schémas :
 \DeduceC{$\lfalse$}
 \RightLabel{\FalseInt}
 \UnaryInfC{$!C$}
-\RightLabel{$\Subst{\delta_4}{\delta_2^{!C}}{!C^y}$}
+\RightLabel{$\delta_4$}
 \DeduceC{$!D$}
 \DisplayProof
 \]
-La notation de substitution indique le
-greffage aux hypothèses désignées ; le
-trait pointillé ne représente pas une
-nouvelle règle allant arbitrairement
-du disjoint à~$!D$.
-Si la classe désignée est vide, la branche
-mineure suffit à elle seule.
-
-Dans le cas existentiel, on choisit un
-terme fermé, on l'emploie pour instancier
-la branche mineure à la place de la
-constante propre, puis on dérive l'instance
-de la matrice par~\FalseInt{} et on la
-greffe aux hypothèses désignées.
-Les seules coupures nouvelles au point
-de greffage portent ainsi sur une instance
-de la matrice, de rang inférieur à celui
-de l'existentielle. Aux autres frontières,
-les conditions de sélection excluent
-l'allongement d'un segment de rang maximal.
 
 
 

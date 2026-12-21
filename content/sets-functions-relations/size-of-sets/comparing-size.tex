@@ -43,8 +43,8 @@ c'est-à-dire si $\cardle{A}{B}$ et $\cardneq{A}{B}$.
 
 Cette relation est manifestement irréflexive et transitive. (La
 vérification est laissée en exercice.) Avec cette notation, un ensemble
-$A$ est !!{enumerable} si et seulement si $\cardle{A}{\Nat}$ et, avec
-l'axiome du choix, $A$ est !!{nonenumerable} si et seulement si
+$A$ est !!{enumerable} si et seulement si $\cardle{A}{\Nat}$, et
+$A$ est !!{nonenumerable} si et seulement si
 $\cardless{\Nat}{A}$.
 %
 %
@@ -85,15 +85,16 @@ Ainsi, $\cardle{A}{\Pow{A}}$.
   \[
   \overline{A} = \Setabs{x \in A}{x \notin g(x)}.
   \]
-  Comme $g(x)$ est défini pour tout $x \in A$, cette définition
-  donne bien une partie de~$A$. Pourtant, $\overline{A}$ ne peut
+  Comme $g(x)$ est défini pour tout $x \in A$, $\overline{A}$ est
+  clairement une partie bien définie de~$A$. Pourtant, elle ne peut
   pas appartenir à l'image de~$g$. Soit $x \in A$ quelconque ;
   montrons que $\overline{A} \neq g(x)$. Si $x \in g(x)$,
-  il ne satisfait pas la condition $x \notin g(x)$, donc
-  $x \notin \overline{A}$. Inversement, si
-  $x \notin g(x)$, alors $x \in A$ et $x \notin g(x)$,
-  donc $x \in \overline{A}$. Comme $x$ était quelconque, pour chaque
-  $x \in A$, on a $x \in g(x)$ si et seulement si
+  il ne satisfait pas la condition $x \notin g(x)$, et donc par la
+  définition de~$\overline{A}$, on a $x \notin \overline{A}$. Si
+  $x \in \overline{A}$, il doit satisfaire la propriété définissant
+  $\overline{A}$, c'est-à-dire $x \in A$ et $x \notin g(x)$.
+  Comme $x$ était quelconque, cela montre que pour chaque
+  $x \in \overline{A}$, on a $x \in g(x)$ si et seulement si
   $x \notin \overline{A}$, et donc $g(x) \neq \overline{A}$.
   %
   %
@@ -132,8 +133,8 @@ Ainsi, $\cardle{A}{\Pow{A}}$.
   d'être des éléments de~$\PosInt$. L'ensemble $\overline{A}$
   est défini de manière à différer de~$g(x)$ pour chaque
   $x \in A$, car $x \in g(x)$ si et seulement si
-  $x \notin \overline{A}$. Là encore, pour chaque $x \in A$,
-  cet élément appartient à l'un des ensembles $g(x)$ et
+  $x \notin \overline{A}$. Là encore, il y a toujours !!a{element} de~$A$
+  qui est !!a{element} de l'un des ensembles $g(x)$ et
   $\overline{A}$, mais pas à l'autre. De même que
   $\overline{Z}$ ne peut pas figurer dans la liste $Z_1$, $Z_2$,
   \dots, $\overline{A}$ ne peut pas appartenir à l'image de~$g$.}{}

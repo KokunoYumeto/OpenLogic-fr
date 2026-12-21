@@ -45,7 +45,7 @@ qu’il ne s’agit pas encore d’une définition valable en toute généralit�
 Pour définir ainsi une fonction, il faut qu’il existe un et un seul~$x$
 tel que $f(x) = y$ : la valeur de~$g$ doit être déterminée de manière
 unique. Elle doit en outre être définie pour chaque $y \in B$.
-S’il existe $x_1,x_2 \in A$ tels que $x_1 \neq x_2$ mais
+S’il existe $x_1$ et $x_2 \in A$ tels que $x_1 \neq x_2$ mais
 $f(x_1) = f(x_2)$, la valeur $g(y)$ n’est pas déterminée de manière
 unique pour $y = f(x_1) = f(x_2)$. Et s’il n’existe aucun~$x$ tel que
 $f(x) = y$, la valeur $g(y)$ n’est pas définie du tout.
@@ -62,14 +62,14 @@ telle que $f(h(y)) = y$ ? Une telle fonction $h$ est un
 \end{explain}
 
 \begin{prop}
-Si $f\colon A \to B$ est !!{injective} et si $A$ est non vide,
+Si $f\colon A \to B$ est !!{injective} et $A \neq \emptyset$,
 alors $f$ possède un \emph{inverse à gauche}~$g\colon B \to A$ tel que
 $g(f(x)) = x$ pour tout $x \in A$.
 %
 \end{prop}
 
 \begin{proof}
-Supposons $f\colon A \to B$ !!{injective}, avec $A$ non vide.
+Supposons $f\colon A \to B$ !!{injective} et $A \neq \emptyset$.
 Considérons $y \in B$. Si $y \in \ran{f}$, il existe $x \in A$ tel que
 $f(x) = y$. L’injectivité de $f$ assure l’unicité d’un tel~$x \in A$.
 On peut donc poser $g(y) = x$ : $g(y)$ est « le » $x \in A$ tel que
@@ -112,8 +112,8 @@ l’axiome du choix, une question que nous
 \oliflabeldef{sth:choice::chap}{reprendrons dans le
 \olref[sth][choice][]{chap}}{laisserons ici de côté}.
 Dans de nombreux cas particuliers, par exemple lorsque $A = \Nat$,
-lorsque $A$ est fini ou lorsque $f$ est !!{bijective}, l’axiome du choix
-n’est toutefois pas nécessaire. Dans ce dernier cas, pour chaque $y \in B$,
+ou est fini, ou lorsque $f$ est !!{bijective}, l’axiome du choix
+n’est toutefois pas nécessaire. Dans le cas particulier où $f$ est !!{bijective}, pour chaque $y \in B$,
 l’ensemble $\Setabs{x}{f(x) = y}$ possède exactement un !!{element} :
 il n’y a donc aucun choix à faire.}
 Par définition, si $x = h(y)$, alors $f(x) = y$ ; ainsi,
@@ -153,11 +153,8 @@ On peut obtenir des inverses d’une manière légèrement plus générale.
 Nous avons vu dans la \olref[kin]{sec} que toute fonction $f$ induit
 !!a{surjection} $f'\colon A \to \ran{f}$, en posant $f'(x) = f(x)$
 pour tout $x \in A$. Si $f$ est !!{injective}, $f'$ est manifestement
-!!{bijective} et possède donc un inverse, d’après la
-\olref{prop:bijection-inverse}. Cet inverse est unique, comme le
-montrera la \olref{prop:inverse-unique}.
-%
-%
+!!{bijective} et possède donc un unique inverse d’après la
+\olref{prop:bijection-inverse}.
 Par un très léger abus de notation,
 on appelle parfois simplement l’inverse de $f'$ « l’inverse de~$f$ ».
 \end{explain}

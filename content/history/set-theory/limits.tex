@@ -15,9 +15,9 @@ De nos jours, la solution habituelle au problème précédent consiste
 
 Nous avons vu que, lorsque $\beta$ diminue, les approximations de la
 pente s'améliorent. Quand $\beta$ se rapproche autant que l'on veut
-de~$0$, le quotient différentiel tend vers la pente recherchée. Au lieu de nous
+de~$0$, la valeur de $f'(c)$ tend vers la pente recherchée. Au lieu de nous
 demander ce qui se passe \emph{pour} $\beta = 0$, il suffit donc
-d'étudier la \emph{tendance} du quotient différentiel lorsque
+d'étudier la \emph{tendance} de $f'(c)$ lorsque
 $\beta$ s'approche de~$0$.
 
 Formulé de manière générale, le problème consiste à donner un sens
@@ -36,7 +36,7 @@ l'on veut de~$\ell$ en choisissant $x$ suffisamment proche de~$c$.
 Plus précisément, nous posons que
 $\lim_{x \rightarrow c} g(x) = \ell$ signifie :
 \[
-(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(0 < |x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
+(\forall\epsilon > 0)(\exists \delta > 0)\forall x \left(|x - c| < \delta \lif |g(x) - \ell| < \epsilon \right).
 \]
 Les barres verticales indiquent ici la valeur absolue : $|x| = x$
 si $x \geq 0$, et $|x| =-x$ si $x < 0$. Voici le graphe de
@@ -46,7 +46,7 @@ si $x \geq 0$, et $|x| =-x$ si $x < 0$. Voici le graphe de
 	\draw[->, gray] (-2.5,0) -- (2.5,0) node[right] {$x$};
 	\draw[->, gray] (0,-.2) -- (0,2.5) node[above] {$|x|$};
 
-	\foreach \x/\xtext in {-2/-2, -1/-1, 1/1, 2/2}
+	\foreach \x/\xtext in {-2/-2, -1,1, 1/1, 2/2}
 	\draw[shift={(\x,0)}] (0pt,2pt) -- (0pt,-2pt) node[below] {{$\xtext$}};
 
 	\foreach \y/\ytext in {1/1, 2/2}
@@ -57,9 +57,9 @@ si $x \geq 0$, et $|x| =-x$ si $x < 0$. Voici le graphe de
 \end{center}
 La définition dit donc, en première approximation, que l'on peut
 rendre l'«~erreur~» inférieure à $\epsilon$ (c'est-à-dire obtenir
-$|g(x) - \ell| < \epsilon$) en choisissant des arguments distincts
-de~$c$ et situés à une distance inférieure à $\delta$ de~$c$
-(c'est-à-dire tels que $0<|x-c|<\delta$).
+$|g(x) - \ell| < \epsilon$) en choisissant des arguments
+situés à une distance au plus égale à $\delta$ de~$c$
+(c'est-à-dire tels que $|x - c| < \delta$).
 
 Une fois la notion de limite définie, nous pouvons nous passer
 entièrement des infinitésimaux et poser que la pente de $f$ au

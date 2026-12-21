@@ -11,13 +11,13 @@
 
 Rappelons que la substitution consiste à remplacer par un terme~$t$
 toutes les occurrences libres d'!!a{variable}~$u$ dans
-!!a{formula}~$!A$, à condition que $t$ soit libre pour~$u$ dans~$!A$ ; le résultat s'écrit $\Subst{!A}{t}{u}$. Cette
+!!a{formula}~$!A$, notée $\Subst{!A}{t}{u}$. Cette
 opération, effectuée sur les numéros de G\"odel des !!{variable}s,
 des !!{formula}s et des termes, est récursive primitive.
 
 \begin{prop}\ollabel{prop:subst-primrec}
 Il existe une fonction récursive primitive $\fn{Subst}(x, y, z)$
-telle que, lorsque $t$ est libre pour~$u$ dans~$!A$
+telle que
 \[
 \fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
 \]

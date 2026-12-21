@@ -21,14 +21,14 @@ Tout !!{element} d'un ordinal est un ordinal.
 \begin{proof}
 Soit $\alpha$ un ordinal, avec $b \in \alpha$. Puisque $\alpha$
 est transitif, $b \subseteq \alpha$. La relation $\in$ est donc un
-bon ordre sur $b$, puisqu'elle est un bon ordre sur $\alpha$.
+bon ordre sur $b$, puisque $\in$ est un bon ordre sur $\alpha$.
 
 Pour voir que $b$ est transitif, supposons $x \in c \in b$. Comme
 $b \subseteq \alpha$, nous avons $c \in \alpha$. La transitivité de
 $\alpha$ donne alors $c \subseteq \alpha$, donc $x \in \alpha$.
-Ainsi, $x, c, b \in \alpha$. Or $\in$ est un bon ordre sur $\alpha$
-et, par la \olref[sth][ordinals][wo]{wo:strictorder}, une relation
-transitive sur $\alpha$. De $x \in c \in b$, il suit donc que
+Ainsi, $x, c, b \in \alpha$. Or $\in$ est un bon ordre sur $\alpha$,
+de sorte que $\in$ est une relation transitive sur $\alpha$
+par la \olref[sth][ordinals][wo]{wo:strictorder}. De $x \in c \in b$, il suit donc que
 $x \in b$. En général, $c \subseteq b$.
 \end{proof}
 
@@ -59,13 +59,9 @@ ordinaux.
 %\olref{ordinductionschema1}.
 Supposons que $\phi(\alpha)$ soit vraie pour un ordinal $\alpha$. Si
 $(\forall \beta \in \alpha) \lnot \phi(\beta)$, c'est terminé.
-Sinon, parmi les éléments de $\alpha$ qui satisfont $\phi$,
-il en existe un plus petit pour $\in$, puisque $\alpha$ est un ordinal.
-Cet élément est lui-même un ordinal par le
-\olref{ordmemberord}.
-% Réaudit : la source choisit déjà le plus petit témoin de phi dans alpha.
-% L'expansion explicite par séparation, correcte mais facultative, est
-% conservée dans le dossier de propositions et retirée du corps traduit.
+Sinon, comme $\alpha$ est un ordinal, il possède un plus petit
+!!{element} pour $\in$ qui satisfait $\phi$, et cet élément est
+un ordinal par le \olref{ordmemberord}.
 %
 %
 %
@@ -172,7 +168,7 @@ Il n'existe pas d'ensemble de tous les ordinaux.
 Par l'absurde, supposons que $O$ soit l'ensemble de tous les
 ordinaux. Si $\alpha \in \beta \in O$, alors $\alpha$ est un ordinal
 par le \olref{ordmemberord}, donc $\alpha \in O$. Ainsi, $O$ est
-transitif, et c'est donc un ordinal par le \olref{corordtransitiveord}.
+transitif, et $O$ est donc un ordinal par le \olref{corordtransitiveord}.
 Il s'ensuit que $O \in O$, ce qui contredit le \olref{ordordered}.
 \end{proof}
 \noindent

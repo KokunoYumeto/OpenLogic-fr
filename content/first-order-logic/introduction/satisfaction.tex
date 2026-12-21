@@ -23,7 +23,7 @@ constituée exactement de ces trois éléments :
 $\Domain{M}$, $\Assign{\Obj a}{M} \in \Domain{M}$ et
 $\Assign{\Obj P}{M} \subseteq \Domain{M}$. Le cas général sera plus
 complexe, puisqu'il y aura de nombreux !!{predicate}s et de nombreuses
-!!{constant}s, que les !!{predicate}s pourront avoir une arité supérieure à un
+!!{constant}s, que les !!{constant}s pourront avoir plus d'une place
 et que le langage comportera aussi des !!{function}s.
 
 Cela suffit pour définir la satisfaction des !!{formula}s qui ne
@@ -67,7 +67,7 @@ mais aussi à~$\Obj v_0$. Nous introduisons à cette fin les
 \emph{assignations} de !!{variable}s. Une assignation de
 !!{variable}s est simplement une fonction~$s$ qui associe à chaque
 !!{variable} un !!{element} de~$\Domain{M}$, donc, dans notre exemple,
-l'un des éléments $0$, $1$ ou~$2$. Comme nous ne savons pas à l'avance
+l'un des éléments $1$, $2$ ou~$3$. Comme nous ne savons pas à l'avance
 quelles !!{variable}s pourront figurer dans !!a{formula}, nous ne
 pouvons pas restreindre les !!{variable}s auxquelles $s$ attribue une
 valeur. La solution la plus simple consiste à exiger que $s$ attribue
@@ -98,11 +98,13 @@ est nécessaire. Nous voulons que
 $\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ vaille si et
 seulement si
 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[s']$ vaut pour \emph{une certaine}
-assignation~$s'$ qui coïncide avec~$s$ sur toutes les !!{variable}s
-autres que~$\Obj v_0$. La valeur de~$\Obj v_0$ dans~$s'$ peut
-différer de~$s(\Obj v_0)$. Pour $m \in \Domain{M}$, notons
-$\Subst{s}{m}{\Obj v_0}$ l'assignation ainsi obtenue en donnant la
-valeur~$m$ à~$\Obj v_0$. Nous pouvons alors ajouter la clause :
+manière~$s'$ d'assigner une valeur à~$\Obj v_0$. Mais la valeur
+assignée à~$\Obj v_0$ n'est pas nécessairement celle que désigne
+$s(\Obj v_0)$. Introduisons une notation pour cela : si
+$m \in \Domain{M}$, notons $\Subst{s}{m}{\Obj v_0}$ l'assignation qui
+est exactement comme~$s$ (pour toutes les !!{variable}s autres
+que~$\Obj v_0$), sauf qu'à $\Obj v_0$ elle assigne~$m$. Nous pouvons
+alors ajouter la clause :
 \begin{enumerate}\setcounter{enumi}{4}
   \item $\Sat{M}{\lexists[\Obj v_i][!A]}[s]$ si et seulement si
   $\Sat{M}{!A}[\Subst{s}{m}{\Obj v_i}]$ pour un certain
@@ -113,7 +115,7 @@ $s(\Obj v_i) = 0$ pour tout~$i \in \Nat$.
 $\Sat{M}{\lexists[\Obj v_0][\Atom{\Obj P}{\Obj v_0}]}[s]$ vaut si et
 seulement s'il existe $m \in \Domain{M}$ tel que
 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{m}{\Obj v_0}]$.
-Un tel $m$ existe : nous pouvons choisir $m = 1$ ou $m = 2$. Remarquons
+Et il en existe bien un : nous pouvons choisir $m = 1$ ou $m = 2$. Remarquons
 que l'énoncé est vrai même si la valeur~$s(\Obj v_0)$ que $s$
 elle-même attribue à~$\Obj v_0$, ici $0$, ne convient pas. Nous avons
 $\Sat{M}{\Atom{\Obj P}{\Obj v_0}}[\Subst{s}{1}{\Obj v_0}]$, mais non

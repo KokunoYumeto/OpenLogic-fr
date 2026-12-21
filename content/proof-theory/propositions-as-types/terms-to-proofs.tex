@@ -12,10 +12,9 @@
 
 Considérons le sens inverse : reconstruire à partir d'un terme
 de preuve~$N$ une preuve dans \Log{N2i}.
-On fixe un contexte contenant une affectation $x:!A$
-pour chaque variable libre~$x$ de~$N$. On vérifie ensuite
-que $N$ est bien typé dans ce contexte.
-Le typage donne l'arbre de la dérivation annotée.
+En général, cela n'est possible que relativement à un contexte
+qui contient des couples $x : !A$ pour chaque variable~$x$ qui
+apparaît libre dans le terme de preuve donné.
 Commençons cependant par un exemple sans variable libre :
 \[
 \lambd[\typeof{x}{!A \land
@@ -54,7 +53,7 @@ La reconstruction se poursuit :
   !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
   \DisplayProof
   \]
-Le terme de preuve $\proj{2}{x}$ indique que le séquent
+Le terme de preuve $\pi_2(x)$ indique que le séquent
 supérieur gauche est obtenu par \Elim{\land}[2] :
 sa prémisse a donc la forme $!D \land !C_1$.
 À droite, l'inférence qui produit $!C_2$ est
@@ -97,5 +96,4 @@ pour la même raison. La preuve est entièrement reconstruite :
   !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
   \DisplayProof
   \]
-En effaçant les termes de preuve des conséquents, on retrouve la dérivation de \Log{N2i}.
 \end{document}

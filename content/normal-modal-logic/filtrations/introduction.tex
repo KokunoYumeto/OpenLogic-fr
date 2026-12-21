@@ -35,8 +35,8 @@ Si nous étudions non pas \Log{K}, mais une logique définie par une
 classe de modèles, par exemple les modèles réflexifs et transitifs,
 il faut également pouvoir tester si la relation d'accessibilité est
 du type requis. C'est possible lorsque les cadres considérés sont
-définis par une famille finie explicitement donnée de !!{formula}s modales : on peut, par exemple,
-tester si \Ax{T} et \Ax{4} sont valides dans un cadre fini. L'idée
+définissables par des !!{formula}s modales (par exemple, nous pouvons
+tester si \Ax{T} et \Ax{4} sont valides dans le cadre). L'idée
 serait donc de parcourir tous les cadres finis, de vérifier pour
 chacun s'il appartient à la classe voulue, puis d'énumérer tous les
 modèles possibles sur ce cadre et de tester si $!A$ est vraie dans
@@ -59,8 +59,8 @@ cette transformation est possible, tout modèle où $!A$ est fausse
 donne un modèle fini où $!A$ est également fausse. Ce dernier
 figurera dans notre énumération, qui finira donc par déceler la
 non-validité de toute formule non valide. En revanche, la procédure ne
-s'arrêtera pas si la formule est valide. Si nous obtenons en plus une
-borne effective sur la taille du modèle fini produit, ne dépendant
+s'arrêtera pas si la formule est valide. Si nous avons en plus une
+taille maximale que le modèle fini produit peut avoir, ne dépendant
 que de la !!{formula}~$!A$, nous saurons jusqu'à quelle taille
 examiner les modèles finis pour chercher un contre-modèle. Si aucun
 n'apparaît avant cette borne, il n'en existe pas. La procédure pourra
@@ -72,9 +72,9 @@ même manière sous les aspects pertinents. Si une infinité de mondes
 de~$\mModel{M}$ ont le même comportement pertinent, nous pouvons
 peut-être répartir \emph{tous} les mondes en un nombre fini de classes
 d'équivalence, dont certaines peuvent être infinies. Autrement dit,
-on pourrait essayer de définir une partition adéquate de l'ensemble des mondes :
-elle comporte un nombre fini de classes, chacune pouvant être finie
-ou infinie. On définit alors un nouveau modèle~$\mModel{M^*}$ dont
+on pourrait essayer de partitionner convenablement l'ensemble des mondes :
+chaque classe contient une infinité de mondes, mais il n'y a qu'un nombre
+fini de classes. On définit alors un nouveau modèle~$\mModel{M^*}$ dont
 les mondes sont ces classes. Leur nombre fini donne un modèle fini.
 La classe du monde~$w$ sera notée $[w]$. Nous voudrons avoir
 $\mSat{M}{!A}[w]$ si et seulement si
@@ -83,25 +83,23 @@ contre-modèle de~$!A$ dès que l'ancien l'est. Il faudra pour cela
 définir convenablement la partition et la relation d'accessibilité
 de~$\mModel{M^*}$.
 
-Pour comprendre le mécanisme, supposons d'abord que l'accessibilité
-soit universelle : tout monde accède à tout monde. Alors
-$\mSat{M}{\Box !B}[w]$ si et seulement si, pour tout $v \in W$,
-$\mSat{M}{!B}[v]$ ; il en va de même pour $\mModel{M^*}$, en
-remplaçant les mondes par leurs classes $[w]$ et $[v]$. Comme première
-idée, disons que deux mondes $u$ et $v$ sont équivalents, c'est-à-dire
-appartiennent à la même classe, s'ils s'accordent sur toutes les
-!!{propositional variable}s de~$\mModel{M}$ pertinentes pour la formule étudiée :
-$\mSat{M}{p}[u]$ si et seulement si $\mSat{M}{p}[v]$ pour chacune de
-ces variables. Posons, pour toute variable propositionnelle,
+Pour comprendre le mécanisme, imaginons d'abord que nous n'ayons
+pas de relation d'accessibilité. $\mSat{M}{\Box !B}[w]$ si et
+seulement si, pour un certain $v \in W$, $\mSat{M}{\Box !B}[v]$ ;
+et il en va de même pour $\mModel{M^*}$, mais avec $[w]$ et $[v]$.
+Comme première idée, disons que deux mondes $u$ et $v$ sont équivalents,
+c'est-à-dire appartiennent à la même classe, s'ils s'accordent sur
+toutes les !!{propositional variable}s de~$\mModel{M}$, c'est-à-dire
+$\mSat{M}{p}[u]$ si et seulement si $\mSat{M}{p}[v]$. Posons
 $V^*(p) = \Setabs{[w]}{\mSat{M}{p}[w]}$. Nous voulons montrer que
 $\mSat{M}{!A}[w]$ si et seulement si
 $\mSat{M^*}{!A}[{[w]}]$. Une récurrence convient. Dans le cas de
 base, $!A \equiv p$. Supposons d'abord $\mSat{M}{p}[w]$. Par
-définition, $[w] \in V^*(p)$ ; donc $\mSat{M^*}{p}[{[w]}]$.
+définition, $[w] \in V^*$ ; donc $\mSat{M^*}{p}[{[w]}]$.
 Réciproquement, si $\mSat{M^*}{p}[{[w]}]$, alors $[w] \in V^*(p)$ :
 il existe donc un $v$ équivalent à~$w$ tel que $\mSat{M}{p}[v]$.
-Dire que $w$ est équivalent à $v$ signifie que $w$ et $v$ rendent vraies les
-mêmes !!{propositional variable}s pertinentes ; d'où
+Dire que $w$ est équivalent à $v$ signifie que $w$ et $v$ rendent vraies
+toutes les mêmes !!{propositional variable}s ; d'où
 $\mSat{M}{p}[w]$. Pour l'étape de récurrence, considérons par exemple
 $!A \ident \lnot !B$. On a $\mSat{M}{\lnot !B}[w]$ si et seulement si
 $\mSat/{M}{!B}[w]$, si et seulement si
@@ -110,8 +108,7 @@ si $\mSat{M^*}{\lnot !B}[{[w]}]$. Les autres connecteurs non modaux
 se traitent de même. Le cas de $\Box$ fonctionne également : si
 $\mSat{M^*}{\Box !B}[{[w]}]$, alors, pour tout $[u]$,
 $\mSat{M^*}{!B}[{[u]}]$. L'hypothèse de récurrence donne, pour tout
-$u$, $\mSat{M}{!B}[u]$ ; donc $\mSat{M}{\Box !B}[w]$. La
-réciproque se montre de la même manière.
+$u$, $\mSat{M}{!B}[u]$ ; donc $\mSat{M}{\Box !B}[w]$.
 
 Dans le cas général, où il faut également définir la relation
 d'accessibilité du modèle~$\mModel{M^*}$, la situation est plus
@@ -122,22 +119,12 @@ rend $!A$ vraie en~$[w]$ si et seulement si $\mModel{M}$ rend
 $!A$ vraie en~$w$. Il faut
 toutefois prouver que de telles filtrations \emph{existent}, autrement
 dit que l'on peut définir~$R^*$ de façon à satisfaire ces conditions.
-Pour cela, les mondes $u$ et $v$ sont équivalents exactement lorsqu'ils
-s'accordent sur toutes les sous-!!{formula}s de~$!A$, y compris les
-!!{propositional variable}s qui figurent dans~$!A$.
+Pour cela, toutefois, nous devons exiger que les mondes $u$, $v$
+soient équivalents non seulement lorsqu'ils s'accordent sur toutes les
+!!{propositional variable}s, mais sur toutes les sous-!!{formula}s de~$!A$.
 Comme $!A$ n'a qu'un nombre fini de sous-!!{formula}s, la filtration
 reste finie. Il existe plusieurs façons de définir une filtration ;
 pour que sa relation d'accessibilité ait les propriétés requises,
 par exemple la réflexivité ou la transitivité, il faudra choisir
 judicieusement la définition de~$R^*$.
-\begin{explain}
-Pour une formule à $m$ variables et une taille $n$ fixée,
-on examine $2^{n^2}$ relations et, pour chacune,
-$2^{nm}$ valuations sur les variables pertinentes. Une borne
-effective sur la taille des contre-modèles transforme cette
-énumération en un test fini. Dans l'exemple où l'accessibilité
-est universelle, tout monde accède à tous les autres, ainsi
-qu'à lui-même. La vérité d'une nécessité ne dépend donc pas
-du monde où on l'évalue.
-\end{explain}
 \end{document}

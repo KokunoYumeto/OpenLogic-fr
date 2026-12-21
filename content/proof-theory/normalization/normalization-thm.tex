@@ -25,10 +25,7 @@ toujours possible.
 \begin{thm}\ollabel{thm:normalization}
 Toute !!{proof}~$\delta$ de \Log{N1i} peut
 être normalisée, c'est-à-dire transformée
-en une !!{proof}~$\delta'$ sans coupure,
-de même conclusion, dont les hypothèses
-ouvertes sont parmi celles de la preuve
-initiale.
+en une !!{proof}~$\delta'$ sans coupure.
 \end{thm}
 
 \begin{proof}
@@ -39,77 +36,36 @@ porte sur toutes les preuves de rang plus
 petit, ou de même rang et de longueur de
 coupure plus petite.
 
-Si la longueur de coupure est~$0$, la preuve
-n'a aucune coupure : elle est déjà normale.
-Supposons donc sa longueur de coupure~$>0$.
-
-Choisissons une coupure maximale dont la première occurrence est la
-première rencontrée dans le parcours postfixe défini pour les conversions
-par permutation : à chaque élimination, toutes les prémisses mineures
-sont visitées avant la prémisse majeure.
-
-Si le segment choisi a une longueur~$>1$,
-on applique la conversion par permutation
-correspondante. S'il a une longueur~$1$,
-on applique la conversion par réduction
-correspondante. Les conditions du choix
-empêchent de dupliquer une coupure
-maximale ou d'allonger un segment maximal
-passant par une prémisse voisine.
-Les segments visés sont raccourcis ou
-supprimés ; les nouvelles coupures
-créées par une réduction ont un rang
-inférieur. On obtient donc une preuve
-de rang plus petit, ou de même rang et
-de longueur de coupure plus petite.
-Après les renommages nécessaires pour
-éviter la capture et rétablir la régularité,
-l'hypothèse de récurrence s'applique.
-Les conversions préservent la conclusion
-et n'ajoutent aucune hypothèse ouverte.
+Si la longueur de coupure est~$0$, il n'y a aucune coupure,
+$\delta$ est déjà normale. Supposons donc que le rang de
+coupure et la longueur de coupure de~$\delta$ sont~$>0$.
+Choisissons un segment de coupure maximal le plus haut et le plus à droite.
+Si le segment de coupure a une longueur~$>1$, appliquons une conversion
+par permutation. Si le segment de coupure a une longueur~$1$, appliquons
+la conversion par réduction correspondante. Cela donne une nouvelle
+!!{proof} qui a soit le même rang de coupure mais une longueur de
+coupure plus petite, soit un rang de coupure plus petit, et l'hypothèse
+de récurrence s'applique.
 \end{proof}
 
-La démonstration donne une stratégie
-particulière : elle traite toujours une
-coupure maximale choisie de cette façon.
-Elle établit l'existence d'une suite
-terminante de conversions, appelée
-\emph{normalisation faible}.
-La \emph{normalisation forte} affirme que toute suite maximale
-de conversions est finie et s'achève en forme normale.
-Sa démonstration exige un argument de terminaison indépendant
-du choix de la coupure. La mesure ci-dessus décroît sous
-les conditions de sélection de cette preuve.
+La stratégie utilisée dans la preuve ci-dessus (traiter toujours une
+coupure maximale la plus haute et la plus à droite) suggère un ordre
+particulier dans lequel les conversions doivent être appliquées à une
+!!{proof} pour obtenir une !!{proof} normale. De manière assez
+surprenante, l'ordre n'a en réalité aucune importance. Appliquer des
+conversions par permutation et par réduction dans n'importe quel ordre
+finit toujours par donner une preuve normale.
 
-
-
-
-
-
-Les définitions de segment et de coupure
-se transposent à \Log{N2i}, en considérant
-les occurrences de la formule à droite
-de chaque séquent. Les conversions de
-\Log{N1i} se transposent elles aussi :
-on recalcule les contextes d'hypothèses
-ouvertes après greffage ou suppression
-d'une branche. Les décharges et les
-conditions sur les constantes propres
-sont les mêmes. Le théorème vaut donc
-également pour~\Log{N2i}.
+Les définitions de segment et de coupure se formulent facilement
+pour \Log{N2i}, et les conversions par permutation et par réduction
+pour \Log{N1i} se traduisent directement en \Log{N2i}. Par conséquent,
+le théorème de normalisation vaut aussi pour~\Log{N2i}.
 
 \begin{thm}\ollabel{thm:normalization-N2i}
 Toute !!{proof}~$\delta$ de \Log{N2i} peut
 être normalisée, c'est-à-dire transformée
-en une !!{proof}~$\delta'$ sans coupure,
-de même formule finale, dont le contexte
-d'hypothèses ouvertes est inclus dans
-celui de la preuve initiale.
+en une !!{proof}~$\delta'$ sans coupure.
 \end{thm}
-
-Pour le choix du segment maximal dans la preuve de Prawitz, voir
-la section~5 de l'article d'Ernst Zimmermann,
-\href{https://doi.org/10.1007/s10849-021-09329-8}{\emph{Natural Deduction Bottom Up}} (2021).
 
 \end{document}
 

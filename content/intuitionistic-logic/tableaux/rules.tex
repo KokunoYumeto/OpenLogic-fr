@@ -15,8 +15,9 @@ dans les !!{tableau}s propositionnels signés ordinaires, avec des
 préfixes en plus. Dans chaque cas, la règle appliquée à une
 !!{formula} signée $\sFmla{S}{!A}[\sigma]$ produit de nouvelles
 !!{formula}s portant elles aussi le préfixe~$\sigma$. Cela se
-comprend intuitivement : si $!A \land !B$ est vraie au monde désigné
-par~$\sigma$, alors $!A$ et $!B$ sont vraies au même monde~$\sigma$. Les
+comprend intuitivement : par exemple, si $!A \land !B$ est vraie au
+monde désigné par~$\sigma$, alors $!A$ et $!B$ sont vraies en~$\sigma$
+(et non en un autre monde). Les
 règles pour $\land$ et $\lor$ figurent dans la
 \olref{tab:prop-rules}.
 
@@ -91,18 +92,18 @@ si et seulement s'il existe un tableau fermé pour les hypothèses
 \]
 
 Pour le conditionnel~$\lif$, les règles diffèrent des règles
-classiques et modales. La règle $\TRule{\True}{\lif}$ prolonge une
+classiques et modales. La règle $\TRule{\lif}{\True}$ prolonge une
 branche contenant $\sFmla{\True}{!A \lif !B}[\sigma]$ par
-$\sFmla{\False}{!A}[\sigma.{*}]$ sur une branche et
-$\sFmla{\True}{!B}[\sigma.{*}]$ sur l'autre. Elle ne peut être
+$\sFmla{\True}{!A}[\sigma.{*}]$ sur une branche et
+$\sFmla{\False}{!B}[\sigma.{*}]$ sur l'autre. Elle ne peut être
 appliquée qu'à un préfixe~$\sigma.{*}$ qui figure \emph{déjà} sur la
 branche à laquelle elle s'applique. Appelons un tel préfixe
 « utilisé » sur cette branche. (Comme $\sigma.{*}$ comprend
 $\sigma$ lui-même, on peut toujours appliquer la règle en ajoutant
-$\sFmla{\False}{!A}[\sigma]$ et
-$\sFmla{\True}{!B}[\sigma]$ sur deux branches distinctes.)
+$\sFmla{\True}{!A}[\sigma]$ et
+$\sFmla{\False}{!B}[\sigma]$ sur deux branches distinctes.)
 
-La règle $\TRule{\False}{\lif}$ prolonge une branche contenant
+La règle $\TRule{\lif}{\False}$ prolonge une branche contenant
 $\sFmla{\False}{!A \lif !B}[\sigma]$ par les deux formules
 $\sFmla{\True}{!A}[\sigma.n]$ et
 $\sFmla{\False}{!B}[\sigma.n]$ sur la même branche, où

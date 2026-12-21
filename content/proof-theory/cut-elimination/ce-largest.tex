@@ -10,9 +10,6 @@
 
 \olsection{Élimination des coupures de rang maximal}
 
-La réduction repose sur l'inversion des règles logiques avec
-une borne sur le nombre de coupures de chaque rang.
-
 
 
 
@@ -42,12 +39,8 @@ ses prémisses au moyen d'une !!{proof}~$\pi'$ ou, pour une règle
 En outre,
 (a)~$\pheight{\pi'}\le\pheight{\pi}$ et, le cas échéant,
 $\pheight{\pi''}\le\pheight{\pi}$;
-(b)~pour chaque rang, le nombre d'inférences \CutCS de ce rang
-dans~$\pi'$ et, séparément, dans~$\pi''$, n'excède pas leur nombre
-dans~$\pi$.
-Pour les règles universelle à droite et existentielle à gauche,
-la constante de la prémisse inversée doit être fraîche dans
-le séquent conclusion, comme dans le lemme d'inversion quantifiée.
+(b)~le nombre d'inférences \CutCS ainsi que leurs rangs sont les
+mêmes dans~$\pi'$ (et dans~$\pi''$) que dans~$\pi$.
 \end{lem}
 
 \begin{proof}
@@ -56,19 +49,15 @@ Examinons les preuves des
 La récurrence porte sur~$\pheight{\pi}$.
 Au cas initial, on remplace un axiome par un autre axiome;
 les conditions (a) et~(b) sont donc immédiates.
-Si la dernière règle de~$\pi$ est précisément la règle~$R$
-que l'on inverse, ses sous-!!{proof}s immédiates donnent
-les !!{proof}s~$\pi_i$ recherchées. Leur hauteur est plus
-petite, et leurs coupures forment des sous-ensembles des
-occurrences de coupure de la preuve entière. La condition
-(b) est une borne supérieure, et non une égalité.
-Dans les autres cas logiques, on applique l'hypothèse de
-récurrence aux sous-!!{proof}s immédiates, puis on réapplique
-la règle qui terminait la preuve. Les bornes de hauteur
-et de nombre de coupures de chaque rang se transmettent ainsi
-à la preuve reconstruite.
-Dans le cas quantifié, les renommages de constantes nécessaires
-ne changent pas la profondeur des formules de coupure.
+Si la dernière règle de~$\pi$ était~$R$, ses sous-!!{proof}s
+immédiates sont les !!{proof}s~$\pi_i$ recherchées, et (a) et~(b)
+sont toutes deux satisfaites. Dans tous les autres cas, nous avons
+appliqué l'hypothèse de récurrence aux sous-!!{proof}s immédiates
+de~$\pi$, c'est-à-dire celles qui mènent aux prémisses de la
+dernière inférence~$R$, puis appliqué cette même règle $R$ aux
+résultats. Les conditions (a) et~(b) valent pour les
+sous-!!{proof}s immédiates de la nouvelle preuve, donc (a) et~(b)
+valent pour toute la preuve.
 
 Il reste le cas où la dernière inférence est \CutCS.
 Traitons à nouveau un exemple : soit $\pi$ une !!{proof}
@@ -107,37 +96,6 @@ Les conditions (a) et~(b) sont satisfaites : la hauteur ne croît
 pas, et l'on ajoute aux coupures des deux prémisses la même
 coupure finale que dans la preuve initiale.
 \end{proof}
-
-% BEGIN EDITORIAL AUXILIARIES
-\paragraph{Complément éditorial : règles auxiliaires en présence de coupures.}
-Les arguments précédents d'affaiblissement, de substitution dans une
-preuve régulière et de contraction s'étendent à
-$\Log{G3c}+\CutCS$, sans introduire de coupure d'un rang supérieur
-aux rangs déjà présents. Pour l'affaiblissement et la substitution,
-on ajoute à la récurrence sur la hauteur le cas d'une dernière
-règle \CutCS : on transforme ses deux prémisses et on réapplique
-la même coupure. La substitution de termes ne change pas la
-profondeur des formules.
-
-Pour la contraction, on suit également la récurrence sur la hauteur
-de la preuve. Dans les cas logiques où la formule contractée est
-principale, on utilise le lemme d'inversion ci-dessus sur les
-sous-preuves immédiates, puis l'hypothèse de récurrence, puis on
-réapplique la règle logique. L'inversion n'augmente pas la hauteur
-ni les rangs des coupures, de sorte que la récurrence porte toujours
-sur des preuves de hauteur strictement plus petite. Si la dernière
-règle est \CutCS, les deux occurrences à contracter appartiennent
-à son contexte commun : on les contracte dans chacune des deux
-prémisses par récurrence, puis on réapplique la même coupure.
-On distingue ces occurrences de la formule coupée, même si les
-formules sont identiques. Cet argument n'utilise pas le théorème
-d'élimination des coupures.
-
-Avant les transformations, on renomme les variables propres pour
-rendre les preuves régulières et les tenir à l'écart des termes et
-des contextes qui seront ajoutés. Ces renommages ne changent ni la
-hauteur ni le rang des coupures.
-% END EDITORIAL AUXILIARIES
 
 Ce raisonnement ne fonctionnerait pas directement avec \Cut
 à la place de \CutCS : le séquent final contiendrait deux copies
@@ -182,36 +140,18 @@ La !!{proof}~$\pi$ se termine par
 \]
 Nous distinguons plusieurs cas suivant la forme de~$!A$.
 
-% BEGIN EDITORIAL FALSE
-\paragraph{Complément éditorial : constante de fausseté.}
-Si $!A\ident\lfalse$, la coupure a le rang zéro, et ses deux
-prémisses ne contiennent aucune coupure. On obtient directement
-une preuve de $\Gamma\Sequent\Delta$ en supprimant, dans toute
-la première sous-preuve, la copie suivie de la constante de
-fausseté à droite. Cette formule ne peut être principale dans une
-règle logique ni constituer l'atome commun d'un axiome d'identité.
-Les axiomes de fausseté à gauche restent des axiomes. Le résultat
-est donc une preuve sans coupure. Ce cas est distinct du cas
-atomique suivant.
-% END EDITORIAL FALSE
-
 Supposons que $!A$ soit atomique.
 Toutes les inférences \CutCS de~$\pi_1$ et $\pi_2$ doivent
-avoir un rang $<\depth{!A}=0$; ces deux preuves ne contiennent
-donc aucune coupure.
-Montrons par récurrence sur $\pheight{\pi_2}$, uniformément pour toutes
-les preuves de première prémisse et tous les contextes considérés, que
+avoir un rang $<\depth{!A}=0$; il ne peut donc y avoir aucune
+inférence \CutCS dans~$\pi_1$ ni dans~$\pi_2$.
+Montrons par récurrence sur $\pheight{\pi_2}$ que
 $\Gamma\Sequent\Delta$ possède une preuve sans coupure.
 Si $\pheight{\pi_2}=0$, le séquent
 $!A,\Gamma\Sequent\Delta$ est un axiome.
-S'il s'agit d'un axiome de fausseté, celle-ci appartient déjà
-au contexte gauche, puisque la formule coupée est atomique
-et distincte de la constante de fausseté; le séquent recherché
-est encore un axiome.
-Pour un axiome d'identité, si $!A$ n'est pas principal,
+Si $!A$ n'est pas principal,
 un atome $!C$ appartient à la fois à~$\Gamma$ et à $\Delta$,
 et $\Gamma\Sequent\Delta$ est lui-même un axiome.
-Si $!A$ est principal, écrivons $\Delta=\Delta',!A$.
+Si $!A$ est principal, alors $\Delta=\Delta,!A$.
 La preuve $\pi_1$ se termine alors par
 $\Gamma\Sequent\Delta',!A,!A$.
 L'admissibilité de la contraction,
@@ -223,13 +163,10 @@ Une prémisse de cette règle est de la forme
 $!A,\Gamma',\Pi\Sequent\Delta',\Lambda$,
 où $\Pi$ et $\Lambda$ sont les !!{formula}s actives de~$R$.
 L'affaiblissement \olref[seq][adm]{prop:weak-G3c-adm},
-appliqué à~$\pi_1$ et à la sous-preuve de~$\pi_2$ qui conduit
-à cette prémisse, donne des !!{proof}s de
+appliqué à~$\pi_1$ et $\pi_2$, donne des !!{proof}s de
 $\Gamma,\Gamma',\Pi\Sequent\Delta,\Delta',\Lambda,!A$ et
-$!A,\Gamma,\Gamma',\Pi\Sequent\Delta,\Delta',\Lambda$.
-La seconde a une hauteur strictement inférieure à celle
-de la preuve~$\pi_2$ initiale, car l'affaiblissement conserve
-la hauteur. L'hypothèse de récurrence fournit donc, pour
+$!A,\Gamma,\Gamma',\Pi\Sequent\Delta,\Delta',\Lambda$,
+auxquelles l'hypothèse de récurrence s'applique. Cela fournit, pour
 chaque prémisse de~$R$, une !!{proof} de
 $\Gamma,\Gamma',\Pi\Sequent\Delta,\Delta',\Lambda$.
 En réappliquant $R$, on obtient
@@ -237,9 +174,9 @@ $\Gamma,\Gamma\Sequent\Delta,\Delta$.
 Enfin, \olref[seq][inv]{prop:G3c-cont-adm} donne la preuve
 sans coupure recherchée de $\Gamma\Sequent\Delta$.
 
-Si $!A$ n'est ni atomique ni la constante de fausseté,
-nous distinguons les cas suivant son !!{main operator}.
-Dans chaque cas où les règles correspondantes sont inversibles,
+Si $!A$ n'est pas atomique,
+nous distinguons les cas suivant le !!{main operator} de~$!A$.
+Dans chaque cas,
 \olref{lem:inv-G3c-cut} fournit les !!{proof}s de leurs prémisses
 avec $!A$ comme formule principale.
 Nous procédons ensuite comme dans le cas~E de la preuve
@@ -333,40 +270,35 @@ du \olref[top]{lem:cut-adm-G3c}.
   $\lforall[x][!B(x)],\Gamma\Sequent\Delta$.
   Par le \olref{lem:inv-G3c-cut}, on obtient une !!{proof}~$\pi_1'$
   de $\Gamma\Sequent\Delta,!B(c)$.
-  On choisit la constante de cette inversion fraîche dans
-  les deux preuves initiales. On rend la preuve obtenue
-  régulière en renommant ses variables propres afin qu'elles
-  n'apparaissent dans aucun terme ni contexte de l'autre preuve.
-  Les substitutions et affaiblissements ci-dessous respectent
-  alors toutes les conditions de variables propres. Le terme~$t$ est clos.
-  La substitution uniforme et l'affaiblissement préservent les inférences
-  \CutCS{} et n'augmentent pas la profondeur des formules coupées ; leurs
-  arguments s'appliquent donc aussi aux preuves contenant des coupures
-  de rang inférieur.
 
   Examinons maintenant la !!{proof}~$\pi_2$, dont le séquent
   final est $\lforall[x][!B(x)],\Gamma\Sequent\Delta$.
-  En remontant l'arbre à partir de ce séquent, marquons les
-  occurrences de $\lforall[x][!B(x)]$ à gauche qui conduisent
-  à l'occurrence coupée. Plus précisément :
-  (a)~marquons cette occurrence dans le séquent final de~$\pi_2$;
-  (b)~lorsqu'une occurrence marquée se trouve dans le contexte
-  de la conclusion d'une règle, marquons l'occurrence
-  correspondante dans chacune de ses prémisses;
-  (c)~si l'occurrence marquée est principale dans la conclusion
-  d'une règle \LeftR{\lforall}, marquons les occurrences
+  En remontant l'arbre à partir du séquent final de~$\pi_2$, marquons
+  chaque occurrence de $\lforall[x][!B(x)]$ à gauche qui conduit
+  à l'occurrence de $\lforall[x][!B(x)]$ dans le séquent final de~$\pi_2$,
+  c'est-à-dire :
+  (a)~marquons $\lforall[x][!B(x)]$ dans le séquent final de~$\pi_2$;
+  (b)~si $\lforall[x][!B(x)]$ figure dans le contexte de la conclusion
+  d'une règle et est marquée, marquons une occurrence
+  correspondante dans les prémisses de la règle;
+  (c)~si $\lforall[x][!B(x)]$ est principale dans la conclusion
+  d'une règle \LeftR{\lforall} et est marquée, marquons les occurrences
   actives correspondantes de $\lforall[x][!B(x)]$ et de $!B(t)$
   dans sa prémisse.
 
-  Considérons toutes les occurrences ainsi marquées de
-  $\lforall[x][!B(x)]$. Aucune n'est active pour une règle autre
-  que \LeftR{\lforall}. Supprimons ces occurrences dans~$\pi_2$.
-  Si le résultat reste une !!{proof} correcte, il se termine par
-  $\Gamma\Sequent\Delta$; elle remplace $\pi$ et supprime
-  la coupure de rang maximal.
+  Considérons toutes ces occurrences marquées de
+  $\lforall[x][!B(x)]$. Aucune n'est active dans une règle autre
+  que \LeftR{\lforall}. Supprimons toutes les occurrences marquées de
+  $\lforall[x][!B(x)]$ dans~$\pi_2$.
+  Si le résultat est une !!{proof} correcte, les occurrences marquées de
+  $\lforall[x][!B(x)]$ n'ont jamais été actives ; elles provenaient
+  toutes directement d'axiomes. La !!{proof} se termine par
+  $\Gamma\Sequent\Delta$ et nous pouvons remplacer $\pi$ par elle.
+  Nous avons supprimé une coupure de rang maximal.
 
-  Sinon, certaines !!{formula}s supprimées étaient actives
-  dans des inférences \LeftR{\lforall}.
+  Sinon, ce que nous obtenons n'est pas une preuve correcte, car nous
+  avons supprimé des !!{formula}s $\lforall[x][!B(x)]$ qui étaient actives
+  dans certaines inférences \LeftR{\lforall}.
   Ces inférences sont devenues des passages incorrects
   de la forme
   \[
@@ -391,14 +323,6 @@ du \olref[top]{lem:cut-adm-G3c}.
   \]
   et ajoutons $\Gamma$ à gauche et $\Delta$ à droite de
   chaque séquent situé au-dessous.
-  Aux règles à deux prémisses, on affaiblit aussi l'autre
-  sous-preuve pour que les deux prémisses conservent des
-  contextes communs. On procède de même lorsqu'on traverse
-  une coupure déjà présente.
-  Le passage le plus haut a une sous-preuve correcte
-  au-dessus de sa prémisse; les nouvelles prémisses
-  proviennent donc bien de preuves, par substitution
-  régulière et affaiblissement.
   Répétons l'opération jusqu'à ce que toutes les anciennes
   inférences \LeftR{\lforall} dont la prémisse contient
   une occurrence marquée de $!B(t)$ soient remplacées
@@ -406,56 +330,12 @@ du \olref[top]{lem:cut-adm-G3c}.
   La !!{proof} obtenue est correcte, et son séquent final
   est de la forme
   $\Gamma,\dots,\Gamma\Sequent\Delta,\dots,\Delta$.
-  Par la contraction en présence de coupures justifiée
-  plus haut, on obtient une !!{proof} de
-  $\Gamma\Sequent\Delta$ qui remplace $\pi$.
-  La coupure sur $\lforall[x][!B(x)]$ a été remplacée
+  Appliquons l'admissibilité de la contraction pour en faire une
+  !!{proof} de $\Gamma\Sequent\Delta$ et remplaçons $\pi$ par elle.
+  Nous avons remplacé une coupure sur $\lforall[x][!B(x)]$
   par des coupures, éventuellement nombreuses, sur $!B(t)$,
-  toutes de rang inférieur. Les coupures déjà présentes
-  dans $\pi_1$ ou $\pi_2$ peuvent être recopiées au cours
-  du procédé, mais leur rang reste lui aussi inférieur.
-% BEGIN EDITORIAL EXISTS
-  \item \emph{Complément éditorial : cas existentiel, omis dans la source.}
-  Si $!A\ident\lexists[x][!B(x)]$, on procède de façon duale.
-  L'inversion de la règle existentielle à gauche appliquée à
-  $\pi_2$ fournit une preuve $\pi_2'$ de
-  $!B(c),\Gamma\Sequent\Delta$, avec une constante $c$ fraîche.
-  On suit, dans $\pi_1$, les occurrences de la formule existentielle
-  à droite qui conduisent à l'occurrence coupée.
-  À chaque règle existentielle à droite portant sur une occurrence
-  suivie, on suit aussi la formule active $!B(t)$ dans la prémisse.
-  On supprime les occurrences suivies de la formule existentielle.
-
-  Si le résultat est déjà une preuve correcte, il fournit le
-  séquent recherché. Sinon, chaque ancienne application
-  existentielle à droite dont la formule active est suivie a
-  désormais pour prémisse $\Pi\Sequent\Lambda,!B(t)$ et pour
-  conclusion $\Pi\Sequent\Lambda$. En commençant par la plus
-  haute de ces applications, on la remplace par la coupure
-  \[
-  \AxiomC{}
-  \RightLabel{$\pi_t[\Gamma\Sequent\Delta]$}
-  \Deduce$\Gamma,\Pi\fCenter\Delta,\Lambda,!B(t)$
-  \AxiomC{}
-  \RightLabel{$\Subst{\pi_2'}{t}{c}[\Pi\Sequent\Lambda]$}
-  \Deduce$!B(t),\Gamma,\Pi\fCenter\Delta,\Lambda$
-  \RightLabel{\CutCS}
-  \BinaryInf$\Gamma,\Pi\fCenter\Delta,\Lambda$
-  \DisplayProof
-  \]
-  Ici, la première prémisse provient de la sous-preuve déjà
-  corrigée par affaiblissement, et la seconde de la substitution
-  régulière suivie d'affaiblissement. La constante fraîche et
-  les renommages sont choisis comme dans le cas universel.
-  On ajoute les contextes communs à tous les séquents situés
-  au-dessous de cette coupure, en affaiblissant également
-  les autres branches aux règles à deux prémisses pour
-  conserver les contextes communs, puis on répète le procédé.
-  La contraction finale supprime les répétitions des contextes.
-  Toutes les nouvelles coupures portent sur $!B(t)$ et ont donc
-  un rang strictement inférieur à celui de la formule existentielle.
-  Les coupures déjà présentes conservent un rang inférieur.
-% END EDITORIAL EXISTS
+  mais elles sont toutes de rang inférieur. Les coupures déjà présentes
+  dans $\pi_1$ ou $\pi_2$ subsistent, mais sont elles aussi toutes de rang inférieur.
 \end{enumerate}
 \end{proof}
 
@@ -500,10 +380,10 @@ transformée en une preuve dans~\Log{G3c} du même séquent final.
 \end{thm}
 
 \begin{proof}
-Si la preuve ne contient aucune coupure, il n'y a rien à faire.
-Sinon, montrons d'abord que toutes ses coupures de rang maximal
+Montrons d'abord que toutes les coupures de rang maximal dans~$\pi$
 peuvent être supprimées.
-Soit $d$ ce rang maximal et $n$ le nombre de coupures de rang~$d$.
+Soit $d$ le rang maximal des coupures apparaissant dans~$\pi$, et
+soit $n$ le nombre de coupures de rang~$d$.
 Raisonnons par récurrence sur~$n$.
 Si $n=0$, le résultat est immédiat.
 Si $n>0$, choisissons une coupure de rang~$d$ la plus haute,
@@ -519,10 +399,9 @@ Si $d=0$, toutes les coupures ont le rang zéro, et l'étape
 précédente les supprime toutes.
 Si $d>0$, cette étape fournit une preuve où toutes les
 coupures de rang $d$ ont été remplacées par des coupures
-de rang~$<d$. Si aucune coupure ne reste, la transformation
-est terminée. Sinon, le rang maximal restant est strictement
-inférieur à celui des coupures de~$\pi$, et l'hypothèse
-de récurrence s'applique.
+de rang~$<d$. Puisque $d$ était le rang maximal des coupures
+de~$\pi$, nous obtenons une preuve dont le rang maximal des
+coupures est $<d$, et l'hypothèse de récurrence s'applique.
 \end{proof}
 
 \end{document}

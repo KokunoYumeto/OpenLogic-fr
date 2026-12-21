@@ -55,13 +55,6 @@ En revanche, la sémantique de l'opérateur d'annonce publique est nouvelle.
   \end{enumerate}
 \end{defn}
 
-Si aucun monde ne satisfait l'annonce, la restriction est vide.
-La clause d'annonce n'y évalue toutefois aucune formule : son
-antécédent est alors faux au monde de départ. Si l'on ajoute
-l'opérateur de connaissance commune, on conserve sa clause
-sémantique précédente, appliquée au modèle courant, y compris
-aux modèles restreints.
-
 La particularité de la logique des annonces publiques est donc que
 la vérité d'!!a{formula} en un monde de~$\mModel M$ peut parfois
 nécessiter une évaluation dans un autre modèle que~$\mModel M$.
@@ -103,8 +96,7 @@ sans successeur.
 On peut voir une annonce publique d'!!a{formula} comme une
 réduction du modèle aux mondes où la !!{formula} était vraie.
 La \olref{fig:announcement-example} montre l'effet de l'annonce
-publique de~$p$. Les primes y désignent simplement les mêmes mondes
-après restriction. Dans cet exemple, l'agent~$b$ apprend que~$p$
+publique de~$p$. Dans cet exemple, l'agent~$b$ apprend que~$p$
 à la suite de l'annonce, tandis que l'agent~$a$ ne l'apprend pas à
 cette occasion, puisque $a$ savait déjà que~$p$ était vraie.
 
@@ -122,18 +114,11 @@ réponse, peut-être surprenante, est non. Il est même possible
 d'annoncer de manière véridique des !!{formula}s qui cessent
 d'être vraies après leur annonce. Considérons, par exemple,
 l'annonce de $p \land \lnot \Knows_b p$ en~$w_1$ dans la
-\olref{fig:announcement-example}. Les modèles $\mModel M \mid p$ et
-$\mModel M \mid (p \land \lnot \Knows_b p)$ sont ici différents :
-le premier conserve aussi le troisième monde, tandis que le second
-ne conserve que le premier. Dans chacun, l'agent b sait que p au
-premier monde conservé. Nous avons déjà établi que
-$\mSat{M \mid p}{\Knows_b
-p}[w'_1]$. L'annonce plus forte ne laisse, elle aussi, qu'un monde
-accessible à b où p est vraie. On a donc
-\[
-\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
-(p \land \lnot \Knows_b p)}[w'_1]
-\] : cette !!a{formula} devient
-fausse après son annonce.
+\olref{fig:announcement-example}. En fait, $\mModel M \mid p$ et
+$\mModel M \mid (p \land \lnot \Knows_b p)$ sont le même modèle.
+Cependant, comme nous l'avons déjà relevé, $\mSat{M \mid p}{\Knows_b
+p}[w'_1]$. Par conséquent, $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
+(p \land \lnot \Knows_b p)}[w'_1]$, de sorte qu'il s'agit d'!!a{formula}
+qui devient fausse une fois annoncée.
 
 \end{document}

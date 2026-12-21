@@ -7,33 +7,26 @@
 \begin{document}
 
 \olfileid[fr]{lam}{int}{lrp}
-\olsection{Les fonctions calculables sont \texorpdfstring{$\lambd$}{λ}-définissables}
+\olsection{Les fonctions calculables sont lambda-définissables}
 
 \begin{thm}
 \ollabel{thm:computable-lambda}
 Toute fonction partielle calculable est
-$\lambd$-définissable.
+lambda-définissable.
 \end{thm}
 
 \begin{proof}
-Par le théorème de forme normale de Kleene, pour toute fonction partielle
-calculable~$f$, il existe des fonctions récursives primitives $r$ et~$u$
-telles que \[
-f(\vec x)\simeq u(\umin{t}{r(\vec x,t)})
-\]. Nous représentons
-d'abord les fonctions initiales, puis établissons la fermeture par
-composition et récurrence primitive pour les fonctions \emph{totales}.
-Nous obtenons ainsi des termes pour $r$ et~$u$. Nous construisons ensuite
-une recherche qui ne renvoie la valeur décodée~$u(t)$ que dans sa branche
-de succès; la construction à la fin de la \olref[min]{sec} montre aussi
-qu'une recherche infructueuse n'a pas de forme normale. Cela démontre le
-théorème sans supposer que l'application lambda ordinaire préserve
-l'indéfinition.
-
-Après cette construction, les fermetures générales dans le cas partiel
-découlent de la calculabilité des fonctions lambda-définissables
-(\olref[cmp]{thm:lambda-computable}) et des opérations strictes
-correspondantes sur les fonctions partielles calculables.
+Nous devons montrer que toute fonction partielle calculable~$f$ est
+lambda-définie par un lambda-terme~$F$. Par le théorème de forme
+normale de Kleene, il suffit de montrer que toute fonction récursive
+primitive est lambda-définie par un lambda-terme, puis que les
+fonctions lambda-définissables sont fermées par compositions
+appropriées et par recherche non bornée. Pour montrer que toute
+fonction récursive primitive est lambda-définie par un lambda-terme,
+il suffit de montrer que les fonctions initiales sont
+lambda-définissables, et que les fonctions partielles qui sont
+lambda-définissables sont fermées par composition, récurrence
+primitive et recherche non bornée.
 \end{proof}
 
 Nous emploierons désormais une notation plus
@@ -43,7 +36,7 @@ au lieu de $Mxyz$. Cette notation est suggestive,
 mais rappelons que les termes du lambda-calcul non
 typé n'ont pas d'arité attachée : pour le même terme~$M$,
 $M(x,y)$ et $M(x,y,z,w)$ ont tout autant de sens.
-Écrire $M(x,y,z)$ indique toutefois que nous considérons
+Mais utiliser cette notation indique que nous considérons
 $M$ comme une fonction de trois arguments et rend plus
 claire l'intention des définitions. De même, nous dirons
 « définissons~$M$ par $M(x,y,z)=\dots$ » plutôt que

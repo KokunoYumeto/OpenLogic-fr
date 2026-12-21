@@ -38,7 +38,7 @@ Il existe alors un indice~$e$ tel que
 \[
 B = W_e = \Setabs{x}{\cfind{e}(x) \fdefined}.
 \]
-Posons $f(x)=\tuple{e,x}$. Pour tout~$x$,
+Soit $f$ la fonction $f(x)=\tuple{e,x}$. Pour tout~$x$,
 on a $x\in B$ si et seulement si $f(x)\in K_0$.
 Ainsi $f$ réduit $B$ à~$K_0$.
 
@@ -46,30 +46,13 @@ Dans la preuve de la \olref[k1]{prop:k1}, on réduit
 $K_0$ à~$K_1$. La transitivité
 (\olref[ppr]{prop:trans-red}) montre donc que
 tout ensemble effectivement énumérable se
-réduit à~$K_1$, qui est lui-même effectivement
-énumérable par cette proposition.
+réduit aussi à~$K_1$.
 
-Pour $K$, il faut réduire $K_0$ à~$K$ dans ce
-sens. Considérons la fonction calculable partielle
-ternaire $q(e,x,z)\simeq\cfind{e}(x)$, qui ignore
-$z$, et choisissons un indice~$u$ de~$q$.
-Le théorème $s$-$m$-$n$ donne une fonction
-totale calculable $r(e,x)=s^2_1(u,e,x)$ telle que,
-pour tout~$z$,
-$\cfind{r(e,x)}(z)\simeq\cfind{e}(x)$.
-En prenant $z=r(e,x)$, on obtient
-$\tuple{e,x}\in K_0$ si et seulement si
-$r(e,x)\in K$. Fixons aussi un indice de la
-fonction nulle part définie. La fonction qui
-associe $r((w)_0,(w)_1)$ à chaque code de
-paire~$w$ et cet indice à tout autre entier
-réduit donc $K_0$ à~$K$. Comme $K$ est
-effectivement énumérable, cela prouve sa
-complétude.
+$K$ peut être réduit à $K_0$ de façon très semblable.
 \end{proof}
 
 \begin{prob}
-Donner une réduction de $K_0$ à~$K$.
+Donner une réduction de $K$ à~$K_0$.
 \end{prob}
 
 \begin{digress}
@@ -78,9 +61,8 @@ Tous les exemples d'ensembles effectivement
 calculables, soit complets. C'est surprenant :
 existe-t-il des ensembles effectivement
 énumérables qui ne sont ni calculables ni
-complets pour la réduction many-one ? Oui : Post l’a montré en 1944; ses ensembles simples en fournissent des exemples.
-Le résultat obtenu au milieu des années 1950, indépendamment
-par Friedberg et Muchnik, concerne la non-complétude pour la réduction de Turing.
+complets ? La réponse est oui, mais ce n'est qu'au milieu des années 1950
+que cela a été établi indépendamment par Friedberg et Muchnik.
 \end{digress}
 
 \end{document}

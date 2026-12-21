@@ -57,14 +57,10 @@ conviennent pas.)
   $!A \in \Sigma$, alors $\Box !A \in \Sigma$.
 \end{defn}
 
-Une implication tautologique transmet la \emph{vérité en un monde}
-de son antécédent à son conséquent. La règle \Nec{} préserve la
-\emph{vérité dans un modèle}, puisque si une formule est vraie en
-tout monde, elle est vraie en tous les successeurs de chaque monde.
-Elle préserve donc la validité dans un cadre et dans une classe de
-cadres. Pour voir ce qui peut se passer en un monde donné, prenons
-un monde~$w$ où $p$ est vraie et un successeur de~$w$ où $p$ est
-fausse. En~$w$, $p$ est vraie et $\Box p$ est fausse.
+Observons que si l'implication tautologique est assez « fine »
+pour préserver la \emph{vérité en un monde}, la règle \Nec{} ne
+préserve que la \emph{vérité dans un modèle} (et donc aussi la
+validité dans un cadre ou dans une classe de cadres).
 
 \begin{prop}\ollabel{prop:rk}
   Toute logique modale normale est close par la règle \RK,
@@ -109,21 +105,16 @@ fausse. En~$w$, $p$ est vraie et $\Box p$ est fausse.
 
 \begin{prop}
   Soient $!A_1$, \dots, $!A_n$ des !!{formula}s. Il existe une plus
-  petite logique modale \emph{normale}~$\Sigma$ contenant toutes les
+  petite logique modale~$\Sigma$ contenant toutes les
   instances de $!A_1$, \dots, $!A_n$.
 \end{prop}
 
 \begin{proof}
   Étant donnés $!A_1$, \dots, $!A_n$, définissons $\Sigma$ comme
   l'intersection de toutes les logiques modales normales contenant
-  toutes les instances de $!A_1$, \dots, $!A_n$. Cette famille est
-  non vide :
-  $\Frm[L]$, l'ensemble de toutes les !!{formula}s, est une telle
-  logique modale normale. Son intersection contient toutes les tautologies,
-  les axiomes requis et les instances données; elle hérite de la clôture
-  par substitution, modus ponens et nécessitation. Elle est contenue dans
-  chaque membre de la famille et constitue donc la plus petite logique
-  modale normale de ce type.
+  toutes les instances de $!A_1$, \dots, $!A_n$. L'intersection est
+  non vide car $\Frm[L]$, l'ensemble de toutes les !!{formula}s,
+  est une telle logique modale.
 \end{proof}
 
 \begin{defn}

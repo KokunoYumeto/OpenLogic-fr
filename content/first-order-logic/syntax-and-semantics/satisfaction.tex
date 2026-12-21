@@ -30,7 +30,7 @@ de son connecteur ou quantificateur principal et de la satisfaction,
 ou non, de ses !!{subformula}s immédiates.
 
 Le cas des quantificateurs est plus délicat : la !!{subformula}
-immédiate d'une !!{formula} quantifiée peut contenir une !!{variable}
+immédiate d'une !!{formula} quantifiée a une !!{variable}
 libre, dont la !!{value} n'est pas spécifiée par la !!{structure}.
 Pour traiter cette difficulté, nous introduisons des
 \emph{assignations de variables} et définissons la satisfaction
@@ -75,7 +75,7 @@ est définie comme suit :
 Soit $s$ une assignation de !!{variable}s pour !!a{structure}~$\Struct M$.
 Toute assignation~$s'$ pour~$\Struct M$ qui ne diffère de~$s$ que,
 éventuellement, par la !!{value} attribuée à~$x$ est appelée
-\emph{variante en~$x$} de~$s$. Si $s'$ est une telle variante,
+\emph{variante en~$x$} de~$s$. Si $s'$ est une variante en~$x$ de~$s$,
 nous écrivons $\varAssign{s'}{s}{x}$.
 \end{defn}
 
@@ -87,7 +87,7 @@ est donc une variante en~$x$ d'elle-même.
 
 \begin{defn}
   Si $s$ est une assignation de !!{variable}s pour
-  !!a{structure}~$\Struct M$, si $x$ est une !!{variable} et si
+  !!a{structure}~$\Struct M$ et si
   $m \in \Domain{M}$, alors l'assignation~$\Subst{s}{m}{x}$ est définie par
   \[\Subst{s}{m}{x}(y) = \begin{cases}
     m & \text{si } y \ident x\\
@@ -97,7 +97,7 @@ est donc une variante en~$x$ d'elle-même.
 
 Autrement dit, $\Subst{s}{m}{x}$ est la variante en~$x$ de~$s$ qui
 attribue à~$x$ l'!!{element}~$m$ du !!{domain} et qui conserve les
-valeurs attribuées par~$s$ aux autres !!{variable}s.
+valeurs attribuées par~$s$ aux !!{variable}s autres que~$x$.
 
 \begin{defn}[Satisfaction]
 \ollabel{defn:satisfaction}
@@ -175,9 +175,9 @@ Nous résolvons cette difficulté en introduisant les assignations de
 !!{variable}s, qui relient directement les variables aux !!{element}s
 du !!{domain}. Au lieu de dire, par exemple, que
 \iftag{prvEx}{$\lexists[x][!B(x)]$}{$\lforall[x][!B(x)]$} est satisfaite
-dans~$\Struct M$ si et seulement si
-\iftag{prvEx}{pour au moins un $m \in \Domain{M}$, $\Sat{M}{!B(m)}$}
-{pour tout $m \in \Domain{M}$, $\Sat{M}{!B(m)}$}, nous disons qu'elle
+dans~$\Struct M$ si et seulement si $\Sat{M}{!B(m)}$
+\iftag{prvEx}{pour au moins un $m \in \Domain{M}$}
+{pour tout $m \in \Domain{M}$}, nous disons qu'elle
 est satisfaite dans~$\Struct M$ \emph{relativement à}~$s$ si et
 seulement si $!B(x)$ est satisfaite relativement
 à~$\Subst{s}{m}{x}$ \iftag{prvEx}{pour au moins un}{pour tout}
@@ -192,7 +192,7 @@ binaire. Considérons la !!{structure}~$\Struct{M}$ définie par :
 \item $\Domain M = \{1, 2, 3, 4\}$
 \item $\Assign{a}{M} = 1$
 \item $\Assign{b}{M} = 2$
-\item $\Assign{f}{M}(x, y) = x+y$ si $x+y \le 3$, et vaut~$3$ sinon.
+\item $\Assign{f}{M}(x, y) = x+y$ si $x+y \le 3$, et $= 3$ sinon.
 \item $\Assign{R}{M} = \{\tuple{1, 1}, \tuple{1, 2}, \tuple{2, 3}, \tuple{2, 4}\}$
 \end{enumerate}
 La fonction $s(x) = 1$, qui attribue $1 \in \Domain{M}$ à chaque
@@ -206,11 +206,11 @@ On a alors
 \Value{f(a,b)}{M}[s] & = \Assign{f}{M}(1, 2) = 1+2 = 3.
 \intertext{Pour calculer la valeur de $f(f(a,b),a)$, nous considérons}
 \Value{f(f(a,b),a)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
-\Value{a}{M}[s]) \\ & = \Assign{f}{M}(3, 1) = 3,
+\Value{a}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
 \intertext{car $3+1 > 3$. Comme $s(x) = 1$ et $\Value{x}{M}[s] =
   s(x)$, nous avons aussi}
 \Value{f(f(a,b),x)}{M}[s] & = \Assign{f}{M}(\Value{f(a, b)}{M}[s],
-\Value{x}{M}[s]) \\ & = \Assign{f}{M}(3, 1) = 3,
+\Value{x}{M}[s]) = \Assign{f}{M}(3, 1) = 3,
 \end{align*}
 
 Une !!{formula} atomique~$R(t_1, t_2)$ est satisfaite si le couple
@@ -242,8 +242,8 @@ $R(a, a) \lif (R(b, x) \lor R(x, b))$ est~$\lif$, d'où
 
 Rappelons qu'une variante en~$x$ de~$s$ est une assignation de
 variables qui ne diffère de~$s$ que, éventuellement, par la valeur
-attribuée à~$x$. Chaque !!{element} de~$\Domain{M}$ détermine une
-telle variante :
+attribuée à~$x$. Pour chaque !!{element} de~$\Domain{M}$, il existe
+une variante en~$x$ de~$s$ :
 \begin{align*}
   s_1 & = \Subst{s}{1}{x}, &
   s_2 & = \Subst{s}{2}{x},\\

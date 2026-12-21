@@ -12,9 +12,6 @@
 
 \olsection{Règles propositionnelles}
 
-Dans ce chapitre, $!A \liff !B$ abrège $(!A \lif !B) \land (!B \lif !A)$.
-Développons récursivement cette abréviation avant d'appliquer les règles de !!{tableau}.
-
 \subsection{Règles pour $\lnot$}
 
 \begin{defish}
@@ -86,10 +83,10 @@ Développons récursivement cette abréviation avant d'appliquer les règles de 
 \DisplayProof
 \end{defish}
 
-La règle \Cut{} peut s'appliquer à n'importe quel point d'une
-branche. Pour tout énoncé~$!A$, elle scinde la branche en deux.
-L'une des branches reçoit $\sFmla{\True}{!A}$ et l'autre
-$\sFmla{\False}{!A}$. Tout ensemble de !!{signed formula}s
+La règle \Cut{} ne s'applique pas «~à~» une !!{signed formula}
+précédente ; elle permet plutôt de scinder en deux toute branche
+d'!!a{tableau}, l'une des branches contenant $\sFmla{\True}{!A}$
+et l'autre $\sFmla{\False}{!A}$. Tout ensemble de !!{signed formula}s
 qui possède un !!{tableau} fermé en possède un sans coupure.
 La coupure permet de combiner commodément des !!{tableau}s.
 

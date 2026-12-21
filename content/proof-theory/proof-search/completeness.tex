@@ -17,11 +17,10 @@ Nous construisons pour cela une structure~$\Struct M$
 telle que $\Sat{M}{!A}$ pour tout $!A \in \Gamma$,
 et $\Sat/{M}{!A}$ pour tout~$!A \in \Delta$.
 Toutes les formules de~$\Gamma$ y sont donc vraies
-et toutes celles de~$\Delta$ fausses : le séquent
-$\Gamma \Sequent \Delta$ est invalide. Par correction
+et toutes celles de~$\Delta$ fausses dans~$\Struct M$, c'est-à-dire que
+$\Gamma \Sequent \Delta$ n'est pas valide. Par correction
 de \Log{G3c}, $\Gamma \Sequent \Delta$ n'a alors
-aucune preuve. Nous conservons les conventions
-du chapitre : séquents finis de formules closes et absence d'égalité logique.
+aucune preuve.
 
 La structure $\Struct{M}$ est définie à partir de
 deux ensembles de formules $\Theta, \Xi$ et d'un
@@ -31,12 +30,12 @@ Il s'agit d'une suite de séquents
 $\Pi_n \Sequent \Lambda_n$, munis d'ensembles de
 constantes~$C_n$, qui commence par le séquent final
 $\Pi_0 \Sequent \Lambda_0$, égal à $\Gamma \Sequent \Delta$.
-À chaque position non terminale, le séquent $\Pi_{n+1} \Sequent \Lambda_{n+1}$
-est une prémisse de $\Pi_n \Sequent \Lambda_n$
-engendrée à l'étape~$n+1$, et aucun séquent
-de la branche n'est une feuille de clôture.
-On note $C_n$ l'ensemble de constantes associé
-à~$\Pi_n \Sequent \Lambda_n$.
+et $\Pi_{n+1} \Sequent \Lambda_{n+1}$ est une prémisse de
+$\Pi_n \Sequent \Lambda_n$ engendrée à l'étape~$n+1$ pour laquelle
+l'algorithme ne trouve pas de !!{proof}. Une telle prémisse doit
+évidemment exister pour chaque~$n$, sinon l'algorithme aurait trouvé
+une !!{proof}. On note $C_n$ l'ensemble de !!{constant}s associé
+à~$\Pi_n \Sequent \Delta_n$.
 
 Si l'algorithme s'arrête sans succès sur un séquent
 supérieur ne contenant que des formules atomiques,
@@ -55,32 +54,28 @@ c'est une branche d'échec.
 on pose $\Theta = \bigcup_n \Pi_n$ et
 $\Xi = \bigcup_n \Lambda_n$, en supprimant les
 indices et les répétitions de formules, ainsi que
-$C = \bigcup_n C_n$. Pour une branche finie,
-ces unions portent sur les seuls séquents
-effectivement présents.
+$C = \bigcup_n C_n$.
 
 On définit alors~$\Struct{M}$ comme suit.
 \begin{enumerate}
   \item Son domaine $\Domain{M}$ est l'ensemble
-  des termes clos construits à partir de~$C$
+  des termes que l'on peut former à partir de~$C$
   et des symboles de fonction qui figurent dans
-  $\Gamma \Sequent \Delta$, s'il y en a.
-  Ce domaine est non vide, puisque l'ensemble
-  initial de constantes est non vide.
+  $\Gamma \Sequent \Delta$, s'il y en a, mais sans variable.
 
-  \item Pour chaque constante $c \in C$,
+  \item Si $c \in \Domain{M}$,
   on pose $\Assign{c}{M} = c$.
 
   \item Si $f$ est un symbole de fonction d'arité $m$
   présent dans $\Gamma \Sequent \Delta$, et
   $t_1$, \dots, $t_m \in \Domain{M}$, on pose
   $\Assign{f}{M}(t_1, \dots, t_m) =
-  f(t_1, \dots, t_m)$.
+  f(t_1, \dots, t_n)$.
 
   \item Si $R$ est un symbole de prédicat d'arité $m$
   présent dans $\Gamma \Sequent \Delta$, on pose
   $\Assign{R}{M} = \Setabs{\tuple{t_1, \dots, t_m} \in
-  \Domain{M}^m}{R(t_1, \dots, t_m) \in \Theta}$.
+  \Domain{M}^n}{R(t_1, \dots, t_n) \in \Theta}$.
 \end{enumerate}
 
 La structure $\Struct{M}$ est un \emph{modèle de termes} :
@@ -88,13 +83,8 @@ son domaine est constitué de termes, et l'interprétation
 des constantes et des fonctions garantit que
 $\Value{t}{M} = t$. Les formules atomiques de~$\Theta$
 définissent $\Assign{R}{M}$ de façon que
-$\Sat{M}{R(t_1, \dots, t_m)}$ équivaille à
-$R(t_1, \dots, t_m) \in \Theta$.
-Les symboles du langage qui ne figurent pas dans
-le séquent initial, hormis les constantes déjà
-interprétées, peuvent recevoir des interprétations
-arbitraires sur ce domaine non vide. Cela ne
-modifie la valeur d'aucune formule de la branche.
+$\Sat{M}{R(t_1, \dots, t_n)}$ équivaille à
+$R(t_1, \dots, t_n) \in \Theta$.
 
 \begin{lem}\ollabel{lem:truth}
 Pour tout $!A \in \Theta \cup \Xi$ :
@@ -111,52 +101,38 @@ Supposons d'abord $!A$ atomique : soit
 $!A \ident \lfalse$, soit $!A \ident R(t_1, \dots, t_m)$.
 Aucun antécédent $\Pi_n$ de la branche d'échec
 $\Pi_n \Sequent \Lambda_n$ ne contient $\lfalse$,
-car un tel séquent serait un axiome.
+(car sinon $\Pi_n \Sequent \Lambda_n$ serait un axiome).
 D'autre part, $\Sat{M}{R(t_1, \dots, t_m)}$ équivaut
 à $R(t_1, \dots, t_m) \in \Theta$ par définition
 de~$\Struct{M}$. Ainsi, si $!A \in \Theta$,
 alors $\Sat{M}{!A}$.
 
-Les occurrences atomiques persistent sur la branche :
-si $!A \in \Pi_n$, alors $!A \in \Pi_{n+1}$,
-et si $!A \in \Lambda_n$, alors $!A \in \Lambda_{n+1}$,
-tant qu'un séquent suivant existe.
-Si $!A \in \Theta \cap \Xi$, on aurait donc,
-à un même stade~$n$, $!A \in \Pi_n \cap \Lambda_n$.
-Le séquent $\Pi_n \Sequent \Lambda_n$ serait
-une feuille de clôture, ce qui est exclu.
-On a donc $!A \notin \Theta \cap \Xi$
-pour une formule atomique~$!A$. Si $!A \in \Xi$, alors
-$!A \notin \Theta$, d'où $\Sat/{M}{!A}$
-par l'interprétation des prédicats.
-Le cas de l'absurde, qui est toujours faux,
-satisfait lui aussi cette conclusion.
+Si $!A$ est atomique et si $!A \in \Pi_n$, alors $!A \in \Pi_{n+1}$,
+et si $!A \in \Lambda_n$, alors $!A \in \Lambda_{n+1}$.
+(Cela résulte de la manière dont l'algorithme de recherche de preuves
+engendre les séquents successeurs.) Par conséquent, si
+$!A \in \Theta \cap \Xi$, alors pour un certain~$n$,
+$!A \in \Pi_n \cap \Lambda_n$. Cela signifie que
+$\Pi_n \Sequent \Lambda_n$ est un axiome, or la branche d'échec
+ne peut contenir aucun axiome. Ainsi $!A \notin \Theta \cap \Xi$
+pour toute formule atomique~$!A$ par construction, et par conséquent
+si $!A \in \Xi$, alors $!A \notin \Theta$. Cela implique que si
+$!A \in \Xi$, alors $\Sat/{M}{!A}$ par définition de~$\Struct{M}$.
 
-Pour l'étape de récurrence, supposons les deux
-assertions établies pour toutes les formules
-de profondeur inférieure à celle de~$!A$.
-Nous distinguons les opérateurs principaux.
+Pour l'étape de récurrence, supposons que (1) et (2) valent pour toutes
+les formules de profondeur inférieure à celle de~$!A$. Nous prouvons
+(1) et (2) pour $!A$ en distinguant les cas.
 
-L'équité garantit qu'une occurrence non atomique
-$!A^i$ présente dans $\Pi_n \Sequent \Lambda_n$
-est finalement réduite. Elle persiste dans
-$\Pi_{n+1} \Sequent \Lambda_{n+1}$ tant qu'elle
-n'est pas choisie. À chaque réduction, l'indice
-minimal \emph{parmi les occurrences non atomiques}
-augmente, puisque les indices introduits sont
-strictement plus grands que tous les anciens.
-Les atomes peuvent garder de petits indices
-sans intervenir dans ce choix. On atteint donc
-un séquent $\Pi_n \Sequent \Lambda_n$ où $!A^i$
-est l'occurrence non atomique d'indice~$i$ minimal,
-puis on la réduit à l'étape $n+1$.
-Ainsi, si $!A \in \Theta$, il existe un stade $n$
-où $\Pi_n = \Pi_n', !A^i$ et où cette occurrence
-est choisie ; si $!A \in \Xi$, il existe de même
-un stade avec $\Lambda_n = \Lambda_n', !A^i$. Une branche d'échec finie
-ne peut se terminer tant qu'une occurrence non atomique subsiste. Dans les
-cas ci-dessous, $k$ désigne le premier indice neuf, soit l'indice maximal
-juste avant la réduction augmenté de un.
+Notons d'abord que lorsque $!A^i$ apparaît dans $\Pi_n \Sequent \Lambda_n$,
+$!A^i$ apparaît aussi dans $\Pi_{n+1} \Sequent \Lambda_{n+1}$ à moins que
+$i$ ne soit le plus petit indice dans $\Pi_n \Sequent \Lambda_n$. Puisque
+le plus petit indice augmente dans les séquents supérieurs ajoutés à chaque
+étape, nous finissons par atteindre un $\Pi_n \Sequent \Lambda_n$ dans
+lequel $!A^i$ apparaît et où $i$ est le plus petit indice. À l'étape $n+1$,
+l'algorithme réduit~$!A^i$. Autrement dit, si $!A \in \Theta$, alors pour
+un certain $n$, $\Pi_n = \Pi_n', !A^i$ et $i$ est le plus petit indice. Et
+si $!A \in \Xi$, alors pour un certain $n$, $\Lambda_n = \Lambda_n', !A^i$
+et $i$~est le plus petit indice.
 
 \begin{enumerate}
   \item Supposons $!A \in \Theta$ et
@@ -186,9 +162,7 @@ juste avant la réduction augmenté de un.
 
   \item Les cas $!A \ident \lnot !B$,
   $!A \ident !B \lor !C$ et $!A \ident !B \lif !C$
-  sont analogues. Leurs détails sont laissés
-  en exercice. Les conditions de vérité
-  à vérifier sont données ci-dessous.
+  sont analogues et sont laissés en exercice.
 
   \item Supposons $!A \in \Theta$ et
   $!A \ident \lexists[x][!B(x)]$.
@@ -207,24 +181,14 @@ juste avant la réduction augmenté de un.
   $!A \ident \lexists[x][!B(x)]$.
   Pour un certain $n$,
   $\Lambda_n = \Lambda_n', \lexists[x][!B(x)]^i$.
-  Chaque réduction de $\lexists[x][!B(x)]$
-  à droite conserve $\lexists[x][!B(x)]$
-  dans la prémisse, avec un nouvel indice.
-  Une branche d'échec contenant
-  $\lexists[x][!B(x)]$ à droite est donc infinie :
-  elle ne peut finir sur une feuille atomique.
-  Par équité, cette occurrence est réduite
-  une infinité de fois.
-
-  Pour tout terme $t \in \Domain{M}$, ses
-  constantes, en nombre fini, appartiennent
-  toutes à~$C_n$ à partir d'un certain stade.
-  Le terme a un rang fini dans l'énumération ;
-  les seuls termes susceptibles de le précéder
-  sont donc en nombre fini. L'historique
-  conservé lors des réindexations assure que
-  ce terme finit par être choisi pour réduire
-  $\lexists[x][!B(x)]$ à droite.
+  Puisqu'à chaque réduction de $\lexists[x][!B(x)]$,
+  $\lexists[x][!B(x)]$ reste du côté droit du séquent prémisse
+  avec un nouvel indice, $\lexists[x][!B(x)]$ est réduite une
+  infinité de fois à droite sur une branche d'échec si elle y
+  apparaît. Tout terme $t \in \Domain{M}$ finit par être
+  «~le premier terme ne contenant que des constantes de~$C_n$
+  non encore utilisé dans une réduction de $\lexists[x][!B(x)]$
+  à droite~» sur une branche d'échec.
   Pour tout $t \in \Domain{M}$, il existe ainsi
   un stade~$n$ où $!B(t) \in \Lambda_n$ ;
   par conséquent, $!B(t) \in \Xi$.
@@ -237,34 +201,6 @@ juste avant la réduction augmenté de un.
   sont analogues ; leurs détails sont laissés
   en exercice.
 \end{enumerate}
-
-Les cas restants se lisent dans les règles.
-Sur la branche, une négation
-$\lnot !B$ dans $\Theta$ place $!B$ dans $\Xi$,
-et une négation dans $\Xi$ place $!B$ dans $\Theta$.
-Une disjonction $!B \lor !C$ dans $\Theta$
-place au moins l'une de ses composantes dans
-$\Theta$, tandis qu'une disjonction dans $\Xi$
-place les deux dans $\Xi$.
-Une implication $!B \lif !C$ dans $\Theta$
-place $!B$ dans $\Xi$ ou $!C$ dans $\Theta$ ;
-dans $\Xi$, elle place $!B$ dans $\Theta$
-et $!C$ dans $\Xi$.
-L'hypothèse de récurrence donne chaque fois
-la condition de vérité ou de fausseté voulue.
-
-Une universelle $\lforall[x][!B(x)]$ dans
-$\Theta$ est conservée et réduite une infinité
-de fois. Le même argument d'énumération donne
-$!B(t) \in \Theta$ pour tout terme du domaine ;
-elle est donc vraie. Une universelle dans
-$\Xi$ fournit une instance $!B(c) \in \Xi$
-avec $c \in C$ ; elle est donc fausse.
-Les instances ont une profondeur strictement
-inférieure à celle de la formule quantifiée,
-ce qui justifie l'emploi de l'hypothèse de
-récurrence.
-%
 \end{proof}
 
 \begin{cor}\ollabel{cor:complete}

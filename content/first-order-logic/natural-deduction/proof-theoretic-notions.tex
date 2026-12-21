@@ -23,7 +23,7 @@ Nous avons défini plusieurs notions sémantiques importantes :
 validité, conséquence logique et satisfaisabilité. Définissons
 maintenant les \emph{notions de théorie de la démonstration}
 correspondantes. Elles ne font pas appel à la satisfaction
-d'!!{sentence}s dans des \iftag{FOL}{!!{structure}s}{!!{valuation}s},
+d'!!{sentence}s dans des !!{structure}s,
 mais à la !!{derivability} ou à la !!{nonderivability} de certains
 !!{sentence}s à partir d'autres. La coïncidence de ces notions
 constitue une découverte importante : c'est le contenu des
@@ -48,7 +48,7 @@ $\Gamma \Proves/ !A$.
 
 \begin{defn}[Cohérence]
 Un ensemble d'!!{sentence}s~$\Gamma$ est \emph{incohérent} si et
-seulement si $\Gamma \Proves \lfalse$. S'il n'est pas incohérent,
+seulement si $\Gamma \Proves \lfalse$. Si $\Gamma$ n'est pas incohérent,
 c'est-à-dire si $\Gamma \Proves/ \lfalse$, on dit qu'il est
 \emph{cohérent}.
 \end{defn}
@@ -82,10 +82,11 @@ alors $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 
 \begin{proof}
-Soit $\delta_0$ une !!{derivation} de~$!A$ dont les hypothèses
-!!{undischarged}s appartiennent à~$\Gamma$. Soit $\delta_1$ une
-!!{derivation} de~$!B$ dont les hypothèses !!{undischarged}s
-appartiennent à~$\{!A\} \cup \Delta$. Considérons maintenant :
+Si $\Gamma \Proves !A$, il existe une !!{derivation}~$\delta_0$ de~$!A$
+dont les hypothèses !!{undischarged}s appartiennent à~$\Gamma$. Si
+$\{!A\} \cup \Delta \Proves !B$, il existe une !!{derivation}~$\delta_1$
+de~$!B$ dont les hypothèses !!{undischarged}s appartiennent à~$\{!A\}
+\cup \Delta$. Considérons maintenant :
 \begin{prooftree}
   \AxiomC{$\Delta, \Discharge{!A}{1}$}
   \RightLabel{$\delta_1$}

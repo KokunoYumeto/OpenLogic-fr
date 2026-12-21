@@ -68,38 +68,37 @@ aucune autre formation ne produit ce même terme.
 Nous raisonnons par induction sur la formation
 des termes.
 \begin{enumerate}
-\item Supposons $M=x$, où $x$ est une variable.
+\item $M$ est de la forme $x$, où $x$ est une variable.
   Les résultats d'une abstraction ou d'une
   application commencent toujours par une
-  parenthèse; ces règles n'ont donc pas pu
-  produire~$M$. Sa formation consiste en une
-  seule application de la
+  parenthèse ; ces règles n'ont donc pas pu
+  construire~$M$. Ainsi, la formation de $M$ doit être une
+  seule étape de
   \olref[trm]{defn:term}\olref[trm]{defn:term-var}.
-\item Supposons $M=(\lambd[x][N])$, où $x$
-  est une variable et $N$ un terme. Ce n'est
-  pas une variable isolée, donc la clause de la
-  \olref[trm]{defn:term}\olref[trm]{defn:term-var}
-  ne l'a pas produit. Ce n'est pas non plus
+\item $M$ est de la forme $(\lambd[x][N])$, où $x$
+  est une variable et $N$ est un terme. Il ne peut pas
+  avoir été construit selon la
+  \olref[trm]{defn:term}\olref[trm]{defn:term-var},
+  car ce n'est pas une variable isolée. Ce n'est pas non plus
   le résultat d'une application, d'après le
-  \olref{lem:app-start}. La dernière étape
-  est donc nécessairement une abstraction
-  sur~$N$. L'hypothèse d'induction garantit
-  l'unicité de la formation de~$N$.
-\item Supposons $M=(PQ)$, où $P$ et~$Q$
-  sont des termes. Puisque $M$ commence par
-  une parenthèse, il ne résulte pas de la
+  \olref{lem:app-start}. Ainsi $M$ ne peut être que le
+  résultat d'une abstraction sur~$N$. Par hypothèse
+  d'induction, nous savons que la formation de~$N$ est
+  elle-même unique.
+\item $M$ est de la forme $(PQ)$, où $P$ et~$Q$
+  sont des termes. Puisqu'il commence par
+  une parenthèse, il ne peut pas non plus être construit par la
   \olref[trm]{defn:term}\olref[trm]{defn:term-var}.
   D'après le \olref{lem:term-start}, $P$ ne
-  commence pas par~$\lambd$; $(PQ)$ n'est
-  donc pas le résultat d'une abstraction.
-  Supposons qu'une autre application construise
-  le même terme sous la forme $(P'Q')$. Si
-  $P\ne P'$, l'un des deux termes~$P$ et~$P'$
-  est un préfixe propre de l'autre, ce qui
-  contredit le \olref{lem:initial}. Ainsi $P=P'$
-  et, par conséquent, $Q=Q'$. L'hypothèse
-  d'induction assure alors l'unicité des
-  formations de~$P$ et de~$Q$.
+  commence pas par~$\lambd$ ; $(PQ)$ ne peut
+  donc pas être le résultat d'une abstraction.
+  Supposons maintenant qu'il y ait une autre manière de construire
+  $M$ par application, par exemple qu'il soit aussi de la forme
+  $(P'Q')$. Alors $P$ est un segment initial propre de $P'$ (ou
+  inversement), ce qui est impossible d'après le
+  \olref{lem:initial}. Donc $P$ et $Q$ sont déterminés de manière
+  unique, et par hypothèse d'induction nous savons que les
+  formations de~$P$ et de~$Q$ sont uniques.
 \end{enumerate}
 \end{proof}
 

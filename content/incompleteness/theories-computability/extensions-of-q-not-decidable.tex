@@ -17,7 +17,9 @@ $!A$ et $\lnot !A$. Une contradiction permettant de
 démontrer n'importe quel !!{sentence}, une théorie
 incohérente est triviale : elle démontre tout
 !!{sentence}. Toute théorie $\omega$-cohérente est
-cohérente, mais la réciproque est fausse. Nous pouvons
+cohérente. Mais être cohérente est une exigence plus faible
+(c'est-à-dire qu'il existe des théories cohérentes mais non
+$\omega$-cohérentes). Nous pouvons
 donc affaiblir l'hypothèse du
 \olref[oqn]{thm:oconsis-q} en ne supposant que la
 cohérence, et obtenir un théorème plus fort.
@@ -34,50 +36,43 @@ et seulement si $R(k,y)$ est vraie.
 
 \begin{proof}
 Supposons qu'une telle relation $R(x,y)$ existe.
-La relation $S(y)$ définie par $\lnot R(y,y)$ est
-calculable. Il existe donc un entier $k$ tel que
-$S(y)$ équivaille à $R(k,y)$ pour tout $y$.
+Soit $S(y)$ la relation $\lnot R(y,y)$. Puisque $S(y)$ est
+calculable, il existe un entier $k$ tel que
+$S(y)$ équivaille à $R(k,y)$.
 En particulier, $S(k)$ équivaut à la fois à
 $R(k,k)$ et à $\lnot R(k,k)$, contradiction.
 \end{proof}
 
 \begin{thm}
-Toute théorie cohérente $\Th{T}$ qui contient
-$\Th{Q}$ est indécidable.
+Soit $\Th{T}$ une théorie cohérente qui contient
+$\Th{Q}$. Alors $\Th{T}$ n'est pas décidable.
 \end{thm}
 
 \begin{proof}
 Supposons que $\Th{T}$ soit une extension cohérente
-et décidable de $\Th{Q}$. Nous allons en tirer une
-relation calculable universelle, ce qui contredira
-le lemme précédent.
+et décidable de $\Th{Q}$. Nous obtiendrons une contradiction en
+utilisant $\Th{T}$ pour définir une relation calculable universelle.
 
 Définissons $R(x,y)$ par la condition suivante :
 \begin{quote}
-$x$ code une !!{formula} $!D(u)$ sans variable libre autre que~$u$,
-et $\Th{T}$ démontre $!D(\num y)$.
+$x$ code une !!{formula} $!D(u)$, et $\Th{T}$ démontre $!D(\num y)$.
 \end{quote}
-La syntaxe et la condition sur les variables libres se vérifient
-par calcul; la substitution de $\num y$ donne alors un !!{sentence}.
-La décision supposée pour~$\Th{T}$ rend $R$ calculable; pour tout code invalide, $R$ est fausse. Montrons qu'elle
-est universelle. Soit $S(y)$ une relation calculable
-quelconque. Une !!{formula} $!D_S(u)$ la représente
-dans $\Th{Q}$, donc aussi dans $\Th{T}$.
-Pour chaque entier $n$, nous avons
+Puisque nous supposons que $\Th{T}$ est décidable, $R$ est calculable.
+Montrons que $R$ est universelle. Si $S(y)$ est une relation calculable
+quelconque, alors une !!{formula} $!D_S(u)$ la représente
+dans $\Th{Q}$ (et donc dans $\Th{T}$).
+Alors, pour tout $n$, nous avons
 \begin{eqnarray*}
-S(n) & \liff & \Th{T}\vdash !D_S(\num n) \\
-& \liff & R(\Gn{!D_S(u)},n),
+S(\num n) & \lif & T \vdash !D_S(\num n) \\
+& \lif & R(\Gn{!D_S(u)}, n)
 \end{eqnarray*}
 et
 \begin{eqnarray*}
-\lnot S(n) & \liff & \Th{T}\vdash\lnot !D_S(\num n) \\
-& \liff & \Th{T}\not\vdash !D_S(\num n) \\
-& \liff & \lnot R(\Gn{!D_S(u)},n).
+\lnot S(\num n) & \lif & T \vdash \lnot !D_S(\num n) \\
+& \lif & T \not\vdash !D_S(\num n) \quad \text{(puisque $\Th{T}$ est
+  cohérente)} \\
+& \lif & \lnot R(\Gn{!D_S(u)}, n).
 \end{eqnarray*}
-Les deux signes de la représentation, avec la cohérence
-de~$\Th{T}$, donnent les premières équivalences.
-Pour chaque~$n$, un des deux signes est démontrable
-et l’autre ne l’est pas; les liens avec~$R$ suivent de sa définition.
 Par conséquent,
 pour tout $y$, $S(y)$ est vraie si et seulement si
 $R(\Gn{!D_S(u)},y)$ est vraie. La relation $R$ est

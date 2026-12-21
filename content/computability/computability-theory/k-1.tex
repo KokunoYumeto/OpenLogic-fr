@@ -37,16 +37,18 @@ seulement les calculs lancés sur l'entrée~$0$.
 Supposons qu'un interlocuteur puisse répondre
 à de telles questions; on appelle « oracle »
 un moyen d'obtenir ces réponses. Pour savoir
-si $\tuple{e,x}\in K_0$, c'est-à-dire si la
+si $\tuple{e, x}$ appartient à~$K_0$, c'est-à-dire si la
 machine d'indice~$e$ s'arrête sur l'entrée~$x$,
 construisons une autre machine, d'indice~$e_x$,
 qui ignore toute entrée qu'on lui fournit et
 exécute à la place la machine~$e$ sur~$x$.
 Alors $e$ s'arrête sur~$x$ si et seulement si
 $e_x$ s'arrête sur~$0$ (ou sur n'importe
-quelle autre entrée). La réponse de l'oracle
-pour~$e_x$ fournit donc la réponse à la
-question initiale. C'est la réduction cherchée.
+quelle autre entrée). Vous demandez donc à votre
+oracle si cette nouvelle machine, $e_x$, s'arrête
+sur l'entrée~$0$; sa réponse à la question modifiée
+fournit la réponse à la question initiale. Cela
+donne la réduction voulue de $K_0$ à~$K_1$.
 \end{explain}
 
 À l'aide de la fonction universelle partielle
@@ -55,9 +57,9 @@ par
 \[
 f(x,y,z) \simeq \cfind{x}(y).
 \]
-Elle ignore entièrement son troisième argument.
+Notons que $f$ ignore entièrement son troisième argument.
 Choisissons un indice~$e$ tel que
-$f\simeq\cfind{e}[3]$; on a donc
+$f = \cfind{e}[3]$; on a donc
 \[
 \cfind{e}[3](x,y,z) \simeq \cfind{x}(y).
 \]
@@ -81,16 +83,11 @@ En particulier,
 \cfind{x}(y) \fdefined.
 \]
 Ainsi, $\tuple{x,y}\in K_0$ si et seulement si
-$s(e,x,y)\in K_1$. Pour les codes de paires,
-la réduction prend donc la valeur
+$s(e,x,y)\in K_1$. Ainsi, la fonction $g$ définie par
 \[
 g(w) = s(e,(w)_0,(w)_1)
 \]
-et, pour les entiers qui ne codent pas une paire,
-elle prend un indice fixé d'une fonction nulle
-part définie. La reconnaissance des codes de
-paires est calculable : on teste $\fn{SeqCode}(w)$ et $\len{w}=2$; la fonction totale ainsi
-définie réduit bien $K_0$ à~$K_1$.
+est une réduction de $K_0$ à~$K_1$.
 \end{proof}
 
 \end{document}

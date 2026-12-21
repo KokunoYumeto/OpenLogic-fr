@@ -17,17 +17,12 @@
   dérivabilité et de la cohérence pour les tableaux.
 \end{editorial}
 
-Pour établir une conclusion par les !!{tableau}x, on choisit
-un nombre fini de prémisses, signées vraies, et on signe
-la conclusion fausse. La !!{derivability} est établie
-si l'on peut fermer toutes les branches du !!{tableau}.
-
 \begin{explain}
 Nous avons défini plusieurs notions sémantiques importantes : validité,
 conséquence logique et satisfaisabilité. Définissons maintenant les
 \emph{notions de théorie de la démonstration} correspondantes. Elles ne
 font pas appel à la satisfaction d'!!{sentence}s dans des
-\iftag{FOL}{!!{structure}s}{!!{valuation}s}, mais à l'existence de
+!!{structure}s, mais à l'existence de
 certains !!{tableau}x fermés. La coïncidence de ces
 notions constitue une découverte importante : c'est le contenu des
 \emph{théorèmes de correction et de complétude}.
@@ -36,7 +31,7 @@ notions constitue une découverte importante : c'est le contenu des
 \begin{defn}[Théorèmes]
 Un !!{sentence}~$!A$ est un \emph{théorème} s'il existe un
 !!{tableau} fermé ayant pour seule hypothèse $\sFmla{\False}{!A}$.
-On écrit $\Proves !A$ dans ce cas, et $\Proves/ !A$ sinon.
+On écrit $\Proves !A$ si $!A$ est un théorème, et $\Proves/ !A$ sinon.
 \end{defn}
 
 \begin{defn}[!!^{derivability}]
@@ -110,20 +105,11 @@ $\Delta_0 = \{!C_1, \dots, !C_n\} \subseteq \Delta$ telle que
 \{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
 \dots, \sFmla{\True}{!C_n}\}
 \intertext{possède un !!{tableau} fermé. Si $\Gamma \Proves !A$,
-  il existe une partie finie
-  $\{!D_1, \dots, !D_m\} \subseteq \Gamma$ telle que}
+  il existe $!D_1$, \dots, $!D_m \subseteq \Gamma$ tels que}
 \{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
 \dots, \sFmla{\True}{!D_m}\}
 \end{align*}
 possède un !!{tableau} fermé.
-
-\iftag{FOL}{Avant de greffer les deux tableaux, renommons au besoin
-leurs constantes propres. Pour chaque inférence qui introduit une
-telle constante, choisissons un symbole encore inutilisé dans les
-tableaux et dans les hypothèses du tableau final. Remplaçons la
-constante par ce symbole dans le sous-arbre issu de l'inférence.
-Les constantes propres restent ainsi absentes des formules qui
-précèdent leurs inférences.}{}
 
 Considérons maintenant le !!{tableau} ayant pour hypothèses
 \[
@@ -191,15 +177,13 @@ Démontrer la \olref[pl][tab][ptn]{prop:incons}.
 \begin{proof}
   \begin{enumerate}
     \item Si $\Gamma \Proves !A$, il existe une partie finie
-      de~$\Gamma$, notée
-      $\Gamma_0 = \{!B_1, \dots, !B_n\}$, et un !!{tableau} fermé pour
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ et un !!{tableau} fermé pour
       \[
       \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
       \]
       Ce !!{tableau} montre aussi que $\Gamma_0 \Proves !A$.
     \item Si $\Gamma$ est incohérent, il existe une partie finie
-      de~$\Gamma$, notée
-      $\Gamma_0 = \{!B_1, \dots, !B_n\}$, et un !!{tableau} fermé pour
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ et un !!{tableau} fermé pour
       \[
       \{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
       \]

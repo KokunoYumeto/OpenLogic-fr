@@ -50,9 +50,9 @@ en une énumération de~$B$.
 Supposons que $\Pow{\PosInt}$ soit !!{enumerable}. Il en existe alors
 une énumération $Z_{1}$, $Z_{2}$, $Z_{3}$, \dots
 
-Définissons $f \colon \Pow{\PosInt} \to \Bin^\omega$ en associant
-à chaque $Z$ la suite $s$ telle que $s(n) = 1$ si et seulement si
-$n \in Z$, et $s(n) = 0$ sinon.
+Définissons la fonction $f \colon \Pow{\PosInt} \to \Bin^\omega$ en posant
+que $f(Z)$ est la suite $s_{k}$ telle que $s_{k}(n) = 1$ si et seulement si
+$n \in Z$, et $s_k(n) = 0$ sinon.
 %
 %
 Cela définit bien une fonction : pour tout $Z \subseteq \PosInt$,
@@ -98,7 +98,7 @@ fonction~$f$ doit être !!{surjective} : sans cette hypothèse,
 l'argument ne fonctionne plus, car rien ne garantit que $f(x_1)$,
 $f(x_2)$, \dots{} contiennent tous les éléments de~$B$. Par exemple,
 \[
-h(n) = \underbrace{000\dots0}_{\text{$n$ zéros}}111\dots
+h(n) = \underbrace{000\dots0}_{\text{$n$ fois $0$}}
 \]
 définit une fonction $h\colon \PosInt \to \Bin^\omega$, alors que
 $\PosInt$ est !!{enumerable}. 
@@ -125,7 +125,7 @@ infinies d'entiers naturels, est !!{nonenumerable}.
 \begin{prob}
 Soit $P$ l'ensemble des fonctions de l'ensemble des entiers
 strictement positifs dans $\{0\}$, et soit $Q$ l'ensemble des
-fonctions \emph{partielles} entre ces mêmes ensembles. Montrer que
+fonctions \emph{partielles} de l'ensemble des entiers strictement positifs dans $\{0\}$. Montrer que
 $P$ est !!{enumerable} et que $Q$ ne l'est pas. Indication : réduire
 le problème de l'énumération de $\Bin^\omega$ à celui de
 l'énumération de~$Q$.
@@ -133,7 +133,7 @@ l'énumération de~$Q$.
 
 \begin{prob}
 Soit $S$ l'ensemble de toutes les fonctions !!{surjective}s de
-l'ensemble des entiers strictement positifs dans l'ensemble $\{0,1\}$ :
+l'ensemble des entiers strictement positifs dans l'ensemble \{0,1\} :
 autrement dit, $S$ contient exactement les fonctions !!{surjective}s
 $f\colon \PosInt \to \Bin$. Montrer que $S$ est !!{nonenumerable}.
 \end{prob}

@@ -26,8 +26,8 @@ elle vaut aussi pour le
 suivant, $n+1$.
 Abrégeons «~le nombre~$n$
 possède la propriété~$P$~»
-par $P(n)$, et de même
-pour $P(k)$, etc.
+par $P(n)$ (et «~le nombre~$k$
+possède la propriété~$P$~» par $P(k)$, etc.).
 Une démonstration par
 récurrence de $P(n)$
 pour tout $n \in \Nat$
@@ -41,18 +41,17 @@ comprend alors :
 Examinons précisément pourquoi
 ces deux étapes suffisent.
 La première donne~$P(0)$.
-La seconde, appliquée avec
-$k=0$, donne
-«~si $P(0)$, alors $P(0+1)$~»,
-c'est-à-dire
-«~si $P(0)$, alors $P(1)$~».
+Si nous avons aussi~(2), nous savons en particulier
+que si $P(0)$, alors $P(0+1)$,
+c'est-à-dire $P(1)$.
+Cela découle de l'énoncé général
+«~pour tout~$k$, si $P(k)$, alors $P(k+1)$~»
+en prenant~$0$ pour~$k$.
 Par modus ponens, nous
 obtenons~$P(1)$.
-En appliquant de nouveau
-la seconde étape, cette
-fois avec $k=1$,
-nous obtenons
-«~si $P(1)$, alors $P(2)$~».
+De~(2) à nouveau, en prenant
+cette fois $1$ pour~$n$,
+nous obtenons : si $P(1)$, alors~$P(2)$.
 Puisque nous venons
 d'établir $P(1)$,
 un autre modus ponens
@@ -91,8 +90,8 @@ La suite $1$, $6$,
 $11$, $16$ suggère
 une règle : la réponse
 serait-elle $5n+1$ ?
-C'est en tout cas le
-nombre maximal de
+Bien sûr, $5n+1$ est le
+maximum possible de
 valeurs distinctes
 possibles, car il y
 a précisément $5n+1$
@@ -141,12 +140,12 @@ par récurrence, établissons :
 \end{enumerate}
 
 Pour (1), il suffit d'examiner
-un dé à six faces : chacune
-des valeurs de $1$ à~$6$
+un dé à $6$ faces. Il a les 6 faces et chacune
+des valeurs entre $1$ et~$6$
 figure sur l'une de ses faces.
-Un seul dé permet donc
-d'obtenir toutes les valeurs
-de cet intervalle.
+Il est donc possible
+d'obtenir n'importe quel nombre
+entre $1$ et~$6$ avec un seul dé.
 
 Pour (2), supposons
 l'antécédent de l'implication,
@@ -161,7 +160,7 @@ obtenues avec $k+1$ dés
 à partir de celles que
 l'on peut obtenir avec
 $k$ dés et de la valeur
-du dé supplémentaire :
+du $k+1$-ième dé supplémentaire :
 c'est ainsi que nous
 pourrons exploiter
 l'hypothèse de récurrence.
@@ -173,13 +172,13 @@ $k$ à~$6k$. Si le
 $(k+1)$-ième dé montre~$1$,
 on ajoute~$1$ à la
 somme : toutes les
-valeurs de $k+1$
-à $6k+1$ sont donc
-possibles. Il reste
+valeurs entre $k+1$
+et $6k+1$ sont possibles en lançant $k$~dés
+puis en obtenant un~$1$ avec le $(k+1)$-ième dé. Il reste
 les valeurs de $6k+2$
 à~$6k+6$. Pour les obtenir, il suffit d'avoir~$6$ sur
-chacun des $k$ premiers dés et la valeur voulue,
-comprise entre $2$ et~$6$, sur le dernier.
+chacun des $k$ premiers dés et un nombre
+compris entre $2$ et~$6$ avec notre $(k+1)$-ième dé.
 Avec $k+1$ dés,
 on peut ainsi obtenir
 tous les entiers de
@@ -249,10 +248,10 @@ valeur dans l'égalité précédente ; il ne reste alors qu'un petit calcul
 sur les fractions :
   \begin{align*}
     s_{k+1}
-      & = \frac{k(k+1)}{2}+(k+1)\\
+      & = \frac{k(k+1)}{2}+(k+1) = {}\\
       & = \frac{k(k+1)}{2}
-        +\frac{2(k+1)}{2}\\
-      & = \frac{k(k+1)+2(k+1)}{2}\\
+        +\frac{2(k+1)}{2} = {}\\
+      & = \frac{k(k+1)+2(k+1)}{2} = {}\\
       & = \frac{(k+2)(k+1)}{2}.
   \end{align*}
 \end{proof}

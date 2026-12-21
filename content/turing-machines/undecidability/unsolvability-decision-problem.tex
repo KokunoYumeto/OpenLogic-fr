@@ -23,16 +23,16 @@ une machine qui le résout. Nous pourrions alors résoudre le problème
 de l'arrêt comme suit. Construisons une machine de Turing~$E$ qui,
 recevant l'indice~$e$ de la machine~$M_e$ et l'entrée~$w$, calcule
 l'!!{sentence} correspondant $!T(M_e,w) \lif !E(M_e,w)$, puis s'arrête,
-sa tête lisant la case~$1$, première case de sa sortie. Lancée sur~$e$ et~$w$,
+sa tête lisant la case la plus à gauche sur le ruban. Lancée sur~$e$ et~$w$,
 la machine raccordée $E \concat D$ calcule d'abord
 $!T(M_e,w) \lif !E(M_e,w)$, puis soumet cet énoncé à~$D$.
-Cette dernière s'arrête avec la sortie~$1$ si et seulement si
+$D$ s'arrête avec la sortie~$1$ si et seulement si
 $!T(M_e,w) \lif !E(M_e,w)$ est valide, et avec la sortie~$0$
 sinon. D'après le \olref[ver]{lem:halt-if-valid} et
-le \olref[ver]{lem:valid-if-halt}, cet énoncé est valide si et seulement
-si~$M_e$ s'arrête sur l'entrée~$w$. Ainsi, $E \concat D$ s'arrête
+le \olref[ver]{lem:valid-if-halt}, $!T(M_e,w) \lif !E(M_e,w)$ est valide si et seulement
+si~$M_e$ s'arrête sur l'entrée~$w$. Ainsi, $E \concat D$, recevant $e$ et~$w$, s'arrête
 avec la sortie~$1$ si~$M_e$ s'arrête sur~$w$, et avec la sortie~$0$
-sinon : elle résoudrait le problème de l'arrêt. Or, d'après
+sinon : autrement dit, $E \concat D$ résoudrait le problème de l'arrêt. Or, d'après
 le \olref[hal]{thm:halting-problem}, aucune machine de Turing ne peut
 le résoudre.
 \end{proof}
@@ -45,13 +45,13 @@ premier ordre est satisfaisable est indécidable.
 \begin{proof}
 Supposons qu'une machine de Turing~$S$ décide la satisfaisabilité.
 Nous pourrions résoudre le problème de la décision de la manière
-suivante. Étant donné en entrée !!a{sentence}~$!B$, décalons-le
+suivante. Étant donné en entrée !!a{sentence}~$!B$, décalons $!B$
 d'une case vers la droite. Revenons à la case~$1$ et inscrivons-y
 le symbole~$\lnot$.
 
 Lançons maintenant~$S$. Elle finit par s'arrêter avec la sortie~$1$
-si~$\lnot !B$ est satisfaisable, et avec la sortie~$0$ sinon.
-Si la case~$1$ porte un symbole~$\TMstroke$, effaçons-le; si elle
+si~$\lnot !B$ est satisfaisable, et avec la sortie~$0$ si~$\lnot !B$ est insatisfaisable.
+Si la case~$1$ porte un symbole~$\TMstroke$, effaçons-le; si la case~$1$
 est vide, inscrivons-y un symbole~$\TMstroke$, puis arrêtons-nous.
 
 La machine ainsi construite s'arrête toujours. Elle produit~$1$
@@ -86,11 +86,11 @@ Un algorithme effectif peut engendrer successivement toutes les
 !!{derivation}s possibles en logique du premier ordre. La
 machine~$E$ les énumère et, dès qu'elle trouve !!a{derivation}
 établissant $\Proves !B$, elle s'arrête avec la sortie~$1$.
-Par le théorème de correction, si~$E$ s'arrête ainsi, alors
+Par le théorème de correction, si~$E$ s'arrête avec la sortie~$1$, alors
 $\Entails !B$. Réciproquement, si $\Entails !B$, le théorème de
 complétude assure l'existence d'!!a{derivation} établissant
 $\Proves !B$. Puisque~$E$ engendre systématiquement toutes les
-!!{derivation}s possibles, elle finira par trouver celle-ci et
+!!{derivation}s possibles, elle finira par en trouver une établissant~$\Proves !B$ et
 s'arrêtera avec la sortie~$1$.
 \end{proof}
 

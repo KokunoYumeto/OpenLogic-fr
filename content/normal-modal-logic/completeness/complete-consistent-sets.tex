@@ -31,7 +31,7 @@ $!A \in \Gamma$, ou bien $\lnot !A \in \Gamma$ :
 Les ensembles $\Sigma$-cohérents complets, tels que $\Gamma$, ont plusieurs
 propriétés utiles. D'abord, ils sont déductivement clos : si $\Gamma
 \Proves[\Sigma] !A$, alors $!A \in \Gamma$. En particulier, toute
-instance par substitution d'une !!{formula}~$!A \in \Sigma$ appartient aussi à~$\Gamma$. De plus,
+instance par substitution d'une !!{formula}~$!A \in \Sigma$ est aussi $\in \Gamma$. De plus,
 l'appartenance à $\Gamma$ reflète les conditions de vérité des
 connecteurs propositionnels. Ce sera important lorsque nous définirons
 le « modèle canonique ».
@@ -100,7 +100,7 @@ le « modèle canonique ».
       et $\lnot !B \in \Gamma$. Dès lors, $\lnot(!A \lor !B) \in \Gamma$,
       car $\lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ est une
       instance de tautologie. L'ensemble $\Gamma$ serait donc
-      $\Sigma$-incohérent, contradiction. Réciproquement, si $!A \in \Gamma$ ou $!B \in \Gamma$, les instances tautologiques $!A \lif (!A \lor !B)$ et $!B \lif (!A \lor !B)$ donnent $!A \lor !B \in \Gamma$ par clôture déductive.}}{}
+      $\Sigma$-incohérent, contradiction.}}{}
 
   \tagitem{prvIf}{\iftag{probIf}{Exercice.}{Supposons que $!A \lif !B \in
       \Gamma$ et $!A \in \Gamma$ ; alors $\Gamma \Proves[\Sigma] !B$,
@@ -120,25 +120,17 @@ le « modèle canonique ».
       Ainsi, ou bien $!A \in \Gamma$ et $!B \in \Gamma$, ou bien
       $!A \notin \Gamma$ et $!B \notin \Gamma$.
 
-      Réciproquement, supposons que $!A \liff !B \notin \Gamma$. Puisque $\Gamma$
+      Réciproquement, supposons que $!A \lif !B \notin \Gamma$. Puisque $\Gamma$
       est $\Sigma$-cohérent complet, $\lnot (!A \liff !B) \in
       \Gamma$. Comme $\lnot(!A \liff !B) \lif (!A \lif \lnot !B)$ est une
       instance de tautologie, si $!A \in \Gamma$, alors $\lnot !B \in
       \Gamma$ et, puisque $\Gamma$ est $\Sigma$-cohérent, $!B \notin
       \Gamma$. De même, si $!B \in \Gamma$, alors $!A \notin \Gamma$.
-      Ainsi, les deux formules ne peuvent appartenir à~$\Gamma$. Si elles en étaient toutes deux absentes, $\lnot!A \in \Gamma$ et la tautologie
-      $\lnot(!A \liff !B) \lif (\lnot!A \lif !B)$ donneraient $!B \in \Gamma$, contradiction.}}{}
+      Ainsi, on n'a ni $!A \in \Gamma$ et $!B \in \Gamma$, ni que l'on n'ait ni $!A \in \Gamma$ ni $!B \in \Gamma$.}}{}
   \end{enumerate}
 \end{proof}
 
 \begin{probtag}{probAnd,probOr,probIf,probIff}
   Compléter la démonstration de la \olref[nml][com][ccs]{prop:ccs-properties}.
 \end{probtag}
-\begin{explain}
-La complétude impose l'appartenance d'au moins une des formules
-$!A$ et $\lnot!A$. La cohérence interdit qu'elles appartiennent
-toutes deux à~$\Gamma$. La clôture déductive permet alors
-d'utiliser les instances de tautologies pour établir les lois
-d'appartenance des autres connecteurs.
-\end{explain}
 \end{document}

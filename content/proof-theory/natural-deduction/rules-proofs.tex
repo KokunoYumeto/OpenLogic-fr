@@ -54,10 +54,10 @@ des !!{formula}s initiales, appelées \emph{hypothèses}.
 de la forme~$!A$ établit que $!A$ entraîne~$!B$, sous les
 autres hypothèses éventuellement encore ouvertes.
 L'application de \Intro{\lif} donne alors~$!A \lif !B$.
-Cette conclusion ne dépend plus des occurrences de
-l'hypothèse~$!A$ que l'on a choisies de décharger. Ces
-occurrences sont dites \emph{déchargées} ou \emph{fermées}
-dans la !!{proof} incluant l'inférence~\Intro{\lif}.
+Cette conclusion ne dépend plus de l'hypothèse~$!A$. Pour
+l'indiquer, les hypothèses de la forme~$!A$ dans la !!{proof}
+incluant l'inférence~\Intro{\lif} sont dites \emph{déchargées}
+ou \emph{fermées}.
 La règle précise quelles hypothèses peuvent être déchargées.
 Pour \Intro{\lif}, avec conclusion $!A \lif !B$, ce sont les
 hypothèses de la forme~$!A$, c'est-à-dire celles qui coïncident
@@ -71,7 +71,7 @@ correcte, bien que la première inférence \Intro{\lif} ne
 décharge aucune hypothèse :
 \[
 \AxiomC{$\Discharge{!A}{y}$}
-\RightLabel{\Intro{\lif}}
+\DischargeRule{\Intro{\lif}}{x}
 \UnaryInfC{$!B \lif !A$}
 \DischargeRule{\Intro{\lif}}{y}
 \UnaryInfC{$!A \lif (!B \lif !A)$}
@@ -139,8 +139,8 @@ ainsi que de~$!B$ et de~$!A$. C'est la \emph{condition de
 la constante propre}.
 
 Les !!{proof}s de \Log{N1c} et de~\Log{N1i} sont des arbres
-finis d’occurrences de formules, construits inductivement à partir des
-hypothèses au moyen des règles d'inférence. Chaque feuille
+finis de séquents, construits inductivement à partir des
+axiomes au moyen des règles d'inférence. Chaque feuille
 est une hypothèse, éventuellement munie d'une étiquette de
 décharge. Toute autre !!{formula} s'obtient par une règle du
 système à partir des !!{formula}s immédiatement au-dessus.
@@ -189,7 +189,7 @@ comme suit.
   \DeduceC{$!A_2$}
   \AxiomC{}
   \RightLabel{$\delta_3$}
-  \DeduceC{$!A_3$}
+  \DeduceC{$!A_2$}
   \RightLabel{$R$}
   \TrinaryInfC{$!A$}
   \DisplayProof
@@ -204,7 +204,7 @@ comme suit.
   si elles sont ouvertes dans $\delta_1$, $\delta_2$
   ou~$\delta_3$, sauf celles que la règle décharge.
   Lorsque la règle porte l'étiquette~$x$ (ou $x\, y$),
-  \Intro{\lif}, \Intro{\lnot} et, dans \Log{N1c}, \FalseCl déchargent
+  \Intro{\lif} et \Intro{\lnot} déchargent
   les hypothèses ouvertes de~$\delta_1$ étiquetées~$x$ ;
   \Elim{\lexists} décharge celles de~$\delta_2$
   étiquetées~$x$ ; \Elim{\lor} décharge celles
@@ -217,7 +217,7 @@ Les !!{proof}s employées dans la construction inductive
 d'!!a{proof} sont ses \emph{sous-!!{proof}s}. Celles qui se
 terminent par les prémisses d'une inférence sont les
 \emph{sous-!!{proof}s immédiates} de cette inférence.
-Les règles de \Log{N1c} et de \Log{N1i} figurent dans la
+Les règles de \Log{N2c} et de \Log{N2i} figurent dans la
 \olref{tab:N1}.
 
 \subfile{rules-N1}
@@ -240,7 +240,7 @@ est définie inductivement comme suit.
   et~$\delta_3$, alors $\pheight{\delta} =
   \max(\pheight{\delta_1}, \pheight{\delta_2}, \pheight{\delta_3}) + 1$.
 \end{enumerate}
-Si une !!{formula}~$S$ possède une !!{proof} de hauteur $\le n$,
+Si un séquent~$S$ possède une !!{proof} de hauteur $\le n$,
 on écrit $\Proves[n] S$.
 \end{defn}
 
@@ -248,18 +248,18 @@ on écrit $\Proves[n] S$.
 Dans \Log{N1i}, toute !!{formula} constitue !!a{proof} à
 partir d'elle-même prise comme hypothèse ouverte. Ainsi,
 \[
-(!A \land !B)^x
+!A \land !B^x
 \]
 est !!a{proof}~$\delta_1$, de hauteur~$0$.
-On en tire deux !!{proof}s~$\delta_2$ et~$\delta_3$ en
+À partir de $\delta_1$, on obtient deux !!{proof}s~$\delta_2$ et~$\delta_3$ en
 appliquant respectivement les deux versions de~\Elim{\land} :
 \[
-\AxiomC{$(!A \land !B)^x$}
+\AxiomC{$!A \land !B^x$}
 \RightLabel{\Elim{\land}[2]}
 \UnaryInfC{$!B$}
 \DisplayProof
 \qquad
-\AxiomC{$(!A \land !B)^x$}
+\AxiomC{$!A \land !B^x$}
 \RightLabel{\Elim{\land}[1]}
 \UnaryInfC{$!A$}
 \DisplayProof
@@ -268,17 +268,17 @@ La sous-!!{proof} immédiate de la dernière inférence
 de~$\delta_2$ et de~$\delta_3$ est la même : $!A \land !B$.
 Les deux !!{proof}s ont cette occurrence de $!A\land !B$
 pour hypothèse ouverte. On a
-$\pheight{\delta_2} = \pheight{\delta_3} = 1$.
+$\pheight{\delta_1} = \pheight{\delta_2} = 1$.
 
 La règle \Intro{\land} permet, à partir de deux prémisses
 $!B$ et $!A$, de conclure~$!B \land !A$. L'arbre suivant
 est donc !!a{proof}~$\delta_4$ :
 \[
-\AxiomC{$(!A \land !B)^x$}
+\AxiomC{$!A \land !B^x$}
 \RightLabel{\Elim{\land}[2]}
 \UnaryInfC{$!B$}
 \LeftSubproofLabel{$\delta_2$}
-\AxiomC{$(!A \land !B)^x$}
+\AxiomC{$!A \land !B^x$}
 \RightLabel{\Elim{\land}[1]}
 \UnaryInfC{$!A$}
 \RightSubproofLabel{$\delta_3$}

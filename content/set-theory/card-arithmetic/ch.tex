@@ -43,14 +43,14 @@ La définition de $\cardsucc{\cardfont{a}}$
 est légitime : d'après le
 \olref[cardinals][classing]{lem:NoLargestCardinal},
 pour chaque cardinal $\cardfont{a}$,
-il existe un cardinal qui lui est supérieur ;
-la récurrence transfinie garantit qu'il en
-existe un \emph{plus petit}.
+il existe un cardinal supérieur à $\cardfont{a}$ ;
+la récurrence transfinie garantit qu'il existe
+un \emph{plus petit} cardinal supérieur à $\cardfont{a}$.
 
 
 
 
-Le reste de la définition de ces deux suites
+Le reste de la définition de $\cardfont{a}$
 est donné par récursion transfinie.
 
 Cantor a introduit la notation «~$\aleph$~».
@@ -85,7 +85,7 @@ de cardinaux est un cardinal, d'après la
 \olref[cardinals][classing]{unioncardinalscardinal}.
 \end{proof}
 \noindent
-De plus, tout cardinal infini est un aleph :
+De plus, tout cardinal infini est un $\aleph$ :
 
 \begin{prop}
 Si $\cardfont{a}$ est un cardinal infini,
@@ -95,29 +95,28 @@ pour un unique $\gamma$.
 
 \begin{proof}
 Raisonnons par récurrence transfinie sur les
-cardinaux infinis. Supposons que, si $\omega \leq \cardfont{b} < \cardfont{a}$, on ait
+cardinaux. Supposons par récurrence que, si $\cardfont{b} < \cardfont{a}$, alors
 $\cardfont{b} = \aleph_{\gamma_\cardfont{b}}$.
-Si $\cardfont{a}=\omega$, alors $\cardfont{a}=\aleph_0$. Si
-$\cardfont{a} = \cardsucc{\cardfont{b}}$ pour un certain $\cardfont{b}$,
-alors $\cardfont{b}$ est infini et $\cardfont{a} =
+Si $\cardfont{a} = \cardsucc{\cardfont{b}}$ pour un certain $\cardfont{b}$,
+alors $\cardfont{a} =
 \cardsucc{(\aleph_{\gamma_\cardfont{b}})}
 = \aleph_{\gamma_\cardfont{b}+1}$.
-Sinon, $\omega < \cardfont{a}$, $\cardfont{a}$ n'est le successeur d'aucun
-cardinal et, puisque les cardinaux sont des ordinaux,
+Si $\cardfont{a}$ n'est le successeur d'aucun
+cardinal, alors, puisque les cardinaux sont des ordinaux,
 $\cardfont{a}
-= \bigcup_{\omega \leq \cardfont{b} < \cardfont{a}}
+= \bigcup_{\cardfont{b} < \cardfont{a}}
 \cardfont{b}
-= \bigcup_{\omega \leq \cardfont{b} < \cardfont{a}}
+= \bigcup_{\cardfont{b} < \cardfont{a}}
 {\aleph_{\gamma_\cardfont{b}}}$ ;
 donc $\cardfont{a} = \aleph_\gamma$, où
 $\gamma =
-\bigcup_{\omega \leq \cardfont{b} < \cardfont{a}}
+\bigcup_{\cardfont{b} < \cardfont{a}}
 \gamma_\cardfont{b}$.
 \end{proof}
 
-Puisque tout cardinal infini est un aleph,
+Puisque tout cardinal infini est un $\aleph$,
 une question se pose : tout cardinal infini
-est-il aussi un beth ? Si \emph{tel était}
+est-il un~$\beth$ ? Si \emph{tel était}
 le cas, les cardinaux infinis se comporteraient
 effectivement de façon «~régulière~»
 vis-à-vis des ensembles de parties.
@@ -130,9 +129,9 @@ $\aleph_\alpha = \beth_\alpha$ pour tout $\alpha$.
 
 De plus, si la GCH était vraie, nous pourrions
 simplifier considérablement l'exponentiation
-cardinale. En particulier, pour un cardinal
-infini $\cardfont{a}$ et $0<\cardfont{b}<\cardfont{a}$,
-nous pourrions montrer que
+cardinale. En particulier, nous pourrions montrer
+que lorsque $\cardfont{b} < \cardfont{a}$, la valeur de
+$\cardexpo{\cardfont{a}}{\cardfont{b}}$ est encadrée par
 $\cardfont{a}
 \leq \cardexpo{\cardfont{a}}{\cardfont{b}}
 \leq \cardsucc{\cardfont{a}}$.

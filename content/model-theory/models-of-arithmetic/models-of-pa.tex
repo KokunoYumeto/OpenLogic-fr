@@ -11,8 +11,9 @@
 
 \begin{explain}
 Tout modèle non standard de~$\Th{TA}$ est également
-un modèle de~$\Th{PA}$. Nous savons que de tels
-modèles existent et qu'ils contiennent des
+un modèle de~$\Th{PA}$. Nous savons que des modèles
+non standards de~$\Th{TA}$ et donc de~$\Th{PA}$
+existent et qu'ils contiennent des
 « nombres » non standards, situés au-delà de
 tous les nombres standards. Comment ces éléments
 sont-ils ordonnés, et combien y en a-t-il ?
@@ -27,17 +28,17 @@ dans ces théories. Par exemple, $\Th{PA}$ démontre
 déjà $\lforall[x][\eq/[x][x']]$ ainsi que
 $\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$.
 Ces énoncés excluent les !!{structure}s simples
-où ils sont faux.
+où ils sont faux) comme modèles de~$\Th{PA}$.
 
 Soit $\Struct{M}$ un modèle de~$\Th{PA}$.
 Chaque fois que $\Th{PA}\Proves !A$, on a
-$\Sat{M}{!A}$. Notons de nouveau
-$\nszero=\Assign{\Obj{0}}{M}$,
-$\nssucc=\Assign{\prime}{M}$,
-$\nsplus=\Assign{+}{M}$,
-$\nstimes=\Assign{\times}{M}$ et
-$\nsless=\Assign{<}{M}$. Un !!{sentence}~$!A$
-impose alors une condition à ces interprétations.
+$\Sat{M}{!A}$. Utilisons de nouveau $\nszero$ pour
+$\Assign{\Obj{0}}{M}$, $\nssucc$ pour $\Assign{\prime}{M}$,
+$\nsplus$ pour $\Assign{+}{M}$, $\nstimes$ pour
+$\Assign{\times}{M}$ et $\nsless$ pour $\Assign{<}{M}$.
+Tout !!{sentence}~$!A$ énonce alors une condition sur
+$\nszero$, $\nssucc$, $\nsplus$, $\nstimes$ et $\nsless$,
+et si $\Sat{M}{!A}$, cette condition doit être satisfaite.
 Ainsi, si $\Sat{M}{!Q_1}$, c'est-à-dire
 si
 $\Sat{M}{\lforall[x][\lforall[y][
@@ -74,8 +75,8 @@ La théorie $\Th{PA}$ démontre respectivement :
 Dans l'ordre $\nsless$, $\nszero$ est le plus
 petit élément de~$\Domain{M}$. Pour tout~$x$,
 $x\nsless x^\nssucc$, et $x^\nssucc$ est
-le plus petit élément strictement supérieur
-à~$x$. Tout $x\neq\nszero$ possède un
+le $\nsless$-plus petit !!{element} ayant cette
+propriété. Pour tout~$x$, il existe un
 unique $y$ tel que $y^\nssucc=x$.
 On appelle $y$ le \emph{prédécesseur} de~$x$
 dans~$\Struct{M}$ et on le note~$^\nssucc x$.
@@ -108,21 +109,23 @@ pour chaque $n\in\Nat$,
 $\lforall[x][(x<\num{n}'\lif
 (\eq[x][\num{0}]\lor\eq[x][\num{1}]
 \lor\dots\lor\eq[x][\num{n}]))]$.
-Aucun élément n'est $\nsless$-inférieur
-à~$\nszero$. Si $x$ est non standard,
-il ne peut donc vérifier $x\nsless n$
-pour aucun~$n$. Par définition,
-$x\neq n$ également. Comme $\nsless$
-est un ordre linéaire, $n\nsless x$.
+Il n'existe aucun !!{element} qui soit
+$\nsless \nszero$. Ainsi, si $n$ est standard et
+$x$ non standard, nous ne pouvons avoir
+$x \nsless n$. Par définition, un élément non
+standard est un élément qui n'est égal à
+$\Value{\num{n}}{M}$ pour aucun~$n \in \Nat$,
+donc $x \neq n$ également. Comme $\nsless$ est
+un ordre linéaire, nous devons avoir $n \nsless x$.
 \end{proof}
 
 \begin{prop}
 Chaque !!{element} non standard~$x$ de
 $\Domain{M}$ appartient à la suite
 \[
-\dots {}^{\nssucc\nssucc\nssucc}x
-\nsless {}^{\nssucc\nssucc}x
-\nsless {}^{\nssucc}x
+\dots ^{\nssucc\nssucc\nssucc}x
+\nsless ^{\nssucc\nssucc}x
+\nsless ^{\nssucc}x
 \nsless x
 \nsless x^{\nssucc}
 \nsless x^{\nssucc\nssucc}
@@ -139,23 +142,20 @@ $x\nsplus n=y$ ou $y\nsplus n=x$.
 \end{prop}
 
 \begin{proof}
-Chaque élément non nul possède un unique
-prédécesseur et chaque élément possède
-un unique successeur. Les prédécesseurs
-successifs d'un élément non standard
-restent non standards : s'ils atteignaient
-un numéral standard après un nombre fini
-d'étapes, l'élément initial serait aussi
-standard. On peut donc prolonger la suite
-dans les deux sens sans rencontrer de borne.
-Les identités
-$\Th{PA}\Proves
-\lforall[x][\eq[x^{\prime\dots\prime}]
-[(x+\num{n})]]$,
-où figurent $n$ symboles~$\prime$,
-donnent la caractérisation par l'addition.
-Elles montrent aussi que si $y\in[x]$,
-alors $x\in[y]$ et $[x]=[y]$.
+Clairement, un tel ensemble~$[x]$ existe toujours puisque
+chaque !!{element}~$y$ de $\Domain{M}$ a un unique
+successeur~$y^\nssucc$ et un unique prédécesseur~$^\nssucc y$.
+Pour des !!{element}s successifs $y$, $y^\nssucc$, nous avons
+$y \nsless y^\nssucc$ et $y^\nssucc$ est le $\nsless$-plus petit
+!!{element} de~$\Domain{M}$ auquel $y$ est $\nsless$-inférieur.
+Comme on a toujours $^\nssucc y \nsless y$ et $y \nsless y^\nssucc$,
+$[x]$ n'a ni plus petit ni plus grand !!{element}. Si $y \in [x]$,
+alors $x \in [y]$, car alors soit $y^{\nssucc\dots\nssucc} = x$,
+soit $x^{\nssucc\dots\nssucc} = y$. Si $y^{\nssucc\dots\nssucc} = x$
+(avec $n$ symboles $\nssucc$), alors $y \nsplus n = x$ et
+réciproquement, puisque
+$\Th{PA} \Proves \lforall[x][\eq[x^{\prime\dots\prime}][(x + \num{n})]]$
+(si $n$ est le nombre de~$\prime$).
 \end{proof}
 
 \begin{prop}
@@ -165,26 +165,26 @@ $u\in[x]$ et $v\in[y]$.
 \end{prop}
 
 \begin{proof}
-Puisque les blocs sont distincts,
-$x\nsplus k\nsless y$ pour tout
-entier standard~$k$ : l'égalité
-$x\nsplus k=y$ placerait $y$ dans~$[x]$,
-et l'ordre ne peut être inversé entre
-$x\nsless y$ et un de ses successeurs.
-Soient $u\in[x]$ et $v\in[y]$.
-Il existe des entiers standards~$m,n$
-tels que $u\leq x\nsplus m$ et
-$y\leq v\nsplus n$ dans l'ordre
-de~$\Struct{M}$. Par conséquent,
-\[
-u\nsplus n
-\leq x\nsplus(m+n)
-\nsless y
-\leq v\nsplus n.
-\]
-La compatibilité de l'ordre avec l'addition
-et la simplification additive, démontrables
-dans~$\Th{PA}$, donnent $u\nsless v$.
+Notons que $\Th{PA} \Proves \lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' = y))]]$.
+Ainsi, si $u \nsless v$, nous avons aussi $u \nsplus n^\nssucc \nsless v$
+pour tout~$n$ si $[u] \neq [v]$.
+
+Tout $u \in [x]$ est $\nsless y$ : $x \nsless y$ par hypothèse. Si
+$u \nsless x$, alors $u \nsless y$ par transitivité. Et si $x \nsless u$
+mais $u \in [x]$, nous avons $u = x\nsplus n^\nssucc$ pour un certain~$n$,
+et donc $u \nsless y$ par le fait qui vient d'être démontré.
+
+Supposons maintenant que $v \in [y]$ soit $\nsless y$, c'est-à-dire
+$v \nsplus m^\nssucc = y$ pour un certain~$m$ standard. Cela exclut
+$v \nsless x$, autrement $y = v \nsplus m^\nssucc \nsless x$. Clairement
+aussi, $x \neq v$, autrement $x \nsplus m^\nssucc = v \nsplus m^\nssucc = y$
+et nous aurions $[x] = [y]$. Ainsi, $x \nsless v$. Mais alors aussi
+$x \nsplus n^\nssucc \nsless v$ pour tout~$n$. Par conséquent, si
+$x \nsless u$ et $u \in [x]$, nous avons $u \nsless v$. Si $u \nsless x$,
+alors $u \nsless v$ par transitivité.
+
+Enfin, si $y \nsless v$, on a $u \nsless v$ puisque, comme nous l'avons
+montré, $u \nsless y$ et $y \nsless v$.
 \end{proof}
 
 \begin{cor}
@@ -193,18 +193,17 @@ $[x]\cap[y]=\emptyset$.
 \end{cor}
 
 \begin{proof}
-L'ordre linéaire place $x$ avant~$y$
-ou $y$ avant~$x$. La proposition
-précédente placerait alors tout élément
-commun strictement avant lui-même,
-ce qui est impossible.
+Supposons $z \in [x]$ et $x \nsless y$. Alors
+$z \nsless u$ pour tout $u \in [y]$. Si $z \in [y]$,
+nous aurions $z \nsless z$. Il en va de même si
+$y \nsless x$.
 \end{proof}
 
 \begin{explain}
 Les blocs distincts héritent ainsi
 de l'ordre~$\nsless$ : on écrit
-$[x]\nsless[y]$ lorsque $[x]\neq[y]$
-et que $x\nsless y$; cela revient à
+$[x]\nsless[y]$ si et seulement si
+$x\nsless y$; cela revient à
 demander $u\nsless v$ pour tous
 $u\in[x]$ et $v\in[y]$.
 Notons $[0]$ l'ensemble des valeurs
@@ -224,18 +223,15 @@ $x\nsplus y\notin[x]$.
 \end{prop}
 
 \begin{proof}
-Un élément non standard~$y$ n'est pas
-$\nszero$. La théorie $\Th{PA}$ démontre
-$\lforall[x][\lforall[y][
-(y\neq\Obj{0}\lif x<(x+y))]]$.
-Si $x\nsplus y$ appartenait à~$[x]$,
-l'inégalité impliquerait
-$x\nsplus y=x\nsplus n^\nssucc$
-pour un entier standard~$n$.
-La loi de simplification additive,
-démontrable dans~$\Th{PA}$, donnerait
-$y=n^\nssucc$, contrairement à
-l'hypothèse.
+Si $y$ est non standard, alors $y \neq \nszero$.
+$\Th{PA} \Proves \lforall[x][(y \neq \Obj{0} \lif x < (x+y))]$.
+Supposons maintenant $x \nsplus y \in [x]$. Puisque
+$x \nsless x \nsplus y$, nous aurions
+$x \nsplus n^\nssucc = x \nsplus y$. Mais
+$\Th{PA} \Proves \lforall[x][\lforall[y][\lforall[z][(\eq[(x+y)][(x+z)] \lif y = z)]]]$
+(la loi de simplification pour l'addition). Cela
+signifierait $y = n^\nssucc$ pour un certain~$n$
+standard ; or $y$ est supposé non standard.
 \end{proof}
 
 \begin{prop}
@@ -244,22 +240,19 @@ non standard.
 \end{prop}
 
 \begin{proof}
-La théorie $\Th{PA}$ démontre que tout
-$x$ est de la forme $y\nsplus y$
-ou $(y\nsplus y)^\nssucc$ pour un~$y$.
-Si $x$ est non standard, $y$ l'est aussi.
-La proposition précédente donne
-$y\nsless y\nsplus y$ et
-$y\nsplus y\notin[y]$. Dans les deux
-cas, $y\nsless x$ et $y\notin[x]$.
-Le bloc~$[y]$ précède donc
-strictement~$[x]$.
+$\Th{PA} \Proves \lforall[x][\lexists[y][(\eq[(y+y)][x] \lor \eq[(y+y)'][x])]]$,
+c'est-à-dire que tout $x$ est divisible par~$2$
+(éventuellement avec reste~$1$). Si $x$ est non standard,
+$y$ l'est aussi. Par la proposition précédente,
+$y \nsless y \nsplus y$ et $y \nsplus y \notin [y]$.
+Alors aussi $y \nsless (y \nsplus y)^\nssucc$ et
+$(y \nsplus y)^\nssucc \notin [y]$. Or $x = y \nsplus y$
+ou $x = (y \nsplus y)^\nssucc$, donc $y \nsless x$ et
+$y \notin [x]$.
 \end{proof}
 
 \begin{prop}
-Dans tout modèle non standard
-de~$\Th{PA}$, il n'existe pas
-de plus grand bloc.
+Il n'existe pas de plus grand bloc.
 \end{prop}
 
 \begin{proof}
@@ -281,21 +274,13 @@ de ces deux blocs, situé entre eux.
 \end{prop}
 
 \begin{proof}
-La théorie $\Th{PA}$ démontre que
-$x\nsplus y$ est de la forme
-$z\nsplus z$ ou
-$(z\nsplus z)^\nssucc$.
-Prenons ce $z$, la partie entière
-de la moyenne de $x$ et~$y$.
-Comme $[x]\neq[y]$, pour tout entier
-standard~$n$, on a
-$x\nsplus(2n+2)\nsless y$.
-Les lois de l'ordre et de l'addition
-dans~$\Th{PA}$ permettent alors
-de déduire
-$x\nsplus n\nsless z$ et
-$z\nsplus n\nsless y$.
-Ainsi $[x]\nsless[z]\nsless[y]$.
+Supposons $x \nsless y$. Comme précédemment, $x \nsplus y$
+est divisible par deux (éventuellement avec reste) : il
+existe un $z \in \Domain{M}$ tel que soit
+$x \oplus y = z \oplus z$, soit
+$x \oplus y = (z \oplus z)^\nssucc$. L'élément $z$ est
+la « moyenne » de $x$ et~$y$, et $x \nsless z$ et
+$z \nsless y$.
 \end{proof}
 
 \begin{prob}
@@ -309,41 +294,35 @@ $[x]\neq[z]$ et $[z]\neq[y]$ ?
 \end{prob}
 
 \begin{explain}
-Dans tout modèle non standard, les blocs non standards forment un ordre
-linéaire dense sans extrémités. Dans un modèle non standard
-!!{denumerable}, les blocs non standards
-forment donc un ordre linéaire dense
-!!{denumerable} sans extrémités.
-Tout ordre de ce type est isomorphe
-à l'ordre des rationnels. Il s'ensuit
-que deux modèles non standards
-!!{enumerable}s~$\Struct{M}_1$ et
-$\Struct{M}_2$ de l'arithmétique vraie
-ont des réduits isomorphes au langage
-qui ne contient que~$<$ et l'égalité.
-Les parties standards se correspondent
-comme deux copies de~$\Struct{N}$.
-Un isomorphisme entre les ordres
-des blocs non standards s'étend
-à l'intérieur de chaque bloc :
-on choisit un élément dans chacun
-des deux blocs correspondants, puis
-on fait correspondre leurs successeurs
-et leurs prédécesseurs respectifs.
-
-Cela n'implique pas que
-$\Struct{M}_1$ et $\Struct{M}_2$
-soient isomorphes dans tout le langage
-de l'arithmétique. L'isomorphisme
-dépend du langage considéré : les
-interprétations de l'addition et de la
-multiplication peuvent différer.
-Le théorème de Vaught, selon lequel
-une théorie complète dans un langage dénombrable ne peut avoir
-exactement deux modèles !!{enumerable}s
-à isomorphisme près, confirme cette conclusion : l'arithmétique vraie possède
-son modèle standard et un modèle non standard dénombrable, donc au moins un troisième
-modèle dénombrable ; les deux modèles non standards ainsi obtenus ne sont pas isomorphes.
+Les blocs non standards sont donc ordonnés comme
+les rationnels : ils forment !!a{denumerable} ordre
+linéaire dense sans extrémités. On peut montrer que
+deux tels ordres !!{denumerable}s quelconques sont
+isomorphes. Il s'ensuit que pour deux modèles non
+standards !!{enumerable}s $\Struct{M}_1$ et
+$\Struct{M_2}$ quelconques de l'arithmétique vraie,
+leurs réduits au langage ne contenant que $<$ et $=$
+sont isomorphes. En effet, on peut définir un
+isomorphisme $h$ comme suit : les parties standards
+de $\Struct{M_1}$ et $\Struct{M_2}$ sont isomorphes
+au modèle standard $\Struct{N}$ et donc entre elles.
+Les blocs composant la partie non standard sont
+eux-mêmes ordonnés comme les rationnels et donc
+isomorphes ; un isomorphisme des blocs peut être
+étendu en un isomorphisme \emph{à l'intérieur} des
+blocs en appariant des éléments arbitraires dans
+chacun, puis en prenant pour image du successeur
+de $x$ dans $\Struct{M_1}$ le successeur de l'image
+de $x$ dans $\Struct{M_2}$. Notons qu'il ne s'ensuit
+\emph{pas} que $\mathfrak{M}_1$ et $\mathfrak{M}_2$
+soient isomorphes dans le langage complet de
+l'arithmétique (en effet, l'isomorphisme est toujours
+relatif à !!a{language}), car il existe des manières
+non isomorphes de définir l'addition et la
+multiplication sur $\Domain{M_1}$ et $\Domain{M_2}$.
+(Cela résulte également d'un célèbre théorème dû à
+Vaught selon lequel le nombre de modèles dénombrables
+d'une théorie complète ne peut être égal à~2.)
 \end{explain}
 
 \end{document}

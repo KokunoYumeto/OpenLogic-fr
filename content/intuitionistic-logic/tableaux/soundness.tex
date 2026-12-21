@@ -30,20 +30,18 @@
   construit à partir d'!!{formula}s préfixées satisfaisables possède
   au moins une branche ouverte.
 
-  Pour appliquer cette stratégie aux tableaux intuitionnistes, nous
-  devons définir la satisfaisabilité des formules signées munies de
-  préfixes relativement à un modèle relationnel. La preuve découle
-  ensuite des règles et de la persistance de la vérité.
+  Pour appliquer cette stratégie au cas modal, nous devons étendre
+  notre définition de «~satisfaisable~» au relationnel et aux
+  préfixes. Cela étant posé, cependant, la preuve est directe.
 \end{explain}
 
 \begin{defn}
   Soit $P$ un ensemble de préfixes, c'est-à-dire $P \subseteq
   (\PosInt)^* \setminus \{\emptyseq\}$, et soit $\mModel{M}$ un
   modèle. Une fonction~$f\colon P \to W$ est une
-  \emph{interprétation de}~$P$ dans~$\mModel{M}$ si, pour tous
-  préfixes~$\sigma,\tau\in P$, lorsque $\tau$ prolonge $\sigma$,
-  on a $Rf(\sigma)f(\tau)$. En particulier, cela vaut lorsque
-  $\tau=\sigma.n$.
+  \emph{interprétation de}~$P$ dans~$\mModel{M}$ si, chaque fois que
+  $\sigma$ et $\sigma.n$ appartiennent tous deux à~$P$, on a
+  $Rf(\sigma)f(\sigma.n)$.
 
   Relativement à une interprétation des préfixes~$P$, nous posons :
   \begin{enumerate}
@@ -54,12 +52,9 @@
   \end{enumerate}
 \end{defn}
 
-La condition sur~$f$ s'applique aussi à toute extension utilisée
-$\tau$ de~$\sigma$, souvent notée $\sigma.{*}$ : on a alors
-$Rf(\sigma)f(\tau)$. Sur une branche construite à partir des
-hypothèses de préfixe~$1$, les préfixes présents sont fermés par
-préfixes initiaux ; une nouvelle extension~$\sigma.n$ ne possède
-donc encore aucun descendant présent sur la branche.
+Remarquons que, puisque $R$ est réflexive et transitive et que
+$\sigma.{*}$ désigne $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$,
+\dots, nous avons aussi $Rf(\sigma)f(\sigma.{*})$.
 
 \begin{defn}
   Soit $\Gamma$ un ensemble de !!{formula}s préfixées, et soit
@@ -82,24 +77,22 @@ donc encore aucun descendant présent sur la branche.
 \end{prop}
 
 \begin{proof}
-  Comme $\mSat/{M}{\lfalse}[f(\sigma)]$ pour tout monde, un
-  ensemble~$\Gamma$ contenant
-  $\sFmla{\True}{\lfalse}[\sigma]$ n'est pas satisfaisable.
+  Comme on a toujours $\mSat/{M}{\lfalse}[f(\sigma)]$, un
+  ensemble~$\Gamma$ contenant $\sFmla{\True}{\lfalse}$ n'est pas
+  satisfaisable.
 
-  Supposons maintenant que $\Gamma$ contienne
-  $\sFmla{\True}{!A}[\sigma]$ et
-  $\sFmla{\False}{!A}[\tau]$, où $\tau$ est une extension utilisée
-  de~$\sigma$. Si $\mSat{M}{!A}[f(\sigma)]$, alors, puisque
-  $Rf(\sigma)f(\tau)$, la persistance de la vérité
-  (\olref[sem][rel]{prop:true-monotonic}) donne
-  $\mSat{M}{!A}[f(\tau)]$. Cela contredit
-  $\mSat/{M}{!A}[f(\tau)]$.
+  Il ne peut pas non plus exister de modèle~$\mModel{M}$ et
+  d'interprétation~$f$ de $P(\Gamma)$ tels que les deux valent. Si
+  $\mSat{M}{!A}[f(\sigma)]$, alors, d'après la
+  \olref[sem][rel]{prop:true-monotonic}, puisque
+  $Rf(\sigma)(\sigma.{*})$, on a $\mSat{M}{!A}[f(\sigma)]$. On ne
+  peut donc pas avoir à la fois $\mSat{M}{!A}[f(\sigma)]$ et
+  $\mSat/{M}{!A}[f(\sigma.{*})]$.
 \end{proof}
 
 \begin{thm}[Correction]
   \ollabel{thm:tableau-soundness}
-  Si $P(\Gamma)$ est fermé par préfixes initiaux non vides et si
-  $\Gamma$ admet un !!{tableau} fermé, alors $\Gamma$ n'est pas
+  Si $\Gamma$ admet un !!{tableau} fermé, $\Gamma$ n'est pas
   satisfaisable.
 \end{thm}
 
@@ -134,15 +127,14 @@ partage, il suffit de montrer qu'au moins l'une des deux nouvelles
 branches est satisfaisable.
 \begin{enumerate}
 \item Appliquons $\TRule{\True}{\lnot}$ à
-  $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Pour toute
-  extension utilisée~$\tau$ de~$\sigma$, la branche reçoit, parmi ses
-  !!{signed formula}s,
-  $\sFmla{\False}{!B}[\tau]$. Supposons
-  $\mSat{M}{\Gamma}[f]$. Alors
-  $\mSat{M}{\lnot !B}[f(\sigma)]$ ; aucun monde~$w$ tel que
-  $Rf(\sigma)w$ ne force~$!B$. En particulier,
-  $\mSat/{M}{!B}[f(\tau)]$. La même interprétation satisfait donc
-  la branche prolongée.
+  $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Alors la branche
+  prolongée contient les !!{signed formula}s
+  $\Gamma \cup \{\sFmla{\False}{!B}[\sigma.{*}]\}$. Supposons
+  $\mSat{M}{\Gamma}[f]$. En particulier,
+  $\mSat{M}{\lnot !B}[f(\sigma)]$. Ainsi, $\mSat/{M}{!B}[w]$ pour
+  tout $w$ tel que $Rf(\sigma)w$, ce qui inclut $f(\sigma.{*})$.
+  Donc $\mModel{M}$ satisfait $\sFmla{\False}{!B}[\sigma.{*}]$
+  relativement à~$f$.
 \item Appliquons $\TRule{\False}{\lnot}$ à
   $\sFmla{\False}{\lnot !B}[\sigma] \in \Gamma$ : exercice.
 \item Appliquons $\TRule{\True}{\land}$ à
@@ -153,10 +145,11 @@ branches est satisfaisable.
   $\mSat{M}{\Gamma}[f]$, alors
   $\mSat{M}{!B \land !C}[f(\sigma)]$ ; donc
   $\mSat{M}{!B}[f(\sigma)]$ et
-  $\mSat{M}{!C}[f(\sigma)]$. Le modèle satisfait les deux nouvelles
-  formules signées relativement à~$f$.
+  $\mSat{M}{!C}[f(\sigma)]$. Cela signifie que $\mModel{M}$ satisfait
+  à la fois $\sFmla{\True}{!B}[\sigma]$ et
+  $\sFmla{\True}{!C}[\sigma]$ relativement à~$f$.
 \item Appliquons $\TRule{\False}{\lor}$ à
-  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ : exercice.
+  $\sFmla{\False}{!B \lor !C} \in \Gamma$ : exercice.
 \item Appliquons $\TRule{\False}{\lif}$ à
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$. La branche
   reçoit deux nouvelles !!{signed formula}s :
@@ -164,27 +157,27 @@ branches est satisfaisable.
   $\sFmla{\False}{!C}[\sigma.n]$, où $\sigma.n$ est nouveau sur la
   branche, c'est-à-dire $\sigma.n \notin P(\Gamma)$.
 
-  Puisque $\Gamma$ est satisfaisable, il existe un modèle
-  $\mModel{M}$ et une interprétation~$f$ de $P(\Gamma)$ tels que
-  $\mSat{M}{\Gamma}[f]$, en particulier
-  $\mSat/{M}{!B \lif !C}[f(\sigma)]$. La définition de
-  l'implication fournit donc un monde~$w \in W$ tel que
-  $Rf(\sigma)w$, $\mSat{M}{!B}[w]$ et
-  $\mSat/{M}{!C}[w]$. Définissons $f'$ sur
-  $P(\Gamma) \cup \{\sigma.n\}$ par $f'(\sigma.n)=w$ et
-  $f'(\rho)=f(\rho)$ pour $\rho\in P(\Gamma)$. Les préfixes de la
-  branche étant fermés par préfixes initiaux, aucun ancien préfixe ne
-  prolonge $\sigma.n$ ; si $\rho$ est un préfixe initial de
-  $\sigma.n$, la transitivité de~$R$ et $Rf(\sigma)w$ donnent
-  $Rf'(\rho)f'(\sigma.n)$. Ainsi, $f'$ est une interprétation de
-  $P(\Gamma) \cup \{\sigma.n\}$. Elle satisfait encore~$\Gamma$,
-  et les deux nouvelles formules sont vraies au monde~$w$ avec leurs
-  signes respectifs. Par conséquent,
-  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
-  \sFmla{\False}{!C}[\sigma.n]\}$ est satisfaisable.
+  Puisque $\Gamma$ est satisfaisable, il existe un $\mModel{M}$ et une
+  interprétation~$f$ de $P(\Gamma)$ tels que $\mSat{M}{\Gamma}[f]$,
+  en particulier $\mSat/{M}{!B \lif !C}[f(\sigma)]$. Nous devons
+  montrer que $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
+  est satisfaisable. Pour ce faire, nous définissons une
+  interprétation de $P(\Gamma) \cup \{\sigma.n\}$ comme suit :
+
+  Puisque $\mSat/{M}{!B \lif !C}[f(\sigma)]$, il existe un $w \in W$
+  tel que $Rf(\sigma)w$ et tel que $\mSat{M}{!B}[w]$ et
+  $\mSat/{M}{!C}[w]$. Soit $f'$ identique à $f$, sauf que
+  $f'(\sigma.n) = w$. Puisque $f'(\sigma) = f(\sigma)$ et
+  $Rf(\sigma)w$, nous avons $Rf'(\sigma)f'(\sigma.n)$, donc $f'$
+  est une interprétation de $P(\Gamma) \cup \{\sigma.n\}$.
+  Évidemment, $\mSat{M}{!B}[f'(\sigma.n)]$ et
+  $\mSat/{M}{!C}[f'(\sigma.n)]$. Puisque $f(\sigma') = f'(\sigma')$
+  pour tous les préfixes $\sigma' \in P(\Gamma)$,
+  $\mSat{M}{\Gamma}[f']$. Ainsi, $\mModel{M}, f'$ satisfait
+  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$.
 \end{enumerate}
 
-Examinons maintenant les règles qui partagent une branche en deux.
+Examinons maintenant les inférences possibles à deux prémisses.
 \begin{enumerate}
 \item Appliquons $\TRule{\False}{\land}$ à
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$. La branche
@@ -193,8 +186,11 @@ Examinons maintenant les règles qui partagent une branche en deux.
   $\mSat{M}{\Gamma}[f]$, alors
   $\mSat/{M}{!B \land !C}[f(\sigma)]$ ; il s'ensuit que
   $\mSat/{M}{!B}[f(\sigma)]$ ou
-  $\mSat/{M}{!C}[f(\sigma)]$. Dans le premier cas, la branche
-  gauche est satisfaisable ; dans le second, la droite l'est.
+  $\mSat/{M}{!C}[f(\sigma)]$. Dans le premier cas, $\mModel{M}, f$
+  satisfait $\sFmla{\False}{!B}[\sigma]$, c'est-à-dire que la
+  branche gauche est satisfaisable ; dans le second, $\mModel{M}, f$
+  satisfait $\sFmla{\False}{!C}[\sigma]$, c'est-à-dire que la
+  droite l'est.
 \item Appliquons $\TRule{\True}{\lor}$ à
   $\sFmla{\True}{!B \lor !C}[\sigma] \in \Gamma$ : exercice.
 \item Appliquons $\TRule{\True}{\lif}$ à
@@ -224,9 +220,8 @@ Si $\Gamma \Proves !A$, alors $\Gamma \Entails !A$.
   $P(\Delta)$ dans~$\mModel{M}$, et $\mModel{M}$ satisfait~$\Delta$
   relativement à~$f$. Mais, par le
   \olref{thm:tableau-soundness}, $\Delta$ n'est pas satisfaisable,
-  puisqu'il admet un !!{tableau} fermé et que $P(\Delta)=\{1\}$ est
-  fermé par préfixes initiaux non vides. Cette contradiction établit
-  bien $\Gamma \Entails !A$.
+  puisqu'il admet un !!{tableau} fermé, ce qui est une contradiction.
+  Nous devons donc bien avoir $\Gamma \Proves !A$.
 \end{proof}
 
 \begin{cor}

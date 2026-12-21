@@ -16,8 +16,8 @@ Définissons les notions sémantiques suivantes :
 \begin{enumerate}
 \item Une !!{formula}~$!A$ est \emph{satisfaisable} s'il existe une
   !!{valuation}~$\pAssign{v}$ telle que $\pSat{v}{!A}$.
-  Elle est \emph{insatisfaisable} si aucune !!{valuation}~$\pAssign{v}$
-  ne satisfait $!A$.
+  Elle est \emph{insatisfaisable} si, pour aucune $\pAssign{v}$,
+  $\pSat{v}{!A}$.
 \item Une !!{formula}~$!A$ est une \emph{tautologie} si
   $\pSat{v}{!A}$ pour toute !!{valuation}~$\pAssign{v}$.
 \item Une !!{formula}~$!A$ est \emph{contingente} si elle est
@@ -28,7 +28,7 @@ Définissons les notions sémantiques suivantes :
   !!{valuation}~$\pAssign{v}$ telle que $\pSat{v}{\Gamma}$.
 \item Si $\Gamma$ est un ensemble de !!{formula}s, $\Gamma$ est
   \emph{satisfaisable} s'il existe une !!{valuation}~$\pAssign{v}$
-  telle que $\pSat{v}{\Gamma}$ ; il est \emph{insatisfaisable}
+  telle que $\pSat{v}{\Gamma}$, et $\Gamma$ est \emph{insatisfaisable}
   dans le cas contraire.
 \end{enumerate}
 \end{defn}
@@ -51,8 +51,8 @@ Définissons les notions sémantiques suivantes :
   $\emptyset \Entails !A$.
 \item Si $\Gamma \Entails !A$ et $\Gamma \Entails !A \lif !B$,
   alors $\Gamma \Entails !B$.
-\item Si $\Gamma$ est satisfaisable, chacun de ses sous-ensembles
-  finis l'est aussi.
+\item Si $\Gamma$ est satisfaisable, alors tout sous-ensemble fini
+  de $\Gamma$ est aussi satisfaisable.
 \item \ollabel{def:monotonicity} Monotonie : si
   $\Gamma \subseteq \Delta$ et $\Gamma \Entails !A$, alors
   $\Delta \Entails !A$.

@@ -31,11 +31,11 @@ $\lexists[x][\OPrf[\Th{T}](x,y)]$ : la
 relation décidable selon laquelle $x$ est le numéro
 de Gödel d'une !!{derivation}, dans~$\Th{T}$,
 de l'!!{sentence} de numéro~$y$.
-La relation qui dit que $x$ code une
-\emph{réfutation} de cet !!{sentence} est elle
+La relation qui lie $x$ et~$y$ lorsque $x$ est le numéro de Gödel d'une
+\emph{réfutation} de l'!!{sentence} de numéro de Gödel~$y$ est elle
 aussi décidable. Soit $\fn{not}(x)$ la fonction
-récursive primitive qui, si $x$ code une
-!!{formula}~$!A$, renvoie le code de~$\lnot !A$; sinon, elle renvoie $0$.
+récursive primitive qui fait ceci : si $x$ code une
+!!{formula}~$!A$, $\fn{not}(x)$ est un code de~$\lnot !A$.
 Alors $\Refut[\Th{T}](x,y)$ vaut si et seulement
 si $\Prf[\Th{T}](x,\fn{not}(y))$ vaut.
 Notons $\ORefut[\Th{T}](x,y)$ une !!{formula}
@@ -48,25 +48,23 @@ Définissons maintenant $\ORProv[\Th{T}](y)$ par
 \lexists[x][(\OPrf[\Th{T}](x,y)\land
 \lforall[z][(z<x\lif\lnot\ORefut[\Th{T}](z,y))])].
 \]
-Cette !!{formula} affirme approximativement qu'il
-existe une preuve de l'!!{sentence} de code~$y$
-dans~$\Th{T}$, mais aucune réfutation de code
-plus petit. Si $\Th{T}$ est cohérente,
+En gros, $\ORProv[\Th{T}](y)$ dit : « il existe une preuve de~$y$
+dans~$\Th{T}$, et il n'y a aucune réfutation plus courte de~$y$ ».
+Si $\Th{T}$ est cohérente,
 $\ORProv[\Th{T}](y)$ et $\OProv[\Th{T}](y)$
 sont vraies des mêmes nombres. Du point de vue de
 ce que $\Th{T}$ peut \emph{démontrer}, leurs
 propriétés diffèrent pourtant : vérité et
 démontrabilité ne se confondent pas. Si $\Th{T}$
-est \emph{incohérente}, la coïncidence des deux
-prédicats n'est plus garantie et peut dépendre du codage des preuves. On lit parfois
+est \emph{incohérente}, alors les deux ne valent \emph{pas} pour les
+mêmes nombres!{} On lit parfois
 $\ORProv[\Th{T}](y)$ « $y$ est démontrable au
 sens de Rosser ». Cette expression pourrait laisser
 croire qu'il s'agit d'une sorte particulière de
 démontrabilité; or, dans une théorie incohérente,
 certains !!{sentence}s peuvent être démontrables sans
 l'être au sens de Rosser. Pour éviter cette
-confusion, on pourrait lui donner un nom
-arbitraire, tel que « shmovable ».
+confusion, on pourrait plutôt lire « $y$ est shmovable ».
 
 Par le lemme du point fixe, il existe un
 !!{sentence}~$!R_\Th{T}$ tel que
@@ -77,8 +75,8 @@ Par le lemme du point fixe, il existe un
 \end{equation}
 Contrairement à la preuve du premier théorème
 d'incomplétude (\olref[1in]{thm:first-incompleteness}),
-montrons qu'une théorie cohérente~$\Th{T}$ ne démontre ni
-$!R_\Th{T}$ ni $\lnot !R_\Th{T}$, sans supposer
+nous affirmons ici que, si $\Th{T}$ est cohérente, $\Th{T}$ ne démontre pas
+$!R_\Th{T}$ et $\Th{T}$ ne démontre pas non plus $\lnot !R_\Th{T}$, sans supposer
 la $\omega$-cohérence.
 
 Montrons d'abord que $\Th{T}\Proves/ !R_{\Th{T}}$.
@@ -86,13 +84,10 @@ Supposons le contraire et soit $n$ le numéro de
 Gödel d'une !!{derivation} de~$!R_{\Th{T}}$
 à partir de~$T$. Puisque $\OPrf[\Th{T}]$
 représente $\Prf[\Th{T}]$ dans~$\Th{Q}$,
-\[
-\Th{Q}\Proves
-\OPrf[\Th{T}](\num{n},\gn{!R_{\Th{T}}}).
-\]
-Comme $\Th{T}$ est cohérente, aucun entier
-$k<n$ ne code une !!{derivation} de
-$\lnot !R_{\Th{T}}$. Pour chacun de ces~$k$,
+$\Th{Q}\Proves\OPrf[\Th{T}](\num{n},\gn{!R_{\Th{T}}})$.
+De plus, pour chaque $k<n$, $k$ n'est pas le numéro de Gödel d'une
+!!{derivation} de $\lnot !R_{\Th{T}}$, puisque $\Th{T}$ est cohérente.
+Ainsi, pour chaque $k<n$,
 $\Th{Q}\Proves\lnot\ORefut[\Th{T}](\num{k},
 \gn{!R_{\Th{T}}})$. La borne finie sur les
 entiers naturels
@@ -110,17 +105,17 @@ Ainsi,
 c'est-à-dire $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$.
 L'équivalence ci-dessus (\olref{RT}) donne alors
 $\Th{Q}\Proves\lnot !R_{\Th{T}}$; puisque
-$\Th{T}$ étend~$\Th{Q}$, elle démontre aussi
-cette négation. Or nous avons supposé qu'elle
-démontre $!R_{\Th{T}}$. Sa cohérence serait
-contredite.
+$\Th{T}$ étend~$\Th{Q}$, on a aussi
+$\Th{T}\Proves\lnot !R_{\Th{T}}$. Or nous avons supposé que
+$\Th{T}\Proves !R_{\Th{T}}$; ainsi $\Th{T}$ serait incohérente,
+contrairement à l'hypothèse du théorème.
 
 Montrons ensuite que
 $\Th{T}\Proves/\lnot !R_{\Th{T}}$. Supposons
-qu'il existe une !!{derivation} de cette négation
+qu'il existe une !!{derivation} de $\lnot !R_{\Th{T}}$
 de numéro de Gödel~$n$. Alors
 $\Refut[\Th{T}](n,\Gn{!R_{\Th{T}}})$ vaut et,
-par représentation,
+puisque $\ORefut[\Th{T}]$ représente $\Refut[\Th{T}]$ dans~$\Th{Q}$,
 $\Th{Q}\Proves\ORefut[\Th{T}](\num{n},
 \gn{!R_{\Th{T}}})$. Nous allons montrer que
 $\Th{T}$ démontrerait aussi $!R_{\Th{T}}$ et
@@ -150,16 +145,11 @@ $\Th{Q}$, en utilisant ce qu'elle démontre.
 Soit $x$ quelconque et supposons
 $\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}})$.
 Nous savons déjà que
-$\Th{T}\Proves/ !R_{\Th{T}}$. Pour chaque entier
-fixé~$k$, la relation
-$\Prf[\Th{T}](k,\Gn{!R_{\Th{T}}})$ est donc
-fausse et, par représentation négative,
+$\Th{T}\Proves/ !R_{\Th{T}}$, de sorte que, pour tout~$k$,
 $\Th{Q}\Proves\lnot\OPrf[\Th{T}](\num{k},
-\gn{!R_{\Th{T}}})$. Sous notre hypothèse sur~$x$,
-on en déduit $\eq/[x][\num{k}]$.
-Nous n'utiliserons que les cas finis $k=0,\dots,n$.
-En particulier, $x\ne\num{n}$; les cas
-$k<n$ donnent aussi
+\gn{!R_{\Th{T}}})$. Ainsi, pour tout~$k$,
+il s'ensuit que $\eq/[x][\num{k}]$.
+En particulier, nous avons (a) $\eq/[x][\num{n}]$. Nous avons aussi
 $\lnot(\eq[x][\num{0}]\lor\eq[x][\num{1}]
 \lor\dots\lor\eq[x][\num{n-1}])$.
 La propriété des bornes finies
@@ -187,8 +177,8 @@ C'est l'énoncé voulu.
 Deux ensembles $A$ et $B$ d'entiers naturels sont
 \emph{effectivement inséparables} s'il n'existe
 aucun ensemble !!{decidable}~$X$ tel que
-$A\subseteq X$ et $B\subseteq\Complement{X}$,
-où $\Complement{X}=\Nat\setminus X$.
+$A\subseteq X$ et $B\subseteq\Complement{X}$
+($\Complement{X}$ étant le complémentaire, $\Nat\setminus X$, de~$X$).
 Soit $\Th{T}$ une extension cohérente et
 !!{axiomatizable} de~$\Th{Q}$. Supposons que $A$
 soit l'ensemble des numéros de Gödel des

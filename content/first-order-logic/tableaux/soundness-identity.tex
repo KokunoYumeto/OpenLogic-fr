@@ -12,14 +12,13 @@
 
 \begin{prop}
 Les !!{tableau}s munis des règles de l'égalité sont corrects :
-si un ensemble de !!{signed formula}s~$\Gamma$ possède un !!{tableau}
-fermé, alors $\Gamma$ est insatisfaisable.
+aucun !!{tableau} fermé n'est satisfaisable.
 \end{prop}
 
 \begin{proof}
-Reprenons l'argument du \olref[fol][tab][sou]{thm:tableau-soundness}.
-Il suffit de montrer que chacune des règles de~$\eq$ préserve la
-satisfaisabilité de la branche qu'elle prolonge. Soit $\Gamma$
+Il suffit de montrer, comme précédemment, que si !!a{tableau} possède
+une branche satisfaisable, la branche obtenue en lui appliquant l'une
+des règles de~$\eq$ est aussi satisfaisable. Soit $\Gamma$
 l'ensemble des !!{signed formula}s de cette branche et soit
 $\Struct{M}$ une !!{structure} qui satisfait~$\Gamma$.
 
@@ -30,7 +29,7 @@ $\Sat{M}{\eq[t][t]}$; par conséquent, $\Struct{M}$ satisfait aussi
 $\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$.
 
 Si la branche est prolongée au moyen de $\TRule{\True}{\eq}$, nous
-ajoutons la !!{formula} signée $\sFmla{\True}{!A(t_2)}$, tandis que
+ajoutons une !!{formula} signée $\sFmla{S}{!A(t_2)}$, mais
 $\Gamma$ contient déjà $\sFmla{\True}{\eq[t_1][t_2]}$ et
 $\sFmla{\True}{!A(t_1)}$. Nous avons donc
 $\Sat{M}{\eq[t_1][t_2]}$ et $\Sat{M}{!A(t_1)}$. Soit $s$ une
@@ -44,9 +43,8 @@ $s(x) = \Value{t_2}{M}$. Une nouvelle application de la
 \olref[syn][ext]{prop:ext-formulas} donne alors
 $\Sat{M}{!A(t_2)}[s]$. Enfin, la
 \olref[syn][ass]{prop:sentence-sat-true} entraîne
-$\Sat{M}{!A(t_2)}$. Pour $\TRule{\False}{\eq}$, la même chaîne
-d'équivalences transmet la fausseté de $!A(t_1)$ à $!A(t_2)$.
-Le signe de l'instance est donc conservé dans les deux cas.
+$\Sat{M}{!A(t_2)}$. Le cas de $\TRule{\False}{\eq}$ se traite
+de la même façon.
 \end{proof}
 %
 %

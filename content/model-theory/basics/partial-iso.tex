@@ -24,7 +24,7 @@
     $\langle a_1, \dots, a_n\rangle \in \Assign P M$ si et seulement
     si $\langle p(a_1), \dots, p(a_n) \rangle \in \Assign P N$;
   \item pour chaque !!{function} $n$-aire $f$, si $a_1$, \dots, $a_n$
-    et $\Assign f M (a_1, \dots,a_n)$ appartiennent au domaine de $p$,
+    appartiennent au domaine de $p$,
     alors $p(\Assign f M (a_1, \dots,a_n))
     = \Assign f N (p(a_1), \dots, p(a_n))$.
   \end{enumerate}
@@ -38,7 +38,7 @@ isomorphisme partiel entre deux !!{structure}s quelconques.
   Deux !!{structure}s $\Struct{M}$ et $\Struct{N}$ sont
   \emph{partiellement isomorphes}, ce que l'on note
   $\Struct{M} \iso[p] \Struct{N}$, s'il existe un ensemble non vide
-  $I$ d'isomorphismes partiels entre elles qui possède la propriété
+  $I$ d'isomorphismes partiels entre $\Struct{M}$ et $\Struct{N}$ qui possède la propriété
   de \emph{va-et-vient} :
   \begin{enumerate}
   \item (\emph{Aller}) Pour tout $p \in I$ et tout
@@ -69,13 +69,13 @@ isomorphisme partiel entre deux !!{structure}s quelconques.
     et que $a_r$ appartienne au domaine de $p_{n+1}$;
   \item si $n+1$ est pair, donc $n+1 =2r$, la propriété de retour
     fournit $p_{n+1} \in I$ tel que $p_n \subseteq p_{n+1}$
-    et que $b_{r-1}$ appartienne à l'image de $p_{n+1}$.
+    et que $b_r$ appartienne à l'image de $p_{n+1}$.
   \end{enumerate}
 En posant
 \[
 p = \bigcup_{n\ge 0} p_n,
 \]
-on obtient un isomorphisme de $\Struct{M}$ sur $\Struct{N}$.
+on a que $p$ est un isomorphisme entre $\Struct{M}$ et $\Struct{N}$.
 \end{proof}
 
 \begin{prob}
@@ -92,26 +92,19 @@ on obtient un isomorphisme de $\Struct{M}$ sur $\Struct{N}$.
 \end{thm}
 
 \begin{proof}
-  Soit $I$ une famille de va-et-vient. On montre par induction sur
-  les !!{formula}s que, si $p\in I$ envoie $a_i$ sur $b_i$
-  pour $i =1$, \dots,~$n$, si les variables libres de $!A$
-  sont parmi $x_1$, \dots, $x_n$, et si $s_1(x_i) =a_i$
-  et $s_2(x_i) =b_i$, alors $\Sat{M}{!A}[s_1]$ si et seulement
-  si $\Sat{N}{!A}[s_2]$. Les formules atomiques sont préservées
-  par $p$; les connecteurs se traitent directement. Pour un
-  quantificateur existentiel, on prolonge $p$ par la propriété
-  d'aller afin d'y inclure un témoin dans $\Struct M$; la
-  réciproque utilise la propriété de retour. Le cas $n=0$,
-  appliqué aux énoncés, donne
+  Par induction sur les !!{formula}s, on montre que si $a_1$, \dots, $a_n$
+  et $b_1$, \dots, $b_n$ sont tels qu'il existe un isomorphisme partiel $p$
+  envoyant chaque $a_i$ sur $b_i$ et que $s_1(x_i) =a_i$ et $s_2(x_i) =b_i$
+  (pour $i =1$, \dots,~$n$), alors $\Sat{M}{!A}[s_1]$ si et seulement
+  si $\Sat{N}{!A}[s_2]$. Le cas $n=0$ donne
   $\Struct{M} \elemequiv \Struct{N}$.
 \end{proof}
 
 \begin{rem}
-En présence de !!{function}s, le résultat précédent reste vrai.
-Pour $p\in I$, on le prolonge par l'aller afin d'inclure les valeurs
-dans $\Struct M$ de toutes les constantes et de tous les sous-termes
-d'une formule atomique donnée ; il suffit d'un nombre fini de prolongements.
-Les conditions gardées assurent alors la correspondance des valeurs des termes et des formules atomiques. La même induction sur les formules s'applique.
+En présence de !!{function}s, le résultat précédent reste vrai, mais
+il faut considérer l'isomorphisme induit par $p$ entre la
+sous-!!{structure} de $\Struct{M}$ engendrée par $a_1$, \dots, $a_n$
+et la sous-!!{structure} de $\Struct{N}$ engendrée par $b_1$, \dots, $b_n$.
 \end{rem}
 
 Le résultat précédent peut se décomposer en étapes : le nombre
@@ -119,7 +112,7 @@ de quantificateurs emboîtés dans !!a{formula} est lié au nombre
 de prolongements d'isomorphismes partiels dont on a besoin.
 
 \begin{defn}
-  Pour toute !!{formula}~$!A$, son \emph{rang de quantification},
+  Pour toute !!{formula}~$!A$, le \emph{rang de quantification} de $!A$,
   noté $\QuantRank{!A} \in \Nat$, est défini récursivement
   comme le plus grand nombre de quantificateurs emboîtés dans
   $!A$. Deux !!{structure}s $\Struct{M}$ et $\Struct{N}$ sont
@@ -129,23 +122,16 @@ de prolongements d'isomorphismes partiels dont on a besoin.
 \end{defn}
 
 \begin{prop}\ollabel{prop:qr-finite}
-  Soit $\Lang{L}$ un !!{language} relationnel fini, comportant un
-  nombre fini de !!{predicate}s et de !!{constant}s, mais aucun
-  !!{function} d'arité positive. Pour tout $n \in \Nat$ et tout
-  ensemble fini fixé de variables libres, il n'existe, à
-  équivalence logique près, qu'un nombre fini de !!{formula}s
-  du premier ordre de $\Lang{L}$ dont les variables libres
-  appartiennent à cet ensemble et dont le rang de quantification
-  ne dépasse pas $n$. En particulier, cette conclusion vaut
-  pour les !!{sentence}s.
+  Soit $\Lang{L}$ un !!{language} purement relationnel fini, c'est-à-dire
+  un !!{language} contenant un nombre fini de !!{predicate}s et de !!{constant}s,
+  et aucun !!{function}. Alors, pour chaque $n \in \Nat$, il n'existe
+  qu'un nombre fini de !!{sentence}s du premier ordre dans le !!{language}
+  $\Lang{L}$ dont le rang de quantification ne dépasse pas $n$, à
+  équivalence logique près.
 \end{prop}
 
 \begin{proof}
-  Par induction sur $n$ : pour un nombre fixé de variables,
-  il n'y a qu'un nombre fini de formules atomiques distinctes
-  dans ce langage; à chaque étape, les combinaisons booléennes
-  et la quantification d'une variable ne produisent qu'un
-  nombre fini de classes d'équivalence.
+  Par induction sur $n$.
 \end{proof}
 
 \begin{defn}
@@ -167,10 +153,9 @@ de prolongements d'isomorphismes partiels dont on a besoin.
    \item $I_0(\mathbf{a},\mathbf{b})$ si et seulement si
      $\mathbf{a}$ et $\mathbf{b}$ satisfont les mêmes
      !!{formula}s atomiques dans $\Struct{M}$ et $\Struct{N}$.
-     Plus précisément, si ces suites sont de longueur $k$,
-     si $s_1(x_i) = a_i$ et $s_2(x_i) = b_i$ pour
-     $i=1$, \dots, $k$, et si les variables libres de
-     la formule atomique $!A$ sont parmi $x_1$, \dots,~$x_k$,
+     c'est-à-dire que si $s_1(x_i) = a_i$ et $s_2(x_i) = b_i$
+     et si $!A$ est atomique avec toutes ses !!{variable}s parmi
+     $x_1$, \dots,~$x_n$,
      alors $\Sat{M}{!A}[s_1]$ si et seulement si
      $\Sat{N}{!A}[s_2]$.
    \item $I_{n+1} (\mathbf{a},\mathbf{b})$ si et seulement si,
@@ -189,8 +174,7 @@ de prolongements d'isomorphismes partiels dont on a besoin.
 \begin{thm}\ollabel{thm:b-n-f}
   Soit $\Lang{L}$ un !!{language} purement relationnel.
   Si $I_n(\mathbf{a},\mathbf{b})$, alors pour toute
-  formule $!A$ dont les variables libres figurent parmi
-  les coordonnées de ces suites et telle que
+  formule $!A$ telle que
   $\QuantRank{!A} \le n$, on a
   $\Sat{M}{!A}[\mathbf{a}]$ si et seulement si
   $\Sat{N}{!A}[\mathbf{b}]$; ici,
@@ -200,58 +184,41 @@ de prolongements d'isomorphismes partiels dont on a besoin.
 \end{thm}
 
 \begin{proof}
-  L'implication directe se montre par induction sur le rang
-  et sur la construction de $!A$ : $I_n$ entraîne $I_0$
-  en itérant les prolongements (les domaines des structures
-  étant non vides); les formules atomiques relèvent donc de
-  $I_0$. Les connecteurs préservent l'assertion et le cas
-  existentiel utilise les deux clauses de va-et-vient de
-  $I_{n+1}$.
-  Pour la réciproque, raisonnons par induction sur $n$ en
-  utilisant la \olref{prop:qr-finite}, qui donne, pour un
-  ensemble fixé de variables libres et une borne de rang,
-  un nombre fini de classes de formules modulo
-  l'équivalence logique.
+  La démonstration que $I_n(\mathbf{a},\mathbf{b})$ implique que
+  $\mathbf{a}$ et $\mathbf{b}$ satisfont les mêmes !!{formula}s de
+  rang de quantification au plus $n$ se fait par une induction facile sur
+  $!A$. Pour la réciproque, raisonnons par induction sur $n$ en
+  utilisant la \olref{prop:qr-finite}, qui assure que pour chaque $n$
+  il y a au plus un nombre fini de !!{formula}s non équivalentes de ce
+  rang de quantification.
 
   Pour $n=0$, si $\mathbf{a}$ et $\mathbf{b}$ satisfont
   les mêmes !!{formula}s sans quantificateur, elles
   satisfont les mêmes formules atomiques; donc
   $I_0(\mathbf{a},\mathbf{b})$.
 
-  Supposons que $\mathbf{a}$ et $\mathbf{b}$ satisfassent
-  les mêmes !!{formula}s de rang de quantification au plus
-  $n+1$. Pour obtenir $I_{n+1}(\mathbf{a},\mathbf{b})$,
-  il suffit, par hypothèse d'induction, de trouver,
-  pour tout $a \in \Domain M$, un $b \in \Domain N$
-  tel que $\mathbf{a}a$ et $\mathbf{b}b$ satisfassent
-  les mêmes !!{formula}s de rang au plus $n$,
-  puis de procéder dans l'autre sens.
+  Pour le cas $n+1$, supposons que $\mathbf{a}$ et $\mathbf{b}$ satisfassent
+  les mêmes !!{formula}s de rang de quantification au plus $n+1$ ;
+  pour montrer que $I_{n+1}(\mathbf{a},\mathbf{b})$, il suffit de montrer
+  que pour chaque $a \in \Domain M$ il existe $b \in \Domain N$ tel que
+  $I_n(\mathbf{a}a,\mathbf{b}b)$, et par hypothèse d'induction il suffit
+  à nouveau de montrer que pour chaque $a \in \Domain M$ il existe
+  $b \in \Domain N$ tel que $\mathbf{a}a$ et $\mathbf{b}b$ satisfassent
+  les mêmes !!{formula}s de rang de quantification au plus $n$.
 
-  Pour $a \in \Domain M$ donné, posons $x=x_{k+1}$, avec $k$ la longueur de $\mathbf a$, et $\mathbf y=(x_1,\dots,x_k)$ ; les variables liées sont renommées au besoin. Soit $!T^a_n$
-  l'ensemble des !!{formula}s $!B(x,\mathbf{y})$
-  de rang au plus $n$ satisfaites par
-  $\mathbf{a}a$ dans $\Struct{M}$. Cet ensemble peut
-  être infini syntaxiquement, mais, à équivalence
-  logique près, il possède un nombre fini de représentants (\olref{prop:qr-finite}).
-  Leur conjonction constitue donc une seule !!{formula}
-  $!T^a_n(x,\mathbf{y})$. Comme, pour chaque classe,
-  la formule ou sa négation est satisfaite par
-  $\mathbf{a}a$, cette conjonction caractérise
-  entièrement les formules de rang au plus $n$
-  satisfaites par ce uplet. Dès lors,
-  $\mathbf{a}$ satisfait
-  $\lexists[x][!T^a_n(x,\mathbf{y})]$,
-  dont le rang ne dépasse pas $n+1$.
-  Par hypothèse, $\mathbf{b}$ satisfait la même
-  !!{formula} dans $\Struct{N}$ : il existe donc
-  $b \in \Domain N$ tel que $\mathbf{b}b$ satisfasse
-  $!T^a_n$. Les uplets $\mathbf{a}a$ et
-  $\mathbf{b}b$ satisfont alors exactement les mêmes
-  !!{formula}s de rang au plus $n$.
-  Le même raisonnement, en échangeant $\Struct{M}$
-  et $\Struct{N}$, donne pour tout $b \in \Domain N$
-  un $a\in \Domain M$ ayant cette propriété.
-  La démonstration est achevée.
+  Étant donné $a \in \Domain M$, soit $!T^a_n$ l'ensemble des !!{formula}s
+  $!B(x,\mathbf{y})$ de rang au plus $n$ satisfaites par $\mathbf{a}a$ dans
+  $\Struct{M}$ ; $!T^a_n$ est fini, de sorte que nous pouvons supposer que
+  c'est une seule !!{formula} du premier ordre. Il s'ensuit que $\mathbf{a}$
+  satisfait $\lexists[x][!T^a_n(x,\mathbf{y})]$, qui a un rang de quantification
+  au plus $n+1$. Par hypothèse, $\mathbf{b}$ satisfait la même !!{formula}
+  dans $\Struct{N}$, de sorte qu'il existe $b \in \Domain N$ tel que
+  $\mathbf{b}b$ satisfasse $!T^a_n$ ; en particulier, $\mathbf{b}b$ satisfait
+  les mêmes !!{formula}s de rang de quantification au plus $n$ que $\mathbf{a}a$.
+  De même, on montre que pour tout $b \in \Domain N$ il existe
+  $a\in \Domain M$ tel que $\mathbf{a}a$ et $\mathbf{b}b$ satisfassent
+  les mêmes !!{formula}s de rang de quantification au plus $n$,
+  ce qui achève la démonstration.
 \end{proof}
 
 \begin{cor}\ollabel{cor:b-n-f}

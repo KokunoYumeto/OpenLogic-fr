@@ -11,19 +11,17 @@
 \olsection{Lemme de Lindenbaum}
 
 Pour démontrer le théorème de complétude de la logique intuitionniste,
-on part de $\Gamma \Proves/ !A$ et l'on construit un modèle~$\mModel{M}$
-possédant un monde~$w$ tel que $\mSat{M}{\Gamma}[w]$
-et~$\mSat/{M}{!A}[w]$.
+on suppose $\Gamma \Proves/ !A$ et l'on construit un modèle
+$\mSat{M}{\Gamma}$ et~$\mSat/{M}{!A}$.
 
 En logique classique, la relation de !!{derivability} se ramène à la
 notion de cohérence : !!a{formula}~$!A$ est !!{derivable} d'un
 ensemble de !!{formula}s si et seulement si cet ensemble, augmenté
 de la négation de~$!A$, est incohérent. Ce raisonnement ne fonctionne
-pas en logique intuitionniste. Si $\Gamma \cup \{\lnot !A\}$
-est incohérent, l'introduction de la négation donne
-$\Gamma \Proves \lnot\lnot !A$. L'élimination de la double
-négation n'étant pas valide en général, cette déduction ne
-permet pas à elle seule de conclure $\Gamma \Proves !A$.
+pas en logique intuitionniste. En logique intuitionniste, si $\lnot !A$
+est incohérente, nous obtenons seulement que $\Proves \lnot\lnot !A$.
+Puisque $\lnot\lnot !A \lif !A$ ne vaut pas en général en logique
+intuitionniste, nous ne pouvons pas conclure que~$\Proves !A$.
 
 Pour construire le modèle~$\mModel{M}$, il faut donc conserver la
 non-!!{derivability} de la !!{formula}~$!A$. Nous ne pouvons pas
@@ -57,8 +55,8 @@ d'ensemble premier de formules.
   Soit $!B_1 \lor !C_1$, $!B_2 \lor !C_2$, \dots, une énumération
   de toutes les !!{formula}s de la forme~$!B \lor !C$. Nous allons
   définir une suite croissante d'ensembles de !!{formula}s~$\Gamma_n$
-  où chaque $\Gamma_{n+1}$ s'obtient de $\Gamma_n$ en ajoutant au
-  plus une nouvelle !!{formula}. L'ensemble $\Gamma^*$ sera la
+  où chaque $\Gamma_{n+1}$ est défini comme $\Gamma_n$ augmenté
+  d'une nouvelle !!{formula}. L'ensemble $\Gamma^*$ sera la
   réunion de tous les~$\Gamma_n$. Le choix des nouvelles
   !!{formula}s doit rendre $\Gamma^*$ premier tout en maintenant
   $\Gamma^* \Proves/ !A$. À chaque étape, cherchons donc la première
@@ -89,8 +87,8 @@ d'ensemble premier de formules.
 
   Montrons d'abord que pour tout $n$, $\Gamma_n \Proves/ !A$.
   Nous raisonnons par récurrence sur~$n$. Pour $n = 0$, cela résulte
-  de l'hypothèse du lemme, $\Gamma \Proves/ !A$. Pour $n\ge0$,
-  supposons $\Gamma_n \Proves/ !A$ et montrons
+  de l'hypothèse du théorème, $\Gamma \Proves/ !A$. Si $n>0$,
+  nous devons montrer que si $\Gamma_n \Proves/ !A$, alors
   $\Gamma_{n+1} \Proves/ !A$. Si $i(n)$ n'est pas défini, alors
   $\Gamma_{n+1} = \Gamma_n$ et il n'y a rien à démontrer. Supposons
   donc $i(n)$ défini et, pour simplifier, écrivons $i = i(n)$.
@@ -122,7 +120,7 @@ d'ensemble premier de formules.
   \olref{defn:prime3} de la \olref{defn:prime}.
 
   D'abord, $\Gamma^* \Proves/ !A$ entraîne que $\Gamma^*$ est
-  cohérent : de l'absurde on pourrait en effet déduire la formule visée.
+  cohérent,
   Ainsi, \olref{defn:prime1} est vérifiée.
 
   Montrons maintenant que si $\Gamma^* \Proves !B \lor !C$, alors
@@ -138,15 +136,10 @@ d'ensemble premier de formules.
   la définition de $i(n)$ : nous avons
   $\Gamma_n \Proves !B_j \lor !C_j$, tandis que
   $!B_j \notin \Gamma_n$ et $!C_j \notin \Gamma_n$.
-  Chaque fois que nous choisissons une disjonction
-  $!B_i \lor !C_i$, elle cesse définitivement de satisfaire ces
-  conditions, puisque nous ajoutons $!B_i$ ou $!C_i$. Comme les
-  ensembles $\Gamma_m$ sont croissants, $!B_j \lor !C_j$ demeure
-  candidate à chaque étape $m\ge n$ sous notre hypothèse.
-  Par minimalité, $i(m)\le j$. Chacun des $j-1$ indices strictement
-  inférieurs à~$j$ peut être choisi au plus une fois. Après au plus
-  $j-1$ de ces choix, une étape~$m$ satisfait
-  donc $j = i(m)$. Mais alors $!B \in \Gamma_{m+1}$ ou
+  À chaque étape, au moins une disjonction $!B_i \lor !C_i$ de moins
+  satisfait les conditions (puisqu'à chaque étape nous ajoutons soit
+  $!B_i$, soit $!C_i$), si bien qu'à une certaine étape~$m$ nous aurons
+  $j = i(m)$. Mais alors $!B \in \Gamma_{m+1}$ ou
   $!C \in \Gamma_{m+1}$, contrairement à l'hypothèse
   $!B \notin \Gamma^*$ et $!C \notin \Gamma^*$.
 

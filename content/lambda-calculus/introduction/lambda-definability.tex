@@ -7,7 +7,7 @@
 \begin{document}
 
 \olfileid[fr]{lam}{int}{rep}
-\olsection{Fonctions arithmétiques \texorpdfstring{$\lambd$}{λ}-définissables}
+\olsection{Fonctions arithmétiques lambda-définissables}
 
 Comment le lambda-calcul peut-il servir de modèle
 de calcul? À première vue, le sens même de cette
@@ -20,8 +20,7 @@ remarquablement bien.
 Pour chaque entier naturel~$n$, le \emph{numéral de Church}
 $\num{n}$ est le lambda-terme
 $\lambd[x][\lambd[y][(x(x(x(\dots x(y)))))]]$,
-où le corps contient $n$ occurrences de~$x$. Pour $n=0$, il est
-simplement~$y$.
+où il y a $n$ occurrences de~$x$ en tout.
 \end{defn}
 
 Les termes $\num{n}$ sont des « itérateurs » :
@@ -33,8 +32,8 @@ une fonction sur les nombres naturels.
 
 \begin{defn}
 Soit $f(x_0, \dots, x_{k-1})$ une fonction partielle
-à $k$ arguments de $\Nat^k$ dans~$\Nat$. Nous disons
-qu'un lambda-terme~$F$ \emph{définit}~$f$ si, pour
+$n$-aire de $\Nat$ dans~$\Nat$. Nous disons
+qu'un $\lambd$-terme~$F$ \emph{lambda-définit}~$f$ si et seulement si, pour
 toute suite d'entiers naturels $n_0$, \dots,~$n_{k-1}$,
 \[
 F\, \num{n_0}\, \num{n_1} \dots \num{n_{k-1}}
@@ -59,13 +58,6 @@ seules opérations sont l'abstraction lambda et
 l'application!{} Pourtant, avec des moyens aussi
 réduits, il permet de réaliser toute procédure de
 calcul.
-\end{explain}
-
-\begin{explain}
-Le terme appliqué reçoit exactement $k$ numéraux. Pour une
-entrée où $f$ est définie, il faut pouvoir atteindre le
-numéral de la valeur. Pour une entrée où $f$ est indéfinie,
-aucune suite de réductions ne doit aboutir à une forme normale.
 \end{explain}
 
 \end{document}

@@ -36,9 +36,8 @@ ensemble~$Y$, ce que l'on note
 $\cardle{X}{Y}$, s'il existe une fonction
 !!{injective} $f\colon X\to Y$.
 La logique du second ordre peut exprimer que
-la restriction d'une fonction au sous-ensemble
-$X$ est !!{injective} et que ses valeurs sur~$X$
-appartiennent à~$Y$. Elle peut donc définir cette
+(pour des arguments dans~$X$) une fonction prend
+ses valeurs dans~$Y$ et est !!{injective}. Elle peut donc définir cette
 relation entre sous-ensembles du !!{domain}.
 
 \begin{prop}
@@ -48,7 +47,7 @@ La !!{formula}
 \lforall[x][\lforall[y][((X(x)\land X(y)\land
 \eq[u(x)][u(y)])\lif\eq[x][y])]])]
 \end{multline*}
-définit la relation $\cardle{X}{Y}$.
+définit la relation « ne pas être plus grand que ».
 \end{prop}
 
 Deux ensembles ont la même taille, ou sont
@@ -65,7 +64,7 @@ La !!{formula}
 \lforall[y][(Y(y)\lif\lexists[x][(X(x)
 \land\eq[y][u(x)])])])]
 \end{multline*}
-définit la relation $\cardeq{X}{Y}$.
+définit la relation d'équipotence.
 \end{prop}
 
 Nous abrégerons désormais ces !!{formula}s,
@@ -86,25 +85,11 @@ est valide.
 \end{prop}
 
 \begin{proof}
-Dans toute !!{structure}~$\Struct{M}$,
-pour tous $X,Y\subseteq\Domain{M}$,
-si $\cardle{X}{Y}$ et $\cardle{Y}{X}$,
-alors $\cardeq{X}{Y}$. C'est le théorème
-de Schröder--Bernstein, valable pour tous
-ensembles~$X$ et~$Y$.
+L'!!{sentence} est satisfait dans une !!{structure}~$\Struct{M}$
+si, pour tous sous-ensembles $X \subseteq \Domain{M}$ et
+$Y \subseteq \Domain{M}$, si $\cardle{X}{Y}$ et $\cardle{Y}{X}$,
+alors $\cardeq{X}{Y}$. Mais cela vaut pour \emph{tous}
+ensembles~$X$ et~$Y$ : c'est le théorème de Schröder--Bernstein.
 \end{proof}
-
-L'injectivité requise dans ces deux formules porte sur les
-arguments de~$X$. Toute fonction de $X$ dans~$Y$ se prolonge
-au !!{domain} entier en donnant à tous les arguments hors
-de~$X$ une même valeur de ce domaine, qui est non vide.
-Le prolongement n'a pas à être injectif hors de~$X$.
-
-Par exemple, pour $\Domain{M}=\Nat$, les ensembles
-$X=\Nat\setminus\{0\}$ et $Y=\Nat$ sont équipotents.
-Une bijection de $X$ sur~$Y$ utilise déjà tous les éléments de
-$\Nat$ comme valeurs sur~$X$. Si son prolongement devait être
-injectif sur tout le domaine, aucune valeur ne serait disponible
-pour l'argument~$0$.
 
 \end{document}

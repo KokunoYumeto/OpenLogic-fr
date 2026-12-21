@@ -19,7 +19,7 @@ complétude.
 
 \begin{thm}[Théorème de complétude]
 \ollabel{thm:completeness}
-Soit $\Gamma$ un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}.
+Soit $\Gamma$ un ensemble d'!!{sentence}s.
 Si $\Gamma$ est cohérent, il est satisfaisable.
 \end{thm}
 
@@ -48,8 +48,7 @@ $!A\in\Gamma$ : $\Gamma$ est donc satisfaisable.\iftag{FOL}{
 
 \begin{cor}[Théorème de complétude, seconde formulation]
 \ollabel{cor:completeness}
-Soient $\Gamma$ un ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}
-et $!A$ \iftag{FOL}{un !!{sentence}}{une !!{formula}}.
+Pour tout $\Gamma$ et tout !!{sentence}~$!A$ :
 Si $\Gamma\Entails !A$, alors $\Gamma\Proves !A$.
 \end{cor}
 
@@ -57,16 +56,17 @@ Si $\Gamma\Entails !A$, alors $\Gamma\Proves !A$.
 Les $\Gamma$ du~\olref{cor:completeness} et du
 \olref{thm:completeness} sont quantifiés universellement. Pour éviter
 toute confusion, reformulons le \olref{thm:completeness} avec une autre
-variable : pour tout ensemble \iftag{FOL}{d'!!{sentence}s}{de !!{formula}s}~$\Delta$, si $\Delta$
+variable : pour tout ensemble d'!!{sentence}s~$\Delta$, si $\Delta$
 est cohérent, alors il est satisfaisable. Par contraposition, si
-$\Delta$ n'est pas satisfaisable, alors il est incohérent. Nous allons
+$\Delta$ n'est pas satisfaisable, alors $\Delta$ est incohérent. Nous allons
 appliquer ce résultat au corollaire.
 
 Supposons $\Gamma\Entails !A$. Alors
 $\Gamma\cup\{\lnot !A\}$ n'est pas satisfaisable, d'après la
 \olref[syn][sem]{prop:entails-unsat}. En prenant
-$\Delta=\Gamma\cup\{\lnot !A\}$, la première formulation du
-\olref{thm:completeness} montre que cet ensemble est incohérent.
+$\Gamma \cup \{\lnot !A\}$ pour~$\Delta$, la version précédente du
+\olref{thm:completeness} nous donne que $\Gamma \cup \{\lnot !A\}$
+est incohérent.
 D'après les
 \iftag{FOL}{%
   \tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},

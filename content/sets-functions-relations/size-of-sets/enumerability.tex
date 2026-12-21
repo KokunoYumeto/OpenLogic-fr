@@ -30,7 +30,7 @@ même infini.
 Informellement, une \emph{énumération} d’un ensemble~$A$ est une liste,
 éventuellement infinie, d’!!{element}s de~$A$, dans laquelle chaque
 !!{element} de $A$ apparaît à une position finie. Si $A$ possède
-une énumération, on dit qu’il est \emph{!!{enumerable}}.
+une énumération, on dit que $A$ est \emph{!!{enumerable}}.
 \end{defn}
 
 \begin{explain}
@@ -76,9 +76,9 @@ Si $A$ possède une énumération, il en possède une sans répétitions.
 \begin{proof}
 Supposons que $A$ possède une énumération $x_1$, $x_2$, \dots{}, dont
 chaque terme $x_i$ est un !!{element} de~$A$. On peut supprimer les
-répétitions en retirant les termes déjà rencontrés : on conserve $x_i$
-s’il ne figure pas parmi $x_1$, \dots, $x_{i-1}$, et on le retire
-s’il apparaît déjà parmi $x_1$, \dots,~$x_{i-1}$.
+répétitions en retirant les termes déjà rencontrés : on inscrit $x_i$
+si c’est !!a{element} de~$A$ qui ne figure pas parmi $x_1$, \dots, $x_{i-1}$,
+ou on retire $x_i$ de la liste s’il apparaît déjà parmi $x_1$, \dots,~$x_{i-1}$.
 \end{proof}
 
 Ce dernier raisonnement montre que, pour mieux comprendre les
@@ -98,7 +98,7 @@ informelle par une liste éventuellement infinie. Toute fonction
 détermine en effet une énumération au sens informel défini plus haut :
 la liste $f(1)$, $f(2)$, $f(3)$, \dots. La surjectivité de $f$
 assure que chaque !!{element} de~$A$ est la valeur de~$f(n)$ pour
-un certain~$n \in \PosInt$. Chaque !!{element} apparaît donc à une
+un certain~$n \in \PosInt$. Chaque !!{element} de $A$ apparaît donc à une
 position finie. La fonction n’étant pas nécessairement !!{injective},
 la liste peut comporter des répétitions ; nous avons vu que cela
 est permis.
@@ -108,7 +108,7 @@ de~$A$, on peut définir une fonction !!{surjective} $f\colon \PosInt \to A$
 en prenant pour $f(n)$ le $n$-ième !!{element} de la liste, ou son dernier
 !!{element} si elle n’a pas de $n$-ième !!{element}. Cette construction
 échoue seulement lorsque $A$ est vide, et que la liste est donc vide.
-Ainsi, toute liste non vide qui énumère~$A$ détermine une fonction
+Ainsi, toute liste non vide détermine une fonction
 !!{surjective} $f\colon \PosInt \to A$.
 \end{explain}
 
@@ -144,15 +144,15 @@ $1$, $4$, $9$, $16$, \dots
 \begin{ex}
 La fonction $f(n) = (-1)^{n} \lceil \frac{(n-1)}{2}\rceil$ énumère
 l’ensemble des entiers relatifs~$\Int$. Ici, $\lceil x \rceil$ désigne
-le \emph{plafond} de~$x$, c’est-à-dire le plus petit entier supérieur
-ou égal à~$x$. Les valeurs de $f$ passent alternativement des entiers
-positifs aux entiers négatifs :
+la fonction \emph{plafond}, qui arrondit $x$ à l’entier supérieur
+ou égal le plus proche. Remarquez comment $f$ engendre les valeurs
+de $\Int$ en passant alternativement des entiers positifs aux entiers négatifs :
 \[
 \begin{array}{c c c c c c c c}
 f(1) & f(2) & f(3) & f(4) & f(5) & f(6) & f(7) & \dots \\ \\
 - \lceil \tfrac{0}{2} \rceil & \lceil \tfrac{1}{2}\rceil & - \lceil \tfrac{2}{2} \rceil & \lceil \tfrac{3}{2} \rceil & - \lceil \tfrac{4}{2} \rceil  & \lceil \tfrac{5}{2}
 \rceil & - \lceil \tfrac{6}{2} \rceil & \dots \\ \\
-0 & 1 & -1 & 2 & -2 & 3 & -3 & \dots
+0 & 1 & -1 & 2 & -2 & 3 & \dots
 \end{array}
 \]
 %
@@ -191,7 +191,7 @@ Vous pouvez admettre que la réunion de deux ensembles $A$ et~$B$
 \end{prob}
 
 Lorsqu’on dresse la liste des !!{element}s d’un ensemble, il paraît
-peut-être plus naturel de commencer par le premier. Les mathématiciens
+peut-être plus naturel de commencer par le $1$\textsuperscript{er} !!{element}. Les mathématiciens
 utilisent pourtant volontiers les entiers naturels~$\Nat$ pour
 numéroter les objets : ils parlent du terme d’indice~$0$, puis des
 termes d’indices~$1$, $2$, etc. On peut donc aussi définir une énumération
@@ -263,7 +263,7 @@ ou $N = \{0, \dots, n\}$ pour un certain $n \in \Nat$.
 \end{cor}
 
 \begin{proof}
-L’ensemble $A$ est !!{enumerable} si et seulement s’il est vide
+L’ensemble $A$ est !!{enumerable} si et seulement si $A$ est vide
 ou s’il existe une fonction !!{surjective} $f\colon \PosInt \to A$.
 D’après la \olref{prop:enum-bij}, cette dernière condition équivaut
 à l’existence d’une fonction !!{bijective}~$f\colon Z \to A$, où

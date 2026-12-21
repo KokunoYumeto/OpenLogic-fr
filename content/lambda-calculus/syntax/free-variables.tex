@@ -26,16 +26,12 @@ de~$x$ dans~$M$.
 
 \begin{defn}[Portée]
 Si $\lambd[x][M]$ figure dans un terme~$N$,
-l'occurrence correspondante de~$M$ est la
+l'occurrence correspondante de~$N$ est la
 \emph{portée} du~$\lambd[x]$.
 \end{defn}
 
-Par exemple, dans $(\lambd[x][x])y$, la portée de
-$\lambd[x]$ se réduit à l'occurrence de $x$ dans
-son corps. L'argument $y$ est en dehors de cette portée.
-
 \begin{defn}[Occurrence libre et occurrence liée]
-Une occurrence de la variable $x$ (comme sous-terme, et non comme paramètre d'une abstraction) dans un
+Une occurrence de la variable $x$ dans un
 terme~$M$ est \emph{libre} si elle ne se trouve
 dans la portée d'aucun $\lambd[x]$, et
 \emph{liée} dans le cas contraire. Une occurrence
@@ -87,10 +83,8 @@ terme est défini inductivement par :
 \begin{prob}
 \begin{enumerate}
 \item Déterminer les portées de $\lambd[g]$
-  et des deux $\lambd[x]$ dans le terme
-  \[
-    \lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]\,.
-  \]
+  et des deux $\lambd[x]$ dans ce terme :
+  $\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$.
 \item Dans $\lambd[g][(\lambd[x][g (x x)]) \lambd[x][g (x x)]]$,
   toutes les occurrences de variables sont-elles
   liées? Par quelles abstractions le sont-elles

@@ -34,7 +34,7 @@ de Dedekind consiste à reformuler la condition
 \olref{repeatedapplication} en termes ensemblistes, de la manière suivante :
 \begin{enumerate}
 	\item[3$'$.] Les entiers naturels forment le plus petit ensemble
-	contenant $0$ et \emph{stable par la fonction successeur} :
+	\emph{stable par la fonction successeur} :
 	appliquer $s$ à un !!{element} de cet ensemble donne encore
 	un !!{element} de l'ensemble.
 \end{enumerate}
@@ -42,33 +42,32 @@ Mais il nous faut expliciter cela pas à pas.
 %
 
 \begin{defn}\ollabel{Closure}
-	Soit $f\colon A\to A$. Une partie $X\subseteq A$ est
+	Pour toute fonction $f$, l'ensemble $X$ est
 	\emph{stable par $f$} si et seulement si
-	$(\forall x \in X)f(x) \in X$. Pour tout $o\in A$, on définit la
-	\emph{clôture de $o$ sous $f$} par
-	$$\closureofunder{f}{o} = \bigcap\Setabs{X\subseteq A}{o \in X\text{ et }X
-\text{ est stable par }f}.$$
+	$(\forall x \in X)f(x) \in X$. Définissons maintenant, pour tout $o$ :
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ et }X
+\text{ est stable par $f$}}$$
 \end{defn}
 
 %
 
-Ainsi, $\closureofunder{f}{o}$ est l'intersection de toutes les parties
-de $A$ stables par $f$ qui contiennent $o$ comme !!{element}.
-Intuitivement, $\closureofunder{f}{o}$ est donc la \emph{plus petite}
-partie de $A$ stable par $f$ qui contient $o$ comme !!{element}.
+Ainsi, $\closureofunder{f}{o}$ est l'intersection de tous les ensembles
+stables par $f$ qui contiennent $o$ comme !!{element}.
+Intuitivement, $\closureofunder{f}{o}$ est donc le \emph{plus petit}
+ensemble stable par $f$ qui contient $o$ comme !!{element}.
 Le résultat suivant donne un sens précis à cette intuition.
 \begin{lem}\ollabel{closureproperties}
-	Pour toute application $f\colon A\to A$ et tout $o \in A$ :
+	Pour toute fonction $f$ et tout $o \in A$ :
 	\begin{enumerate}
 		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$ ;
 		\item\ollabel{closureclosed} $\closureofunder{f}{o}$ est stable par $f$ ;
-		\item\ollabel{closuresmallest} si $X\subseteq A$ est stable par $f$
+		\item\ollabel{closuresmallest} si $X$ est stable par $f$
 		et si $o \in X$, alors $\closureofunder{f}{o} \subseteq X$.
 	\end{enumerate}
 \end{lem}
 
 \begin{proof}
-Il existe au moins une partie de $A$ stable par $f$ qui contient $o$
+Il existe au moins un ensemble stable par $f$ qui contient $o$
 comme !!{element}, à savoir $\ran{f}\cup\{o\}$.
 L'intersection $\closureofunder{f}{o}$ de \emph{toutes} ces parties
 existe donc. Il reste à vérifier les points
@@ -130,8 +129,8 @@ Pour la condition \olref{ded:injection}, $g$ est une injection sur $D$ ;
 sa restriction $f \subseteq g$ est donc elle aussi injective.
 
 Pour la condition \olref{ded:closure}, le
-\olref{closureproperties} assure que $A$ est stable par $g$, donc
-aussi par $f$. Ainsi, $\closureofunder{f}{o}\subseteq A$, d'après le
+\olref{closureproperties} assure que $A$ est stable par $g$ ; a fortiori,
+$A$ est stable par $f$. Ainsi, $\closureofunder{f}{o}\subseteq A$, d'après le
 \olref{closureproperties}. Comme $\closureofunder{f}{o}$ est aussi
 stable par $f$ et que $f = \funrestrictionto{g}{A}$, il s'ensuit que
 $\closureofunder{f}{o}$ est stable par $g$. Donc

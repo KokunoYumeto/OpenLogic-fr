@@ -58,9 +58,8 @@ littéralement : déplacer sa tête vers la gauche alors qu'elle
 lit la case la plus à gauche. Notre définition la laisse
 sur place au lieu de la faire « tomber » hors du ruban,
 mais on pourrait décider que la machine s'arrête alors.
-Cette convention est également équivalente : on peut simuler une
-machine qui préserve un marqueur de début du ruban propre à la
-case~$0$ et s'arrête lorsqu'elle tente de se déplacer vers la gauche
+Cette convention est également équivalente : on peut simuler le comportement d'une
+machine de Turing qui s'arrête lorsqu'elle tente de se déplacer vers la gauche
 depuis la case~$0$, en supprimant toute transition
 $\delta(q,\TMendtape)=\tuple{q',\sigma,\TMleft}$. Au lieu de tenter ce
 déplacement sur~$\TMendtape$, la machine s'arrête alors.\footnote{Cela
@@ -89,8 +88,8 @@ d'états et d'instructions supplémentaires, on peut, par
 exemple, traduire le programme d'une machine à plusieurs
 rubans ou à ruban bidirectionnel en celui d'une machine
 à ruban unilatéral. Celle-ci peut affecter les cases paires
-aux cases du premier ruban, ou aux positions « positives »
+aux cases du ruban~$1$, ou aux positions « positives »
 du ruban bidirectionnel, et les cases impaires aux cases
-du second ruban, ou aux positions « négatives ».
+du ruban~$2$, ou aux positions « négatives ».
 
 \end{document}

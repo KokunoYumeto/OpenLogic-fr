@@ -62,50 +62,47 @@ L'ensemble $\bigcup A$ existe par l'axiome
 de l'union ; d'après l'axiome du bon ordre,
 il existe donc un ordre $<$ qui
 bien ordonne $\bigcup A$. Posons
-$f(x) = \text{le plus petit élément de $x$
-pour l'ordre $<$}$.
+$f(x) = \text{le $<$-plus petit élément de }x$.
 C'est une fonction de choix pour $A$.
 
 \emph{De droite à gauche.}
-L'ensemble vide est bien ordonné par la relation vide. Fixons
-$A\ne\emptyset$. Par l'axiome du choix, il existe une fonction de
+Fixons $A$. Par l'axiome du choix, il existe une fonction de
 choix~$f$ pour $\Pow{A} \setminus \{\emptyset\}$. Par récursion transfinie,
 définissons une fonction :
 \begin{align*}
 	g(0) &= f(A)\\
 	g(\alpha) &=
 		\begin{cases}
-			\text{stop !{}} &\text{si }A \subseteq \funimage{g}{\alpha}\\
-			f(A \setminus \funimage{g}{\alpha}) & \text{sinon}
+			\text{stop !{}} &\text{si }A = \funimage{g}{\alpha}\\
+			f(A \setminus \funimage{g}{\alpha}) & \text{sinon}\\
 		\end{cases}
 \end{align*}
 L'indication « stop ! » n'est qu'une abréviation de ce qui serait sinon une
 définition plus longue. Plus précisément, lorsque $A = \funimage{g}{\alpha}$
 pour la première fois, posons $g(\delta) = A$ pour tout
-$\delta \geq \alpha$. Pour l'instant, nous pouvons seulement être sûrs que
+$\delta \leq \alpha$. Pour l'instant, nous pouvons seulement être sûrs que
 cela définit un \emph{terme} (voir les remarques qui suivent le
 \olref[sth][spine][recursion]{transrecursionschema}) ; mais nous allons
-montrer que sa restriction aux étapes qui précèdent le premier arrêt est une
-fonction au sens ensembliste.
+montrer que nous avons bien affaire à une fonction.
 
-Puisque $f$ est une fonction de choix, pour tout $\alpha$ qui précède le
-premier arrêt, on a
+Puisque $f$ est une fonction de choix, pour tout $\alpha$ (lorsque c'est
+défini), on a
 $g(\alpha) = f(A \setminus \funimage{g}{\alpha}) \in A \setminus
 \funimage{g}{\alpha}$, c'est-à-dire
 $g(\alpha) \notin \funimage{g}{\alpha}$. Donc, si $g(\alpha) = g(\beta)$,
 alors $g(\beta) \notin \funimage{g}{\alpha}$, c'est-à-dire
 $\beta \notin \alpha$, et de même $\alpha \notin \beta$. Par trichotomie,
-$\alpha = \beta$. Ainsi, $g$ est !!{injective} avant le premier arrêt.
+$\alpha = \beta$. Ainsi, $g$ est !!{injective}.
 
 Remarquons ensuite que l'on s'arrête bien, c'est-à-dire qu'il existe un
-(plus petit) ordinal $\alpha$ tel que $A = \funimage{g}{\alpha}$. Supposons
+(plus petit) ordinal $\alpha$ tel que $A = g[\alpha]$. Supposons
 le contraire : puisque $g$ est !!{injective}, on aurait
 $\cardless{\alpha}{\Pow{A} \setminus \{\emptyset\}}$ pour tout ordinal
-$\alpha$, ce qui contredit le \olref[hartogs]{HartogsLemma}. La fonction
-$h=\funrestrictionto{g}{\alpha}$ vérifie donc $\ran{h}=A$.
+$\alpha$, ce qui contredit le \olref[hartogs]{HartogsLemma}. On a donc aussi
+$\ran{g} = A$.
 
-En réunissant ces faits, $h$ est !!a{bijection} de l'ordinal $\alpha$
-sur~$A$. On peut alors utiliser $h$ pour munir $A$ d'un bon ordre.
+En réunissant ces faits, $g$ est !!a{bijection} d'un certain ordinal
+sur~$A$. On peut alors utiliser $g$ pour munir $A$ d'un bon ordre.
 \end{proof}
 
 Ainsi, le bon ordre et le choix

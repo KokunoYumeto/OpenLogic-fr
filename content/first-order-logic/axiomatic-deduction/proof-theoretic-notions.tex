@@ -30,12 +30,6 @@ que l'on note $\Gamma \Proves !A$, s'il existe une !!{derivation} à
 partir de~$\Gamma$ qui se termine par~$!A$.
 \end{defn}
 
-\iftag{FOL}{Pour un ensemble de prémisses quelconque, $\Gamma \Proves !A$
-signifie qu'il existe une telle !!{derivation} à partir d'une partie finie
-$\Gamma_0 \subseteq \Gamma$. Les constantes fraîches peuvent être choisies
-dans une extension finie du langage; les conditions de fraîcheur des règles
-de quantification portent sur cet ensemble fini de prémisses choisi.}{}
-
 \begin{defn}[Théorèmes]
 !!^a{formula}~$!A$ est un \emph{théorème} s'il existe une
 !!{derivation} de~$!A$ à partir de l'ensemble vide. On écrit
@@ -66,42 +60,9 @@ $\Delta \Proves !A$.
 \end{prop}
 
 \begin{proof}
-\iftag{FOL}{Une partie finie $\Gamma_0\subseteq\Gamma$ qui témoigne de
-$\Gamma\Proves !A$ est aussi une partie finie de~$\Delta$. La même
-!!{derivation} à partir de~$\Gamma_0$ témoigne donc de $\Delta\Proves !A$.}
-{Une !!{derivation} à partir de~$\Gamma$ reste une !!{derivation} à
-partir de~$\Delta$, puisque toutes les hypothèses qu'elle utilise
-appartiennent à~$\Delta$ et que les justifications des lignes sont
-inchangées.}
+Toute !!{derivation} de~$!A$ à partir de~$\Gamma$ est aussi une
+!!{derivation} de~$!A$ à partir de~$\Delta$.
 \end{proof}
-
-\iftag{FOL}{
-\begin{lem}[Renommage des constantes propres]
-\ollabel{lem:renaming-parameters}
-Soit $S$ un ensemble fini de constantes. Toute !!{derivation} peut
-être remplacée par une !!{derivation} de même conclusion, dont les
-hypothèses sont des hypothèses de la !!{derivation} initiale et dont
-les constantes propres sont absentes de~$S$.
-\end{lem}
-
-\begin{proof}
-Ajoutons d'abord à~$S$ les constantes des hypothèses initiales.
-Procédons par récurrence sur la longueur. Si la dernière ligne est
-une hypothèse ou un axiome, cette seule ligne suffit. Si elle résulte
-d'un modus ponens, appliquons l'hypothèse de récurrence aux deux
-préfixes qui se terminent par les prémisses. Réunissons les deux
-!!{derivation}s obtenues et appliquons le modus ponens. Comme leurs
-constantes propres évitent~$S$, les hypothèses réunies respectent
-encore la condition de fraîcheur.
-
-Si la dernière ligne résulte de~\QR, soit $a$ sa constante propre.
-Si $a$ appartient à~$S$, échangeons uniformément $a$ avec une constante
-$b$ absente de la !!{derivation} et de~$S$. La règle garantit que
-l'échange fixe les hypothèses et la conclusion de l'inférence.
-Appliquons l'hypothèse de récurrence au préfixe qui établit la
-prémisse, puis appliquons~\QR{} avec la constante ainsi choisie.
-\end{proof}
-}{}
 
 \begin{prop}[Transitivité]
 \ollabel{prop:transitivity}
@@ -110,24 +71,20 @@ $\Gamma \cup \Delta \Proves !B$.
 \end{prop}
 
 \begin{proof}
-Soit $!B_1$, \dots, $!B_l = !B$ une !!{derivation} à partir de
-$\{!A\} \cup \Delta$. Soit $!A_1$, \dots, $!A_k = !A$ une
-!!{derivation} à partir de~$\Gamma$.
-\iftag{FOL}{Par le \olref{lem:renaming-parameters}, choisissons les
-constantes propres des deux !!{derivation}s en dehors de l'ensemble
-fini des constantes de leurs hypothèses réunies.}{}
-Considérons la suite
+Supposons que $\{!A\} \cup \Delta \Proves !B$. Il existe alors une
+!!{derivation} $!B_1$, \dots, $!B_l = !B$ à partir de~$\{!A\} \cup
+\Delta$. Certaines étapes de cette !!{derivation} sont correctes en
+vertu d'une règle qui renvoie à une ligne antérieure~$!B_i = !A$. Par
+hypothèse, il existe une !!{derivation} de~$!A$ à partir de~$\Gamma$,
+c'est-à-dire une !!{derivation}~$!A_1$, \dots, $!A_k = !A$ où chaque
+$!A_i$ est un axiome, un !!{element} de~$\Gamma$ ou correcte selon une
+règle d'inférence. Considérons maintenant la suite
 \[
 !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
 \]
-Renouvelons à chaque ligne $!B_i$ qui prenait $!A$ pour hypothèse la
-justification donnée à la ligne~$!A_k$, en citant, si nécessaire,
-les prémisses de cette justification dans le premier bloc. Les
-autres lignes gardent leur justification après renumérotation.
-\iftag{FOL}{Les hypothèses de la suite réunie sont parmi celles des
-deux blocs. Le choix des constantes propres préserve donc toutes
-les applications de~\QR.}{} Nous avons ainsi une !!{derivation}
-de~$!B$ à partir de~$\Gamma \cup \Delta$.
+C'est une !!{derivation} correcte de~$!B$ à partir de $\Gamma \cup
+\Delta$, puisque chaque $B_i = !A$ est maintenant justifiée par la
+même règle que celle qui justifie~$!A_k = !A$.
 \end{proof}
 
 En particulier, si $\Gamma \Proves !A$ et $!A \Proves !B$, alors
@@ -169,10 +126,13 @@ Démontrer la \olref[pl][axd][ptn]{prop:incons}.
 
 \begin{proof}
 \begin{enumerate}
-\item Si $\Gamma \Proves !A$, soit $\Gamma_0$ l'ensemble fini des
-  hypothèses d'une !!{derivation} de~$!A$ à partir de~$\Gamma$.
-  Nous avons $\Gamma_0\subseteq\Gamma$. Les mêmes lignes, avec les
-  mêmes justifications, donnent $\Gamma_0 \Proves !A$.
+\item Si $\Gamma \Proves !A$, alors il existe une suite finie de
+  !!{formula}s $!A_1$, \dots,~$!A_n$ telle que $!A \ident !A_n$ et que
+  chaque $!A_i$ soit un axiome logique, un !!{element} de~$\Gamma$ ou
+  découle de !!{formula}s précédentes par modus ponens. Prenons pour
+  $\Gamma_0$ l'ensemble des $!A_i$ qui appartiennent à~$\Gamma$. La
+  !!{derivation} est alors également une !!{derivation} à partir
+  de~$\Gamma_0$, si bien que $\Gamma_0 \Proves !A$.
 \item C'est la contraposée de~(1) dans le cas particulier où
   $!A \ident \lfalse$.
 \end{enumerate}

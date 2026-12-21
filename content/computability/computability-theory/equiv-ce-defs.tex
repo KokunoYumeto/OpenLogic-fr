@@ -49,22 +49,22 @@ la procédure ne donne jamais « non ».
 \begin{proof}
 Toute fonction récursive primitive est calculable,
 et toute fonction calculable est, en particulier, une fonction partielle calculable.
-Ainsi, \olref{case:ran-prim} implique \olref{case:ce},
-qui implique à son tour \olref{case:ran-pc}.
-Si $S$ est vide, c'est l'image de la fonction calculable
-partielle qui n'est définie nulle part. Il suffit donc
+Ainsi, \olref{case:ran-prim} implique \olref{case:ce}
+et \olref{case:ce} implique~\olref{case:ran-pc}.
+(Notons que si $S$ est vide, $S$~est l'image de la fonction calculable
+partielle qui n'est définie nulle part.) Il suffit donc
 de montrer que \olref{case:ran-pc} implique
 \olref{case:ran-prim} pour établir l'équivalence
 des trois premières propriétés.
 
 Supposons que $S$ soit l'image de la fonction calculable
 partielle $\cfind{e}$. Si $S$ est vide, c'est fini.
-Sinon, choisissons $a\in S$. Par le théorème de forme
+Sinon, soit $a$ un élément quelconque de~$S$. Par le théorème de forme
 normale de Kleene, on peut écrire
 \[
-\cfind{e}(x) \simeq U(\umin{s}{T(e, x, s)}).
+\cfind{e}(x) = U(\umin{s}{T(e, x, s)}).
 \]
-En particulier, $\cfind{e}(x) \fdefined$ et vaut~$y$
+En particulier, $\cfind{e}(x) \fdefined$ et $= y$
 si et seulement s'il existe un~$s$ tel que $T(e,x,s)$
 et $U(s)=y$. Définissons $f(z)$ par
 \[
@@ -75,20 +75,21 @@ f(z) = \begin{cases}
 \]
 La fonction $f$ est récursive primitive, puisque
 $T$ et~$U$ le sont. \iftag{TMs}{En termes de machines
-  de Turing, on lit dans $z$ les valeurs $(z)_0$ et $(z)_1$.
-  Si $(z)_1$ décrit
+  de Turing, si $z$ code une paire $\tuple{(z)_0, (z)_1}$
+  telle que $(z)_1$ décrit
   un calcul qui s'arrête pour la machine~$M_e$ sur
   l'entrée $(z)_0$, alors $f$ renvoie la sortie de ce
   calcul; sinon, elle renvoie~$a$.}{}
 
-Montrons que l'image de $f$ est bien~$S$. Si $y\in S$,
-il existe $x$ et~$s$ tels que $T(e,x,s)$ et $U(s)=y$;
-on a donc $y=f(\tuple{x,s})$. Réciproquement, si $y$
-est dans l'image de $f$, alors soit $y=a$, soit il
-existe un~$z$ tel que $T(e,(z)_0,(z)_1)$ et
-$U((z)_1)=y$. Dans ce dernier cas,
-$\cfind{e}((z)_0)\fdefined=y$; dans les deux cas,
-$y\in S$.
+Nous devons montrer que $S$ est l'image de~$f$, c'est-à-dire que,
+pour tout entier naturel~$y$, $y \in S$ si et seulement s'il est
+dans l'image de~$f$. Dans le sens direct, supposons $y \in S$.
+Alors $y$ est dans l'image de $\cfind{e}$, donc il existe $x$ et~$s$
+tels que $T(e,x,s)$ et $U(s)=y$; on a donc $y=f(\tuple{x,s})$.
+Réciproquement, supposons que $y$ soit dans l'image de~$f$. Alors
+soit $y=a$, soit il existe un~$z$ tel que $T(e,(z)_0,(z)_1)$ et
+$U((z)_1)=y$. Puisque, dans ce dernier cas, $\cfind{e}(x) \fdefined = y$,
+dans les deux cas, $y$ appartient à~$S$.
 
 (La notation $\cfind{e}(x) \fdefined = y$ signifie
 « $\cfind{e}(x)$ est définie et vaut $y$ ». On
@@ -98,10 +99,9 @@ partielle.)
 
 Pour achever la preuve du \olref{thm:ce-equiv},
 montrons que \olref{case:ce} et
-\olref{case:ce-domain} sont équivalents. Supposons
-d'abord \olref{case:ce}. Si $S$ est vide, la
-fonction calculable partielle nulle part définie a
-pour domaine~$S$. Sinon, $S$ est l'image d'une
+\olref{case:ce-domain} sont équivalents. Montrons
+d'abord que \olref{case:ce} implique~\olref{case:ce-domain}.
+Supposons que $S$ soit l'image d'une
 fonction calculable~$f$, c'est-à-dire
 \[
 S = \Setabs{y}{\text{il existe $x$ tel que } f(x) = y}.
@@ -112,7 +112,7 @@ g(y) = \umin{x}{(f(x) = y)}.
 \]
 La fonction $g$ est calculable partielle, et $g(y)$
 est définie si et seulement s'il existe un~$x$ tel
-que $f(x)=y$. Son domaine est donc l'image de~$f$.
+que $f(x)=y$. Autrement dit, le domaine de $g$~est l'image de~$f$.
 \iftag{TMs}{En termes de machines de Turing, si une
 machine~$F$ énumère les éléments de~$S$, une machine~$G$
 semi-décide l'appartenance à~$S$ en cherchant un
@@ -120,14 +120,15 @@ semi-décide l'appartenance à~$S$ en cherchant un
 si elle le trouve et poursuit la recherche indéfiniment
 sinon.}{}
 
-Enfin, supposons \olref{case:ce-domain} : $S$ est
+Enfin, pour montrer que \olref{case:ce-domain} implique~\olref{case:ce},
+supposons que $S$ soit
 le domaine d'une fonction calculable partielle
 $\cfind{e}$, soit
 \[
 S = \Setabs{x}{\cfind{e}(x) \fdefined}.
 \]
 Si $S$ est vide, le résultat est immédiat. Sinon,
-choisissons $a\in S$ et définissons $f$ par
+soit $a$ un élément quelconque de~$S$ et définissons $f$ par
 \[
 f(z) = \begin{cases}
 (z)_0 & \text{si $T(e,(z)_0,(z)_1)$} \\
@@ -151,8 +152,8 @@ $e$, notons $W_e$ le domaine de $\cfind{e}$, soit
 \[
 W_e = \Setabs{x}{\cfind{e}(x) \fdefined}.
 \]
-Tout ensemble effectivement énumérable~$A$ est alors
-égal à $W_e$ pour un certain~$e$.
+Alors, si $A$ est un ensemble effectivement énumérable quelconque,
+$A = W_e$, pour un certain~$e$.
 
 Le théorème suivant en donne encore une autre
 caractérisation.
@@ -169,8 +170,8 @@ S = \Setabs{ x }{ \lexists[y][R(x,y)] }.
 
 \begin{proof}
 Dans un sens, si $S$ est effectivement énumérable,
-il existe un~$e$ tel que $S=W_e$. Pour cet indice,
-on peut écrire
+il existe un~$e$ tel que $S=W_e$. Pour cette valeur de~$e$,
+on peut écrire $S$ comme
 \[
 S = \Setabs{ x }{ \lexists[y][T(e, x, y)] }.
 \]
@@ -180,8 +181,8 @@ Définissons $f$ par
 \[
 f(x) \simeq \umin{y}{R(x, y)}.
 \]
-Alors $f$ est calculable partielle et son domaine
-est~$S$.
+Alors $f$ est calculable partielle, et $S$ est le
+domaine de~$f$.
 \end{proof}
 
 \end{document}

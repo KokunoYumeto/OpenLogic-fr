@@ -26,7 +26,7 @@ est récursive primitive.
 Autrement dit, parler d'une relation récursive primitive
 $R(\vec x)$ revient à parler de la relation
 $\Char{R}(\vec x)=1$, où la fonction récursive primitive
-$\Char{R}$ renvoie $1$ ou $0$ pour toute entrée. Par exemple,
+$\Char{R}$ renvoie 1 ou 0 pour toute entrée. Par exemple,
 la relation $\fn{IsZero}(x)$, qui vaut si et seulement si
 $x=0$, correspond à la fonction $\Char{\fn{IsZero}}$
 définie par récurrence primitive :
@@ -41,7 +41,7 @@ récursives primitives :
 \begin{enumerate}
 \item La relation d'égalité $x=y$, définie par
   $\fn{IsZero}(\left|x-y\right|)$.
-\item La relation « inférieur ou égal » $x\leq y$, définie par
+\item La relation « inférieur à » $x\leq y$, définie par
   $\fn{IsZero}(x\tsub y)$.
 \end{enumerate}
 
@@ -79,7 +79,7 @@ récursives primitives :
     0 & \text{sinon}
   \end{cases}
   \]
-  et l'on peut la définir par
+  et l'on peut définir $\Char{P \land Q}(\vec x)$ par
   $\Char{P}(\vec x)\cdot\Char{Q}(\vec x)$ ou par
   $\fn{min}(\Char{P}(\vec x),\Char{Q}(\vec x))$.
   Enfin,
@@ -98,14 +98,14 @@ récursives primitives :
     & \bforall{z < y}{R(\vec x, z)} \text{ et}\\
     & \bexists{z < y}{R(\vec x, z)}.
   \end{align*}
-  le sont également. La première vaut pour $\vec x$ et
-  $y$ si et seulement si $R(\vec x,z)$ vaut pour tout
-  $z<y$; la seconde se comprend de même.
+  le sont également. $\bforall{z < y}{R(\vec x, z)}$ vaut pour $\vec x$ et
+  $y$ si et seulement si $R(\vec x, z)$ vaut pour tout~$z$
+  inférieur à~$y$, et de même pour $\bexists{z < y}{R(\vec x, z)}$.
 \end{prop}
 
 \begin{proof}
   Par convention, $\bforall{z < 0}{R(\vec x,z)}$ est
-  vrai, puisqu'il n'existe aucun $z<0$, et
+  vrai, puisqu'il n'existe aucun $z$ inférieur à~$0$, et
   $\bexists{z < 0}{R(\vec x,z)}$ est faux. Une
   quantification universelle bornée se comporte comme
   un produit fini ou un minimum itéré. Si
@@ -145,16 +145,14 @@ définie par
 \fn{cond}(0,y,z) & = y,\\
 \fn{cond}(x+1,y,z) & = z.
 \end{align*}
-Pour appliquer le schéma formel de récurrence primitive,
-on place l'argument~$x$ en dernière position, puis on
-permute les arguments par composition. On peut ainsi
-justifier les définitions par cas de fonctions récursives
+On peut utiliser cette fonction pour justifier les définitions
+par cas de fonctions récursives
 primitives à partir de relations récursives primitives.
 
 \begin{prop}
-Si $g_0(\vec x),\dots,g_m(\vec x)$ sont des fonctions
+Si $g_0(\vec x)$, \dots,~$g_m(\vec x)$ sont des fonctions
 récursives primitives et
-$R_0(\vec x),\dots,R_{m-1}(\vec x)$ des relations
+$R_0(\vec x)$, \dots, $R_{m-1}(\vec x)$ des relations
 récursives primitives, la fonction $f$ définie par
 \[
 f(\vec x) = \begin{cases}
@@ -176,7 +174,7 @@ est également récursive primitive.
   f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
   x)).
   \]
-  Pour $m>1$, il suffit de composer des définitions
+  Pour $m$ supérieur à~$1$, il suffit de composer des définitions
   de cette forme.
 \end{proof}
 

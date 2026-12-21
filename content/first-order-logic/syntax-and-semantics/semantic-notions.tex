@@ -39,7 +39,7 @@ on a $\Sat{M}{!A}$.
 
 \begin{defn}[Satisfaisabilité]
 Un ensemble d'énoncés~$\Gamma$ est \emph{satisfaisable} s'il existe
-!!a{structure}~$\Struct M$ telle que $\Sat{M}{\Gamma}$. S'il n'est
+!!a{structure}~$\Struct M$ telle que $\Sat{M}{\Gamma}$. Si $\Gamma$ n'est
 pas satisfaisable, il est dit \emph{insatisfaisable}.
 \end{defn}
 
@@ -50,15 +50,15 @@ $\Gamma \Entails !A$ pour tout ensemble d'énoncés~$\Gamma$.
 
 \begin{proof}
 Dans le sens direct, supposons $!A$ valide et soit $\Gamma$ un
-ensemble d'énoncés. Si une !!{structure}~$\Struct M$ satisfait
-$\Gamma$, alors $\Sat{M}{!A}$ par validité de~$!A$; donc
+ensemble d'énoncés. Soit $\Struct M$ une !!{structure} telle que
+$\Sat{M}{\Gamma}$. Puisque $!A$ est valide, $\Sat{M}{!A}$; donc
 $\Gamma \Entails !A$.
 
 Pour la contraposée du sens réciproque, supposons $!A$ non valide.
 Il existe alors !!a{structure}~$\Struct M$ telle que
-$\Sat/{M}{!A}$. Prenons $\Gamma = \emptyset$. Nous avons
-$\Sat{M}{\Gamma}$. Cette !!{structure}
-satisfait donc~$\Gamma$ sans satisfaire~$!A$ :
+$\Sat/{M}{!A}$. Lorsque $\Gamma = \{ \ltrue \}$, puisque $\ltrue$ est
+valide, nous avons $\Sat{M}{\Gamma}$. Il existe donc
+!!a{structure}~$\Struct M$ telle que $\Sat{M}{\Gamma}$ mais $\Sat/{M}{!A}$ :
 $\Gamma$ n'entraîne pas~$!A$.
 \end{proof}
 
@@ -74,20 +74,18 @@ l'absurde, qu'il existe !!a{structure}~$\Struct M$ telle que
 $\Sat{M}{\Gamma \cup \{ \lnot !A \}}$. Puisque
 $\Sat{M}{\Gamma}$ et $\Gamma \Entails !A$, nous avons
 $\Sat{M}{!A}$. Mais $\Sat{M}{\Gamma\cup \{ \lnot !A \}}$ donne
-aussi $\Sat{M}{\lnot !A}$, donc $\Sat/{M}{!A}$ : contradiction.
+aussi $\Sat{M}{\lnot !A}$, de sorte que nous avons à la fois $\Sat{M}{!A}$ et $\Sat/{M}{!A}$ : contradiction.
 Une telle !!{structure}~$\Struct M$ n'existe pas; l'ensemble
 $\Gamma \cup \{ \lnot !A \}$ est insatisfaisable.
 
 Réciproquement, supposons $\Gamma \cup \{ \lnot !A \}$
 insatisfaisable. Pour toute !!{structure}~$\Struct M$, on a alors
-$\Sat/{M}{\Gamma}$ ou $\Sat{M}{!A}$. Ainsi, toute !!{structure}
-$\Struct M$ qui satisfait~$\Gamma$ satisfait aussi~$!A$;
+$\Sat/{M}{\Gamma}$ ou $\Sat{M}{!A}$. Ainsi, pour toute !!{structure}
+$\Struct M$ telle que $\Sat{M}{\Gamma}$, on a $\Sat{M}{!A}$;
 donc $\Gamma \Entails !A$.
 \end{proof}
 
 \begin{prob}
-Si la fausseté est un symbole défini, utiliser dans cet exercice la négation
-d'une tautologie universellement close comme abréviation.
 \begin{enumerate}
 \item Montrer que $\Gamma \Entails \bot$ si et seulement si
   $\Gamma$ est insatisfaisable.
@@ -109,8 +107,8 @@ $\Gamma' \Entails !A$.
 Supposons $\Gamma \subseteq \Gamma'$ et $\Gamma \Entails !A$.
 Soit $\Struct M$ une structure telle que $\Sat{M}{\Gamma'}$.
 Alors $\Sat{M}{\Gamma}$ et, puisque $\Gamma \Entails !A$,
-on obtient $\Sat{M}{!A}$. Toute structure satisfaisant~$\Gamma'$
-satisfait donc~$!A$, ce qui donne $\Gamma' \Entails !A$.
+on obtient $\Sat{M}{!A}$. Ainsi, dès que $\Sat{M}{\Gamma'}$,
+on a $\Sat{M}{!A}$, ce qui donne $\Gamma' \Entails !A$.
 \end{proof}
 
 
@@ -124,7 +122,7 @@ $\Gamma \Entails !A \lif !B$.
 Dans le sens direct, supposons
 $\Gamma \cup \{ !A \} \Entails !B$ et soit $\Struct M$ une
 !!{structure} telle que $\Sat{M}{\Gamma}$. Si $\Sat{M}{!A}$,
-alors $\Sat{M}{\Gamma \cup \{ !A \} }$; l'hypothèse donne donc
+alors $\Sat{M}{\Gamma \cup \{ !A \} }$; puisque $\Gamma \cup \{ !A \}$ entraîne $!B$, on obtient
 $\Sat{M}{!B}$. Par conséquent, $\Sat{M}{!A \lif !B}$ et
 $\Gamma \Entails !A \lif !B$.
 
@@ -132,8 +130,8 @@ Réciproquement, supposons $\Gamma \Entails !A \lif !B$ et soit
 $\Struct M$ une !!{structure} telle que
 $\Sat{M}{\Gamma \cup \{ !A \}}$. Alors $\Sat{M}{\Gamma}$,
 donc $\Sat{M}{!A \lif !B}$. Puisque $\Sat{M}{!A}$ également,
-on a $\Sat{M}{!B}$. Toute structure satisfaisant
-$\Gamma \cup \{ !A \}$ satisfait donc~$!B$ :
+on a $\Sat{M}{!B}$. Ainsi, dès que
+$\Sat{M}{\Gamma \cup \{ !A \} }$, on a $\Sat{M}{!B}$ :
 $\Gamma \cup \{ !A \} \Entails !B$.
 \end{proof}
 

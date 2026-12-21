@@ -30,8 +30,8 @@ $f(x)=x+3$ », on peut dire « Soit $f$ la fonction
 $\lambd[x][(x+3)]$ ». Autrement dit,
 $\lambd[x][(x+3)]$ est simplement un \emph{nom}
 de la fonction qui ajoute trois à son argument.
-Dans cette expression, $x$ est une variable liée par l'abstraction.
-On peut la renommer en~$y$ et désigner la même fonction par
+Dans cette expression, $x$ est une variable muette, ou un paramètre
+formel : la même fonction peut tout aussi bien être notée
 $\lambd[y][(y+3)]$. La notation admet aussi des
 paramètres supplémentaires. Supposons, par
 exemple, que $g(x,y)$ soit une fonction de deux
@@ -45,13 +45,12 @@ l'\emph{abstraction lambda}. Son opération
 complémentaire est l'\emph{application} : si
 l'on dispose d'une fonction~$f$ (définie, par
 exemple, sur les entiers naturels), on peut
-l'appliquer à une valeur telle que~$2$. Dans
+l'appliquer à une valeur telle que~2. Dans
 la notation usuelle, le résultat s'écrit~$f(2)$.
 
-L'application d'une abstraction se simplifie en substituant
-l'argument aux occurrences de la variable liées par cette
-abstraction. On renomme au besoin des variables liées dans
-le corps pour éviter de capturer une variable libre de l'argument. Par exemple,
+Que se passe-t-il quand on combine abstraction lambda et
+application ? L'expression résultante peut alors être simplifiée en
+«~injectant~» l'argument à la place de la variable abstraite. Par exemple,
 \[
 (\lambd[x][(x+3)])(2)
 \]

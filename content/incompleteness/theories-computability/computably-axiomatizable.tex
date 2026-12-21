@@ -20,29 +20,24 @@ toute théorie axiomatisée par un ensemble fini est
 !!{axiomatizable}.
 
 \begin{lem}
-Toute théorie !!{axiomatizable}~$\Th{T}$ est
+Supposons que $\Th{T}$ soit !!{axiomatizable}. Alors $\Th{T}$ est
 !!{computably enumerable}.
 \end{lem}
 
 \begin{proof}
 Supposons que~$A$ soit un ensemble calculable
-d'axiomes de~$\Th{T}$. Pour reconnaître qu'un
-!!{sentence}~$!A$ appartient à~$T$, cherchons une
-!!{derivation} de~$!A$ à partir de ces axiomes.
-Cette recherche aboutit lorsque $!A\in T$, et nous acceptons alors;
-sinon, elle peut ne jamais se terminer.
+d'axiomes de~$\Th{T}$. Pour déterminer si
+$!A \in T$, cherchons simplement une
+!!{derivation} de~$!A$ à partir des axiomes.
 
 Autrement dit, $!A$ appartient à~$\Th{T}$ si et
 seulement s'il existe une liste finie d'axiomes
 $!B_1$, \dots, $!B_k$ de~$A$ et une
 !!{derivation}, en logique du premier ordre, de
-$(!B_1\land\dots\land !B_k)\lif !A$ (la conjonction vide vaut $\ltrue$).
-Nous savons qu'un ensemble défini par une condition
+$(!B_1\land\dots\land !B_k)\lif !A$.
+Nous savons déjà qu'un ensemble défini par une condition
 de la forme « il existe \dots\ tel que \dots » est
-!!{c.e.} dès lors que la condition placée après
-« tel que » est calculable. C'est le cas ici, puisque
-l'appartenance à~$A$ et la vérification d'une
-!!{derivation} sont calculables.
+!!{c.e.} dès lors que les seconds « \dots » sont calculables.
 \end{proof}
 
 \end{document}

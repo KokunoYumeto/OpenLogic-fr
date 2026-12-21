@@ -16,47 +16,6 @@
   dans le chapitre sur la sémantique.
 \end{editorial}
 
-Dans un modèle relationnel, écrivons $u\leq v$ pour $Ruv$.
-La vérité d'une formule se conserve quand on passe de $u$ à
-$v\geq u$, par la \olref[int][sem][rel]{prop:true-monotonic}.
-Pour vérifier une implication en $u$, il faut vérifier sa
-conclusion en tout monde $v\geq u$ où sa prémisse est vraie.
-On itère cette lecture pour les implications emboîtées.
-
-\begin{lem}\ollabel{lem:axioms-valid}
-Tous les axiomes de la déduction axiomatique intuitionniste
-sont valides.
-\end{lem}
-
-\begin{proof}
-Considérons les neuf schémas de la \olref[int][int][axd]{sec}.
-\begin{enumerate}
-\item Les deux projections de la conjonction sont valides,
-  car si $!A\land !B$ est vraie en un monde, chacun de ses
-  membres y est vrai. Pour l'introduction de la conjonction,
-  supposons $!A$ vraie en $u$ et $!B$ vraie en $v\geq u$.
-  Par monotonie, $!A$ est encore vraie en $v$, donc
-  $!A\land !B$ y est vraie.
-\item Les deux introductions de la disjonction sont valides
-  dès que $!A$ est vraie au monde considéré. Pour l'élimination,
-  prenons $u\leq v\leq w$ où sont vraies, respectivement,
-  $!A\lif !C$, $!B\lif !C$ et $!A\lor !B$.
-  Les deux implications sont vraies en $w$ par monotonie.
-  L'un des deux disjoints est vrai en $w$ et l'implication
-  correspondante donne $!C$ en $w$, par réflexivité.
-\item Pour $!A\lif(!B\lif !A)$, la vérité de $!A$ se
-  conserve de $u$ à tout $v\geq u$, y compris si $!B$
-  est vraie en $v$. Pour le second schéma d'implication,
-  prenons $u\leq v\leq w$ où sont vraies, respectivement,
-  $!A\lif(!B\lif !C)$, $!A\lif !B$ et $!A$.
-  Les deux premières formules sont encore vraies en $w$.
-  La réflexivité donne $!B\lif !C$ puis $!B$ en $w$,
-  et finalement $!C$ en $w$.
-\item $\lfalse$ n'est vraie en aucun monde. L'implication
-  $\lfalse\lif !A$ est donc vraie partout, par vacuité.
-\end{enumerate}
-\end{proof}
-
 \begin{thm}[Correction]
   \ollabel{thm:soundness}
   Si $\Gamma \Proves !A$, alors $ \Gamma \Entails !A$.
@@ -70,15 +29,15 @@ Considérons les neuf schémas de la \olref[int][int][axd]{sec}.
   $!A_n = !A$ est !!a{derivation} à partir de~$\Gamma$, alors
   $\Gamma \Entails !A_n$. Remarquons que si $!A_1$, \dots,
   $!A_n$ est !!a{derivation}, alors $!A_1$, \dots,
-  $!A_k$ en est aussi une pour tout $0<k<n$.
+  $!A_k$ en est aussi une pour tout $k<n$.
 
   Il n'existe pas de !!{derivation} de longueur~$0$ ; pour $n=0$,
-  l'énoncé est donc vrai par vacuité. Pour $n>0$, supposons-le vrai pour toutes
+  l'énoncé est donc vrai par vacuité. L'énoncé vaut donc pour toutes
   les !!{derivation}s de longueur~$<n$. Nous distinguons les cas
   d'après la justification de~$!A_n$.
 
   \begin{enumerate}
-  \item $!A_n$ est un axiome. Le \olref{lem:axioms-valid} donne
+  \item $!A_n$ est un axiome. Tous les axiomes sont valides, donc
     $\Gamma \Entails !A_n$ quel que soit~$\Gamma$.
   \item $!A_n \in \Gamma$. Alors, quels que soient $\mModel{M}$ et
     $w$, si $\mSat{M}{\Gamma}[w]$, on a évidemment

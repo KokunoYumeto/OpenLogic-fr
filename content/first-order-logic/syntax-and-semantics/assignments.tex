@@ -20,8 +20,8 @@ de même, la satisfaction d'!!a{formula}~$!A$ dans !!a{structure}
 relativement à~$s$ ne dépend que des !!{variable}s libres de~$!A$.
 Les deux propositions suivantes expriment ces faits avec précision :
 deux assignations qui coïncident sur toutes les variables de~$t$
-donnent la même valeur à~$t$; si elles coïncident sur toutes les
-variables libres de~$!A$, la !!{formula} est satisfaite relativement
+donnent la même valeur ; si elles coïncident sur toutes les
+variables libres de~$!A$, $!A$ est satisfaite relativement
 à l'une si et seulement si elle l'est relativement à l'autre.
 \end{explain}
 
@@ -92,7 +92,7 @@ la preuve de la réciproque est symétrique.
     \]
     Pour $i = 1$, \dots,~$k$, d'après la \olref{prop:valindep},
     $\Value{t_i}{M}[s_1] = \Value{t_i}{M}[s_2]$. Par conséquent,
-    $\langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
     \in \Assign{R}{M}$, d'où $\Sat{M}{\indfrm}[s_2]$.}
 \item
   \indcase{!A}{\eq[t_1][t_2]}{supposons $\Sat{M}{\indfrm}[s_1]$.
@@ -108,16 +108,16 @@ la preuve de la réciproque est symétrique.
     donc $\Sat{M}{\eq[t_1][t_2]}[s_2]$.}
 \end{enumerate}
 
-Supposons que le résultat vaille pour toute !!{formula}~$!B$ moins
-complexe que~$!A$ et pour toute paire d'assignations qui coïncident
-sur ses variables libres. L'étape inductive se divise selon l'opérateur principal
+Supposons maintenant que $\Sat{M}{!B}[s_1]$ si et seulement si
+$\Sat{M}{!B}[s_2]$ pour toute !!{formula}~$!B$ moins
+complexe que~$!A$. L'étape inductive se divise selon l'opérateur principal
 de~$!A$. Nous ne démontrons dans chaque cas que le sens direct de
 l'!!{biconditional}; la réciproque est symétrique. Sauf dans les cas
 des quantificateurs, nous appliquons l'hypothèse d'induction aux
 sous-!!{formula}s~$!B$ de~$!A$. Les variables libres de~$!B$
 figurent alors parmi celles de~$!A$. Si $s_1$ et $s_2$ coïncident
 sur les variables libres de~$!A$, elles coïncident donc aussi sur
-celles de~$!B$, ce qui permet d'appliquer l'hypothèse d'induction.
+celles de~$!B$, ce qui permet d'appliquer l'hypothèse d'induction à~$!B$.
 
 \begin{enumerate}
 \tagitem{defNot}{}{%
@@ -172,8 +172,8 @@ celles de~$!B$, ce qui permet d'appliquer l'hypothèse d'induction.
       $x_1$, \dots, $x_n$ et $x$. On a
       $s_1'(x_i) = s_2'(x_i)$, car $s_1'$ et $s_2'$ sont
       respectivement des variantes en~$x$ de $s_1$ et de~$s_2$,
-      et l'hypothèse donne $s_1(x_i) = s_2(x_i)$. Par définition,
-      $s_1'(x) = s_2'(x) = m$. L'hypothèse d'induction appliquée
+      et l'hypothèse donne $s_1(x_i) = s_2(x_i)$.
+      $s_1'(x) = s_2'(x) = m$ par la façon dont nous avons défini $s_1'$ et~$s_2'$. L'hypothèse d'induction appliquée
       à~$!B$ et aux assignations $s_1'$, $s_2'$ donne
       $\Sat{M}{!B}[s_2']$. Comme $s_2' = \Subst{s_2}{m}{x}$,
       il existe donc $m \in \Domain{M}$ tel que
@@ -188,17 +188,17 @@ celles de~$!B$, ce qui permet d'appliquer l'hypothèse d'induction.
       $m \in \Domain{M}$. Nous devons établir de même
       $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ pour tout
       $m \in \Domain{M}$. Choisissons donc $m \in \Domain{M}$
-      arbitrairement et posons $s_1' = \Subst{s_1}{m}{x}$ et
-      $s_2' = \Subst{s_2}{m}{x}$. Nous avons
+      arbitrairement et considérons $s_1' = \Subst{s}{m}{x}$ et
+      $s_2' = \Subst{s}{m}{x}$. Nous avons
       $\Sat{M}{!B}[s_1']$. Les variables libres de~$!B$
       figurent parmi $x_1$, \dots, $x_n$ et $x$.
       On a $s_1'(x_i) = s_2'(x_i)$, puisque
       $s_1'$ et $s_2'$ sont respectivement des variantes en~$x$
       de~$s_1$ et de~$s_2$ et que, par hypothèse,
       $s_1(x_i) = s_2(x_i)$. De plus,
-      $s_1'(x) = s_2'(x) = m$ par définition. L'hypothèse
+      $s_1'(x) = s_2'(x) = m$ par la façon dont nous avons défini $s_1'$ et~$s_2'$. L'hypothèse
       d'induction appliquée à~$!B$, $s_1'$ et $s_2'$ donne
-      $\Sat{M}{!B}[s_2']$. Le choix de~$m$ étant arbitraire,
+      $\Sat{M}{!B}[s_2']$. Cela vaut pour tout $m \in \Domain{M}$, donc
       $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ pour tout
       $m \in \Domain{M}$, d'où $\Sat{M}{\indfrm}[s_2]$.}}}
 \end{enumerate}
@@ -232,7 +232,7 @@ $\Sat{M}{!A}[s]$ si et seulement si $\Sat{M}{!A}[s']$.
 \begin{proof}
   Soit $s'$ une assignation de variables quelconque. Comme $!A$ est
   !!a{sentence}, il ne possède aucune variable libre; $s'$ et~$s$
-  coïncident donc trivialement sur toutes ses variables libres.
+  coïncident donc trivialement sur toutes les variables libres de~$!A$.
   L'hypothèse de la \olref{prop:satindep} est satisfaite, d'où
   $\Sat{M}{!A}[s]$ si et seulement si $\Sat{M}{!A}[s']$.
 \end{proof}
@@ -293,7 +293,7 @@ Démontrer la \olref[fol][syn][ass]{prop:sat-quant}.
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
-Supposons que $\Lang L$ soit un langage sans !!{function}s, disposant d'une infinité de constantes.
+Supposons que $\Lang L$ soit un langage sans !!{function}s.
 Étant donnés une !!{structure}~$\Struct M$, une !!{constant}~$c$
 et $a \in \Domain M$, soit $\Struct M[a/c]$ la !!{structure}
 identique à~$\Struct M$, sauf que $\Assign{c}{M[a/c]} = a$.
@@ -352,7 +352,7 @@ $\Struct M \VDash !A$ comme suit :
   $c$ n'apparaisse pas dans~$!B$.}}{}
 \end{enumerate}
 Soient $x_1$, \dots, $x_n$ toutes les !!{variable}s libres de~$!A$,
-$c_1$, \dots, $c_n$ des symboles de constante deux à deux distincts et n'apparaissant pas
+$c_1$, \dots, $c_n$ des symboles de constante n'apparaissant pas
 dans~$!A$, et $a_1$, \dots, $a_n \in \Domain M$ avec
 $s(x_i) = a_i$.
 
@@ -371,7 +371,7 @@ seulement s'il existe une structure~$\Struct M'$ telle que
 $\Sat{M'}{\lforall[x][!A(x,f(x))]}$.
 
 (Cet exercice est un cas particulier de ce que l'on appelle le théorème de Skolem ;
-$\lforall[x][!A(x,f(x))]$ est une \emph{skolémisation} de
+$\lforall[x][!A(x,f(x))]$ est appelée une \emph{forme normale de Skolem} de
 $\lforall[x][\lexists[y][!A(x,y)]]$.)
 \end{prob}
 

@@ -47,8 +47,8 @@ que $M$ se réduise à deux formes normales
 $P$ et~$Q$. Il existe alors un terme~$N$
 auquel $P$ et $Q$ se réduisent tous deux.
 Puisque $P$ et $Q$ sont en forme normale,
-ces réductions ne peuvent être que réflexives :
-$P$, $Q$ et $N$ sont identiques. On peut
+la réduction de $P$ et $Q$ vers $N$ ne peut être que la
+réduction triviale, c'est-à-dire que $P$, $Q$ et $N$ sont identiques. On peut
 donc parler de \emph{la} forme normale d'un terme.
 
 Si l'on considère le lambda-calcul comme un
@@ -76,10 +76,9 @@ Supposons
 Construisons une grille~$N$ de termes de
 hauteur $m+1$ et de largeur $n+1$.
 Le terme $N_{i,j}$ occupe la ligne~$i$
-et la colonne~$j$. Nous voulons que
+et la colonne~$j$. Nous construisons $N$ de sorte que
 $N_{i,j}\xredone N_{i+1,j}$ et
-$N_{i,j}\xredone N_{i,j+1}$ partout où
-ces cases existent. Posons :
+$N_{i,j}\xredone N_{i,j+1}$. Il est défini comme suit :
 \begin{align*}
   N_{0,0} &= M \\
   N_{i,0} &= P_i && \text{si }1\le i\le m \\
@@ -87,22 +86,15 @@ ces cases existent. Posons :
   \intertext{et, pour les cases intérieures :}
   N_{i,j} &= R.
 \end{align*}
-Ici, $R$ est un terme tel que
+où $R$ est un terme tel que
 $N_{i-1,j}\xredone R$ et
-$N_{i,j-1}\xredone R$. Pour chaque case
-intérieure, les deux termes précédents
-sont issus en un pas de $N_{i-1,j-1}$;
-la propriété de Church--Rosser assure
-donc l'existence de~$R$. On construit
-ainsi la grille de proche en proche.
+$N_{i,j-1}\xredone R$. Par la propriété de Church--Rosser de
+$\xredone$, un tel terme existe toujours.
 
-Enfin, $N_{m,0}\xredone\dots\xredone N_{m,n}$
+Maintenant, nous avons $N_{m,0}\xredone\dots\xredone N_{m,n}$
 et $N_{0,n}\xredone\dots\xredone N_{m,n}$.
-En posant $P=P_m=N_{m,0}$ et
-$Q=Q_n=N_{0,n}$, ces deux chaînes montrent
-que $P\xred N_{m,n}$ et $Q\xred N_{m,n}$.
-La propriété de Church--Rosser de $\xred$
-en découle.
+Remarquons que $N_{m,0}$ est $P$ et $N_{0,n}$ est $Q$. Par
+définition de $\xred$, le théorème suit.
 \end{proof}
 
 \end{document}

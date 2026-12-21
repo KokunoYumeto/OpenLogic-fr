@@ -12,8 +12,8 @@
 Malgré l'incomplétude de~$\Th{Q}$ et de ses extensions
 cohérentes et axiomatisables, nous avons vu que $\Th{Q}$
 démontre de nombreux faits élémentaires sur les numéraux.
-Cette capacité va en réalité bien plus loin. Pour en préciser
-la portée, introduisons les !!{formula}s $\Delta_0$,
+Cette capacité va en réalité bien plus loin. Pour comprendre
+la portée de ce qui peut être démontré dans~$\Th{Q}$, introduisons les !!{formula}s $\Delta_0$,
 $\Sigma_1$ et $\Pi_1$. Schématiquement, une !!{formula}
 $\Sigma_1$ a la forme $\lexists[x][!B(x)]$, où $!B$ se
 construit à l'aide des connecteurs propositionnels et de
@@ -25,13 +25,13 @@ $\Struct{N}$, alors $\Th{Q}\Proves !A$
 \begin{defn}
 \ollabel{defn:bd-quant}
 Une \emph{!!{formula} existentielle bornée} a la forme
-$\lexists[x][(x<t\land !A(x))]$, où $t$ est un terme ne
-contenant pas librement~$x$. Nous l'écrivons par convention
+$\lexists[x][(x<t\land !A(x))]$, où $t$ est un terme quelconque.
+Nous l'écrivons par convention
 $\bexists{x<t}{!A(x)}$.
 %
 Une \emph{!!{formula} universelle bornée} a la forme
-$\lforall[x][(x<t\lif !A(x))]$, sous la même condition
-sur~$t$. Nous l'écrivons par convention
+$\lforall[x][(x<t\lif !A(x))]$, où $t$ est un terme quelconque.
+Nous l'écrivons par convention
 $\bforall{x<t}{!A(x)}$.
 \end{defn}
 
@@ -60,17 +60,16 @@ Pour le cas initial, $\Value{\Obj 0}{N}=0$ et
 $\Th{Q}\Proves\eq[\Obj 0][\num 0]$, puisque
 $\num 0\ident\Obj 0$.
 %
-Pour l'étape de récurrence, soient $t_1,t_2$ des termes
-dont les valeurs sont respectivement $n_1,n_2$, et
-supposons
-$\Th{Q}\Proves\eq[t_1][\num{n_1}]$ et
-$\Th{Q}\Proves\eq[t_2][\num{n_2}]$.
+Pour l'étape de récurrence, soient $t_1$ et $t_2$ des termes tels que
+$\Value{t_1}{N} = n_1$, $\Value{t_2}{N} = n_2$,
+$\Th{Q}\Proves\eq[t_1][\num n_1]$ et
+$\Th{Q}\Proves\eq[t_2][\num n_2]$.
 
-La valeur de $t_1'$ est $n_1+1$. En appliquant les règles
-de l'égalité à l'hypothèse de récurrence,
-$\Th{Q}\Proves\eq[t_1'][{\num{n_1}}']$.
-Par définition des numéraux,
-$\num{n_1}'=\num{n_1+1}$; le cas du successeur est établi.
+Alors $\Value{(t_1')}{N} = n_1 + 1$, et nous avons
+$\Th{Q}\Proves\eq[t_1'][{\num n_1}']$ par les règles du premier ordre
+pour l'égalité appliquées à l'hypothèse de récurrence et à la
+!!{formula} $\eq[\num{n_1}'][\num{n_1}']$, si bien que
+$\Th{Q}\Proves\eq[t_1'][\num{n_1 + 1}]$ par définition des numéraux.
 
 Pour l'addition,
 \[
@@ -78,32 +77,32 @@ Pour l'addition,
     = \Value{t_1}{N} + \Value{t_2}{N}
     = n_1 + n_2.
 \]
-Les hypothèses de récurrence et la substitution des égaux
+Les hypothèses de récurrence et les règles de l'égalité
 donnent d'abord
 $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1}+t_2]$,
 puis
 $\Th{Q}\Proves\eq[t_1+t_2][\num{n_1}+\num{n_2}]$.
 Or le \olref[inc][req][bre]{lem:q-proves-add} donne
 $\Th{Q}\Proves
-\eq[\num{n_1}+\num{n_2}][\num{n_1+n_2}]$.
-La transitivité de l'égalité conclut.
+\eq[\num{n_1}+\num{n_2}][\num{n_1+n_2}]$,
+donc $\Th{Q}\Proves\eq[t_1 + t_2][\num{n_1 + n_2}]$.
 
-Le même raisonnement s'applique à la multiplication, à
+Un raisonnement semblable s'applique aussi à~$\times$, à
 l'aide du \olref[inc][req][bre]{lem:q-proves-mult}.
 %
 Ces cas épuisent les termes clos de l'arithmétique :
-pour chacun d'eux, si $\Value{t}{N}=n$, alors
+pour tout terme clos~$t$ tel que $\Value{t}{N}=n$, nous avons
 $\Th{Q}\Proves\eq[t][\num n]$.
 \end{proof}
 
 \begin{prob}
-Détaillez le cas de la multiplication dans la preuve du
+Détaillez la partie concernant~$\times$ dans la preuve du
 \olref{lem:q-proves-clterm-id}.
 \end{prob}
 
 \begin{lem}
 \ollabel{lem:atomic-completeness}
-Soient $t_1,t_2$ des termes clos. Alors
+Soient $t_1$ et $t_2$ des termes clos. Alors
 \begin{enumerate}
 \item Si $\Value{t_1}{N}=\Value{t_2}{N}$,
       $\Th{Q}\Proves\eq[t_1][t_2]$.
@@ -117,43 +116,40 @@ Soient $t_1,t_2$ des termes clos. Alors
 \end{lem}
 
 \begin{proof}
-Posons $n=\Value{t_1}{N}$ et $m=\Value{t_2}{N}$.
-Le \olref{lem:q-proves-clterm-id} donne
-$\Th{Q}\Proves\eq[t_1][\num n]$ et
-$\Th{Q}\Proves\eq[t_2][\num m]$.
-Si $n=m$, la réflexivité et la transitivité de l'égalité
-fournissent $\Th{Q}\Proves\eq[t_1][t_2]$.
-Si $n\neq m$, le \olref[inc][req][bre]{lem:q-proves-neq}
-donne $\Th{Q}\Proves\eq/[\num n][\num m]$;
-la substitution des égaux fournit
-$\Th{Q}\Proves\eq/[t_1][t_2]$.
+Étant donnés des termes $t_1$ et $t_2$, fixons $n=\Value{t_1}{N}$ et
+$m=\Value{t_2}{N}$.
 
-Pour les deux cas concernant~$<$, utilisons l'axiome~$!Q_8$ :
-pour tous $x,y$,
-$x<y\liff\lexists[z][\eq[z'+x][y]]$.
-Supposons d'abord $n<m$ et choisissons
-$k=m-n-1$. Le terme clos ${\num k}'+\num n$ a la
-valeur~$m$; par le premier cas du présent lemme,
-$\Th{Q}\Proves\eq[{\num k}'+\num n][\num m]$.
-En remplaçant les numéraux par $t_1,t_2$, nous obtenons
-$\Th{Q}\Proves\eq[{\num k}'+t_1][t_2]$.
-L'introduction de l'existentiel et le sens droit-gauche
-de~$!Q_8$ donnent $\Th{Q}\Proves t_1<t_2$.
+Supposons $!A \ident t_1 = t_2$. Par le \olref{lem:q-proves-clterm-id},
+$\Th{Q}\Proves\eq[t_1][\num n]$ et $\Th{Q}\Proves\eq[t_2][\num n]$.
+Si $n=m$, alors $\Th{Q}\Proves\eq[\num n][\num m]$ et donc
+$\Th{Q}\Proves\eq[t_1][t_2]$ par transitivité de l'égalité.
+Si $n\neq m$, alors $\Th{Q}\Proves\eq/[\num n][\num m]$, et de nouveau
+par transitivité de l'égalité, $\Th{Q}\Proves\eq/[t_1][t_2]$.
 
-Supposons maintenant $m\leq n$. Si $m=0$,
-le \olref[inc][req][min]{lem:less-zero} donne
-$\Th{Q}\Proves\lnot(t_1<\num 0)$, et
-$\eq[t_2][\num 0]$ permet de remplacer la borne par~$t_2$.
-Si $m>0$, écrivons $m=r+1$. D'après le
-\olref[inc][req][min]{lem:less-nsucc}, dans~$\Th{Q}$,
-$t_1<t_2$ impliquerait
-$\eq[t_1][\Obj 0]\lor\dots\lor\eq[t_1][\num r]$.
-Or, pour chaque $j\leq r$, nous avons $j<n$ et
-le \olref[inc][req][bre]{lem:q-proves-neq} donne
-$\Th{Q}\Proves\eq/[\num n][\num j]$.
-Comme $\Th{Q}\Proves\eq[t_1][\num n]$, aucun des
-membres de la disjonction n'est possible. Ainsi
-$\Th{Q}\Proves\lnot(t_1<t_2)$.
+Soit maintenant $!A \ident t_1 < t_2$. Dans les deux cas, nous nous
+appuyons sur l'axiome~$!Q_8$, qui énonce que
+$x<y\liff\lexists[z][\eq[z'+x][y]]$ pour tous $x,y$.
+
+Supposons $\Sat{N}{t_1 < t_2}$. Il existe alors un $k \in \Nat$ tel que
+$n + k + 1 = m$. Par le \olref{lem:q-proves-clterm-id},
+$\Th{Q}\Proves\eq[t_1][\num n]$ et $\Th{Q}\Proves\eq[t_2][\num m]$,
+et par la première partie de ce lemme,
+$\Th{Q}\Proves\eq[\num n + {\num k}'][\num m]$.
+Par transitivité de l'égalité, il s'ensuit que
+$\Th{Q}\Proves\eq[{\num k}'+t_1][t_2]$, donc
+$\Th{Q}\Proves\lexists[z][\eq[z'+t_1][t_2]]$.
+Par le sens droit-gauche de~$!Q_8$, $\Th{Q}\Proves t_1<t_2$.
+
+Supposons au contraire que $\Sat/{N}{t_1 < t_2}$, c'est-à-dire
+$m \leq n$. Nous travaillons dans~$\Th{Q}$ et supposons que $t_1 < t_2$.
+Par le sens gauche-droite de~$!Q_8$, il existe un~$z$ tel que
+$\eq[z'+t_1][t_2]$. Puisque $\Th{Q}\Proves\eq[t_1][\num n]$ et
+$\Th{Q}\Proves\eq[t_2][\num m]$, nous avons $\eq[z'+\num n][\num m]$.
+Par une récurrence extérieure sur~$m$ utilisant~$!Q_5$,
+$\eq[z'+\num{n-m}][\Obj 0]$. Si $m=n$, alors $\eq/[z'][\Obj 0]$, ce qui
+donne une contradiction via~$!Q_3$. Si $m<n$, alors
+$\eq[(z'+\num{n-m-1})'][\Obj 0]$ de nouveau par~$!Q_5$, ce qui donne une
+contradiction via~$!Q_3$. Ainsi, $\Th{Q}\Proves\lnot(t_1<t_2)$.
 \end{proof}
 
 \begin{lem}
@@ -168,39 +164,33 @@ terme clos et que $k=\Value{t}{N}$. Alors
       $\Th{Q}\Proves !A(\num 0)\lor\dots\lor
       !A(\num{k-1})$.
 \end{enumerate}
-Pour $k=0$, la conjonction vide vaut $\ltrue$ et la
-disjonction vide vaut $\lfalse$.
 \end{lem}
 
 \begin{proof}
 Démontrons le cas du quantificateur universel borné.
-Si $\Value{t}{N}=0$, le membre gauche est démontrable
-dans~$\Th{Q}$ : d'après le
-\olref[inc][req][min]{lem:less-zero}, aucun~$x$
-n'est inférieur à~$\num 0$. Le membre droit est alors
-la conjonction vide $\ltrue$, elle aussi démontrable.
+Si $\Value{t}{N}=0$, le membre gauche de l'équivalence est démontrable
+dans~$\Th{Q}$, car il n'existe pas de $x<\num 0$ d'après le
+\olref[inc][req][min]{lem:less-zero}. De même, nous pouvons prendre
+la conjonction vide comme étant simplement $\ltrue$, qui est aussi
+démontrable dans~$\Th{Q}$.
 
-Supposons donc $\Value{t}{N}=k+1$. D'après le
-\olref{lem:q-proves-clterm-id}, nous pouvons remplacer
-la borne~$t$ par~$\num{k+1}$ dans~$\Th{Q}$.
-Si $\Th{Q}\Proves\bforall{x<\num{k+1}}{!A(x)}$,
-alors, pour chaque $n\leq k$,
-le \olref{lem:atomic-completeness} donne
-$\Th{Q}\Proves\num n<\num{k+1}$.
-La logique fournit donc
-$\Th{Q}\Proves !A(\num n)$; en réunissant les
-$k+1$ instances, nous obtenons
-$\Th{Q}\Proves !A(\num 0)\land\dots\land !A(\num k)$.
+Supposons donc que $\Value{t}{N}=k+1$ pour un certain entier naturel~$k$.
+D'après le \olref{lem:q-proves-clterm-id}, nous pouvons supposer que nous
+travaillons avec une !!{formula} de la forme $\bforall{x<\num{k+1}}{!A(x)}$.
 
-Inversement, supposons cette conjonction démontrable
-dans~$\Th{Q}$ et raisonnons sous l'hypothèse
-$x<\num{k+1}$. D'après le
-\olref[inc][req][min]{lem:less-nsucc},
-$\eq[x][\num 0]\lor\dots\lor\eq[x][\num k]$.
-La substitution des égaux et la disjonction des
-instances démontrées donnent~$!A(x)$.
-Nous obtenons ainsi
-$\bforall{x<\num{k+1}}{!A(x)}$.
+Supposons que $\Th{Q}\Proves\bforall{x<\num{k+1}}{!A(x)}$,
+et soit $n\leq k$. Puisque $\Th{Q}\Proves\num n<\num{k+1}$
+d'après le \olref{lem:atomic-completeness}, il suit par logique que
+$\Th{Q}\Proves !A(\num n)$. En appliquant ce fait $k+1$ fois pour chaque
+$n\leq k$, nous obtenons $\Th{Q}\Proves !A(\num 0)\land\dots\land !A(\num k)$
+comme souhaité.
+
+Dans l'autre sens, supposons que
+$\Th{Q}\Proves !A(\num 0)\land\dots\land !A(\num k)$. En travaillant
+dans~$\Th{Q}$, supposons que $x<\num{k+1}$. D'après le
+\olref[inc][req][min]{lem:less-nsucc}, nous avons
+$x=\num 0\lor\dots\lor x=\num k$, de sorte que $!A(x)$ suit par logique,
+et l'énoncé universel $\bforall{x<\num{k+1}}{!A(x)}$ en découle.
 
 Le cas du quantificateur existentiel borné se démontre
 de façon analogue.
@@ -218,42 +208,69 @@ $\Struct{N}$, alors $\Th{Q}\Proves !A$.
 \end{lem}
 
 \begin{proof}
-Nous prouvons simultanément que $\Th{Q}$ démontre tout énoncé
-$\Delta_0$ vrai dans~$\Struct{N}$ et qu'elle démontre la négation
-de tout énoncé $\Delta_0$ faux dans~$\Struct{N}$. La récurrence
-porte sur le nombre de connecteurs et de quantificateurs de la
-formule. Pour une sous-formule qui comporte des variables libres,
-on applique l'hypothèse de récurrence à ses instances closes
-obtenues en substituant des numéraux. Cette substitution
-ne change pas le nombre de connecteurs et de quantificateurs.
+Nous démontrons cela par récurrence sur la complexité des !!{formula}s.
+Le cas de base est donné par le \olref{lem:atomic-completeness}; nous
+passons donc à l'étape de récurrence. Par souci de simplicité, nous
+divisons le cas de la négation en sous-cas selon la structure de la
+!!{formula} à laquelle la négation est appliquée.
 
-Le cas atomique découle du \olref{lem:atomic-completeness}.
-La logique pure donne $\ltrue$ et $\lnot\lfalse$.
-Pour les connecteurs propositionnels, on utilise les deux clauses
-de l'hypothèse de récurrence. Ainsi, pour une conjonction vraie,
-on démontre les deux membres. Pour une conjonction fausse, on
-démontre la négation d'un membre faux. Pour une disjonction vraie,
-on démontre l'un des membres vrais. Pour une disjonction fausse,
-on démontre les négations des deux membres. Pour $\lnot !A$,
-on applique l'hypothèse de récurrence à~$!A$. Si $!A$ est vraie,
-la preuve de~$!A$ donne celle de~$\lnot\lnot !A$.
-Pour l'implication et le biconditionnel, les valeurs de vérité
-des deux membres déterminent de même laquelle de la formule
-ou de sa négation découle de leurs instances signées.
+\begin{enumerate}
+\item Supposons que $(!A \land !B)$ soit vrai dans $\Struct{N}$, de
+sorte que $!A$ et $!B$ sont vrais dans~$\Struct{N}$. Par hypothèse de
+récurrence, $\Th{Q} \Proves !A$ et $\Th{Q} \Proves !B$, donc
+$\Th{Q} \Proves (!A \land !B)$ par logique.
 
-Pour $\bforall{x<t}{!A(x)}$, la borne~$t$ est close et
-$k=\Value{t}{N}$. Si l'énoncé est vrai, chaque instance
-$!A(\num n)$ pour $n<k$ est vraie. L'hypothèse de récurrence donne
-une preuve de chacune dans~$\Th{Q}$. Le
-\olref{lem:bounded-quant-equiv}
-donne $\Th{Q}\Proves\bforall{x<t}{!A(x)}$.
-Si l'énoncé est faux, une instance est fausse pour un $n<k$.
-On démontre sa négation et l'inégalité $\num n<t$, puis la
-négation de l'universelle bornée. Le cas de l'existentielle
-bornée se traite de même, à l'aide de la disjonction finie.
-Lorsque $k=0$, on applique les conventions du
-\olref{lem:bounded-quant-equiv} pour la conjonction et la
-disjonction vides.
+\item Supposons que $\lnot (!A \land !B)$ soit vrai dans $\Struct{N}$,
+de sorte que $\lnot !A$ ou $\lnot !B$ est vrai dans $\Struct{N}$. Sans
+perte de généralité, supposons le premier cas. Par hypothèse de
+récurrence, $\Th{Q} \Proves \lnot !A$, et donc
+$\Th{Q} \Proves \lnot (!A \land !B)$ par logique.
+
+\item Supposons que $(!A \lor !B)$ soit vrai dans $\Struct{N}$, de sorte
+que $!A$ est vrai dans $\Struct{N}$ ou $!B$ est vrai dans $\Struct{N}$.
+Sans perte de généralité, supposons le premier cas. Par hypothèse de
+récurrence, $\Th{Q} \Proves !A$, et donc $\Th{Q} \Proves (!A \lor !B)$
+par logique.
+
+\item Supposons que $\lnot(!A \lor !B)$ soit vrai dans $\Struct{N}$, de
+sorte que $\lnot !A$ et $\lnot !B$ sont vrais dans $\Struct{N}$. Alors
+$\Th{Q} \Proves \lnot !A$ et $\Th{Q} \Proves \lnot !B$ par hypothèse de
+récurrence. Par conséquent, $\Th{Q} \Proves \lnot(!A \lor !B)$ par
+logique.
+
+\item Supposons que $\bforall{x<t}{!A(x)}$ soit vrai dans~$\Struct{N}$,
+où $t$ est un terme clos et $k=\Value{t}{N}$. Par l'hypothèse de
+récurrence et la logique, si $!A(\num n)$ est vrai dans~$\Struct{N}$
+pour tout $n < \Value{t}{N}$, alors
+$\Th{Q} \Proves !A(\num 0) \land \dots \land !A(\num{k-1})$. Par le
+\olref{lem:bounded-quant-equiv}, il s'ensuit que
+$\Th{Q} \Proves \bforall{x<t}{!A(x)}$.
+
+\item Le cas du quantificateur existentiel borné, où nous avons un
+!!{sentence} de la forme $\bexists{x < t}{!A(x)}$, est analogue à celui
+du quantificateur universel borné.
+
+\item Supposons que $\lnot \bforall{x<t}{!A(x)}$ soit vrai
+dans~$\Struct{N}$, où $t$ est un terme clos. Cet !!{sentence} est
+équivalent à l'!!{sentence} $\bexists{x<t}{\lnot !A(x)}$, l'équivalence
+étant dérivable dans~$\Th{Q}$, si bien que nous pouvons appliquer le
+raisonnement des quantificateurs existentiels bornés.
+
+\item De même, supposons que $\lnot \bexists{x<t}!A(x)$ soit vrai dans
+$\Struct{N}$, où $t$ est un terme clos. Cet !!{sentence} est équivalent
+dans $\Th{Q}$ à $\bforall{x<t}{\lnot!A(x)}$, et nous pouvons donc
+appliquer le raisonnement des quantificateurs universels bornés.
+
+\item Enfin, supposons que $\lnot !A$ soit vrai dans $\Struct{N}$. Les
+seuls cas restants sont ceux où $!A$ est atomique et où
+$\lnot !A \ident \lnot\lnot !B$ pour un !!{sentence} $\Delta_0$~$!B$.
+Si $!A$ est atomique, alors par le \olref{lem:atomic-completeness},
+$\Th{Q} \Proves \lnot !A$. Si $\lnot !A \ident \lnot\lnot !B$, alors
+par logique il est équivalent de façon démontrable dans~$\Th{Q}$ à~$!B$,
+qui est vrai dans~$\Struct{N}$ puisque $\lnot !A$ est vrai
+dans~$\Struct{N}$. Par hypothèse de récurrence, nous avons donc
+$\Th{Q} \Proves \lnot !A$.
+\end{enumerate}
 \end{proof}
 
 \begin{prob}
@@ -268,27 +285,15 @@ dans~$\Struct{N}$, alors $\Th{Q}\Proves !A$.
 \end{thm}
 
 \begin{proof}
-Écrivons $!A\ident\lexists[x][!B(x)]$, avec~$!B$
-de classe $\Delta_0$. Si cet !!{sentence} est vrai
-dans~$\Struct{N}$, il existe un entier naturel~$n$
-et une assignation~$s$ telle que $s(x)=n$ et
-$\Sat{N}{!B(x)}[s]$. Les règles de satisfaction
-pour la substitution donnent
-$\Sat{N}{!B(\num n)}$.
-Cette instance est un !!{sentence}~$\Delta_0$;
-par le \olref{lem:delta0-completeness},
-$\Th{Q}\Proves !B(\num n)$. L'introduction
-de l'existentiel donne enfin
-$\Th{Q}\Proves\lexists[x][!B(x)]$, c'est-à-dire
-$\Th{Q}\Proves !A$.
+Si $\lexists{x}!A(x)$ est un !!{sentence}~$\Sigma_1$ vrai
+dans~$\Struct{N}$, alors il existe un entier naturel~$n$
+et une assignation de variables~$s$ telle que $s(x)=n$ et
+$\Sat{N}{!A(x)}[s]$. Par des faits standards sur la relation de
+satisfaction, il suit que
+$\Sat{N}{!A(\num n)}$. Or $!A(\num n)$ est une
+!!{formula}~$\Delta_0$; par le \olref{lem:delta0-completeness},
+nous avons $\Th{Q}\Proves !A(\num n)$, et donc par logique nous avons
+aussi $\Th{Q}\Proves\lexists[x][!A(x)]$.
 \end{proof}
-
-\begin{explain}
-Pour un énoncé $\Delta_0$ clos, chaque borne se ramène à un
-numéral une fois ses paramètres remplacés. Les quantificateurs
-bornés se traitent donc par des preuves portant sur un nombre
-fini d'instances. Pour un énoncé $\Sigma_1$ vrai, un seul témoin
-standard suffit à produire une telle preuve.
-\end{explain}
 
 \end{document}

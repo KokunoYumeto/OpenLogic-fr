@@ -45,8 +45,8 @@ $\tuple{q_1,\TMstroke,\TMright}$.
 \begin{ex}
 \emph{Machine paire} : la machine de Turing suivante
 s'arrête si et seulement si le ruban porte un nombre
-pair de symboles $\TMstroke$, à condition que tous
-ces symboles précèdent le premier $\TMblank$ du
+pair de symboles $\TMstroke$, à condition que tous les
+$\TMstroke$ précèdent le premier $\TMblank$ du
 ruban.
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -96,8 +96,10 @@ initiale se note :
 \[
 \TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
 \]
-L'indice~$0$ placé sur le premier~$\TMstroke$
-indique que la tête lit ce symbole dans l'état~$q_0$.
+La configuration ci-dessus est simple. Comme on le voit, la machine
+commence dans l'état un, en lisant le~$\TMstroke$ le plus à gauche.
+Cela est représenté par un indice du nom de l'état sur le
+premier~$\TMstroke$.
 L'instruction applicable est
 $\delta(q_0,\TMstroke)=\tuple{q_1,\TMstroke,\TMright}$ :
 la tête se déplace donc d'une case vers la droite
@@ -185,11 +187,11 @@ la lecture de $\TMblank$ dans l'état~$q_0$.
 \begin{explain}
 On peut également représenter une machine de
 Turing par une \emph{table de transition}. Les
-symboles de l'alphabet du ruban figurent en
-colonnes et les états de la machine en lignes.
-À l'intersection d'un état et d'un symbole, la
-case donne le reste de l'instruction : nouveau
-symbole, nouvel état et sens du déplacement.
+symboles de l'alphabet du ruban figurent sur
+l'axe des~$x$ et l'ensemble des états de la machine
+sur l'axe des~$y$. À l'intersection d'un état et d'un
+symbole, la case donne le reste de l'instruction :
+nouvel état, nouveau symbole et sens du déplacement.
 La table permet de repérer aisément les situations
 où la machine s'arrête : toute case vide marque
 une absence d'instruction. Ces points d'arrêt ne
@@ -207,10 +209,10 @@ Voici la table de la machine paire :
 & \multicolumn{1}{c|}{$\TMstroke$}     & \multicolumn{1}{c|}{$\TMendtape$}   &  \\ \cline{1-4}
 \multicolumn{1}{|l|}{$q_0$} & \multicolumn{1}{l|}{}
 & \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_1}{\TMright}} &
-\multicolumn{1}{l|}{\phantom{\TMtrans{q_1}{\TMstroke}{\TMright}}} &  \\ \cline{1-4}
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
 \multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{\TMblank}{q_1}{\TMright}}
 & \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_0}{\TMright}} &
-\multicolumn{1}{l|}{\phantom{\TMtrans{q_1}{\TMstroke}{\TMright}}} &  \\ \cline{1-4}
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
 \end{tabular}
 \]
 On voit que la machine s'arrête lorsqu'elle
@@ -241,9 +243,9 @@ elle produit un bloc de~$2n$ symboles $\TMstroke$.
   symboles $\TMstroke$. Elle revient ensuite
   chercher le second~$\TMstroke$ de l'entrée
   et le double à son tour. Pour chaque symbole
-  $\TMstroke$ de l'entrée, elle en écrit donc
-  deux dans la sortie. L'effacement progressif
-  de l'entrée garantit qu'aucun symbole n'est
+  $\TMstroke$ de l'entrée, elle écrit donc deux
+  $\TMstroke$ en sortie. L'effacement progressif
+  de l'entrée garantit qu'aucun $\TMstroke$ n'est
   oublié ni traité deux fois. Une fois l'entrée
   entièrement effacée, le ruban contient un bloc
   de~$2n$ symboles $\TMstroke$. Le diagramme de
@@ -291,8 +293,8 @@ c'est-à-dire s'arrête sur, toute chaîne de $A$
 et de $B$ contenant autant de $A$ que de $B$
 \emph{et} dans laquelle tous les $A$ précèdent
 tous les $B$. Elle doit rejeter, c'est-à-dire
-ne pas s'arrêter sur, les chaînes où ces nombres
-diffèrent ou où un $A$ vient après un~$B$.
+ne pas s'arrêter sur, les chaînes où le nombre de $A$
+diffère du nombre de~$B$ ou où les $A$ ne précèdent pas tous les~$B$.
 Par exemple, elle doit accepter $AABB$ et $AAABBB$,
 mais rejeter $AAB$ et $AABBAABB$.
 \end{prob}

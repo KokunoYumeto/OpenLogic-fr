@@ -25,7 +25,7 @@ $\RightR{\lif}$ de \Log{G1c},
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
 \DisplayProof\]
-on prend $\Gamma = \{(!C \land !D) \lif !E\}$,
+on prend $\Gamma = \{!C \lif (!D \lif !E)\}$,
 $\Delta = \emptyset$, $!A \ident !C$
 et $!B \ident !D \lif !E$.
 La dernière inférence d'une preuve pourrait donc être
@@ -67,7 +67,7 @@ la règle $\RightR{\land}$, on obtient
 \RightLabel{\RightR{\land}}
 \BinaryInf$!D, !C \fCenter !E, !C \land !D$
 \Axiom$!D, !C, !E \fCenter !E$
-\RightLabel{\LeftR{\lif}}
+\RightLabel{\RightR{\lif}}
 \BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
 \UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
@@ -110,7 +110,7 @@ La preuve complète dans \Log{G1c} est donc
 \BinaryInf$!D, !C \fCenter !E, !C \land !D$
 \Axiom$!E \fCenter !E$
 \RightLabel{\LeftR{\Weakening}}
-\UnaryInf$!C, !E \fCenter !E$
+\UnaryInf$!C, !E \fCenter !C$
 \RightLabel{\LeftR{\Weakening}}
 \UnaryInf$!D, !C, !E \fCenter !E$
 \RightLabel{\LeftR{\lif}}
@@ -127,8 +127,8 @@ On peut remplacer ces symboles par des formules
 quelconques et obtenir encore une preuve
 de~\Log{G1c}. Cette preuve est \emph{schématique}.
 
-Dans \Log{G3c}, les axiomes d'identité ont la forme
-$!A, \Gamma \Sequent \Delta, !A$, avec $!A$ atomique.
+Dans \Log{G3c}, les axiomes sont les séquents de la forme
+$!A, \Gamma \Sequent \Delta, !A$ où $!A$ doit être atomique.
 Le séquent $!D, !C \Sequent !E, !C$ ressemble donc
 à un tel axiome, avec $\Gamma = \{!D\}$ et
 $\Delta = \{!E\}$ ; il en est certainement
@@ -136,12 +136,10 @@ un si $!C$ est atomique. Le fragment construit
 plus haut est une preuve complète de \Log{G3c}
 si $!C$, $!D$ et $!E$ sont atomiques.
 
-Pour des formules quelconques, nous n'avons donc pas
-encore établi, dans \Log{G3c},
-\[\Log{G3c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
+Bien que nous n'ayons pas, à proprement parler, montré que
+\[\Log{G1c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
 !E),\]
-En pratique, le fragment suffit néanmoins, à condition
-de développer ses feuilles en preuves. En effet,
+en pratique c'est tout ce que nous avons besoin de faire (et pouvons faire). En effet,
 tout séquent $!A, \Gamma \Sequent \Delta, !A$
 se prouve dans \Log{G3c}, même si $!A$ n'est pas
 atomique. On le montre par récurrence sur
@@ -152,8 +150,8 @@ La \emph{profondeur}~$\depth{!A}$ d'une formule
 se définit comme suit :
 \begin{enumerate}
   \item Si $!A$ est atomique, $\depth{!A} = 0$.
-  \item Si $!A \ident \lnot !B$, $!A \ident \lforall[x][!B]$
-  ou $!A \ident \lexists[x][!B]$,
+  \item Si $!A \ident \lnot !B$, $!A \ident \lforall[x][A]$
+  ou $!A \ident \lexists[x][A]$,
   alors $\depth{!A} = \depth{!B} + 1$.
   \item Si $!A \ident (!B \land !C)$,
   $(!B \lor !C)$ ou $(!B \lif !C)$,
@@ -162,12 +160,9 @@ se définit comme suit :
 \end{defn}
 
 On montre facilement que $\depth{A(x)} = \depth{A(t)}$
-pour tout terme~$t$. Dans une règle logique,
-la formule principale a une profondeur strictement
-supérieure à celle des formules actives issues de
-sa décomposition. Une copie de la principale
-conservée dans la prémisse garde la même profondeur.
-Ce fait ne concerne pas les règles structurelles.
+pour tout terme~$t$. Le fait important pour nous est que,
+dans toute règle, la profondeur de la formule principale est
+toujours supérieure à celle des formules actives.
 Par exemple :
 \begin{align*}
 \depth{P(x)} = \depth{P(a)} & = 0,\\
@@ -192,7 +187,7 @@ sont atomiques.
   à partir de formules de profondeur moindre :
   par exemple $!A \ident \lnot !B$,
   $!A \ident (!B \land !C)$ ou
-  $!A \ident \lforall[x][!B(x)]$.
+  $!A \ident \lforall[x][A(x)]$.
   L'hypothèse de récurrence affirme que, pour toute
   formule $!D$ telle que $\depth{!D} < \depth{!A}$,
   on a $\Log{G1c} \Proves !D \Sequent !D$
@@ -238,13 +233,13 @@ sont atomiques.
   \RightLabel{\LeftR{\Weakening}}
   \UnaryInf$!B, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
-  \UnaryInf$!B \land !C, !B \fCenter !C$
+  \UnaryInf$!B \land !C, !C \fCenter !C$
   \RightLabel{\LeftR{\land}}
   \UnaryInf$!B \land !C, !B \land !C \fCenter !C$
   \RightLabel{\RightR{\land}}
-  \BinaryInf$!B \land !C, !B \land !C \fCenter !B \land !C$
+  \BinaryInf$!B \land !C \fCenter !B \land !C$
   \RightLabel{\LeftR{\Contraction}}
-  \UnaryInf$!B \land !C \fCenter !B \land !C$
+  \UnaryInf$!B \land !C \fCenter !B$
   \DisplayProof
   \]
 
@@ -290,21 +285,17 @@ pu employer la preuve
 \UnaryInf$\lnot !B \fCenter \lnot !B$
 \DisplayProof
 \]
-Le calcul intuitionniste \Log{G1i} autorise au plus
-une formule dans le conséquent de chaque séquent. Il remplace aussi la
-première prémisse de $\LeftR{\lif}$ par $\Gamma\Sequent !A$, sans
-conséquent latéral. Si chaque conséquent de la sous-preuve~$\pi_1$ contient
-au plus une formule, alors, dans le premier arbre, \LeftR{\lnot} précède
-\RightR{\lnot} et chaque séquent satisfait cette restriction. C'est donc
-aussi une preuve dans~\Log{G1i}. Dans le second arbre,
-le séquent intermédiaire contient à droite $!B$ et~$\lnot !B$.
-%
-%
-%
+Cependant, il existe des calculs des séquents dans lesquels cela
+n'aurait pas fonctionné. Le calcul des séquents intuitionniste \Log{G1i}
+est semblable à \Log{G1c}, sauf qu'il restreint tous les séquents à au
+plus une formule du côté droit d'un séquent. Si $\Delta = \emptyset$,
+alors la première preuve serait aussi une preuve dans~\Log{G1i}, mais la
+seconde ne le serait pas, car un séquent contient à la fois $!B$ et~$\lnot !B$
+à droite.
 
 Même dans \Log{G1c}, on ne peut pas intervertir
 les règles du cas $!A \ident \lforall[x][!B(x)]$.
-L'arbre suivant \emph{n'est pas} une preuve lorsque $x$ est libre dans~$!B(x)$ :
+L'arbre suivant \emph{n'est pas} une preuve :
 \[
   \AxiomC{}
   \RightLabel{$\pi_1$}
@@ -315,10 +306,8 @@ L'arbre suivant \emph{n'est pas} une preuve lorsque $x$ est libre dans~$!B(x)$ :
   \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
   \DisplayProof
 \]
-En effet, dans ce cas, la condition sur la constante propre
-de~$\RightR{\lforall}$ n'est pas satisfaite :
-la constante choisie figure encore dans l'antécédent
-de la conclusion de cette inférence.
+puisque la condition sur la constante propre
+de~$\RightR{\lforall}$ est violée.
 
 \begin{prop}\ollabel{prop:G3c-axioms}
 Tout séquent de la forme
@@ -345,7 +334,7 @@ On applique deux fois l'hypothèse :
 avec $!D = !B$, $\Pi = !C, \Gamma$
 et $\Lambda = \Delta$, pour obtenir une
 preuve~$\pi_1$ de $!B, !C, \Gamma \Sequent \Delta, !B$ ;
-puis avec $!D = !C$, $\Pi = !B, \Gamma$
+puis avec $!D = !C$, $\Pi = !B, \Lambda$
 et $\Lambda = \Delta$, pour obtenir une
 preuve~$\pi_2$ de $!B, !C, \Gamma \Sequent \Delta, !C$.
 Voici la preuve de
@@ -369,7 +358,7 @@ $!B \land !C, \Gamma \Sequent \Delta, !B \land !C$ :
 Si $!A \ident \lforall[x][!B(x)]$, on choisit
 une constante qui n'apparaît ni dans
 $\lforall[x][!B(x)]$, ni dans $\Gamma$,
-ni dans~$\Delta$. On la note~$c$.
+ni dans~$\Delta$.
 L'hypothèse de récurrence, avec $!D = !B(c)$,
 $\Pi = \lforall[x][!B(x)], \Gamma$
 et $\Lambda = \Delta$, donne une preuve~$\pi_1$
@@ -388,15 +377,12 @@ On obtient alors
 La condition sur la constante propre
 de $\RightR{\lforall}$ est satisfaite par
 le choix de~$c$.
-Les cas restants se traitent de même et sont
-à compléter dans l'exercice suivant.
 \end{proof}
 
 \begin{prob}
   Compléter la preuve de la \olref{prop:G3c-axioms}
   dans les cas $!A \ident (!B \lif !C)$
   et $!A \ident \lexists[x][B(x)]$.
-  Traiter également la négation et la disjonction.
 \end{prob}
 
 \end{document}

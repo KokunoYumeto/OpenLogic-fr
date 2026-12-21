@@ -27,27 +27,21 @@ le domaine n'est pas~$\Nat$. Prenons, par exemple, la
 !!{structure}~$\Struct{M}$ de domaine
 $\Domain{M}=\{a\}^*$, l'ensemble des mots finis formés avec
 la seule lettre~$a$ : $\emptyset$, $a$, $aa$, $aaa$, \dots.
-Pour des mots $s,t\in\{a\}^*$, posons
+et les interprétations
 \begin{align*}
   \Assign{\Obj{0}}{M} & = \emptyset\\
-  \Assign{\prime}{M}(s) & = s\concat a\\
-  \Assign{+}{M}(s,t) & = s\concat t\\
-  \Assign{\times}{M}(s,t) & = a^{|s||t|},
+  \Assign{\prime}{M}(s) & = s \concat a\\
+  \Assign{+}{M}(n, m) & = a^{n + m}\\
+  \Assign{\times}{M}(n, m) & = a^{nm}
 \end{align*}
-et définissons $\Assign{<}{M}$ par
-$\tuple{s,t}\in\Assign{<}{M}$ si et seulement
-si $|s|<|t|$.
-Cette écriture précise que l'addition et la multiplication
-portent sur des mots, et que l'ordre compare leurs longueurs.
 Les deux !!{structure}s sont « essentiellement les mêmes » :
 leurs !!{element}s diffèrent, mais non les relations établies
 entre eux par les interprétations des symboles. On les dit
-\emph{isomorphes} : l'application $n\mapsto a^n$ est un
-isomorphisme de $\Struct{N}$ sur~$\Struct{M}$.
+\emph{isomorphes}.
 
 Le théorème de compacité implique facilement que toute théorie
 vraie dans~$\Struct{N}$ possède également des modèles qui ne
-lui sont pas isomorphes. On appelle ces !!{structure}s
+sont pas isomorphes à~$\Struct{N}$. On appelle ces !!{structure}s
 \emph{non standard}. Dans un modèle standard, c'est-à-dire
 dans $\Struct{N}$ ou dans toute !!{structure} qui lui est
 isomorphe, les valeurs des numéraux standards~$\num{n}$
@@ -55,10 +49,9 @@ isomorphe, les valeurs des numéraux standards~$\num{n}$
 \[
   \Domain{N}=\Setabs{\Value{\num{n}}{N}}{n\in\Nat}.
 \]
-Dans un modèle non standard d'une théorie arithmétique telle
-que $\Th{Q}$, il existe au contraire au moins un
-$x\in\Domain{M}$ distinct de
-$\Value{\num{n}}{M}$ pour chaque~$n$.
+Dans un modèle non standard, il n'en est rien : si $\Struct{M}$
+est non standard, alors il existe au moins un $x \in \Domain{M}$
+tel que $x \neq \Value{\num{n}}{M}$ pour tout~$n$.
 
 On peut considérer ces !!{element}s non standards comme des
 « entiers naturels infinis ». Leur existence éclaire aussi,
@@ -66,16 +59,17 @@ en un sens, les phénomènes d'incomplétude. Considérons
 l'énoncé de cohérence de l'arithmétique de Peano
 $\OCon[\Th{PA}]$, c'est-à-dire
 $\lnot\lexists[x][\OPrf[\Th{PA}](x,\gn{\lfalse})]$.
-Dans le cadre métathéorique où $\Th{PA}$ est vraie dans $\Struct{N}$, elle ne démontre ni cet énoncé ni sa
-négation; chacun peut donc lui être adjoint de façon
-cohérente. Comme $\Th{PA}$ est cohérente et vraie dans le
-modèle standard, $\Sat{N}{\OCon[\Th{PA}]}$, donc
-$\Sat/{N}{\lnot\OCon[\Th{PA}]}$. Ainsi, $\Struct{N}$
-n'est pas un modèle de
-$\Th{PA}\cup\{\lnot\OCon[\Th{PA}]\}$; tous les modèles
-de cette théorie sont non standards. Dans chacun d'eux,
-un !!{element} témoigne de
-$\lexists[x][\OPrf[\Th{PA}](x,\gn{\lfalse})]$ :
+Puisque $\Th{PA}$ ne démontre ni $\OCon[\Th{PA}]$ ni
+$\lnot \OCon[\Th{PA}]$, chacun peut être ajouté de façon
+cohérente à $\Th{PA}$. Comme $\Th{PA}$ est cohérente,
+$\Sat{N}{\OCon[\Th{PA}]}$, et par conséquent
+$\Sat/{N}{\lnot \OCon[\Th{PA}]}$. Ainsi, $\Struct{N}$
+n'est \emph{pas} un modèle de
+$\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$, et tous ses modèles
+doivent être non standards. Les modèles de
+$\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ doivent contenir
+un !!{element} qui sert de témoin rendant vrai
+$\lexists[x][\OPrf[\Th{PA}](\gn{\lfalse})]$,
 le modèle le traite comme le numéro de Gödel d'une
 !!{derivation} d'une contradiction à partir de~$\Th{PA}$.
 Ce témoin ne peut être standard, puisque, pour tout~$n$,

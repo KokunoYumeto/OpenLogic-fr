@@ -28,28 +28,28 @@ $\Gamma$ !!{represents} toute relation !!{decidable}, elle est
 incohérente.
 
 Les propriétés décidables (relations unaires) sont représentées
-par des !!{formula}s ayant pour seule variable libre~$x$. Soit
+par des !!{formula}s à une variable libre. Soit
 $!A_0(x)$, $!A_1(x)$, \dots, une énumération calculable de toutes
-les !!{formula}s de ce langage ayant cette variable libre, qu'elles représentent ou non une propriété !!{decidable}. Considérons alors l'ensemble $D\subseteq\Nat$ :
+ces !!{formula}s. Considérons maintenant l'ensemble $D\subseteq\Nat$ :
 \[
 D = \Setabs{n}{\Gamma \Proves \lnot !A_n(\num{n})}
 \]
 $D$ est !!{decidable} : pour savoir si $n\in D$, nous calculons
 d'abord $!A_n(x)$, puis $\lnot !A_n(\num{n})$. La substitution du
 terme $\num{n}$ à chaque occurrence libre de~$x$ dans $!A_n(x)$,
-puis l'ajout de $\lnot$ devant $!A_n(\num{n})$, sont des opérations
+puis l'ajout de $\lnot$ devant $!A(\num{n})$, sont des opérations
 mécaniques. Par hypothèse, $\Gamma$ est !!{decidable} : nous pouvons
-donc déterminer si $\lnot !A_n(\num{n})\in\Gamma$. Si oui,
+donc déterminer si $\lnot !A(\num{n})\in\Gamma$. Si oui,
 $n\in D$; sinon, $n\notin D$. Ainsi, $D$ est !!{decidable}.
 
 Puisque $\Gamma$ !!{represents} toutes les propriétés !!{decidable}s,
 elle !!{represents}~$D$. Toute !!{formula} qui représente~$D$
 dans~$\Gamma$ figure parmi $!A_0(x)$, $!A_1(x)$, \dots.
 Choisissons donc $d$ tel que $!A_d(x)$ représente~$D$ dans~$\Gamma$.
-Si $d\notin D$, la représentation de~$D$ donne
-$\Gamma\Proves\lnot !A_d(\num{d})$. Or cela signifie, par la définition
-de~$D$, que $d\in D$, contrairement à notre hypothèse. Donc
-$d\in D$.
+Si $d\notin D$, puisque $!A_d(x)$ !!{represents}~$D$, nous avons
+$\Gamma\Proves\lnot !A_d(\num{d})$. Or cela signifie que $d$ satisfait
+la condition de définition de~$D$, et donc $d\in D$. Cela contredit
+$d\notin D$. Ainsi, par démonstration indirecte, $d\in D$.
 
 Puisque $d\in D$, la définition de~$D$ donne
 $\Gamma\Proves\lnot !A_d(\num{d})$. D'autre part, comme
@@ -61,10 +61,10 @@ $\Gamma\Proves !A_d(\num{d})$. Ainsi, $\Gamma$ est incohérente.
 Ce théorème montre qu'aucune théorie cohérente représentant toutes
 les relations !!{decidable}s ne peut être !!{decidable}. Nous
 montrerons que $\Th{Q}$ !!{represents} effectivement toutes ces
-relations ; toute extension de~$\Th{Q}$ les représente donc aussi.
-Toute extension \emph{cohérente} de~$\Th{Q}$ est ainsi indécidable.
-En particulier, tous les énoncés de $\Th{Q}$, $\Th{PA}$ et $\Th{TA}$ sont vrais
-dans le modèle standard ; ces trois théories sont donc cohérentes et indécidables.
+relations ; cela signifie que toutes les théories qui contiennent
+$\Th{Q}$, comme $\Th{PA}$ et $\Th{TA}$, les représentent aussi, et ne
+sont donc pas non plus !!{decidable}s. (Puisque toutes ces théories
+sont vraies dans le modèle standard, elles sont toutes cohérentes.)
 
 Nous pouvons aussi en déduire une forme faible du premier théorème
 d'incomplétude. Toute théorie !!{axiomatizable} et complète est
@@ -84,13 +84,14 @@ tous les !!{sentence}s : à la question « $!A\in\Gamma$ ? », on
 répond toujours « oui ».
 
 Supposons donc $\Gamma$ cohérente, !!{axiomatizable} et complète.
-Comme elle est !!{axiomatizable}, l'ensemble de ses théorèmes est
+Comme $\Gamma$ est !!{axiomatizable}, l'ensemble de ses théorèmes est
 !!{computably enumerable}. En effet, une procédure calculable peut
 énumérer toutes les !!{derivation}s correctes à partir des axiomes
 de~$\Gamma$. De chacune, on peut calculer l'!!{sentence} dérivé;
 on obtient ainsi une énumération calculable des théorèmes de~$\Gamma$.
-Puisque $\Gamma$ est cohérente et complète, $!A$ est un théorème
-si et seulement si $\lnot !A$ n'en est pas un. Pour décider si
+Un !!{sentence} est un théorème de~$\Gamma$ si et seulement si
+$\lnot !A$ n'est pas un théorème, puisque $\Gamma$ est cohérente et
+complète. Pour décider si
 $!A\in\Gamma$, énumérons alors les théorèmes de~$\Gamma$.
 Si $!A$ apparaît, nous savons que $\Gamma\Proves !A$;
 si $\lnot !A$ apparaît, nous savons que $\Gamma\Proves/ !A$.
@@ -107,8 +108,8 @@ propriété !!{decidable}, elle n'est pas complète.
 \begin{proof}
 Si $\Gamma$ était complète, le théorème précédent montrerait qu'elle
 est !!{decidable}, puisqu'elle est !!{axiomatizable} et cohérente.
-Mais le premier théorème montre qu'une théorie qui représente toute
-propriété !!{decidable} n'est pas !!{decidable}. Contradiction.
+Mais puisque $\Gamma$ !!{represents} toute propriété !!{decidable},
+elle n'est pas !!{decidable}, d'après le premier théorème.
 \end{proof}
 
 \begin{prob}
@@ -121,8 +122,9 @@ Une fois établi que $\Th{Q}$ représente toutes les propriétés
 !!{decidable}s, le corollaire montrera que $\Th{Q}$ est incomplète.
 Cependant, sa preuve ne donne aucun exemple d'!!{sentence}
 indépendant : elle montre seulement qu'il en existe. Pour en construire
-un sous la seule cohérence, il faudra arithmétiser la syntaxe et utiliser
-la construction de Rosser, issue de l'idée originale de Gödel. Il restera aussi à démontrer que $\Th{Q}$ représente
+un, il nous faut arithmétiser la syntaxe et suivre l'idée originale
+de la preuve de Gödel. Et bien sûr, il nous reste à démontrer que
+$\Th{Q}$ représente
 effectivement toutes les propriétés !!{decidable}s.
 
 Toute théorie mathématiquement \emph{intéressante} n'est cependant pas
@@ -134,6 +136,6 @@ des !!{sentence}s du langage de l'arithmétique sans~$\times$ qui sont
 vrais dans le modèle standard, est à la fois complète et !!{decidable}.
 C'est l'\emph{arithmétique de Presburger}; elle démontre toutes les
 vérités sur les nombres naturels exprimables avec les seuls symboles
-$\Obj{0}$, $\prime$ et~$+$. Le symbole~$<$ qui figure dans~$\Lang{L_{A^+}}$ est définissable à partir de ces symboles.
+$\Obj{0}$, $\prime$ et~$+$.
 
 \end{document}

@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\olfileid[fr]{lam}{rep}{int}
+\olfileid[fr]{lam}{ldf}{int}
 \olsection{Introduction}
 
 À première vue, le lambda-calcul n'est qu'un
@@ -26,8 +26,8 @@ définir dans le lambda-calcul des fonctions
 arithmétiques, c'est-à-dire des fonctions
 sur les nombres naturels. Pour cela, on
 associe à chaque entier naturel
-$n\in\Nat$ un lambda-terme particulier
-$\num{n}$, le \emph{numéral de Church}
+$n\in\Nat$ un $\lambd$-terme particulier
+$\num n$, le \emph{numéral de Church}
 de~$n$, nommé d'après Alonzo Church.
 
 \begin{defn}
@@ -43,7 +43,7 @@ $\lambd[fx][x]$ et $\num{3}$ est
 $\lambd[fx][f(f(f\,x))]$.
 \end{defn}
 
-Le numéral $\num{n}$ représente ainsi
+Le numéral de Church $\num n$ représente ainsi
 une fonction de deux arguments, $f$ et
 $x$, qui renvoie $f^n(x)$. Les numéraux
 de Church sont manifestement en forme
@@ -52,37 +52,36 @@ normale.
 Cette représentation des nombres naturels
 n'est utile que si elle permet de calculer.
 Calculer avec les numéraux de Church
-consiste à appliquer un lambda-terme~$F$
-à un numéral~$\num{n}$, puis à réduire
-$F\,\num{n}$ jusqu'à une forme normale.
-Si, pour chaque~$n$, cette forme normale
-existe et est un numéral~$\num{m}$,
+consiste à appliquer un $\lambd$-terme~$F$
+à un tel numéral de Church, puis à réduire
+le terme combiné~$F\, \num n$ jusqu'à une forme normale.
+S'il se réduit toujours à une forme normale, et que cette
+forme normale est toujours un numéral de Church~$\num m$,
 on peut considérer~$m$ comme le résultat
 du calcul et~$F$ comme la définition
 d'une fonction $f\colon\Nat\to\Nat$ :
 $f(n)=m$ si et seulement si
-$F\,\num{n}\red\num{m}$. Par la
+$F\, \num n\red\num m$. Par la
 propriété de Church--Rosser, une forme
 normale, si elle existe, est unique.
-Ainsi, lorsque $F\,\num{n}\red\num{m}$,
-ce terme ne peut se réduire à aucune
-autre forme normale, notamment à aucun
-autre numéral de Church.
+Ainsi, lorsque $F\, \num n\red\num m$,
+il ne peut exister aucun autre terme en forme normale,
+et notamment aucun autre numéral de Church, auquel
+$F \, \num n$ se réduise.
 
 Inversement, pour une fonction
 $f\colon\Nat\to\Nat$ donnée, on peut
 demander s'il existe un terme~$F$ qui
-la définit ainsi. On dit alors que~$F$
-\emph{$\lambda$-définit}~$f$ et que~$f$
-est \emph{$\lambda$-définissable}.
+définit~$f$ ainsi. On dit alors que~$F$
+\emph{lambda-définit}~$f$ et que~$f$
+est lambda-définissable.
 Cette notion s'étend aux fonctions à
 plusieurs arguments et aux fonctions
 partielles.
 
 \begin{defn}
-Soit $f$ une fonction partielle de
-$\Nat^k$ dans~$\Nat$. Un lambda-terme~$F$
-\emph{$\lambda$-définit}~$f$ si, pour
+Supposons $f\colon \Nat^k \to \Nat$. Nous disons qu'un lambda-terme~$F$
+\emph{lambda-définit}~$f$ si, pour
 tous $n_0$, \dots,~$n_{k-1}$,
 \[
   F\,\num{n_0}\,\num{n_1}\dots\num{n_{k-1}}
@@ -97,28 +96,18 @@ n'a pas de forme normale.
 Les fonctions constantes fournissent
 un exemple simple. Le terme
 $C_k\ident\lambd[x][\num{k}]$
-$\lambda$-définit la fonction
+lambda-définit la fonction
 $c_k\colon\Nat\to\Nat$ telle que
-$c_k(n)=k$. En effet, pour tout~$n$,
-\[
-  C_k\,\num{n}
-  \ident(\lambd[x][\num{k}])\num{n}
-  \redone\num{k}.
-\]
+$c(n) = k$. En effet, $C_k \, \num n \ident
+(\lambd[x][\num{k}])\num n \redone \num{k}$ pour tout~$n$.
 La fonction identité est
-$\lambda$-définie par $\lambd[x][x]$.
+lambda-définie par $\lambd[x][x]$.
 Définir des fonctions plus complexes
 demande souvent davantage d'ingéniosité.
 Il peut donc sembler surprenant que
 toute fonction calculable soit
-$\lambda$-définissable. La réciproque
+lambda-définissable. La réciproque
 vaut aussi : toute fonction
-$\lambda$-définissable est calculable.
-
-Pour une fonction partielle, la condition sur les entrées
-sans valeur porte sur toutes les suites de réduction. Une
-suite infinie peut partir d'un terme qui possède aussi une
-forme normale. Une entrée sans valeur doit donner un terme
-dont aucune suite de réductions n'atteint une forme normale.
+lambda-définissable est calculable.
 
 \end{document}

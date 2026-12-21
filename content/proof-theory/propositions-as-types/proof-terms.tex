@@ -10,12 +10,6 @@
 
 \olsection{Termes de preuve}
 
-La correspondance de ce chapitre se limite au fragment propositionnel
-avec $\lif$, $\land$, $\lor$ et $\lfalse$ ; la négation abrège
-$\lnot !A\equiv(!A\lif\lfalse)$. Les systèmes propositionnels étiquetés
-par des termes dans les tableaux sont \Log{tN2ip} et \Log{tN3ip}, abrégés
-\Log{tN2i} et \Log{tN3i} dans le texte.
-
 Dans \Log{N1i}, nous étiquetons les hypothèses par des variables,
 par exemple $!A^x$, pour indiquer leur décharge.
 Dans \Log{N2i}, le contexte~$\Gamma$ à gauche de chaque
@@ -23,9 +17,6 @@ séquent $\Gamma \Sequent !A$ est un ensemble compatible de couples
 variable--formule. Chaque séquent d'une preuve indique donc
 la formule déjà prouvée, $!A$, et les hypothèses ouvertes
 à ce stade, $\Gamma$.
-Nous nous limitons au fragment engendré par les atomes,
-l'absurde, l'implication, la conjonction et la disjonction.
-Les termes ci-dessous correspondent aux règles de ce fragment.
 Ajoutons à chaque séquent une information sur la manière
 dont $!A$ a été prouvée. Nous obtenons un système
 \emph{étiqueté par des termes}, \Log{tN2i}, dont les séquents
@@ -51,7 +42,7 @@ Les règles correspondantes de \Log{tN2i} seraient :
 \Axiom$\Gamma_1 \fCenter N: !A$
 \Axiom$\Gamma_2 \fCenter M: !B$
 \RightLabel{\Intro{\land}}
-\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, M) : !A \land !B $
+\BinaryInf$\Gamma_1, \Gamma_2 \fCenter c^\land(N, m) : !A \land !B $
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N: !A \land !B$
@@ -78,8 +69,7 @@ la conclusion peut s'écrire $c^{\lif}([x]N)$ :
 \DisplayProof
 \]
 
-Pour reconstruire toute la preuve, une fois connu le
-contexte des variables libres, certaines annotations
+Pour reconstruire toute la preuve, certaines annotations
 supplémentaires sont nécessaires. Lorsque les formules
 des prémisses ne déterminent pas entièrement celle de
 la conclusion, il faut enregistrer l'information manquante
@@ -89,7 +79,7 @@ C'est aussi le cas de \Intro{\lor} et de~\FalseInt :
 \[
 \Axiom$\Gamma \fCenter N:!A$
 \RightLabel{\Intro{\lor}[1]}
-\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1(N):!A \lor !B$
+\UnaryInf$\Gamma \fCenter c^{\lor{!B}}_1:!A \lor !B$
 \DisplayProof
 \quad
 \Axiom$\Gamma \fCenter N:\lfalse$
@@ -127,7 +117,7 @@ les règles suivantes :
   est un terme de preuve, pour $i$ égal à $1$ ou à~$2$
   ~(\Elim\land[i]).
 \item Si $N$ est un terme de preuve et $!A$ une formule,
-  alors $\inj[!A]{i}{N}$ est un terme de preuve,
+  alors $\inj[!A]{i}{!M}$ est un terme de preuve,
   pour $i$ égal à $1$ ou à~$2$~(\Intro\lor[i]).
 \item Si $M$, $N_1$ et $N_2$ sont des termes de preuve,
   et $x_1$, $x_2$ des variables, alors
@@ -137,13 +127,6 @@ les règles suivantes :
   alors $\abort{!A}{N}$ est un terme de preuve~(\FalseInt).
 \end{enumerate}
 \end{defn}
-
-Dans l'abstraction, la variable indiquée est liée dans le corps.
-Dans l'analyse par cas, chaque variable de branche est liée
-uniquement dans le terme de sa propre branche ; elle n'est
-pas liée dans le terme analysé ni dans l'autre branche.
-Les variables liées peuvent être renommées pour éviter
-la capture et les conflits avec les variables du contexte.
 
 Tout terme de preuve ainsi construit n'encode pas
 nécessairement une preuve correcte.

@@ -10,7 +10,7 @@ Le premier est dû à \citet{Montague1961} ; remarquons qu'il ne s'agit
 pas d'une démonstration \emph{dans} $\ZF$, mais d'une démonstration
 \emph{à propos de} $\ZF$ :
 \begin{thm}\ollabel{zfnotfinitely}
-	Si $\ZF$ est cohérente, elle n'est pas finiment axiomatisable. Plus généralement,
+	$\ZF$ n'est pas finiment axiomatisable. Plus généralement,
 	si $\Th{T}$ est fini et si $\Th{T} \Proves \ZF$,
 	alors $\Th{T}$ est incohérent.
 
@@ -25,27 +25,24 @@ pas d'une démonstration \emph{dans} $\ZF$, mais d'une démonstration
 	\olref[sth][replacement][ref]{reflectionschema}.
 	Puisque $\Th{T}$ est fini, nous pouvons en faire une
 	conjonction unique, $\theta$. En appliquant la réflexion
-	à cette formule au-delà de l'étape~$0$,
-	$\Th{T} \Proves \exists \beta(\beta>0\land(\theta \liff
-	\theta^{V_\beta}))$. Comme, trivialement,
-	$\Th{T} \Proves \theta$, nous obtenons
-	$\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$.
+	à cette formule,
+	$\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$.
+	Comme, trivialement, $\Th{T} \Proves \theta$, nous obtenons
+	$\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$.
 
 	Soit maintenant $\psi(X)$ l'abréviation de :
 	\[
-		\begin{aligned}&\theta^X \land X\ne\emptyset \land X\text{ est transitif} \land
-		\\ &\qquad(\forall Y \in X)((Y\ne\emptyset\land Y\text{ est transitif})
-		\lif \lnot \theta^{Y})\end{aligned}
+		\theta^X \land X\text{ est transitif} \land (\forall Y \in X)(Y\text{ est transitif}\lif \lnot \theta^{Y})
 	\]
 	En gros, cela signifie que $X$ est un modèle transitif
 	de $\theta$, minimal pour $\in$ parmi ces modèles.
-	Puisque $\Th{T} \Proves \exists \beta(\beta>0\land\theta^{V_\beta})$, les propriétés élémentaires des
+	Puisque $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$, les propriétés élémentaires des
 	rangs dans $\ZF$, donc dans $\Th{T}$, donnent :
-	\begin{equation*}
+	\begin{equation}
 		\Th{T} \Proves \exists M \psi(M).
 		\tag{*}\label{Mpsi}
-	\end{equation*}
-	Par les deux premiers conjonctifs de $\psi(X)$, chaque fois que
+	\end{equation}
+	Par le premier conjonctif de $\psi(X)$, chaque fois que
 	$\Th{T} \Proves \sigma$, on a
 	$\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$.
 	Par conséquent, d'après \eqref{Mpsi} :
@@ -56,13 +53,9 @@ pas d'une démonstration \emph{dans} $\ZF$, mais d'une démonstration
 		\Th{T} &\Proves \exists M(\psi(M)
 		\land (\exists N \psi(N))^M)
 		\intertext{Il s'ensuit en particulier que :}
-		\Th{T} &\Proves \exists M(\psi(M)
-		\\ &\quad {}\land (\exists N \in M)((N\ne\emptyset\land N\text{ est transitif})^M
-		\land (\theta^N)^M))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ est transitif})^N \land (\theta^N)^M))
 		\intertext{Puis, par un raisonnement élémentaire sur la transitivité :}
-		\Th{T} &\Proves \exists M(\psi(M)
-		\\ &\quad {}\land (\exists N \in M)(N\ne\emptyset\land N\text{ est transitif}
-		\land \theta^N))
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ est transitif} \land \theta^N))
 	\end{align*}
 	$\Th{T}$ est donc incohérent.\footnote{Ce
 	«~raisonnement élémentaire~» exige de démontrer
@@ -85,7 +78,7 @@ Voici un résultat analogue, signalé par
 	de $\Th{T}$, à l'exception des instances (en
 	nombre infini) de la séparation. En définissant
 	$\psi$ à partir de $\theta$ comme dans le
-	\olref{zfnotfinitely}, mais en remplaçant «~transitif~» par «~transitif et potent~» dans ses deux occurrences, nous pouvons montrer que
+	\olref{zfnotfinitely}, nous pouvons montrer que
 	$\Th{T} \Proves \exists M \psi(M)$.
 
 	Comme dans le \olref{zfnotfinitely}, nous pouvons
@@ -102,17 +95,14 @@ Voici un résultat analogue, signalé par
 	$\theta$. Nous pouvons surmonter cet obstacle
 	en démontrant, pour chaque instance $\sigma$
 	de la séparation, que
-	$\Th{T} \Proves \forall X(X\text{ est transitif et potent}
+	$\Th{T} \Proves \forall X(X\text{ est transitif}
 	\lif \sigma^X)$. Nous laissons cette vérification
 	au lecteur.
 \end{proof}
 \begin{prob}
 	Montrez que, pour chaque instance $\sigma$ de la
-	séparation, on a
-	\[
-	  \Z \Proves \forall X(X\text{ est transitif et potent}
-	  \lif \sigma^X)\,.
-	\]
+	séparation, on a : $\Z \Proves \forall X(X\text{ est transitif}
+	\lif \sigma^X)$.
 	(Nous avons employé ce schéma
 	dans la
 	\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)

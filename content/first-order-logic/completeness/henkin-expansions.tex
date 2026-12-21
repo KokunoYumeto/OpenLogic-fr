@@ -21,8 +21,8 @@ de nouvelles !!{constant}s et à ajouter, pour chaque !!{formula} $!A(x)$ à une
 \iftag{prvEx}
       {$\lexists[x][!A(x)] \lif !A(c)$}
       {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
-où $c$ est l'une des nouvelles !!{constant}s. Dans la !!{structure}
-que nous construirons,
+où $c$ est l'une des nouvelles !!{constant}s. Lorsque nous construirons
+la !!{structure} satisfaisant~$\Gamma$,
 \iftag{prvEx}
 {tout !!{sentence} existentiel vrai aura un témoin}
 {tout !!{sentence} universel faux aura un contre-exemple}
@@ -60,11 +60,11 @@ de~$\Lang L'$ dans lesquelles une seule !!{variable}, $x_i$, est libre. Nous dé
 
 Soit $c_0$ la première des !!{constant}s $\Obj d_i$ ajoutées à
 $\Lang{L}$ qui ne figure pas dans~$!A_0(x_0)$. Supposons
-$!D_0,\dots,!D_{n-1}$ déjà définies, et choisissons pour~$c_n$
+$!D_0$, \dots,~$!D_{n-1}$ déjà définies, et choisissons pour~$c_n$
 la première des nouvelles !!{constant}s~$\Obj d_i$ qui ne figure
-ni dans $!D_0,\dots,!D_{n-1}$, ni dans~$!A_n(x_n)$.
+ni dans $!D_0$, \dots,~$!D_{n-1}$, ni dans~$!A_n(x_n)$.
 
-Définissons alors la !!{formula}~$!D_n$ par
+Définissons alors la !!{formula}~$!D_{n}$ par
 \iftag{prvEx}
 {$\lexists[x_{n}][!A_{n}(x_{n})] \lif
   !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
@@ -88,16 +88,17 @@ Soient ensuite les $!D_i$ de la \olref{defn:henkin-exp}. Posons
 \Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
 \end{align*}
 autrement dit $\Gamma_{n+1}=\Gamma\cup\{!D_0,\dots,!D_n\}$,
-puis $\Gamma'=\bigcup_n\Gamma_n$. Par construction, $\Gamma'$
+puis $\Gamma' = \bigcup_{n} \Gamma_n$. Par construction, $\Gamma'$
 est saturé.
 
-Si $\Gamma'$ était incohérent, un certain $\Gamma_n$ le serait aussi
-(exercice : expliquez pourquoi). Il suffit donc de montrer par
-récurrence sur~$n$ que tous les $\Gamma_n$ sont cohérents.
+Si $\Gamma'$ était incohérent, alors pour un certain~$n$, $\Gamma_n$
+le serait aussi (exercice : expliquez pourquoi). Ainsi, pour montrer
+que $\Gamma'$ est cohérent, il suffit de montrer par récurrence
+sur~$n$ que tous les $\Gamma_n$ sont cohérents.
 
 Le cas de base est l'hypothèse même du lemme :
 $\Gamma_0=\Gamma$ est cohérent. Pour l'étape de récurrence,
-supposons $\Gamma_n$ cohérent, mais
+supposons $\Gamma_{n}$ cohérent, mais
 $\Gamma_{n+1}=\Gamma_n\cup\{!D_n\}$ incohérent. Rappelons que
 $!D_n$ vaut
 \iftag{prvEx}
@@ -105,7 +106,7 @@ $!D_n$ vaut
 {$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
 où $!A_n(x_n)$ est une !!{formula} de~$\Lang{L'}$ dont seule la !!{variable}~$x_n$ est libre. Par le choix
 de~$c_n$ dans la
-\olref{defn:henkin-exp}, cette constante ne figure ni dans
+\olref{defn:henkin-exp}, $c_n$ ne figure ni dans
 $!A_n(x_n)$, ni dans~$\Gamma_n$.
 
 Si $\Gamma_n\cup\{!D_n\}$ est incohérent, alors
@@ -153,11 +154,11 @@ $\Gamma_n\cup\{!D_n\}$ est cohérent.
 
 \begin{explain}
 Nous allons maintenant montrer que les ensembles cohérents et
-\emph{complets} qui sont saturés ont la propriété suivante.
-\iftag{prvAll}{Un tel ensemble contient !!a{sentence} universel si
-et seulement s'il contient toutes ses instances.}{}
-\iftag{prvEx}{Il contient !!a{sentence} existentiel si
-et seulement s'il contient au moins une de ses instances.}{}
+\emph{complets} qui sont saturés ont la propriété suivante :
+\iftag{prvAll}{un tel ensemble contient !!a{sentence} universel si
+et seulement s'il contient toutes ses instances}{}\iftag{defAll,defEx}{}{ et
+}\iftag{prvEx}{il contient !!a{sentence} existentiel si
+et seulement s'il contient au moins une de ses instances}{}.
 Nous nous en servirons pour montrer que la !!{structure} construite à
 partir d'un ensemble cohérent, complet et saturé rend vrais tous ses
 !!{sentence}s quantifiés.
@@ -214,7 +215,7 @@ Supposons $\Gamma$ complet, cohérent et saturé.
       Supposons $\lforall[x][!A(x)]\in\Gamma$. Alors
       $\Gamma\Proves !A(t)$ d'après les
       \tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}},
-      point~(2). Par la \olref[ccs]{prop:ccs}\olref[ccs]{prop:ccs-prov-in},
+      point~(2). Par la \olref[ccs]{prop:ccs},
       $!A(t)\in\Gamma$.}}{}
   \end{tagenumerate}
 \end{proof}

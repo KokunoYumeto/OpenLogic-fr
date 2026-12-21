@@ -38,7 +38,7 @@ ainsi facilement si toutes les hypothèses ont été !!{discharged}s
 
 Il reste à compléter les étapes qui conduisent de l'hypothèse
 $!A \land !B$ à $!A$. Le seul connecteur à traiter étant $\land$,
-nous utilisons sa règle d'élimination. On obtient la preuve suivante :
+nous utilisons la règle d'élimination de $\land$. On obtient la preuve suivante :
 \begin{prooftree}
 \AxiomC{$\Discharge{!A \land !B}{1}$}
 \RightLabel{\Elim{\land}}
@@ -116,7 +116,7 @@ Dans chacune des deux branches de droite, nous voulons
 
 Pour compléter les deux parties manquantes, il nous faut dériver
 $!B$ à partir de $\lnot !A$ et $!A$ au milieu, et à partir de
-$!A$ et $!B$ à droite. Commençons par la branche du milieu :
+$!A$ et $!B$ à gauche. Commençons par la branche du milieu :
 $\lnot !A$ et $!A$ sont les deux prémisses de \Elim{\lnot}.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A}{2}$}

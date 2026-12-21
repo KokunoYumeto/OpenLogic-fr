@@ -10,12 +10,11 @@
 \olsection{\texorpdfstring{$\eta$}{η}-conversion}
 
 Il existe une autre relation sur les
-lambda-termes. Dans la \olref[fv]{sec}, nous
+$\lambda$-termes. Dans la \olref[fv]{sec}, nous
 avons considéré $\lambd[x][(fx)]$, qui
 reçoit un argument et lui applique~$f$.
-Si $x$ n'est pas libre dans~$f$, ce terme
-représente donc la même fonction que~$f$ :
-$(\lambd[x][(fx)])N$ et $fN$ se réduisent
+Autrement dit, c'est la même fonction que~$f$ :
+$\lambd[x][(fx)]N$ et $fN$ se réduisent
 tous deux à~$fN$. La réduction~$\eta$
 et son inverse, l'extension~$\eta$,
 formalisent cette idée.
@@ -27,7 +26,7 @@ est la plus petite relation compatible sur
 les termes qui satisfait la condition :
 \[
   \lambd[x][M x] \eredone M
-  \quad\text{si }x \notin \FV{M}.
+  \text{ pourvu que } x \notin FV(M)
 \]
 \end{defn}
 
@@ -51,18 +50,10 @@ comprend les deux règles suivantes :
 Nous étendons la relation d'équivalence
 $\equal$ par la règle de conversion~$\eta$ :
 \[
-  \lambd[x][M x] \equal M
-  \quad\text{si }x \notin \FV{M}.
+  \lambd[x][f x] \equal f
 \]
 La relation étendue se note $\equal[\eta]$.
 \end{defn}
-
-La condition $x\notin\FV{M}$ empêche la contraction
-d'une abstraction dont le paramètre est libre dans $M$.
-Dans $\lambd[x][x x]$, les deux occurrences de $x$
-dans le corps sont liées par la même abstraction.
-Contracter ce terme en $x$ rendrait une occurrence
-de $x$ libre.
 
 L'$\eta$-équivalence est importante par son
 lien avec l'extensionnalité des lambda-termes.
@@ -72,7 +63,7 @@ Nous étendons la relation d'équivalence
 $\equal$ par la règle (\ext) :
 \begin{center}
 Si $Mx \equal Nx$, alors $M \equal N$,
-à condition que $x \notin \FV{MN}$.
+à condition que $x \notin FV(MN)$.
 \end{center}
 La relation étendue se note $\equal[\ext]$.
 \end{defn}
@@ -80,7 +71,7 @@ La relation étendue se note $\equal[\ext]$.
 En termes informels, deux termes vus comme
 des fonctions sont égaux lorsqu'ils se
 comportent de la même manière pour un même
-argument frais.
+argument.
 
 Nous allons montrer que la règle~$\eta$
 exprime exactement cette extensionnalité,
@@ -92,30 +83,24 @@ $M \equal[\eta] N$.
 \end{thm}
 
 \begin{proof}
-Montrons d'abord, par induction sur la
-dérivation, que $\equal[\eta]$ est stable
-par la règle d'extensionnalité. Supposons
-une application de (\ext) dont la prémisse
-est $Mx \equal[\eta] Nx$ par hypothèse
-d'induction, avec $x \notin \FV{MN}$.
-La compatibilité de $\equal[\eta]$ donne
-$\lambd[x][Mx] \equal[\eta]
-\lambd[x][Nx]$. Comme $x$ n'est libre
-ni dans $M$ ni dans $N$, une contraction~$\eta$
-de chaque côté donne $M \equal[\eta] N$.
-Ainsi, $\equal[\eta]$ contient
-$\equal[\ext]$.
+Nous montrons d'abord que $\equal[\eta]$ est fermée par la règle
+d'extensionnalité. Autrement dit, la règle $ext$ n'ajoute rien à
+$\equal[\eta]$. Nous avons alors que $\equal[\eta]$ contient
+$\equal[\ext]$, et si $M \equal[\ext] N$, alors
+$M \equal[\eta] N$.
 
-Réciproquement, montrons que la règle~$\eta$
-est déjà admise par $\equal[\ext]$.
-Si $x \notin \FV{M}$, la contraction~$\beta$
-donne $(\lambd[x][Mx])x \equal[\ext] Mx$.
-De plus, $x$ n'est libre ni dans
-$\lambd[x][Mx]$ ni dans~$M$. La règle (\ext)
-donne donc $\lambd[x][Mx] \equal[\ext] M$.
-La relation $\equal[\ext]$ contient ainsi
-la règle~$\eta$, d'où l'égalité annoncée
-des deux relations.
+Pour montrer que $\equal[\eta]$ est fermée par \ext, remarquons
+que pour tout $M \equal N$ dérivé par la règle \ext{}, nous avons
+$Mx \equal[\eta] Nx$ comme prémisse. Nous avons alors
+$\lambd[x][Mx] \equal[\eta] \lambd[x][Nx]$ par une règle de
+$\equal$, et appliquer $\eta$ des deux côtés nous donne
+$M \equal[\eta] N$.
+
+De même, nous montrons que la règle $\eta$ est contenue dans
+$\equal[ext]$. Pour tous $\lambd[x][Mx]$ et $M$ avec
+$x \notin FV(M)$, nous avons $(\lambd[x][Mx])x \equal[\ext] Mx$,
+ce qui nous donne $\lambd[x][Mx] \equal[\ext] M$ par la règle
+\ext{}.
 \end{proof}
 
 \end{document}

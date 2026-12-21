@@ -27,14 +27,15 @@ réflexive. Prenons un modèle non réflexif~$\mModel{M}$ ayant un
 seul monde~$w$, qui n'est pas accessible depuis lui-même, et
 supposons $w \in V(p)$. La formule $\Box p \lif p$ est alors
 vraie en~$w$, donc dans le modèle. En choisissant ainsi la
-valeur de vérité de $p$, nous pouvons rendre $\Box p \lif p$ vraie
+valeur de vérité de $p$, nous pouvons rendre $\Box !A \lif !A$ vraie
 dans un modèle non réflexif.
 
-Fixons l'ensemble des mondes~$W$ et la relation d'accessibilité~$R$.
-Si $\Box p \lif p$ est vraie en tous les mondes pour toute
-valuation~$V$, alors $R$ doit être réflexive. En effet, si $R$
-n'est pas réflexive, il existe un monde~$w$ tel que $Rww$ ne vaut
-pas. Posons
+La solution consiste à écarter l'attribution des variables~$V$ du
+problème. Si nous exigeons que $\Box p \lif p$ soit vraie en tous
+les mondes de~$\mModel{M}$, quels que soient les mondes appartenant
+à~$V(p)$, alors $R$ doit nécessairement être réflexive. En effet,
+dans tout modèle non réflexif, il existe au moins un monde~$w$ tel
+que $Rww$ ne vaut pas. Si nous posons
 $V(p) = W \setminus \{w\}$. Alors $p$ est vraie dans tous les
 mondes autres que~$w$, et donc dans tous les mondes accessibles
 depuis~$w$ : $w$ n'est pas accessible depuis~$w$ et il est

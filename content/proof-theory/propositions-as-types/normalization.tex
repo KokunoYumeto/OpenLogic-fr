@@ -10,233 +10,238 @@
 
 \olsection{Normalisation}
 
-Cette section concerne les termes bien typés du fragment propositionnel
-avec $\land$, $\lor$, $\lif$ et $\lfalse$. Distinguons la relation bêta
-principale~$\redone[\beta]$ de la relation complète de conversion des
-termes~$\redone$, qui représente aussi les permutations de preuves et
-les conversions de l'absurde. Examinons d'abord les rangs locaux des
-redex bêta. La normalisation faible complète découle du théorème de
-normalisation de la déduction naturelle établi auparavant et de la
-correspondance propositions--types. La normalisation bêta forte usuelle
-sera énoncée séparément dans la discussion du calcul et de la confluence.
+Dans cette section, nous prouvons que, selon un certain ordre de réduction,
+toute déduction peut être réduite en une déduction normale, ce que l'on appelle
+la \emph{propriété de normalisation}. Nous utiliserons la correspondance
+propositions-comme-types : nous montrons que tout terme de preuve peut être
+réduit en une forme normale ; la normalisation pour les !!{derivation}s en
+déduction naturelle s'ensuit alors.
 
-Commençons par des mesures de complexité. La
-\emph{longueur}~$\len{!A}$ d'une formule est définie par
+Définissons tout d'abord quelques fonctions qui mesurent la complexité des termes.
+La \emph{longueur}~$\len{!A}$ d'une !!{formula} est définie par
 \begin{align*}
   \len{p} &= 0\\
-  \len{\lfalse} &= 0\\
   \len{!A \land !B} &= \len{!A} + \len{!B} + 1\\
   \len{!A \lor !B} &= \len{!A} + \len{!B} + 1 \\
   \len{!A \lif !B} &= \len{!A} + \len{!B} + 1.
 \end{align*}
-Ici $p$ est atomique. Pour chacun des trois redex
-principaux, le \emph{rang de coupure} est la longueur du
-type composé immédiatement introduit puis éliminé :
+La complexité d'un redex~$M$ est mesurée par son \emph{rang de coupure}~$\cutrank{M}$ :
 \begin{align*}
   \cutrank{(\lambd[\typeof{x}{!A}][\typeof{N}{!B}])Q} &=
   \len{!A} + \len{!B} + 1 \\
   \cutrank{\ande{i}{\andi{\typeof{M}{!A}}{\typeof{N}{!B}}}} &=
   \len{!A} + \len{!B} + 1 \\
-  \cutrank{\ore{\ori{i}{!A_{3-i}}{\typeof{M}{!A_i}}}
+  \cutrank{\ore{\ori{i}{!A_{i}}{\typeof{M}{!A_i}}}
     {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
     {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}} &=
-  \len{!A_1} + \len{!A_2} + 1.
+  \len{!A} + \len{!B} + 1
 \end{align*}
-La notation d'injection indique le type de l'autre
-sommande. Les conversions de permutation ne sont pas
-des redex principaux et ne reçoivent pas ce rang.
-Posons, pour la famille finie des redex principaux de~$M$,
+La complexité d'un terme de preuve est mesurée par le redex le plus complexe
+qu'il contient, et vaut $0$ s'il est normal :
 \[
-  \maxrank{M} =
-  \max\bigl(\{0\}\cup
-    \{\cutrank{N}\mid N\text{ est un sous-terme redex principal de }M\}
-  \bigr).
+  \maxrank{M} = \max \{\cutrank{N} | N \text{ est un sous-terme de } M \text{
+    et est un redex}\}
 \]
-Ainsi, si $M$ n'a aucun redex principal, son rang maximal
-vaut~$0$ ; cela n'exclut pas une éventuelle conversion
-de permutation.
 
 \begin{lem}\ollabel{lem:subst}
-  Supposons que $M$ ne soit pas la seule variable~$x$,
-  que $x$ ait le type~$!A$ et que
-  $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$
-  soit un redex principal \emph{à la racine}.
-  Ou bien $M$ était déjà un redex principal à la racine,
-  de même rang, ou bien l'une des situations suivantes
-  crée ce redex :
+  Si $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$ est un redex et $M \not\ident x$,
+  alors l'un des cas suivants a lieu :
   \begin{enumerate}
-  \item $M$ est de la forme $\ande{i}{x}$ et $N$
-    est de la forme $\andi{P_1}{P_2}$ ;
-  \item $M$ est de la forme
-    $\ore{x}{x_1}{P_1}{x_2}{P_2}$ et $N$
-    est de la forme $\ori{i}{!A_{3-i}}{Q}$ ;
-  \item $M$ est de la forme $x Q$ et $N$
-    est de la forme $\lambd[y][P]$, après avoir choisi son lieur frais au besoin.
+  \item $M$ est lui-même un redex, ou
+  \item $M$ est de la forme $\ande{i}{x}$, et $N$ est de la forme
+    $\andi{P_1}{P_2}$
+  \item $M$ est de la forme $\ore{i}{x_1}{P_1}{x_2}{P_2}$, et $N$ est
+    de la forme $\ori{i}{}{Q}$
+  \item $M$ est de la forme $x Q$, et $N$ est de la forme
+    $\lambd[x][P]$
   \end{enumerate}
-  Dans les trois derniers cas,
-  $\cutrank{\Subst{M}{N}{x}}=\len{!A}$.
+  Dans le premier cas, $\cutrank{\Subst{M}{N}{x}} = \cutrank{M}$ ; dans les
+  autres cas, $\cutrank{\Subst{M}{N}{x}} = \len{!A}$.
 \end{lem}
 \begin{proof}
-  Examinons le constructeur extérieur de~$M$.
-  Une introduction ne devient pas, par substitution,
-  une élimination à la racine. Si la racine de~$M$
-  formait déjà un détour introduction--élimination,
-  la substitution ne change pas le type de la formule
-  intermédiaire, donc ne change pas son rang.
-  Sinon, pour que l'élimination extérieure devienne
-  un redex principal, sa prémisse majeure doit être
-  la variable~$x$, que~$N$ remplace par l'introduction
-  correspondante. Les seules possibilités sont
-  respectivement la projection, l'analyse par cas
-  et l'application énumérées ci-dessus. Dans chaque cas,
-  la formule introduite puis éliminée est précisément
-  le type~$!A$ de~$x$.
+  Preuve par récurrence sur~$M$.
+  \begin{enumerate}
+  \item Si $M$ est une simple variable $y$ et $y \not\ident x$, alors
+    $\Subst{y}{N}{x}$ est $y$, donc pas un redex.
+  \item Si $M$ est de la forme $\andi{N_1}{N_2}$, ou $\lambd[x][N]$, ou
+    $\ori{i}{!A}{N}$, alors $\Subst{M}{\typeof{N}{!A}}{\typeof{x}{!A}}$ est
+    aussi de cette forme, et n'est donc pas un redex.
+  \item Si $M$ est de la forme $\ande{i}{P}$, nous distinguons deux cas.
+    \begin{enumerate}
+      \item Si $P$ est de la forme $\andi{P_1}{P_2}$, alors $M \ident
+        \ande{i}{\andi{P_1}{P_2}}$ est un redex, et clairement
+        \[
+        \Subst{M}{N}{x} \ident
+        \ande{i}{\andi{\Subst{P_1}{N}{x}}{\Subst{P_2}{N}{x}}}
+        \]
+        est aussi un redex. Les rangs de coupure sont égaux.
+      \item Si $P$ est une simple variable, ce doit être $x$ pour que la
+        substitution soit un redex, et $N$ doit être de la forme
+        $\andi{P_1}{P_2}$. Considérons maintenant
+        \[
+        \Subst{M}{N}{x} \ident \Subst{\ande{i}{x}}{\andi{P_1}{P_2}}{x},
+        \]
+        qui est $\ande{i}{\andi{P_1}{P_2}}$. Son rang de coupure est égal à
+        $\cutrank{x}$, qui est $\len{!A}$.
+    \end{enumerate}
+  \end{enumerate}
+  Les cas de $\ore{N}{x_1}{N_1}{x_2}{N_2}$ et $P Q$ sont analogues.
 \end{proof}
 
 \begin{lem}
-  Soit $R \redone R'$ une contraction principale à la
-  racine. Si le rang de chaque redex principal proprement
-  contenu dans~$R$ est strictement inférieur à
-  $\cutrank{R}$, alors
-  $\maxrank{R'}<\cutrank{R}$.
+  Si $M$ se contracte en $M'$, et si $\cutrank{M} > \cutrank{N}$ pour tous
+  les sous-termes redex propres $N$ de $M$, alors $\cutrank{M} >
+  \maxrank{M'}$.
 \end{lem}
+
 \begin{proof}
-  Si $R$ est la projection d'un couple, $R'$ est une
-  composante du couple ; tous ses redex étaient déjà
-  des sous-termes propres de~$R$.
-  Pour une application de la forme
-  $(\lambd[\typeof{x}{!A}][N])\typeof{Q}{!A}$,
-  le réduit est $\Subst{N}{Q}{x}$.
-  Un redex qui s'y trouve provient soit d'un redex
-  propre de~$R$, éventuellement recopié lors de la
-  substitution, soit de la rencontre d'une occurrence
-  de~$x$ avec une introduction fournie par~$Q$.
-  Dans ce dernier cas, le lemme précédent donne le
-  rang~$\len{!A}$, strictement inférieur à la longueur
-  de~$!A\lif !B$, type de l'abstraction
-  immédiatement éliminée.
-  Si $R$ est l'analyse d'une injection de type
-  $!A_1\lor !A_2$, le réduit est la substitution dans
-  la branche choisie. Les redex nouvellement créés
-  ont le rang~$\len{!A_i}$, strictement inférieur à
-  $\len{!A_1\lor !A_2}$ ; les redex déjà présents dans
-  le terme injecté et les branches satisfont
-  l'hypothèse du lemme.
+  Preuve par cas.
+  \begin{enumerate}
+  \item Si $M$ est de la forme $\ande{i}{\andi{M_1}{M_2}}$, alors $M'$ est
+    $M_i$ ; comme tout sous-terme de $M_i$ est aussi un sous-terme propre
+    de $M$, l'énoncé est vérifié.
+  \item Si $M$ est de la forme
+    $(\lambd[\typeof{x}{!A}][N])\typeof{Q}{!A}$, alors $M'$ est
+    $\Subst{N}{\typeof{Q}{!A}}{\typeof{x}{!A}}$. Considérons un redex dans
+    $M'$. Ou bien il existe un redex correspondant dans $N$ de même rang de
+    coupure, qui est inférieur à $\cutrank{M}$ par hypothèse, ou bien le rang
+    de coupure vaut $\len{!A}$, qui par définition est inférieur à
+    $\cutrank{(\lambd[x^{!A}][N])Q}$.
+  \item Si $M$ est de la forme
+    \[
+    \ore{\ori{i}{}{\typeof{N}{!A_i}}}
+        {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+        {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}},
+    \]
+    alors $M' \ident \Subst{N_i}{N}{\typeof{x_i}{!A_i}}$. Considérons un
+    redex dans~$M'$. Ou bien il existe un redex correspondant dans $N_i$ de
+    même rang de coupure, qui est inférieur à $\cutrank{M}$ par hypothèse ; ou
+    bien le rang de coupure vaut $\len{!A_i}$, qui par définition est inférieur à
+    $\cutrank{\ore{\ori{i}{}{\typeof{N}{!A_i}}}
+      {\typeof{x_1}{!A_1}}{\typeof{N_1}{!C}}
+      {\typeof{x_2}{!A_2}}{\typeof{N_2}{!C}}}$.
+  \end{enumerate}
 \end{proof}
 
-Ces deux lemmes sont \emph{locaux} : ils examinent le
-réduit d'un redex isolé. Ils ne fournissent pas une
-mesure décroissante pour un terme entier. Par exemple,
-réduire une analyse par cas à l'intérieur d'une projection
-peut produire un nouveau redex de projection dont le
-rang est supérieur à celui de l'analyse réduite.
-La récurrence sur le rang maximal et le nombre de redex
-de ce rang demanderait de maîtriser aussi les redex
-créés au-dessus du sous-terme réduit. Le résultat global
-s'obtient par le théorème suivant.
-
-\begin{thm}[Normalisation faible complète]
-Tout terme de preuve bien typé du fragment propositionnel indiqué possède
-une forme normale complète. Toute déduction intuitionniste correspondante
-possède une forme normale pour l'ensemble des conversions de preuves.
+\begin{thm}
+  Tous les termes de preuve se réduisent en forme normale ; toutes les
+  !!{derivation}s se réduisent en !!{derivation}s normales.
 \end{thm}
 \begin{proof}
-Reconstruisons la déduction naturelle du terme à partir du contexte de ses
-variables libres. Appliquons le théorème de normalisation de \Log{N2i}
-établi auparavant, puis attribuons des termes aux déductions obtenues.
-Par définition des conversions complètes de termes, chaque conversion de
-preuve est représentée par la conversion de termes correspondante. La
-déduction finale et son terme sont entièrement normaux. Les conversions
-peuvent supprimer des hypothèses inutilisées ; un affaiblissement rétablit
-un contexte de typage ambiant plus grand. Cet argument utilise le
-théorème précédent de normalisation des preuves, et non le lemme local
-sur les rangs.
+  La seconde affirmation découle de la première. Nous prouvons la première
+  par récurrence complète sur $m=\maxrank{M}$, où $M$ est un terme de preuve.
+  \begin{enumerate}
+
+  \item Si $m=0$, $M$ est déjà normal.
+  \item
+    Sinon, nous procédons par récurrence sur~$n$, le nombre de redex dans
+    $M$ de rang de coupure égal à~$m$.
+    \begin{enumerate}
+    \item Si $n=1$, choisissons un redex $N$ tel que $m = \cutrank{N} >
+      \cutrank{P}$ pour tout sous-terme propre $P$ qui est aussi un redex,
+      bien entendu. Un tel redex doit exister, puisque tout terme n'a qu'un
+      nombre fini de sous-termes.
+
+      Notons $N'$ le réduit de $N$. Or d'après le lemme
+      $\maxrank{N'} < \maxrank{N}$, de sorte que nous voyons que $n$, le
+      nombre de redex avec $\cutrank=m$, diminue. Ainsi $m$ diminue (d'au
+      moins $1$), et nous pouvons appliquer l'hypothèse de récurrence pour~$m$.
+    \item Pour le pas de récurrence, supposons $n>1$. Le procédé est analogue,
+      sauf que $n$ diminue seulement jusqu'à un nombre positif et qu'ainsi $m$
+      ne change pas. Nous appliquons simplement l'hypothèse de récurrence
+      pour~$n$.
+    \end{enumerate}
+\end{enumerate}
 \end{proof}
 
-Un terme typé est bêta-normalisable s'il \emph{possède} une forme
-bêta-normale. En interprétant la réduction bêta comme un calcul, cette
-normalisation faible signifie qu'il existe une exécution qui termine
-avec une valeur. La conservation des types assure que le résultat garde
-le type annoncé : si $N$ a le type $!A\lif !B$ et $M$ le type~$!A$,
-une exécution terminante de $(NM)$ donne un terme de type~$!B$.
-Pour un terme ouvert, cette valeur peut encore contenir des variables libres.
+Le fait que les $\lambd$-termes typés normalisent signifie que chaque terme
+de ce type \emph{possède une forme normale}. Si l'on conçoit la
+$\beta$-réduction des $\lambd$-termes vers leur forme normale comme
+l'exécution d'un calcul et la forme normale comme la valeur du calcul, cela
+signifie que tout calcul dans le $\lambd$-calcul typé finit par s'arrêter
+et produire une valeur. De plus, la conservation des types garantit que la
+valeur a le bon type. Par exemple, si $N$ a le type $!A \lif !B$ (c'est-à-dire
+qu'il s'agit d'une fonction censée opérer sur des arguments de type~$!A$ et
+produire des valeurs de type~$!B$) et que nous l'appliquons à un terme~$M$ de
+type~$!A$ (l'entrée), $(NM)$ se réduit en un terme $N'$ (la sortie) et cette
+sortie est assurément de type~$!B$.
 
-La normalisation bêta forte usuelle dit davantage : tout ordre de
-contractions bêta conduit à une forme bêta-normale. Pour cette propriété,
-voir aussi la référence déjà employée ici :
-\href{https://arxiv.org/abs/0804.2535}{Wojdyga,
-\emph{Short proofs of strong normalization}, théorème~14,
-arXiv:0804.2535v1}.
+En fait, les termes du $\lambd$-calcul typé ne se réduisent pas seulement en
+formes normales pour une certaine manière d'appliquer des $\beta$-réductions
+aux sous-termes, mais \emph{toute} manière d'appliquer des $\beta$-réductions
+aux sous-termes finit par aboutir à une forme normale. Cette propriété est
+appelée \emph{normalisation forte}. Elle signifie que non seulement il existe
+une manière de garantir qu'un calcul finit par s'arrêter et produire une valeur,
+mais que \emph{toute} manière d'exécuter le calcul finit par produire une valeur.
 
-Des calculs bêta différents issus du même terme bien typé donnent la
-même forme normale, à renommage des variables liées près. La relation en
-un pas~$\redone[\beta]$ est fortement normalisante, et sa clôture
-réflexive et transitive~$\red[\beta]$ est confluente : si
-$N\red[\beta]N_1$ et $N\red[\beta]N_2$, il existe~$N'$ tel que
-$N_1\red[\beta]N'$ et $N_2\red[\beta]N'$. Si les deux descendants
-sont bêta-normaux, ces dernières réductions ont zéro pas ; les formes
-normales sont donc égales à renommage des variables liées près.
-La terminaison concerne la réduction en un pas, non sa clôture réflexive.
-Nous ne prouvons ci-dessous la confluence que pour la réduction bêta ;
-aucune affirmation de confluence pour l'ensemble plus grand des
-conversions de preuves n'est nécessaire.
+Comment savons-nous que différentes manières d'exécuter un calcul produisent
+la \emph{même} valeur ? Jusqu'ici nous savons seulement (par conservation des
+types) que toutes les valeurs produites ont le même type. Le $\lambd$-calcul
+typé possède une autre propriété importante : il est \emph{confluent} ou
+\emph{Church-Rosser}. Si $N \red N_1$ et $N \red N_2$, alors il existe un
+terme~$N'$ tel que $N_1 \red N'$ et $N_2 \red N'$. Rappelons que $N \red N'$
+signifie que $N'$ résulte de zéro ou plusieurs étapes de $\redone$-réduction.
+Si $N_1$ est en forme normale, alors le seul terme $N'$ tel que $N_1 \red N'$
+est $N_1$ lui-même (en zéro étapes de $\redone$-réduction). Il s'ensuit que si
+$N_1$ et $N_2$ sont tous deux en forme normale, alors $N_1 = N' = N_2$.
+Autrement dit, puisque $\red$ est fortement normalisante, toute manière de
+réduire un terme finit par aboutir à une forme normale. Puisque $\red$ est
+Church-Rosser, deux formes normales quelconques sont égales. Par conséquent,
+le calcul dans le $\lambd$-calcul typé termine toujours et la valeur (forme
+normale) est la même quelle que soit la manière dont le calcul se déroule.
 
-\begin{prop}[Propriété locale de Church--Rosser pour la réduction bêta]
-Si $N\redone[\beta]N_1$ et $N\redone[\beta]N_2$, il existe~$N'$ tel que $N_1\red[\beta]N'$ et $N_2\red[\beta]N'$.
+Prouver qu'une relation est confluente est généralement difficile. Cependant,
+nous pouvons facilement établir la condition plus faible suivante :
+
+\begin{prop}[Propriété faible de Church-Rosser]
+Si $N \redone N_1$ et $N \redone N_2$, alors il existe un terme $N'$ tel que
+$N_1 \red N'$ et $N_2 \red N'$.
 \end{prop}
-\begin{proof}
-  Deux redex situés dans des sous-termes disjoints
-  se contractent dans l'un ou l'autre ordre et
-  aboutissent au même terme, à renommage des variables
-  liées près. Si le redex intérieur se trouve dans une
-  partie recopiée par la contraction extérieure, on
-  contracte ensuite \emph{toutes} ses copies résiduelles ;
-  s'il se trouve dans une partie éliminée, aucune
-  contraction résiduelle n'est nécessaire.
-  Par exemple, dans $\proj{1}{\pair{O_1}{O_2}}$,
-  une réduction à l'intérieur de~$O_1$ se retrouve
-  après projection dans~$O_1'$ ; une réduction à
-  l'intérieur de~$O_2$ est effacée par la projection,
-  et les deux chemins atteignent~$O_1$.
 
-  Les autres cas des contractions bêta principales se traitent par le
-  même argument de résidus : on contracte toutes les copies conservées
-  du redex intérieur et aucune de ses copies effacées.
+\begin{proof}
+  Les deux termes $N_1$ et $N_2$ résultent de $N$ en remplaçant respectivement
+  le redex $M_1$ ou $M_2$ par son réduit. Les redex $M_1$ et $M_2$ sont des
+  sous-termes de $N$ et ne peuvent donc se chevaucher. Cela signifie que soit
+  l'un est un sous-terme de l'autre, soit ils apparaissent en des endroits
+  distincts sans chevauchement dans $N$. Considérons ce dernier cas : $N$ est
+  de la forme $N(M_1,M_2)$. Remplacer $M_1$ par son réduit $M_1'$ donne $N_1$
+  qui est $N(M_1',M_2)$, et remplacer $M_2$ par son réduit $M_2'$ donne $N_2$
+  qui est $N(M_1,M_2')$. Les deux se réduisent en $N(M_1',M_2')$. Pour l'autre
+  cas, supposons que $M_2$ est un sous-terme de~$M_1$ (l'autre cas est
+  symétrique) et distinguons les cas selon le type de redex qu'est $M_1$. Par
+  exemple, si $M_1 \ident \proj{1}{\pair{O_1}{O_2}}$, il se réduit en $O_1$.
+  Si $M_2$ est un sous-terme de $O_1$, alors convertir $M_2$ donne $O_1'$.
+  Ainsi convertir $M_1$ d'abord puis $M_2$ donne $O_1'$. Mais convertir $M_2$
+  d'abord donne $\proj{1}{\pair{O_1'}{O_2}}$ et cela se réduit aussi en~$O_2$.
 \end{proof}
 
 \begin{lem}[Lemme de Newman]
-  Si $\redone[\beta]$ est fortement normalisante et localement
-  confluente, sa clôture réflexive et transitive~$\red[\beta]$
-  est confluente.
+Si $\red$ est fortement normalisante et possède la propriété faible de
+Church-Rosser, elle est confluente.
 \end{lem}
-\begin{proof}
-  Procédons par récurrence bien fondée sur la relation
-  $\redone[\beta]$, possible grâce à la normalisation forte.
-  Soient deux suites issues de~$N$ :
-  \begin{align*}
-    N &= N_0' \redone[\beta] N_1' \redone[\beta] \dots
-      \redone[\beta] N_k',\\
-    N &= N_0'' \redone[\beta] N_1'' \redone[\beta] \dots
-      \redone[\beta] N_l''.
-  \end{align*}
-  Si l'une est vide, l'extrémité de l'autre
-  est déjà un réduit commun.
-  Sinon, leurs premiers pas
-  donnent $N\redone[\beta] N_1$ et $N\redone[\beta] N_2$.
-  Par confluence locale, $N_1$ et $N_2$ ont un réduit
-  commun~$R$. L'hypothèse de récurrence appliquée
-  à~$N_1$ et à~$N_2$ raccorde chaque suite initiale
-  à un descendant de~$R$ ; appliquée ensuite à~$R$,
-  elle raccorde ces deux descendants. Les extrémités
-  des deux suites issues de~$N$ ont donc un réduit commun.
-\end{proof}
 
-Le théorème de normalisation forte et la propriété locale
-précédente donnent ainsi la confluence pour les contractions bêta
-principales. Chaque terme bien typé a une
-forme normale unique à renommage des variables liées près.
-Cette unicité concerne la relation de réduction fixée ;
-ajouter d'autres conversions requiert de vérifier de
-nouveau les hypothèses de confluence.
+\begin{proof}
+  Puisque $\red$ est fortement normalisante, toute suite de réductions aboutit
+  à une forme normale. Les formes normales sont uniques si et seulement si
+  $\red$ est confluente. Supposons donc qu'un terme $N$ possède deux formes
+  normales distinctes $N'$ et $N''$, résultats des suites de réductions
+  \begin{align*}
+  N & = N_1' \redone N_2' \redone \dots \redone N_k' = N' \text{ et}\\
+  N & = N_1'' \redone N_2'' \redone \dots \redone N_l'' = N''
+  \end{align*}
+  (La suite de réductions doit être de longueur $>0$, sinon $N$ serait déjà en
+  forme normale.)
+
+  Si $N_1' = N_1''$, alors il possède deux formes normales distinctes ($N'$ et
+  $N''$). Si $N_1' \neq N_1''$, alors par propriété faible de Church-Rosser
+  il existe un $N'''$ tel que $N_1' \red N'''$ et $N_1'' \red N'''$. Puisque
+  $N' \neq N''$, on a soit $N''' \neq N'$, soit $N''' \neq N''$.
+  Par conséquent, soit $N_1'$ soit $N_1''$ possède deux formes normales
+  distinctes. Nous avons montré que si $N$ possède deux formes normales
+  distinctes, il existe un $N_1$ tel que $N \redone N_1$ et $N_1$ possède
+  deux formes normales distinctes. De toute évidence, nous pouvons continuer
+  et produire $N \redone N_1 \redone N_2 \redone \dots$, ce qui est
+  impossible car $\redone$ est fortement normalisante.
+\end{proof}
 
 \end{document}

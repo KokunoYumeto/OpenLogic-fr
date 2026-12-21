@@ -94,20 +94,21 @@ Les réciproques du \olref{thm:soundschemas} ne valent pas en général :
 le fait qu'un modèle vérifie un schéma n'implique pas que sa
 relation d'accessibilité possède la propriété correspondante.
 Pour \Ax{T} et la réflexivité, considérons d'abord un modèle
-où le schéma échoue : posons $W = \{w\}$,
-$R = \emptyset$ et $V(p) = \emptyset$. La relation $R$
+où le schéma échoue : posons $W = \{w\}$
+et $V(p) = \emptyset$. La relation $R$
 n'est pas réflexive; pourtant $\mSat{M}{\Box p}[w]$ et
 $\mSat/{M}{p}[w]$, si bien que cette instance de \Ax{T}
 est fausse dans~$\mModel{M}$. D'autres instances, par exemple
 $\Box \lnot p \lif \lnot p$, y sont vraies. Il est moins
 immédiat de construire un modèle non réflexif~$\mModel{M}$
 où \emph{toutes les instances par substitution} de~\Ax{T}
-sont vraies. De tels modèles existent néanmoins :
+sont vraies dans~$\mModel{M}$. De tels modèles existent néanmoins :
 
 \begin{prop}\ollabel{prop:reflexive}
   Soit $\mModel{M} = \tuple{W, R, V}$ un modèle tel que
-  $W = \{u, v\}$ et $R = \{(u,v),(v,u)\}$ : les deux mondes
-  sont reliés l'un à l'autre, mais aucun à lui-même. Supposons
+  $W = \{u, v\}$ où les deux mondes $u$ et $v$ sont reliés
+  par $R$ (c'est-à-dire que l'on a à la fois $Ruv$ et $Rvu$),
+  mais aucun n'est relié à lui-même. Supposons
   en outre que, pour tout $p$,
   $u \in V(p) \Leftrightarrow v \in V(p)$. Alors :
   \begin{enumerate}
@@ -142,7 +143,7 @@ est \emph{faiblement dense} si, chaque fois que $Ruv$, il existe
 un monde~$w$ « entre » $u$ et~$v$. En un certain sens, la
 densité faible inverse la transitivité : dans une relation
 transitive, si l'on peut atteindre $v$ depuis~$u$ en passant
-par~$w$, on peut aussi l'atteindre directement; dans une
+par~$w$, on peut aussi atteindre $v$ depuis $u$ directement; dans une
 relation faiblement dense, si l'on peut atteindre $v$
 directement depuis~$u$, on peut également y parvenir en passant
 par un certain monde~$w$. Une relation est

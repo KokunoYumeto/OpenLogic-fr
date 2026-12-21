@@ -10,12 +10,12 @@
 \olsection{Les fonctions représentables dans $\Th{Q}$ sont calculables}
 
 Nous allons démontrer que toute fonction représentable dans~$\Th{Q}$
-est calculable. Il nous faut d'abord établir un lemme sur ces
-fonctions.
+est calculable. Il nous faut d'abord établir un lemme sur les
+fonctions représentables dans~$\Th{Q}$.
 
 \begin{lem}\ollabel{lem:rep-q}
   Si $f(x_0,\dots,x_k)$ est représentable dans~$\Th{Q}$, il existe
-  une !!{formula}~$!A_f(x_0,\dots,x_k,y)$ telle que
+  une !!{formula}~$!A(x_0,\dots,x_k,y)$ telle que
   \[
   \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
   \quad\text{ssi}\quad m = f(n_0, \dots, n_k).
@@ -32,7 +32,6 @@ fonctions.
   \olref[int]{defn:representable-fn}\olref[int]{defn:rep:a},
   $\Th{Q} \Proves !A_f(\num{n_0},\dots,\num{n_k},\num{l})$.
   D'après la \olref[int]{defn:representable-fn}\olref[int]{defn:rep:b},
-  $\Th{Q}$ démontre aussi
   $\lforall[y][(!A_f(\num{n_0},\dots,\num{n_k},y)\lif\num{l}=y)]$.
   En appliquant les règles logiques à cet énoncé et à l'hypothèse
   $\Th{Q} \Proves !A_f(\num{n_0},\dots,\num{n_k},\num{m})$,
@@ -55,17 +54,16 @@ Toute fonction représentable dans $\Th{Q}$ est calculable.
 
 \begin{proof}
 Commençons par l'idée intuitive. Pour calculer~$f$, énumérons
-toutes les !!{derivation}s possibles dans le langage de
+toutes les !!{derivation}s possibles~$\delta$ dans le langage de
 l'arithmétique; cette énumération peut se faire mécaniquement.
-Pour chacune, vérifions si elle démontre, à partir des axiomes
-de~$\Th{Q}$, !!a{formula} de la forme
-$!A_f(\num{n_0},\dots,\num{n_k},\num{m})$, où $!A_f$ représente
-$f$ comme dans le \olref{lem:rep-q}. Si oui, alors
+Pour chacune, vérifions s'il s'agit d'!!a{derivation} d'!!a{formula}
+de la forme $!A_f(\num{n_0},\dots,\num{n_k},\num{m})$ (la !!{formula}
+représentant $f$ dans~$\Th{Q}$ du \olref{lem:rep-q}). Si oui, alors
 $m=f(n_0,\dots,n_k)$ d'après le \olref{lem:rep-q}, et nous avons
 trouvé la valeur de~$f$. La recherche s'arrête, car
 $\Th{Q} \Proves !A_f(\num{n_0},\dots,\num{n_k},
-\num{f(n_0,\dots,n_k)})$; nous rencontrerons donc une
-!!{derivation} appropriée.
+\num{f(n_0,\dots,n_k)})$; nous finirons donc par trouver un~$\delta$
+approprié.
 
 Cette description n'est pas encore tout à fait précise : notre
 procédure manipule des !!{derivation}s et des !!{formula}s, et
@@ -77,9 +75,7 @@ Nous avons aussi défini un modèle précis de calcul, celui des
 fonctions récursives générales. La relation
 $\Prf[\Th{Q}](d,y)$, qui vérifie qu'un code~$d$ est un témoin de
 preuve, à partir des axiomes de~$\Th{Q}$, de la !!{formula} de
-numéro de G\"odel~$y$, est récursive primitive. Ici, les
-prémisses de ce test sont les huit axiomes de~$\Th{Q}$, et non
-l'ensemble déjà clos de tous ses théorèmes. Les autres fonctions
+numéro de G\"odel~$y$, est récursive primitive. Les autres fonctions
 récursives primitives dont nous aurons besoin sont $\fn{num}$
 (\olref[art][trm]{prop:num-primrec}) et $\fn{Subst}$
 (\olref[art][sub]{prop:subst-primrec}). Elles permettront de
@@ -95,39 +91,28 @@ L'expression est compliquée, mais cette fonction donne simplement
 $A(n_0,\dots,n_k,m)=\Gn{!A_f(\num{n_0},\dots,\num{n_k},\num{m})}$.
 
 Considérons maintenant la relation $R(n_0,\dots,n_k,s)$, vraie si
-$s$ code un couple dont la première composante $(s)_0$ est un
-témoin de preuve, à partir des axiomes de~$\Th{Q}$, de
-$!A_f(\num{n_0},\dots,\num{n_k},\num{(s)_1})$. On pose
-\begin{multline*}
-R(n_0,\dots,n_k,s) \quad\text{ssi}\quad
-\fn{SeqCode}(s)\land \len{s}=2\\
-\land \Prf[\Th{Q}]((s)_0,A(n_0,\dots,n_k,(s)_1)).
-\end{multline*}
-Si nous trouvons un~$s$ vérifiant $R(n_0,\dots,n_k,s)$, nous
-obtenons la paire $((s)_0,(s)_1)$ : son premier élément code un
-témoin de preuve de
-$!A_f(\num{n_0},\dots,\num{n_k},\num{(s)_1})$ à partir
-des axiomes de~$\Th{Q}$, et son second élément est la valeur
-cherchée. Chercher~$s$ revient donc à chercher les nombres $d$
-et $m$ de l'argument informel. Une fonction calculable qui trouve
-un tel~$s$ se définit par minimisation régulière. En effet,
-$R$ possède toujours un témoin : pour tous $n_0,\dots,n_k$,
+$(s)_0$ est le numéro de G\"odel d'!!a{derivation}, à partir de~$\Th{Q}$, de
+$!A_f(\num{n_0},\dots,\num{n_k},\num{(s)_1})$ :
+\[
+R(n_0, \dots, n_k, s) \quad\text{ssi}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+Si nous pouvons trouver un~$s$ vérifiant $R(n_0,\dots,n_k,s)$, nous
+avons trouvé une paire de nombres --- $(s)_0$ et~$(s)_1$ --- telle que
+$(s)_0$ est le numéro de G\"odel d'!!a{derivation} de
+$A_f(\num{n_0},\dots,\num{n_k},(s)_1)$. Chercher~$s$ revient donc à
+chercher les nombres $d$ et $m$ de l'argument informel. Une fonction
+calculable qui trouve un tel~$s$ se définit par minimisation régulière.
+Remarquons que $R$ est régulière : pour tous $n_0$, \dots, $n_k$,
 il existe un témoin de preuve~$\delta$ attestant
 $\Th{Q} \Proves !A_f(\num{n_0},\dots,\num{n_k},
 \num{f(n_0,\dots,n_k)})$, de sorte que $R(n_0,\dots,n_k,s)$
 est vraie pour
 $s=\tuple{\Gn{\delta},f(n_0,\dots,n_k)}$.
-Nous pouvons donc écrire
+Nous pouvons donc écrire $f$ comme
 \[
 f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
 \]
 \end{proof}
-
-\begin{explain}
-Le test d'un témoin utilise la liste finie des axiomes de
-$\Th{Q}$ et les règles du calcul. C'est cette vérification
-de preuves qui permet de chercher la valeur de~$f$ sans disposer
-d'une procédure de décision pour les théorèmes de~$\Th{Q}$.
-\end{explain}
 
 \end{document}

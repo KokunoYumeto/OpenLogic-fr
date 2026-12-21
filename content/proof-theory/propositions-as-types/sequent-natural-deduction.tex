@@ -11,24 +11,21 @@
 \olsection{Déduction naturelle en séquents}
 
 Nous écrivons $\Gamma \Sequent !A$ lorsqu'il existe
-une dérivation en déduction naturelle de conclusion $!A$
-dont les hypothèses non déchargées sont parmi celles de~$\Gamma$.
-Le contexte peut donc contenir des hypothèses inutilisées.
-Lorsque $\Gamma$ est vide, nous écrivons $\Sequent !A$.
+une dérivation en déduction naturelle ayant $\Gamma$ comme
+hypothèses non déchargées et $!A$ comme conclusion ; ou
+$\Sequent !A$ lorsque $\Gamma$ est vide.
 
 La notation $\Gamma, !A_1, \dots, !A_n$ désigne
 $\Gamma \cup \{!A_1, \dots, !A_n\}$ ;
 $\Gamma, \Delta$ désigne $\Gamma \cup \Delta$.
-Il s'agit ici d'ensembles d'hypothèses : leur réunion n'additionne
-pas des multiplicités.
 
-Si $\Gamma \Sequent !A \land !B$, il existe une dérivation
-dont les hypothèses non déchargées sont parmi~$\Gamma$
-et dont la formule finale est $!A \land !B$.
-En appliquant $\Elim{\land}$ à la fin, on obtient une
-dérivation de $!A$ à partir des mêmes hypothèses disponibles.
-Autrement dit, $\Gamma \Sequent !A \land !B$ entraîne
-$\Gamma \Sequent !A$. L'autre projection donne~$!B$ :
+Observons que lorsque nous avons $\Gamma \Sequent !A \land !A$,
+ce qui signifie que nous avons une dérivation ayant $\Gamma$ comme
+hypothèses non déchargées et $!A \land !A$ comme formule finale,
+alors en appliquant $\Elim{\land}$ en bas, nous pouvons obtenir une
+dérivation ayant les mêmes hypothèses non déchargées et $!A$ comme
+conclusion. Autrement dit, si $\Gamma \Sequent !A \land !B$, alors
+$\Gamma \Sequent !A$.
 \begin{prooftree}
   \Axiom$\Gamma \fCenter !A \land !B$
   \RightLabel{$\Elim{\land}$}
@@ -41,11 +38,11 @@ $\Gamma \Sequent !A$. L'autre projection donne~$!B$ :
 L'étiquette $\Elim{\land}$ rappelle la règle correspondante
 de la déduction naturelle.
 
-De même, $\Gamma, !A \Sequent !B$ indique une dérivation
-de~$!B$ dont les hypothèses non déchargées sont parmi
-$\Gamma, !A$. Appliquer $\Intro{\lif}$ permet de décharger
-les occurrences distinguées de l'hypothèse $!A$.
-On obtient une dérivation à partir de~$\Gamma$ de conclusion
+De même, supposons que nous ayons $\Gamma, !A \Sequent !B$,
+ce qui signifie que nous avons une dérivation ayant $\Gamma, !A$
+comme hypothèses non déchargées et $!B$ comme formule finale.
+Si nous appliquons la règle $\Intro{\lif}$, nous obtenons une
+dérivation ayant $\Gamma$ comme hypothèses non déchargées et
 $!A \lif !B$, c'est-à-dire $\Gamma \Sequent !A \lif !B$.
 Cette notation rend explicite la décharge des hypothèses :
 \begin{prooftree}
@@ -114,32 +111,19 @@ Ces règles définissent un calcul qui décrit l'existence
 de dérivations en déduction naturelle.
 On peut aussi les lire comme une autre notation pour
 ces dérivations : chaque étape indique la formule dérivée
-et les hypothèses disponibles à partir desquelles elle est dérivée.
-Les contextes présentés ci-dessus sont des ensembles de formules ;
-pour suivre les décharges individuelles et leur traduction en
-termes, on étiquette les hypothèses par des variables distinctes,
-comme dans la présentation suivante du chapitre.
+et les hypothèses non déchargées à partir desquelles elle a été dérivée.
 
-Voici un exemple :
 \begin{prooftree}
-  \Axiom$!B \fCenter !B$
-  \Axiom$!B \fCenter !B$
   \Axiom$!A \fCenter !A$
-  \RightLabel{\Intro{\lor}[1]}
-  \UnaryInf$!A \fCenter !A \lor (!A \lif \lfalse)$
-  \RightLabel{\Elim{\lif}}
-  \BinaryInf$!A, !B \fCenter \lfalse$
-  \RightLabel{\Intro{\lif}}
-  \UnaryInf$!B \fCenter !A \lif \lfalse$
-  \RightLabel{\Intro{\lor}[2]}
-  \UnaryInf$!B \fCenter !A \lor (!A \lif \lfalse)$
-  \RightLabel{\Elim{\lif}}
-  \BinaryInf$!B \fCenter \lfalse$
-  \RightLabel{\Intro{\lif}}
+  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom $!B \fCenter !B$
+  \BinaryInf$!A, !B\lif \fCenter \lfalse$
+  \UnaryInf$(!B \fCenter !A \lif \lfalse$
+  \UnaryInf$( !B \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom$(!B \fCenter !B$
+  \BinaryInf$(!B \fCenter \lfalse$
   \UnaryInf$\fCenter !B \lif \lfalse$
 \end{prooftree}
 où $!B$ abrège $(!A \lor (!A \lif \lfalse))\lif \lfalse$.
-En lisant $\lnot !C$ comme $!C \lif \lfalse$, on reconnaît
-dans la conclusion la double négation du tiers exclu.
 
 \end{document}

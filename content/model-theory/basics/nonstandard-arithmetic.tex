@@ -9,22 +9,6 @@
 \olfileid[fr]{mod}{bas}{nsa}
 \section{Modèles non standards de l'arithmétique}
 
-On construit des modèles non standards de l'arithmétique vraie,
-puis on détermine le type d'ordre de leurs réduits dénombrables
-au langage de l'ordre.
-
-
-
-
-
-
-
-
-
-
-
-
-
 \begin{defn}
 Soit $\Lang{L_N}$ le !!{language} de l'arithmétique, constitué d'une
 !!{constant} $\Obj{0}$, d'un !!{predicate} binaire $<$, d'un
@@ -60,23 +44,19 @@ la théorie
 \[
 \Theory{N} \cup \Setabs{\num{n} < c}{n \in \Nat}.
 \]
-Elle est finiment satisfaisable : pour toute partie finie, on peut
-interpréter la nouvelle constante dans le modèle standard par un
-nombre supérieur à tous les indices des numéraux qui y apparaissent.
-La compacité fournit donc un modèle $\Struct{M}$, que le théorème
-de Löwenheim--Skolem descendant permet de choisir !!{enumerable}.
-Notons $\Domain{M}$ son domaine. Les interprétations des symboles
-non logiques de $\Lang{L_N}$ sont
+La théorie est finiment satisfaisable; par compacité, elle possède donc
+un modèle $\Struct{M}$, que l'on peut choisir !!{enumerable} d'après le
+théorème de Löwenheim--Skolem descendant. En notant $\Domain{M}$ le domaine de $\Struct{M}$,
+laissons $\Struct{M}$ interpréter les constantes non logiques de $\Lang{L}$ par
 $\mathbf{z} = \Assign{\Obj{0}}{M} \in \Domain{M}$,
-$ {\prec} = \Assign{<}{M} \subseteq \Domain{M}^2$,
+${\prec} = \Assign{<}{M} \subseteq M^2$,
 $* = \Assign{\prime}{M} \colon \Domain{M} \to \Domain{M}$,
 et $\oplus = \Assign{+}{M}, \otimes = \Assign{\times}{M} \colon
 \Domain{M}^2 \to \Domain{M}$.
 Pour chaque $x \in \Domain{M}$, nous notons $x^*$ l'élément de
 $\Domain{M}$ obtenu en appliquant~$*$ à $x$.
 
-Supposons que $h$ soit un isomorphisme de $\Struct{N}$ sur le réduit
-de $\Struct{M}$ au langage arithmétique. Par surjectivité, il existerait
+Or, si $h$ était un isomorphisme de $\Struct{N}$ et $\Struct{M}$, il existerait
 $n \in \Nat$ tel que $h(n) = \Assign{c}{M}$. Soit $s$ une assignation
 dans $\Struct{N}$ telle que $s(x) = n$. Alors
 $\Sat{N}{\eq[\num{n}][x]}[s]$ et, d'après la preuve du
@@ -85,8 +65,7 @@ $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$.
 Il s'ensuivrait que
 $\Assign{c}{M} = \mathbf{z}^{*\cdots *}$, où $*$ est appliqué $n$ fois.
 Cela est impossible, puisque $\Sat{M}{\num{n} < c}$ et que $\prec$
-est irréflexive. Le réduit de $\Struct{M}$ est donc non standard;
-dans la suite, nous le désignons aussi par $\Struct{M}$.
+est irréflexive. Ainsi, $\Struct{M}$ est non standard.
 \end{proof}
 
 \begin{prob}
@@ -95,19 +74,16 @@ seulement s'il n'existe aucune chaîne descendante infinie pour~$R$,
 c'est-à-dire aucun $x_0$, $x_1$, $x_2$,~\dots dans $X$ tel que
 $\dots x_2Rx_1Rx_0$.
 En supposant que la théorie des ensembles de Zermelo--Fraenkel~$ZF$
-est cohérente, montrer qu'elle possède des modèles non bien fondés,
-c'est-à-dire des modèles $\mathfrak{M}$ pour lesquels il existe
-extérieurement une suite $\dots x_2 \in x_1 \in x_0$.
-Ici, l'appartenance désigne la relation interprétée dans le modèle;
-la suite extérieure ne contredit pas l'axiome de fondation tel
-que le modèle l'interprète.
+est cohérente, montrer qu'il existe des modèles non bien fondés de $ZF$,
+c'est-à-dire des modèles $\mathfrak{M}$ tels que
+$\dots x_2 \in x_1 \in x_0$.
 \end{prob}
 
-Soit $\Struct{M}$ un modèle non standard quelconque de
-$\Theory{N}$, comme celui du \olref{thm:non-std}. Il est
-donc élémentairement équivalent au modèle standard. Les propriétés
-suivantes détermineront le type d'ordre de son domaine lorsque
-$\Struct{M}$ est !!{enumerable}.
+Comme le modèle non standard $\Struct{M}$ du \olref{thm:non-std} est
+élémentairement équivalent au modèle standard, on peut déduire un certain
+nombre de propriétés de $\Struct{M}$. Le reste de cette section est consacré
+à cette tâche, qui nous permettra d'obtenir une caractérisation précise des
+modèles non standards !!{enumerable}s de $\Theory{N}$.
 
 \begin{enumerate}
 \item Aucun élément de $\Domain{M}$ n'est strictement inférieur
@@ -119,17 +95,15 @@ $\Struct{M}$ est !!{enumerable}.
   et deux éléments distincts de $\Domain{M}$ sont toujours comparables.
 \item L'élément $\mathbf{z}$ est le plus petit élément de $\Domain{M}$
   pour $\prec$.
-\item Tout élément de $\Domain{M}$ précède son successeur pour~$*$,
-  et $x^*$ est le plus petit élément de $\Domain{M}$ strictement
-  supérieur à $x$.
+\item Tout élément de $\Domain{M}$ est $\prec$-inférieur à son successeur pour~$*$,
+  et $x^*$ est le $\prec$-plus petit élément de $\Domain{M}$ supérieur à $x$.
 \item $\Struct{M}$ contient un segment initial de l'ordre $\prec$
   isomorphe à $\Nat$ : $\mathbf{z}, \mathbf{z}^*, \mathbf{z}^{**}, \dots$.
   On l'appelle la \emph{partie standard} de $\Domain{M}$.
   Tout autre élément de $\Domain{M}$ est \emph{non standard}.
   Il existe nécessairement des éléments non standards dans
-  $\Domain{M}$; sinon, l'application qui envoie chaque naturel
-  sur l'interprétation de son numéral serait un isomorphisme,
-  contrairement au \olref{thm:non-std}.
+  $\Domain{M}$, sinon la fonction $h$ de la preuve du
+  \olref{thm:non-std} est un isomorphisme.
   Nous utilisons $n, m, \dots$ comme !!{variable}s parcourant cette
   partie standard de $\Struct{M}$.
 \item Tout élément non standard est supérieur à tous les éléments
@@ -141,7 +115,7 @@ $\Struct{M}$ est !!{enumerable}.
   et ce !!{sentence} est donc aussi vrai dans le modèle non standard.
   Si $z \in \Domain{M}$ est distinct de tous les éléments standards,
   il est ainsi \emph{supérieur} à chacun d'eux.
-\item Tout élément $x$ de $\Domain{M}$ autre que $\mathbf{z}$ est
+\item Tout élément de $\Domain{M}$ autre que $\mathbf{z}$ est
   le successeur pour~$*$ d'un unique élément de $\Domain{M}$,
   que nous notons $^*x$. Si $x = y^*$, alors $x$ et $y$ sont tous
   deux standards dès que l'un l'est, et tous deux non standards
@@ -157,36 +131,33 @@ $\Struct{M}$ est !!{enumerable}.
   $\Sat{N}{\lforall[x][\lforall[y][(x < y \lif (x' < y \lor x' =
       y))]]}$, on a $x^* \prec y$ ou $x^* = y$. L'égalité est
   impossible, car elle entraînerait $x \approx y$; ainsi,
-  $x^* \prec y$. De même, si $x \prec y$ et $x \not\approx y$,
-  alors $x \prec {^*y}$.
-  En répétant ces observations un nombre fini de fois, on obtient
-  que tout $w \approx x$ précède tout $v \approx y$ pour $\prec$.
-  Chaque bloc \emph{non standard} $[x]$ forme une chaîne infinie
-  dans les deux sens :
+  $x \prec y$. De même, si $x \prec y$ et $x \not\approx y$,
+  alors $x \prec {^*y}$. Par conséquent, si $x \prec y$ et
+  $x \not\approx y$, alors tout $w \approx x$ est $\prec$-inférieur
+  à tout $v \approx y$. En conséquence, chaque bloc $[x]$ forme une
+  chaîne infinie dans les deux sens :
   \[
   \cdots \prec  {^{**}x} \prec {^*}x \prec x \prec x^* \prec x^{**}
   \prec \cdots
   \]
   On l'appelle une chaîne de type $Z$, car elle a le type d'ordre
-  des entiers relatifs. Le bloc standard a, quant à lui, le type
-  d'ordre des naturels.
-\item L'ordre $\prec$ induit un ordre sur les blocs distincts :
-  si $x \prec y$ et $x \not\approx y$, le bloc de $x$ précède
+  des entiers relatifs.
+\item L'ordre $\prec$ peut être relevé aux blocs :
+  si $x \prec y$, le bloc de $x$ est inférieur à
   celui de $y$. Un bloc est \emph{non standard} s'il contient
   un élément non standard. Le bloc standard est le premier bloc.
 \item Il n'existe pas de plus petit bloc non standard. Si $y$ est
-  non standard, il existe un $x \prec y$ lui aussi non standard
+  non standard, il existe un $x \prec y$ où $x$ est lui aussi non standard
   tel que $x \not\approx y$. En effet, dans le modèle standard
   $\Struct{N}$, tout nombre admet une division par deux avec reste
   zéro ou un :
-  $\Sat{N}{\lforall[y][\lexists[x][(y = x + x \lor y = x + x +
+  $\Sat{N}{\lforall[y][\lforall[x][(y = x + x \lor y = x + x +
         \Obj{0}')]]}$.
   Par équivalence élémentaire, pour tout $y \in \Domain{M}$,
   il existe $x \in \Domain{M}$ tel que $x \oplus x = y$ ou
   $x \oplus x \oplus \mathbf{z}^*= y$.
   Si $x$ était standard, $y$ le serait aussi; donc $x$ est
-  non standard. Les lois de l'addition et de l'ordre donnent
-  alors $x \prec y$.
+  non standard.
   En outre, $x$ et $y$ appartiennent à des blocs distincts,
   c'est-à-dire $x \not\approx y$.
   Sinon, puisque le premier précède le second, il existerait un
@@ -195,9 +166,7 @@ $\Struct{M}$ est !!{enumerable}.
   $x \oplus n = x \oplus x$, d'où $x = n$ par simplification
   additive. Cette loi est vraie dans $\Struct{N}$, donc aussi
   dans $\Struct{M}$. Cela rendrait $x$ standard, contrairement
-  à l'hypothèse. Le cas $y = x \oplus x \oplus \mathbf{z}^*$
-  se traite de même : la simplification rendrait le successeur
-  de $x$ standard, donc $x$ également.
+  à l'hypothèse. Il en va de même si $y = x \oplus x \oplus \mathbf{z}^*$.
 \item Un raisonnement analogue montre qu'il n'existe pas de
   plus grand bloc.
 \item L'ordre des blocs est dense : si $[x]$ précède $[y]$,
@@ -207,10 +176,7 @@ $\Struct{M}$ est !!{enumerable}.
   de $x \oplus y$ par deux fournit un $u \in \Domain{M}$
   tel que $x \oplus y = u \oplus u$ ou
   $x \oplus y = u \oplus u \oplus \mathbf{z}^*$.
-  L'élément $u$ est la partie entière de la moyenne de $x$ et $y$.
-  Puisque ces éléments appartiennent à des blocs distincts,
-  ils ne sont pas voisins; les lois de l'ordre et de l'addition
-  placent donc $u$ strictement entre eux.
+  L'élément $u$ est la moyenne de $x$ et $y$, et se trouve donc entre eux.
   Considérons le cas $x \oplus y = u \oplus u$,
   l'autre étant analogue. Si $u \approx x$, il existerait un
   $n$ standard tel que
@@ -222,8 +188,8 @@ $\Struct{M}$ est !!{enumerable}.
   De même, $u \not\approx y$.
 \end{enumerate}
 
-Si $\Struct{M}$ est !!{enumerable}, ses blocs non standards forment
-un ordre linéaire dense dénombrable sans extrémités, isomorphe à celui des rationnels.
+Les blocs non standards sont donc ordonnés comme les rationnels : ils forment
+!!a{enumerable} ordre linéaire sans extrémités.
 Il s'ensuit que, pour deux modèles non standards !!{enumerable}s
 $\Struct{M}_1$ et $\Struct{M_2}$ de l'arithmétique vraie, les réduits
 au langage qui ne contient que $<$ et $=$ sont isomorphes.
@@ -247,9 +213,7 @@ de façons qui ne donnent pas des structures isomorphes.
 L'existence de modèles arithmétiques non isomorphes résulte aussi
 d'un théorème de Vaught : une théorie complète dans un langage
 dénombrable ne peut avoir exactement~2 modèles dénombrables
-à isomorphisme près. Le modèle standard et le modèle non standard
-déjà construit sont deux modèles non isomorphes de l'arithmétique
-vraie; il doit donc exister au moins un autre type d'isomorphisme.
+à isomorphisme près.
 
 \begin{prob}
 Montrer qu'un modèle non standard de l'arithmétique ne possède
@@ -270,8 +234,7 @@ abrège « $x$ est le prédécesseur immédiat de $y$ » :
 x<y \land \lnot \lexists[z][(x<z \land z < y)].
 \]
 À tout sous-ensemble définissable de $\Struct{N}$ correspond
-une formule $!A(x)$ de $\Lang{L}$, sans paramètres et dont seule
-la variable indiquée est libre. Pour une telle formule $!A$,
+une formule $!A(x)$ de $\Lang{L}$. Pour une telle formule $!A$,
 considérons le !!{sentence} $!D$ :
 \[
 \lexists[x][\lforall[y][\lforall[z][((x<y \land x<z \land \Obj{prc}(y,z)
@@ -281,24 +244,14 @@ Montrer que $\Sat{N}{!D}$ si et seulement si le sous-ensemble de
 $\Struct{N}$ défini par $!A$ est fini ou cofini.
 
 Soit maintenant $\Struct{M}$ un modèle non standard élémentairement
-équivalent à $\Struct{N}$, dans ce seul langage de l'ordre.
-Choisissons un élément non standard $a \in \Domain{M}$, puis
-des éléments $b, c \in \Domain{M}$ supérieurs à $a$ tels que
-$b$ soit le prédécesseur immédiat de~$c$.
-Il existe un automorphisme $h$ de la structure d'ordre
-$\Struct{M}$ tel que $h(b)=c$; on translate d'un pas leur bloc
-non standard et on laisse les autres blocs fixes. Pourquoi
-cela donne-t-il un automorphisme ?
-Si $b$ satisfait $!A$, alors $c$ le satisfait également.
-Pourquoi l'absence de paramètres assure-t-elle cette invariance ?
-Il s'ensuit que $!D$ est vrai dans $\Struct{M}$, donc dans
-$\Struct{N}$. Le sous-ensemble de $\Struct{N}$ défini par $!A$
-est par conséquent fini ou cofini.
-
-Cette conclusion vaut aussi lorsqu'on autorise un nombre fini de
-paramètres standards : chacun est définissable sans paramètres
-dans l'ordre des naturels, et l'on peut remplacer ces paramètres
-par leurs définitions.
+équivalent à $\Struct{N}$. Si $a \in \Domain{M}$ est non standard,
+soient $b, c \in \Domain{M}$ supérieurs à $a$, et soit $b$ le
+prédécesseur immédiat de~$c$. Alors il existe un automorphisme $h$
+de $\Domain{M}$ tel que $h(b)=c$ (pourquoi ?). Par conséquent, si $b$
+satisfait $!A$, alors $c$ le satisfait aussi (pourquoi ?).
+Il s'ensuit que $!D$ est vrai dans $\Struct{M}$, et donc aussi dans
+$\Struct{N}$. Mais cela implique que le sous-ensemble de $\Struct{N}$
+défini par $!A$ est soit fini soit cofini.
 \end{prob}
 
 \end{document}

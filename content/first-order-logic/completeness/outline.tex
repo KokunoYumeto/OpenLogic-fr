@@ -54,8 +54,8 @@ $\lnot !B$, où $!B$ est atomique. On pourrait craindre que la
 construction de $\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ nous empêche
 de rendre $\lnot !B$ vraie. C'est ici que la cohérence de~$\Gamma$
 intervient : si $\lnot !B\in\Gamma$, alors $!B\notin\Gamma$,
-sinon $\Gamma$ serait incohérent. Or, si $!B\notin\Gamma$, notre
-construction donne
+sinon $\Gamma$ serait incohérent. Or, si $!B\notin\Gamma$, d'après
+notre construction de~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$,
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, donc
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !B}$. Jusque-là, tout va bien.
 
@@ -67,18 +67,17 @@ l'une des deux formules vraie, donc procéder comme si l'une d'elles
 appartenait à~$\Gamma$.
 
 Voici l'idée : ajoutons des !!{formula}s à~$\Gamma$ de façon
-(a) à conserver la cohérence de l'ensemble obtenu, (b) à décider
-chaque \iftag{FOL}{!!{sentence}}{!!{formula}}~$!A$ en y plaçant
-$!A$ ou $\lnot !A$, et (c) à faire en sorte que, s'il contient
-$!A\land !B$, il contienne
-aussi $!A$ et $!B$, tandis que, s'il contient $!A\lor !B$, il
-contienne au moins l'un des deux, etc. Poursuivons ces ajouts,
-éventuellement sans fin, et appelons $\Gamma^*$ l'ensemble formé de
-$\Gamma$ et de toutes les !!{formula}s ainsi
-ajoutées. La construction précédente fournira alors
+(a) à conserver la cohérence de l'ensemble obtenu, (b) à faire en sorte
+que pour tout !!{sentence} atomique possible~$!A$, soit $!A$ soit dans
+l'ensemble obtenu, soit $\lnot !A$ y soit, et (c) à faire en sorte que,
+s'il contient $!A\land !B$, il contienne aussi $!A$ et $!B$, tandis que,
+s'il contient $!A\lor !B$, au moins l'un de $!A$ ou $!B$ y soit aussi,
+etc. Poursuivons ces ajouts, éventuellement sans fin, et appelons
+$\Gamma^*$ l'ensemble de toutes les !!{formula}s ainsi ajoutées. La
+construction précédente fournira alors
 \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}
 dont nous pourrons démontrer par récurrence qu'elle satisfait
-\iftag{FOL}{tous les !!{sentence}s}{toutes les !!{formula}s}
+tous les énoncés
 de~$\Gamma^*$, et donc tout élément de~$\Gamma$ puisque
 $\Gamma\subseteq\Gamma^*$. Il se trouve qu'il suffit de garantir (a) et~(b).
 Un ensemble vérifiant~(b) est dit \emph{complet}. Notre tâche sera
@@ -89,8 +88,8 @@ et complet~$\Gamma^*$.
 Une difficulté subsiste. Si $\lexists[x][!A(x)]\in\Gamma$, nous
 voudrions choisir une !!{constant}~$c$ et ajouter $!A(c)$. Mais
 pourquoi cela serait-il toujours possible ? Notre langage ne contient
-peut-être que quelques !!{constant}s, et $\Gamma$ pourrait contenir
-$\lnot !A(c)$ pour chacune d'elles. Ajouter aussi $!A(c)$ rendrait
+peut-être que quelques !!{constant}s, et pour chacune d'elles nous
+avons $\lnot !A(c) \in \Gamma$. Ajouter aussi $!A(c)$ rendrait
 l'ensemble incohérent : nous ne saurions plus si $\Struct{M}$ doit
 rendre $!A(c)$ ou $\lnot !A(c)$ vraie. Il se peut même que le langage
 de~$\Gamma$ ne possède aucune constante, comme celui de la théorie
@@ -110,25 +109,25 @@ $\Obj c_i$ par~$i$, prenons comme domaine l'ensemble des constantes
 elles-mêmes. La !!{structure}~$\Struct M$ pourra alors attribuer
 chaque constante à elle-même : $\Assign{\Obj c_i}{M}=\Obj c_i$.
 Mais pourquoi ne pas aller jusqu'au bout ? Prenons pour
-$\Domain{M}$ l'ensemble de tous les \emph{termes clos} du langage !{}
+$\Domain{M}$ l'ensemble de tous les \emph{termes} du langage !{}
 Il existe alors une interprétation
 naturelle des symboles de fonction par des fonctions qui prennent des
 termes en arguments et produisent des termes en valeurs. Au symbole
-$\Obj f^n_i$, nous attribuons la fonction qui envoie les $n$ termes clos
-$t_1,\dots,t_n$ sur le terme $\Obj f^n_i(t_1,\dots,t_n)$.
+$\Obj f^n_i$, nous attribuons la fonction qui envoie les $n$ termes
+$t_1$, \dots,~$t_n$ sur le terme $\Obj f^n_i(t_1,\dots,t_n)$.
 
-Reste à traiter~$\eq$. Ce !!{predicate} a une interprétation fixée :
+Reste à traiter~$\eq$. Le !!{predicate}~$\eq$ a une interprétation fixée :
 $\Sat{M}{\eq[t][t']}$ si et seulement si
-$\Value{t}{M}=\Value{t'}{M}$. Si la valeur de chaque terme clos~$t$ est
+$\Value{t}{M}=\Value{t'}{M}$. Si la valeur d'un terme~$t$ est
 le terme~$t$ lui-même, la !!{structure} ne rendra vrai aucun
 !!{sentence} de la forme $\eq[t][t']$ à moins que $t$ et $t'$ ne
 soient un seul et même terme. Cela pose problème : presque toute
 théorie intéressante dans un langage comportant des !!{function}s a
-des théorèmes de la forme $\eq[t][t']$ pour des termes distincts ;
-par exemple, en arithmétique, $\eq[(\Obj 0+\Obj 0)][\Obj 0]$.
-Nous modifions donc le domaine de~$\Struct M$ : ses objets seront
-des classes de termes clos plutôt que des termes clos isolés. Deux termes
-appartiendront à la même classe lorsque les égalités de~$\Gamma^*$
+des théorèmes de la forme $\eq[t][t']$ où $t$ et $t'$ ne sont pas le
+même terme ; par exemple, en arithmétique, $\eq[(\Obj 0+\Obj 0)][\Obj 0]$.
+Nous modifions donc le domaine de~$\Struct M$ : au lieu d'utiliser des
+termes comme objets dans~$\Domain{M}$, nous utilisons des ensembles de
+termes, chacun contenant tous les termes que les énoncés de~$\Gamma$
 exigent qu'ils aient la même valeur. Si $\Gamma$ est une théorie
 arithmétique, l'une de ces classes contiendra par exemple
 $\Obj 0$, $(\Obj 0+\Obj 0)$, $(\Obj 0\times\Obj 0)$, etc. Elle
@@ -159,7 +158,7 @@ Nous partirons alors de l'ensemble cohérent
 $\iftag{FOL}{\Gamma'}{\Gamma}$,\iftag{FOL}{ déjà saturé,}{} pour
 l'étendre en un ensemble~$\Gamma^*$
 \iftag{FOL}{saturé, cohérent et}{cohérent et} !!{complete}
-(\olref[lin]{lem:lindenbaum}). C'est cet ensemble qui servira à
+(\olref[lin]{lem:lindenbaum}). C'est cet ensemble~$\Gamma^*$ qui servira à
 définir notre
 \iftag{FOL}{modèle des termes~$\Struct M(\Gamma^*)$}{!!{valuation}~$\pAssign v(\Gamma^*)$}.
 \iftag{FOL}{Le domaine du modèle des termes est l'ensemble des termes

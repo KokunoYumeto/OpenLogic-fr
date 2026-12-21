@@ -7,15 +7,15 @@
 \begin{document}
 
 \olfileid[fr]{lam}{rep}{arf}
-\olsection{Fonctions arithmétiques \texorpdfstring{$\lambda$}{λ}-définissables}
+\olsection{Fonctions arithmétiques lambda-définissables}
 
 \begin{prop}
   \ollabel{prop:succ-ld}
-  La fonction successeur~$\Succ$ est $\lambda$-définissable.
+  La fonction successeur~$\Succ$ est lambda-définissable.
 \end{prop}
 
 \begin{proof}
-Un terme qui $\lambda$-définit la fonction successeur est
+Un terme qui lambda-définit la fonction successeur est
 \begin{align*}
   \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
   \intertext{Avec nos conventions, c'est une abréviation de}
@@ -51,16 +51,16 @@ c'est-à-dire $\num{n+1}$.
   \begin{align*}
     \fn{Succ}' & \ident \lambd[{n}][\lambd[fx][{n} f (f x)]]
   \end{align*}
-  $\lambda$-définit la fonction successeur. Expliquer pourquoi.
+  lambda-définit la fonction successeur. Expliquer pourquoi.
 \end{prob}
 
 \begin{prop}
   \ollabel{prop:add-ld}
-  La fonction d'addition~$\Add$ est $\lambda$-définissable.
+  La fonction d'addition~$\Add$ est lambda-définissable.
 \end{prop}
 
 \begin{proof}
-L'addition est $\lambda$-définie par les termes
+L'addition est lambda-définie par les termes
 \begin{align*}
   \fn{Add} & \ident \lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]]
 \intertext{ou, autrement,}
@@ -82,14 +82,14 @@ L'addition est $\lambda$-définie par les termes
 \intertext{Mais $\num{n} f x$ se réduit toujours à $f^n(x)$. Donc}
   \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
 \end{align*}
-Et puisque $\fn{Succ}$ $\lambda$-définit la fonction successeur, et que
+Et puisque $\fn{Succ}$ lambda-définit la fonction successeur, et que
 la fonction successeur appliquée $n$ fois à~$m$ donne $n+m$, ce terme
 se réduit à son tour à~$\num{n+m}$.
 \end{proof}
 
 \begin{prop}
   \ollabel{prop:mult-ld}
-  La multiplication est $\lambda$-définissable par le terme
+  La multiplication est lambda-définissable par le terme
   \[
   \fn{Mult} \ident \lambd[ab][\lambd[fx][a (b f) x]]
   \]
@@ -117,7 +117,7 @@ Mais il faut alors d'abord expliquer l'$\eta$-réduction.
 \end{editorial}
 
 \begin{prop}\ollabel{prop:mult-exp-ld}
-La multiplication et l'exponentiation peuvent être $\lambda$-définies
+La multiplication et l'exponentiation peuvent être lambda-définies
 par les termes
 \begin{align*}
   \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ et}\\

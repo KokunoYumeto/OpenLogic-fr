@@ -56,8 +56,8 @@ inductive suivante.
     $t_1 \sqsubseteq t_2$
     si et seulement
     si $t_1=t_2$.
-  \item Si
-    $t_2=[s_1 \circ s_2]$,
+  \item Si $t_2$ est
+    $[s_1 \circ s_2]$,
     alors
     $t_1 \sqsubseteq t_2$
     si et seulement
@@ -83,7 +83,7 @@ $\mathrm{a}
 =[\mathrm{b}\circ\mathrm{a}]$,
 ou
 $\mathrm{a}
-\sqsubseteq\mathrm{b}$,
+\sqsubseteq b$,
 ou
 $\mathrm{a}
 \sqsubseteq\mathrm{a}$.
@@ -119,33 +119,31 @@ pas encore démontré :
 chaque terme bien
 formé~$t$ est
 soit une lettre
-seule, soit de
-la forme
-$[s_1\circ s_2]$
-pour des termes
-bien formés
+seule, soit il existe
+des termes bien formés
 $s_1$ et $s_2$
 \emph{déterminés de
-manière unique}.
+manière unique} tels que
+$t=[s_1\circ s_2]$.
 Cette unicité
 signifie que si
 $t=[s_1\circ s_2]$,
-on ne peut pas
-avoir \emph{aussi}
-$t=[r_1\circ r_2]$
+il n'est pas
+\emph{aussi}
+$= [r_1\circ r_2]$
 avec $s_1\neq r_1$
 ou $s_2\neq r_2$.
 Sinon, la clause~(2)
 pourrait donner
 des réponses
 contradictoires :
-la décomposition
-$[s_1\circ s_2]$
-pourrait conduire
-à $t_1\sqsubseteq t_2$,
-alors que
-$[r_1\circ r_2]$
-conduirait à la
+en lisant $t_2$ comme
+$[s_1\circ s_2]$, on
+pourrait obtenir
+$t_1\sqsubseteq t_2$,
+alors qu'en lisant $t_2$ comme
+$[r_1\circ r_2]$, on
+obtiendrait la
 négation de
 $t_1\sqsubseteq t_2$.
 Avant
@@ -268,10 +266,10 @@ cette propriété.
   lettre seule,
   la condition est
   satisfaite.
-  Sinon, la définition
-  inductive impose
-  la forme
-  $t=[s_1\circ s_2]$
+  Supposons donc que $t$ ne soit pas
+  une lettre seule. La définition
+  inductive impose que $t$ soit
+  de la forme $[s_1\circ s_2]$
   pour certains
   termes bien formés
   $s_1$ et~$s_2$.
@@ -285,20 +283,18 @@ cette propriété.
   et $s_2=r_2$.
 
   Supposons donc
-  $t=[s_1\circ s_2]
-  =[r_1\circ r_2]$,
-  les quatre
-  sous-termes étant
-  bien formés.
+  $t=[s_1\circ s_2]$ et aussi
+  $t=[r_1\circ r_2]$ pour des termes
+  bien formés $s_1$, $s_2$, $r_1$, $r_2$.
+  Nous devons montrer que $s_1=r_1$ et $s_2=r_2$.
   Les termes $s_1$
   et $r_1$ doivent
   être identiques :
   sinon, l'un serait un préfixe propre de l'autre.
   Or la
   \olref[sti]{prop:initial}
-  l'interdit lorsque
-  les deux termes sont
-  bien formés.
+  l'interdit si $s_1$ et~$r_1$ sont
+  tous deux des termes bien formés.
   %
   %
   %
@@ -330,7 +326,7 @@ $[\dots]$ :
   \ollabel{defn:depth}
   La \emph{profondeur}
   d'un terme
-  bien formé~$t$,
+  bien formé,
   notée $f(t)$,
   est définie
   inductivement par
@@ -348,13 +344,13 @@ $[\dots]$ :
 Par exemple :
 \begin{align*}
   f([\mathrm{a}\circ\mathrm{b}])
-    &=\max(f(\mathrm{a}),f(\mathrm{b}))+1\\
+    &=\max(f(\mathrm{a}),f(\mathrm{b}))+1 = \\
     &=\max(0,0)+1=1,
       \text{ et}\\
   f([[\mathrm{a}\circ\mathrm{b}]
       \circ\mathrm{c}])
     &=\max(f([\mathrm{a}\circ\mathrm{b}]),
-           f(\mathrm{c}))+1\\
+           f(\mathrm{c}))+1 = \\
     &=\max(1,0)+1=2.
 \end{align*}
 
@@ -410,14 +406,14 @@ lecture donnerait
   g(s_1\circ s_2)
     &=\max(g(\mathrm{a}),
       g(\mathrm{b}\circ\mathrm{c}
-      \circ\mathrm{d}))+1\\
-    &=\max(0,2)+1=3.
+      \circ\mathrm{d}))+1 =\\
+    &=\max(0,2)+1=3
 \intertext{Selon l'autre lecture,
   on obtient}
   g(r_1\circ r_2)
     &=\max(g(\mathrm{a}\circ\mathrm{b}),
-      g(\mathrm{c}\circ\mathrm{d}))+1\\
-    &=\max(1,1)+1=2.
+      g(\mathrm{c}\circ\mathrm{d}))+1=\\
+    &=\max(1,1)+1=2
 \end{align*}
 Une fonction doit
 cependant attribuer
@@ -447,8 +443,8 @@ donc pas de fonction.
   où $l(t)$ est
   le nombre de
   symboles de~$t$
-  et $f(t)$ sa
-  profondeur,
+  et $f(t)$ la
+  profondeur de~$t$,
   définie dans la
   \olref[mth][ind][rel]{defn:depth}.
 \end{prob}

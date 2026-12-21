@@ -33,16 +33,16 @@ le résultat semblera assez naturel.
 \begin{explain}
 Il est utile de considérer $s^m_n$ comme une
 fonction agissant sur des \emph{programmes}.
-Elle reçoit un programme~$e$ calculant une
+C'est-à-dire que $s^m_n$ reçoit un programme~$e$ calculant une
 fonction à $(m+n)$~arguments, ainsi que
-les entrées fixées $a_0,\dots,a_{m-1}$,
-et renvoie un programme de code
-$s^m_n(e,a_0,\dots,a_{m-1})$ qui calcule
-la fonction des $n$~arguments restants. Si $m=0$, aucune entrée n'est fixée ; si $n=0$, on admet ici les programmes sans entrée, qui produisent une valeur ou divergent.
-\iftag{TMs}{Si $e$ décrit une machine de Turing,
-$s^m_n(e,a_0,\dots,a_{m-1})$ est le code d'une
-machine qui, sur l'entrée $y_0,\dots,y_{n-1}$,
-place d'abord $a_0,\dots,a_{m-1}$ en tête
+les entrées fixées $a_0$, \dots, $a_{m-1}$,
+et renvoie un programme
+$s^m_n(x, a_0, \dots, a_{m-1})$ qui calcule
+la fonction des $n$~arguments restants.
+\iftag{TMs}{Si $x$ décrit une machine de Turing,
+alors $s^m_n(e, a_0, \dots, a_{m-1})$ est la machine
+de Turing qui, sur l'entrée $y_0$, \dots,~$y_{n-1}$,
+place d'abord $a_0$, \dots,~$a_{m-1}$ en tête
 de la suite d'entrées, puis exécute~$e$.
 Chaque $s^m_n$ est alors une fonction
 récursive primitive qui produit le code

@@ -12,13 +12,13 @@
 \begin{explain}
 Dans la \olref[hal]{sec}, nous avons considéré des machines de
 Turing dotées d'un unique état d'arrêt désigné~$h$ : si elles
-s'arrêtent, c'est nécessairement dans cet état. Elles sont
+s'arrêtent, c'est nécessairement dans l'état~$h$. Elles sont
 en ce sens plus « disciplinées » que les machines de Turing
 que nous autorisons en général. On pourrait imposer d'autres
 restrictions à leur comportement. Par exemple, nous n'avons
 pas interdit à une machine d'effacer le marqueur de début du
 ruban dans la case~$0$, ni de tenter de déplacer sa tête vers
-la gauche depuis cette case. Notre définition prévoit que
+la gauche depuis la case~$0$. Notre définition prévoit que
 la tête reste alors dans la case~$0$; dans d'autres définitions,
 la machine s'arrête. On souhaite parfois aussi pouvoir supposer
 que, si une machine s'arrête, sa tête lit la case~$1$.
@@ -45,8 +45,8 @@ $\tuple{q,\sigma}$ sur laquelle la fonction~$\delta$ initiale n'est
 pas définie, l'instruction $\delta(q,\sigma)=\tuple{h,\sigma,N}$.
 
 Il est vrai, bien que la preuve soit fastidieuse, que toute machine de
-Turing~$M$ peut être transformée en une machine disciplinée~$M'$ qui produit la même sortie chaque fois que~$M$ a une sortie, et
-qui ne s'arrête pas lorsque~$M$ ne s'arrête pas.
+Turing~$M$ peut être transformée en une machine disciplinée~$M'$ qui s'arrête sur les mêmes entrées et
+produit la même sortie.
 Par exemple, si la machine s'arrête alors que sa tête n'est pas sur la
 case~$1$, on peut ajouter des instructions qui déplacent la tête vers
 la gauche jusqu'au marqueur de début du ruban, puis d'une case vers la
@@ -56,7 +56,7 @@ réfléchir au traitement des autres conditions.
 
 \begin{ex}
     La machine d'addition de l'\olref[una]{ex:adder} est
-    transformée ici en machine disciplinée sur les entrées numériques indiquées. Le résultat apparaît
+    transformée ici en machine disciplinée. Le résultat apparaît
     dans la \olref{fig:adder-disc}.
     \begin{figure}\[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -70,23 +70,23 @@ réfléchir au traitement des autres conditions.
   \node[state]         (H) [left of=D] {$h$};
 
   \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
-           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
         (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
             edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
         (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
         (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
         edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
 \end{tikzpicture}
-\]\caption{Machine d'addition disciplinée sur les entrées numériques}
+\]\caption{Machine d'addition disciplinée}
 \ollabel{fig:adder-disc}
 \end{figure}
 \end{ex}
 
 \begin{prop}\ollabel{prop:disciplined}
 Pour toute machine de Turing~$M$, il existe une machine
-de Turing disciplinée~$M'$ telle que, si $M$ s'arrête avec
-la sortie~$O$, alors $M'$ s'arrête avec la sortie~$O$,
-et que, si $M$ ne s'arrête pas, $M'$ ne s'arrête pas non plus.
+de Turing disciplinée~$M'$ qui s'arrête avec
+la sortie~$O$ si $M$ s'arrête avec la sortie~$O$,
+et ne s'arrête pas si $M$ ne s'arrête pas.
 En particulier, toute fonction
 $f\colon\Nat^n \to \Nat$ calculable par une machine de
 Turing est aussi calculable par une machine disciplinée.
@@ -99,7 +99,7 @@ Donnez une machine disciplinée qui calcule $f(x)=x+1$.
 \begin{prob}\label{tur:mac:dis:prob:copier}
 Trouvez une machine disciplinée qui, sur l'entrée
 $\TMstroke^n$, produit la sortie
-$\TMstroke^n \concat \TMblank \concat \TMstroke^n$ pour $n>0$, et une sortie vide pour $n=0$.
+$\TMstroke^n \concat \TMblank \concat \TMstroke^n$.
 \end{prob}
 
 \end{document}

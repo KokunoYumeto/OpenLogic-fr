@@ -19,7 +19,7 @@ descriptions. Une telle application !!{surjective} peut, par
 exemple, se construire par la méthode en zigzag de Cantor. Elle
 énumère ainsi toutes les descriptions
 de machines de Turing. Si nous fixons une telle énumération, nous pouvons parler de la
-première, de la deuxième, \dots, de la $e$-ième machine de Turing. Ces
+$1$\textsuperscript{re}, de la $2$\textsuperscript{e}, \dots, de la $e$-ième machine de Turing. Ces
 nombres sont appelés des \emph{indices}. 
 
 \begin{defn}
@@ -33,11 +33,11 @@ de~$M$ peuvent, par exemple, énumérer ses instructions dans des
 ordres différents et recevoir ainsi des indices différents.
 
 Fait important, on peut donner l'énumération des descriptions de
-machines de Turing de telle manière que l'on puisse calculer effectivement la description de~$M_e$
-à partir de son indice~$e$, et calculer effectivement un indice
-d'une machine~$M$ à partir de sa description. 
+machines de Turing de telle manière que l'on puisse calculer effectivement la description de~$M$
+à partir de son indice, et calculer effectivement un indice
+d'une machine~$M$ à partir de sa description.
 D'après la thèse de Church--Turing, il existe donc une machine
-de Turing qui, recevant~$e$, retrouve la description de~$M_e$
+de Turing qui retrouve la description de la machine de Turing d'indice~$e$
 et l'écrit en sortie sur son ruban. Cette sortie consiste en une
 suite de blocs de symboles~$\TMstroke$, chacun représentant un
 entier positif de la description de~$M_e$.
@@ -45,14 +45,14 @@ entier positif de la description de~$M_e$.
 Il devient alors naturel de demander quelles fonctions des indices
 de machines de Turing sont elles-mêmes calculables par de telles
 machines, et quelles propriétés de ces indices sont décidables.
-Par exemple, la fonction qui associe à~$e$ le nombre d'états de~$M_e$
-est calculable par machine de Turing. Sur une entrée formée d'un
-seul bloc de $e$ symboles~$\TMstroke$, une telle machine commence
-par décoder l'indice~$e$ en une description de~$M_e$. Le ruban
+Par exemple, la fonction qui associe à un indice~$e$ le nombre d'états
+de la machine de Turing d'indice~$e$ est calculable par machine de Turing.
+Sur une entrée formée d'un seul bloc de $e$ symboles~$\TMstroke$, une
+telle machine commence par décoder $e$ en sa description. Le ruban
 porte alors une suite de blocs de symboles~$\TMstroke$ représentant
 les entiers de cette description. Le premier !!{element} de la
-suite est le nombre d'états : il reste donc à effacer tous les
-blocs sauf le premier, puis à s'arrêter.
+suite est le nombre d'états : il reste donc à tout effacer sauf le premier
+bloc de~$\TMstroke$, puis à s'arrêter.
 
 Voici un résultat remarquable.
 
@@ -61,8 +61,7 @@ Il existe une \emph{machine de Turing universelle}~$U$ qui,
 sur l'entrée $\tuple{e,n}$ :
 \begin{enumerate}
 \item s'arrête si et seulement si~$M_e$ s'arrête sur l'entrée~$n$;
-\item si~$M_e$ s'arrête avec la sortie~$m$, s'arrête elle aussi
-  avec la sortie~$m$.
+\item si~$M_e$ s'arrête avec la sortie~$m$, alors~$U$ aussi.
 \end{enumerate}
 La machine~$U$ calcule donc la fonction
 $f\colon \Nat \times \Nat \pto \Nat$ définie par $f(e,n)=m$
@@ -75,23 +74,21 @@ Produire effectivement~$U$ est pratiquement impossible, car c'est une
 machine extrêmement compliquée. Mais nous pouvons en décrire le
 fonctionnement dans ses grandes lignes, puis invoquer la thèse de
 Church--Turing. Au départ, le ruban de~$U$ porte un bloc de
-$e$ symboles~$\TMstroke$ suivi d'un bloc de $n$ symboles~$\TMstroke$. La machine décode d'abord l'indice~$e$
-et écrit la description de~$M_e$ à droite de l'entrée~$n$.
+$e$ symboles~$\TMstroke$ suivi d'un bloc de $n$ symboles~$\TMstroke$. Elle décode d'abord l'indice~$e$
+à droite de l'entrée~$n$.
 Elle obtient une liste d'entiers, c'est-à-dire des blocs de
 symboles~$\TMstroke$ séparés par des~$\TMblank$, qui code
-les instructions de~$M_e$. À droite de cette description,
+les instructions de~$M_e$. À droite de la description de~$M_e$,
 $U$ inscrit ensuite le numéro de l'état initial de~$M_e$
-et le nombre~$1$, position initiale de sa tête. Ces entiers
+et le nombre~$1$. Ces entiers
 sont, eux aussi, représentés en unaire par des blocs de
-symboles~$\TMstroke$. Puis~$U$ copie l'entrée de longueur~$n$
+symboles~$\TMstroke$. Puis elle copie l'entrée (bloc de $n$~$\TMstroke$)
 plus à droite, en remplaçant chaque~$\TMstroke$ par un bloc
-de trois symboles~$\TMstroke$ : le code de ce symbole est~$3$,
+de trois symboles~$\TMstroke$ : le code du symbole~$\TMstroke$ est~$3$,
 alors que ceux de~$\TMendtape$ et de~$\TMblank$ sont
 respectivement~$1$ et~$2$. À gauche de cette suite de blocs,
 séparés sur le ruban de~$U$ par des~$\TMblank$, elle inscrit
-un seul~$\TMstroke$, code du marqueur~$\TMendtape$. Elle ajoute aussi un bloc de deux traits pour une première case blanche ;
-chaque fois que la tête simulée dépasse la partie représentée du ruban,
-elle ajoute un autre bloc de ce type.
+un seul~$\TMstroke$, code du marqueur~$\TMendtape$.
 
 Le ruban de~$U$ contient alors l'indice~$e$, le nombre~$n$,
 le numéro de l'état initial
@@ -100,7 +97,7 @@ tête ») et le contenu initial de son « ruban ». Ce dernier
 est une suite de blocs de symboles~$\TMstroke$, séparés par
 des~$\TMblank$, dont les longueurs codent les symboles de~$M_e$. 
 
-Pour simuler~$M_e$ sur l'entrée~$n$, $U$ répète les opérations
+Elle simule alors ce que ferait~$M_e$ lancée sur l'entrée~$n$, par les opérations
 suivantes :
 \begin{enumerate}
 \item relever le nombre~$k$ de la « position courante de la tête »,
@@ -113,11 +110,9 @@ suivantes :
   « symbole » par le code de celui que~$M_e$ écrirait;
 \item remplacer le numéro de l'« état courant » par celui du
   nouvel état;
-\item modifier le compteur de la « position courante » selon
-  le déplacement prescrit : retirer un~$\TMstroke$ pour aller
-  à gauche lorsque $k>0$, en ajouter un pour aller à droite,
-  et ne rien changer si la tête reste en place. À la case~$0$,
-  un déplacement vers la gauche laisse le compteur à~$0$;
+\item se rendre à l'endroit où elle enregistre la « position sur le ruban »
+  et effacer un~$\TMstroke$ ou ajouter un~$\TMstroke$ (selon que l'instruction
+  prescrit de se déplacer vers la gauche ou vers la droite, respectivement);
 \item recommencer.\footnote{Nous passons ici sur quelques
   difficultés. Par exemple, lorsque~$U$ augmente le compteur de
   la « position courante de la tête », elle peut manquer de place
@@ -126,18 +121,19 @@ suivantes :
 Si~$M_e$ ne s'arrête jamais sur l'entrée~$n$, $U$ ne s'arrête
 pas non plus et sa sortie n'est pas définie.
 
-Si, à l'étape~\olref{find-inst}, il n'y a aucune instruction pour le
-couple « état »--« symbole » courant, alors~$M_e$ s'arrêterait. La
-machine~$U$ vérifie si le « ruban » codé est formé du code
-de~$\TMendtape$, suivi de $m$ codes de~$\TMstroke$, puis d'un nombre
-quelconque, éventuellement nul, de codes de~$\TMblank$. Dans ce cas, $U$
-efface ses données de travail en préservant son propre marqueur de début
-du ruban, écrit $m$ traits immédiatement à sa droite, puis s'arrête. Cela
-comprend le cas $m=0$, où la sortie est vide. Sinon, $U$ efface ses
-données de travail et s'arrête avec la sortie $\TMblank\TMstroke$, qui
-n'est pas un bloc de traits d'un seul tenant. Ainsi, $U$ s'arrête chaque
-fois que~$M_e$ s'arrête, et sa sortie numérique est définie exactement
-lorsque~$M_e$ en a une.
+Si, à l'étape~\olref{find-inst}, il s'avère que la description de~$M_e$
+ne contient aucune instruction pour le couple « état »--« symbole » courant,
+alors~$M_e$ s'arrêterait. Dans ce cas, $U$ efface la partie de son ruban
+située à gauche du « ruban ». Pour chaque bloc de trois~$\TMstroke$
+(représentant un~$\TMstroke$ sur le ruban de~$M_e$), elle écrit un $\TMstroke$
+à l'extrémité gauche de son propre ruban et efface successivement le « ruban ».
+Une fois cela terminé, le ruban de~$U$ contient un seul bloc de~$\TMstroke$
+de longueur~$m$.
+
+Si $U$ rencontre autre chose qu'un bloc de trois~$\TMstroke$ sur le « ruban »,
+elle s'arrête immédiatement. Puisque le ruban de~$U$ ne contient alors pas
+un seul bloc de~$\TMstroke$, sa sortie n'est pas un entier naturel,
+c'est-à-dire que $f(e,n)$ est non définie dans ce cas.
 
 \end{proof}
 

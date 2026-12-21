@@ -26,21 +26,21 @@ nombre fini d'étapes de construction. Précisons cette idée.
 \end{explain}
 
 \begin{defn}
-Un ensemble $S$ est \emph{stable par} une fonction $f$, définie sur
-les éléments de $S$, si et seulement si, pour tout $x\in S$, on a
+Un ensemble $S$ est \emph{stable par} une fonction $f$ si et seulement si,
+pour tout $x\in S$, on a
 $f(x)\in S$.
 \end{defn}
 
 \begin{explain}
 Par exemple, l'ensemble des entiers naturels ($\mathbb{N}$) est stable
 par la fonction successeur $f(x)=x+1$ : si $x$ est un entier naturel,
-$x+1$ en est également un. En revanche, $\mathbb{N}$ n'est pas stable
-par la fonction prédécesseur $f(x)=x-1$, considérée sur les entiers
-relatifs : $0$ est naturel, mais $-1$ ne l'est pas.
+$x+1$ en est également un. En revanche, les entiers naturels ne sont pas stables
+par la fonction prédécesseur $f(x)=x-1$, puisque $0$ est un entier
+naturel, mais $-1$ ne l'est pas.
 \end{explain}
 
 \begin{defn}
-Une propriété $P$ est dite \emph{préservée par} une fonction $f$ si,
+Une propriété $P$ est dite \emph{préservée par} une fonction $f(x)$ si,
 pour tout objet $a$ du domaine de $f$, $P(a)$ entraîne $P(f(a))$ :
 si $a$ possède $P$, alors $f(a)$ la possède aussi.
 \end{defn}
@@ -52,21 +52,21 @@ préservée par la fonction successeur, puisque $x+1$ est impair quand
 $x$ est pair.
 
 La récurrence s'applique aux entiers naturels parce que chacun d'eux
-s'obtient à partir de~$0$ par un nombre fini d'applications de la
+s'obtient à partir de~0 par un nombre fini d'applications de la
 fonction successeur. On procède de façon analogue pour tout ensemble
 engendré à partir d'objets de base par des opérations de construction.
 \end{explain}
 
 \begin{defn}[Récurrence sur $\Nat$]
-Si $0$ possède une propriété $P$ et si $P$ est préservée par la
+Si 0 possède une propriété $P$ et si $P$ est préservée par la
 fonction successeur, alors tout entier naturel possède $P$.
 \end{defn}
 
 \begin{ex}
-La somme des entiers naturels de $0$ à $n$ est
+La somme des $n$ premiers entiers naturels est
 $\frac{n(n+1)}{2}$.\\
 
-\textbf{Cas de base.} Pour $n=0$, la somme se réduit à $0$, et
+\textbf{Cas de base.} La somme des 0 premiers entiers naturels est
 $0=\frac{0\cdot 1}{2}$.\\
 
 \textbf{Étape de récurrence.} Supposons la propriété vraie pour $k$
@@ -74,13 +74,13 @@ et montrons-la pour $k+1$. L'hypothèse $P(k)$ s'écrit
 \[ 0 + 1 + \ldots + k = \frac{k(k+1)}{2}. \]
 Il faut en déduire $P(k+1)$, à savoir
 \[ 0 + 1 + \ldots + k + (k+1) = \frac{(k+1)(k+2)}{2}. \]
-En utilisant l'hypothèse de récurrence, on obtient
+En utilisant l'hypothèse que $P(k)$, on obtient
 \begin{align*}
-0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Hypothèse} \\
+0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Assumption} \\
 0 + 1 + \ldots + k + (k+1) &= \frac{k(k+1)}{2} + (k+1)
-\tag{Ajout de $k+1$ aux deux membres} \\
+\tag{Add $k+1$ to both sides} \\
 &= \frac{k(k+1) + 2(k+1)}{2} \\
-&= \frac{k^2+3k+2}{2} \\
+&= \frac{2k + k + 2k +2}{2} \\
 &= \frac{(k+1)(k+2)}{2}.
 \end{align*}
 L'étape de récurrence est donc établie, ce qui démontre l'énoncé.
@@ -88,40 +88,35 @@ L'étape de récurrence est donc établie, ce qui démontre l'énoncé.
 
 \begin{explain}
 Pour les !!{formula}s, les objets de base sont les !!{formula}s
-atomiques, auxquels s'ajoutent les éventuelles constantes
-propositionnelles primitives. Les !!{formula}s plus complexes sont
-construites à partir de !!{formula}s moins complexes au moyen
-d'opérateurs. Chaque opérateur correspond ainsi à une opération de
-construction : la négation prend une !!{formula}, un connecteur
-binaire en prend deux, et un quantificateur construit une !!{formula}
-à partir d'une !!{formula} et d'une variable. Par exemple, l'opération
-qui réunit $!A$ et $!B$ dans une conjonction s'écrit
-$\mathcal E_\land(!A,!B)=!A\land !B$. Appelons ces opérations
-des \emph{opérations de formation des formules}. L'ensemble des
-!!{formula}s est stable par elles : si $!A$ et $!B$ sont des
-!!{formula}s, alors $\lnot !A$, $!A\land !B$, etc., sont aussi
-des !!{formula}s.
+atomiques. Les !!{formula}s plus complexes sont obtenues en réunissant
+des !!{formula}s moins complexes au moyen d'opérateurs. Chaque
+opérateur peut être vu comme correspondant à une fonction de
+!!{formula}s qui renvoie une nouvelle !!{formula} en réunissant ces
+deux-là avec l'opérateur en question. Par exemple, la fonction qui
+réunit deux !!{formula}s $!!^a$ et $!B$ dans une conjonction peut
+s'écrire $\mathcal E_\land(!!^a,!B)=!!^a\land !B$. Appelons ces
+fonctions des \emph{fonctions de formation de formules}. L'ensemble
+des !!{formula}s est stable par elles : chaque fois que $!!^a$ et
+$!B$ sont des !!{formula}s, alors $\lnot !!^a$, $!!^a\land !B$,
+etc., le sont aussi.
 \end{explain}
 
 \begin{defn}[Récurrence sur les !!{formula}s]
-Si toutes les !!{formula}s atomiques, ainsi que les éventuelles
-constantes primitives, possèdent la propriété $P$, et si $P$ est
-préservée par les opérations de formation des formules, alors toute
+Si toute !!{formula} atomique possède la propriété $P$ et si $P$ est
+préservée par les fonctions de formation de !!{formula}s, alors toute
 !!{formula} possède $P$.
 \end{defn}
 
 \begin{explain}
-Ce principe donne une méthode pour prouver par récurrence
-qu'une propriété $P$ vaut pour toutes les !!{formula}s. On traite les
-cas suivants, selon les constructeurs primitifs du langage considéré.\\
+Cette définition suggère une « recette » pour les preuves par récurrence
+sur les !!{formula}s. S'il nous est demandé de montrer que toute
+!!{formula} possède la propriété $P$, suivons les étapes suivantes :\\
 
 \textbf{Cas de base.} Soit $!A$ une !!{formula} atomique.
-[\ldots] Donc $!A$ possède $P$. On vérifie de même les éventuelles
-constantes primitives.
+[\ldots] Donc $!A$ possède $P$.
 
 \textbf{Étape de récurrence.} Soient $!A$ et $!B$ des !!{formula}s
-ayant la propriété $P$. Pour les opérations unaires, seule
-l'hypothèse portant sur $!A$ est nécessaire.
+ayant toutes deux la propriété $P$.
 
 Cas $\lnot$ : [\ldots] Donc $\lnot !A$ possède $P$.
 
@@ -137,8 +132,7 @@ Cas $\lforall[]$ : [\ldots] Donc $\lforall[x] !A$ possède $P$.
 
 Cas $\lexists[]$ : [\ldots] Donc $\lexists[x] !A$ possède $P$.\\
 
-Les cas correspondant aux opérations primitives étant vérifiés,
-toute !!{formula} possède $P$.
+Donc, toute !!{formula} possède $P$.
 \end{explain}
 
 \end{document}

@@ -12,9 +12,8 @@
 
 L'arithmétique de Peano, $\Th{PA}$, étend
 $\Th{Q}$ en lui ajoutant les axiomes d'induction
-pour toutes les !!{formula}s. Autrement dit, pour
-chaque !!{formula}~$!A$, nous ajoutons la clôture universelle sur ses paramètres libres
-d'une instance de la forme
+pour toutes les !!{formula}s. Autrement dit, nous ajoutons à~$\Th{Q}$,
+pour chaque !!{formula}~$!A$, des axiomes de la forme
 \[
 (!A(0)\land\lforall[x][(!A(x)\lif !A(x'))])
 \lif\lforall[x][!A(x)].
@@ -25,12 +24,12 @@ pas finiment axiomatisable. Toutefois, on peut
 décider effectivement si une chaîne de symboles
 est une instance du schéma d'induction. L'ensemble
 des axiomes de~$\Th{PA}$ est donc calculable.
-Cette théorie est beaucoup plus puissante que
+$\Th{PA}$ est beaucoup plus puissante que
 $\Th{Q}$. Par exemple, l'induction usuelle
 permet d'y démontrer facilement la commutativité
 de l'addition et de la multiplication. La plupart
 des raisonnements finitaires d'arithmétique et de
-combinatoire peuvent même s'y formaliser.
+combinatoire peuvent même être menés dans~$\Th{PA}$.
 
 Puisque $\Th{PA}$ admet une axiomatisation
 calculable, la relation de vérification des preuves
@@ -38,14 +37,12 @@ $\Prf[\Th{PA}](x,y)$ est calculable et donc
 représentable dans~$\Th{Q}$, et a fortiori dans
 $\Th{PA}$. Comme auparavant,
 $\OPrf[\Th{PA}](x,y)$ désignera la !!{formula}
-qui représente cette relation. Posons
-$\OProv[\Th{PA}](y)=
-\lexists[x][\OPrf[\Th{PA}](x,y)]$.
-Intuitivement, cette !!{formula} dit que la !!{formula} de code~$y$ est démontrable à partir
-des axiomes de~$\Th{PA}$. Nous avons besoin d'une
+qui représente cette relation. Soit $\OProv[\Th{PA}](y)$ la !!{formula}
+$\lexists[x][\Prf[\Th{PA}](x,y)]$, qui dit intuitivement : « $y$ est
+!!{derivable} à partir des axiomes de~$\Th{PA}$ ». Nous avons besoin d'une
 théorie un peu plus forte que~$\Th{Q}$ afin de
 démontrer certains faits fondamentaux sur ce
-prédicat de démontrabilité. Pour des !!{formula}s $!A$ et $!B$, voici
+prédicat de démontrabilité. En fait, voici
 les conditions qu'il nous faut :
 \begin{enumerate}
 \item[P1.] Si $\Th{PA}\Proves !A$, alors
@@ -63,25 +60,14 @@ les conditions qu'il nous faut :
   (\gn{\OProv[\Th{PA}](\gn{!A})}).
   \]
 \end{enumerate}
-Pour P1, une démonstration effective de~$!A$ fournit un code
-numérique précis. La représentabilité donne alors une preuve
-de l'instance de~$\OPrf[\Th{PA}]$ portant sur ce code et celui
-de~$!A$. L'introduction du quantificateur existentiel donne
-$\OProv[\Th{PA}](\gn{!A})$. Pour P2, il faut formaliser
-dans~$\Th{PA}$ l'opération qui combine une démonstration
-de~$!A\lif !B$ et une démonstration de~$!A$, puis ajoute
-une application du modus ponens.
-
-Pour P3, on choisit un prédicat usuel de démontrabilité de
-classe~$\Sigma_1$. On utilise alors la complétude
-$\Sigma_1$ formalisée dans~$\Th{PA}$ : pour chaque énoncé
-$!C$ de cette classe, $\Th{PA}$ démontre
-$!C\lif\OProv[\Th{PA}](\gn{!C})$. On l'applique à
-$!C\ident\OProv[\Th{PA}](\gn{!A})$. Une représentation
-ponctuelle de la relation de preuve suffit pour l'argument de
-P1, mais P2 et P3 demandent des vérifications internes à
-$\Th{PA}$. Nous admettrons ici ces vérifications pour le
-codage usuel des démonstrations.
+La seule façon de vérifier que ces trois propriétés valent consiste à
+décrire soigneusement la !!{formula} $\OProv[\Th{PA}](y)$ et à utiliser
+les axiomes de~$\Th{PA}$ pour décrire les !!{derivation}s formelles
+pertinentes. Les conditions (1) et~(2) sont faciles; c'est véritablement
+la condition~(3) qui demande du travail. (Réfléchissez au genre de travail
+que cela implique \dots) Entrer dans les détails serait fastidieux et sans
+intérêt; nous vous demanderons donc ici d'admettre de confiance que
+$\Th{PA}$ possède les trois propriétés énumérées ci-dessus.
 Un choix raisonnable de $\OProv[\Th{PA}](y)$
 satisfait également :
 \begin{enumerate}
@@ -89,12 +75,7 @@ satisfait également :
   $\Th{PA}\Proves\OProv[\Th{PA}](\gn{!A})$,
   alors $\Th{PA}\Proves !A$.
 \end{enumerate}
-Pour le prédicat usuel, la correction de~$\Th{PA}$ dans le
-modèle standard justifie P4. Si la théorie démontre l'énoncé
-$\OProv[\Th{PA}](\gn{!A})$, il existe réellement un code
-de démonstration de~$!A$. P4 est une règle au sujet de ce que
-la théorie démontre. Les deux théorèmes qui suivent utilisent
-seulement P1--P3.
+Mais nous n'aurons pas besoin de ce fait.
 
 \begin{digress}
 Gödel lui-même a été, sur ce point, aussi peu

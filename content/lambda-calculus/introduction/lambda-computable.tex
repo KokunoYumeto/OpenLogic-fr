@@ -7,7 +7,7 @@
 \begin{document}
 
 \olfileid[fr]{lam}{int}{cmp}
-\olsection{Les fonctions \texorpdfstring{$\lambd$}{λ}-définissables sont calculables}
+\olsection{Les fonctions lambda-définissables sont calculables}
 
 \begin{thm}
 \ollabel{thm:lambda-computable}
@@ -20,17 +20,14 @@ Supposons que la fonction~$f$ soit définie par un
 lambda-terme~$X$. Décrivons une procédure informelle
 pour calculer~$f$. Étant donnés $m_0$, \dots,
 $m_{n-1}$, écrivons le terme
-$X\,\num{m_0}\,\dots\,\num{m_{n-1}}$.
+$X\,\num{m_0}\,\ldots\,\num{m_{n-1}}$.
 Construisons un arbre : plaçons d'abord toutes les
 réductions en une étape du terme initial, puis, au
 niveau suivant, toutes les réductions en une étape
 de ces termes, c'est-à-dire les réductions en deux
 étapes du terme initial, et poursuivons ainsi.
-Parcourons l'arbre niveau par niveau, en commençant par le terme initial. Si nous atteignons
-un numéral, à $\alpha$-équivalence près, renvoyons l'entier qu'il représente.
-Si aucun numéral n'est jamais atteint, la recherche
-continue indéfiniment : $f$ n'est pas définie pour
-ces arguments.
+Si vous atteignez jamais un numéral, renvoyez-le comme réponse ;
+sinon, la fonction n'est pas définie.
 
 En invoquant la thèse de Church, nous pouvons conclure
 que cette fonction est partielle calculable. Une

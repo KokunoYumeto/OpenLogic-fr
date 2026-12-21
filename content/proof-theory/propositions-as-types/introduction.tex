@@ -10,18 +10,17 @@
 
 \olsection{Introduction}
 
-Le lambda-calcul non typé est un modèle de calcul simple. Il manipule
+Le lambda-calcul est un modèle de calcul simple. Il manipule
 des termes construits à partir de variables. Si $N$ et $M$
 sont des termes, alors $(NM)$ est aussi un terme :
 « $N$ appliqué à~$M$ ». Si $N$ est un terme,
-$\lambd[x][N]$ en est un également. Les occurrences libres
-de la variable~$x$ dans $N$ deviennent liées par l'opérateur
-$\lambd[x]$ dans $\lambd[x][N]$.
-Un terme de la forme $(\lambd[x][N]M)$ se
-$\beta$-contracte en $\Subst{N}{M}{x}$ : on remplace
-chaque occurrence libre de $x$ dans~$N$ par $M$,
-en renommant les variables liées si nécessaire pour éviter
-la capture. Un terme $N$ se réduit en une étape en~$N'$
+$\lambd[x][N]$ en est un également. Si $N$ contient la
+variable~$x$, alors les occurrences correspondantes de~$x$ dans
+$\lambd[x][N]$ sont liées par l'opérateur $\lambd[x]$ et ne sont
+donc plus libres. Un terme de la forme $(\lambd[x][N]M)$ se
+$\beta$-contracte en $\Subst{N}{M}{x}$ (le résultat du remplacement
+de chaque occurrence libre de $x$ dans~$N$ par $M$).
+Un terme $N$ se $\beta$-convertit en~$N'$
 si l'on obtient $N'$ en $\beta$-contractant un sous-terme
 de $N$ ; on écrit $N \redone N'$.
 Un calcul dans le $\lambd$-calcul est une suite
@@ -29,7 +28,7 @@ $N \redone N_1 \redone N_2 \redone \dots$.
 Si cette suite aboutit à un terme $N_k$ dont aucun sous-terme
 ne peut être $\beta$-contracté, ce terme est dit \emph{normal},
 ou constitue une forme normale de~$N$.
-On représente ainsi un calcul par une suite de réductions.
+On représente ainsi le calcul dans le $\lambd$-calcul par de telles suites.
 Il s'arrête lorsqu'il atteint une forme normale, qui en donne
 le résultat. Ce modèle simple est Turing-complet : toute
 fonction partielle récursive peut être calculée par un terme
@@ -44,28 +43,28 @@ Le terme $(\lambd[x][N]M)$ applique donc la fonction
 $\lambd[x][N]$ à un argument~$M$. La $\beta$-contraction
 indique comment évaluer cette application : remplacer
 $x$ par~$M$ dans $N$, puis poursuivre l'évaluation du résultat.
-Considérons maintenant des fonctions dont le domaine et le
-codomaine sont fixés. Si $\lambd[x][N]$ a pour domaine $A$
-et pour codomaine~$B$, la variable~$x$ doit recevoir
+Considérons maintenant des fonctions dont le domaine et
+l'image sont fixés. Si $\lambd[x][N]$ a pour domaine $A$
+et pour image~$B$, la variable~$x$ doit recevoir
 des arguments de~$A$, et $N$ doit produire des valeurs de~$B$.
 L'expression $(\lambd[x][N]M)$ ne convient donc que si
 $\lambd[x][N]$ est une fonction $A \to B$ et $M \in A$.
 Ajouter cette information au $\lambd$-calcul conduit au
 $\lambd$-calcul \emph{typé}.
-Toute expression $(\lambd[x][N]M)$ n'y est pas admise :
-les types de $\lambd[x][N]$ et de $M$ doivent correspondre.
-Le premier terme doit avoir le type $A \lif B$, le second
-le type~$A$. Le terme $\lambd[x][N]$ a le type $A \to B$
-si $x$ a le type $A$ et $N$ le type~$B$.
-Plus généralement, une expression $(M_1M_2)$ est admise
-lorsque $M_1$ a le type $A \to B$ et $M_2$ le type~$A$ ;
-$(M_1M_2)$ a alors le type~$B$.
+Dans le $\lambd$-calcul typé, toute expression $(\lambd[x][N]M)$
+n'est pas admise, mais seulement celles dont les «~types~» de
+$\lambd[x][N]$ et de $M$ correspondent, c'est-à-dire où
+$\lambd[x][N]$ a le type $A \lif B$ et $M$ a le type~$A$.
+Le type de $\lambd[x][N]$ n'est $A \to B$ que si le type de $x$
+est $A$ et le type de $N$ est~$B$. En général, toute expression
+$(M_1M_2)$ n'est pas admise. Seuls les termes $(M_1M_2)$ où $M_1$
+a le type $A \to B$ et $M_2$ le type~$A$ sont admis ; dans ce cas,
+$(M_1M_2)$ a le type~$B$.
 
 Ces règles de typage correspondent aux dérivations en
 déduction naturelle : les types y sont représentés par des
 formules, et les dérivations par des $\lambd$-termes.
-Par exemple, une dérivation de $!A \lif !B$ terminée par \Intro{\lif},
-sans hypothèse restant ouverte, correspond
+Par exemple, une dérivation de $!A \lif !B$ correspond
 à un terme $\lambd[\typeof{x}{!A}][N]$ de type fonction
 $!A \lif !B$.
 Les règles d'inférence de la déduction naturelle correspondent
@@ -85,7 +84,7 @@ type~$!A$, alors $\lambd[\typeof{x}{!A}][N]$
 a le type~$!A \lif !B$.
 
 La règle $\Elim\lif$ correspond à la règle de typage
-des termes d'application :
+des termes de composition, c'est-à-dire :
 \[
   \AxiomC{$!A \lif !B$}
   \AxiomC{$!A$}

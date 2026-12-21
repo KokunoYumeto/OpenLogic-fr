@@ -10,16 +10,6 @@
 
 \olsection{Notions de théorie de la démonstration}
 
-Cette section porte sur le calcul classique $\Log{LK}$ à deux
-côtés, avec un antécédent et un succédent.
-
-
-
-
-
-
-
-
 \begin{explain}
 Après avoir défini plusieurs notions sémantiques importantes
 — validité, conséquence logique et satisfaisabilité —,
@@ -91,7 +81,7 @@ Un ensemble d'!!{sentence}s~$\Gamma$ est \emph{incohérent} si
 et seulement s'il existe un sous-ensemble fini
 $\Gamma_0\subseteq\Gamma$ tel que $\Log{LK}$ !!{derive}s
 $\Gamma_0\Sequent\quad$.
-S'il n'est pas incohérent, c'est-à-dire si, pour tout
+Si $\Gamma$ n'est pas incohérent, c'est-à-dire si, pour tout
 sous-ensemble fini $\Gamma_0\subseteq\Gamma$,
 $\Log{LK}$ ne !!{derive}s pas $\Gamma_0\Sequent\quad$,
 nous disons qu'il est \emph{cohérent}.
@@ -135,12 +125,7 @@ $\Gamma_0\subseteq\Gamma$ et !!a{derivation}~$\pi_0$
 de $\Gamma_0\Sequent !A$.
 Si $\{!A\}\cup\Delta\Proves !B$, il existe un sous-ensemble
 fini $\Delta_0\subseteq\Delta$ et !!a{derivation}~$\pi_1$
-de $!A,\Delta_0\Sequent !B$, en ajoutant au besoin la
-formule de coupure par affaiblissement.
-
-
-
-Considérons la !!{derivation} suivante :
+de $!A,\Delta_0\Sequent !B$. Considérons la !!{derivation} suivante :
 \begin{prooftree}
   \AxiomC{}
   \RightLabel{$\pi_0$}
@@ -172,7 +157,7 @@ Exercice.
 \end{proof}
 
 \begin{prob}
-Démontrer la \olref[mvl][seq][prf]{prop:incons}.
+Démontrer la \olref{prop:incons}.
 \end{prob}
 
 \begin{prop}[Compacité]

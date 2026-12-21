@@ -22,9 +22,10 @@ de l'ensemble des parties d'un ensemble vers
 cet ensemble. Nous pourrions tenter d'écrire :
 « Pour tous ensembles~$X$ et~$P$, si $P$ est
 l'ensemble des parties de~$X$, alors
-$\cardle{P}{X}$ est faux. » Il faudrait exprimer
-que les !!{element}s de~$P$ sont exactement les
-sous-ensembles de~$X$, par exemple au moyen de
+$\cardle{P}{X}$ est faux. » Et pour dire que $P$
+est l'ensemble des parties de~$X$, il faudrait formaliser
+que les !!{element}s de~$P$ sont tous et seulement les
+sous-ensembles de~$X$, soit quelque chose comme
 $\lforall[Y][(P(Y)\liff Y\subseteq X)]$.
 Mais $P(Y)$ n'est pas une !!{formula} du second
 ordre : une !!{variable} de relation unaire
@@ -32,16 +33,17 @@ comme~$P$ ne prend que des termes pour arguments.
 
 Nous pouvons toutefois \emph{simuler} une
 quantification sur des ensembles d'ensembles
-si le !!{domain} est assez grand. Une relation
-binaire~$R$ met en rapport des !!{element}s du
-!!{domain}. Pour $x\in\Domain{M}$, l'ensemble
-$\Setabs{y\in\Domain{M}}{R(x,y)}$ est celui que
-$x$ \emph{code par~$R$}. Réciproquement, si
-$Z\subseteq\Pow{\Domain{M}}$ et que
-$\Domain{M}$ contient au moins autant
-d'!!{element}s que~$Z$ contient d'ensembles,
-une relation $R\subseteq\Domain{M}^2$ peut
-faire coder chaque $Y\in Z$ par un certain~$x$.
+si le !!{domain} est assez grand. L'idée est d'utiliser le fait
+qu'une relation binaire~$R$ met en rapport des !!{element}s du
+!!{domain} avec des !!{element}s du !!{domain}. Étant donnée une telle~$R$,
+on peut rassembler tous les !!{element}s auxquels un certain~$x$ est
+lié par~$R$ : $\Setabs{y\in\Domain{M}}{R(x,y)}$ est l'ensemble
+« codé par »~$x$. Réciproquement, si
+$Z\subseteq\Pow{\Domain{M}}$ est une collection de sous-ensembles
+de~$\Domain{M}$, et que $\Domain{M}$ contient au moins autant
+d'!!{element}s que~$Z$ contient d'ensembles, alors il existe aussi
+une relation $R\subseteq\Domain{M}^2$ telle que chaque $Y\in Z$ soit
+codé par un certain~$x$ au moyen de~$R$.
 \end{explain}
 
 \begin{defn}
@@ -51,14 +53,13 @@ $\Setabs{y\in\Domain{M}}{R(x,y)}$.
 \end{defn}
 
 Si un !!{element}~$x\in\Domain{M}$ code
-par~$R$ un sous-ensemble de~$\Domain{M}$,
-un ensemble $Y\subseteq\Domain{M}$ code
-une collection d'ensembles : ceux que codent
-ses !!{element}s. Il peut ainsi coder par~$R$
-l'ensemble des parties de~$X$. Cela signifie que
-chaque $Z\subseteq X$ est codé par un
-$x\in Y$, et que chaque $x\in Y$ code
-un sous-ensemble de~$X$.
+par~$R$ un ensemble $Z\subseteq\Domain{M}$,
+alors un ensemble $Y\subseteq\Domain{M}$ code
+une collection d'ensembles, à savoir ceux que codent
+les !!{element}s de~$Y$. Ainsi un ensemble~$Y$ peut coder par~$R$
+$\Pow{X}$. Il le fait si et seulement si, pour chaque
+$Z\subseteq X$, un certain $x\in Y$ code~$Z$ par~$R$,
+et chaque $x\in Y$ code par~$R$ un~$Z\subseteq X$.
 
 \begin{prop}
 La !!{formula}
@@ -69,15 +70,14 @@ La !!{formula}
 exprime que $s(x)$ code $s(Z)$ par~$s(R)$.
 La !!{formula}
 \begin{multline*}
-\fn{Pow}(Y,R,X)\ident{}\\
-\lforall[Z][(Z\subseteq X\lif
-\lexists[x][(Y(x)\land\fn{Codes}(x,R,Z))])]\land{}\\
-\lforall[x][(Y(x)\lif
-\lforall[Z][(\fn{Codes}(x,R,Z)\lif Z\subseteq X)])]
+  \fn{Pow}(Y, R, X) \ident \\
+  \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
+    \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
 \end{multline*}
 exprime que $s(Y)$ code par~$s(R)$
-l'ensemble des parties de~$s(X)$ : ses !!{element}s
-codent exactement les sous-ensembles de~$s(X)$.
+l'ensemble des parties de~$s(X)$, c'est-à-dire que les !!{element}s
+de~$s(Y)$ codent par~$s(R)$ exactement les sous-ensembles de~$s(X)$.
 \end{prop}
 
 \begin{explain}
@@ -85,19 +85,17 @@ Ce codage permet d'exprimer des assertions sur
 les ensembles de parties en quantifiant sur
 leurs codes. Le théorème de Cantor, par exemple,
 dit qu'aucune fonction !!{injective} ne peut
-envoyer l'ensemble des codes~$Y$ de
-$\Pow{X}$ dans~$X$.
+aller du domaine d'une relation qui code l'ensemble des
+parties de~$X$ vers~$X$ lui-même.
 \end{explain}
 
 \begin{prop}
 L'!!{sentence}
 \begin{multline*}
-\lforall[X][\lforall[Y][\lforall[R][(
-\fn{Pow}(Y,R,X)\lif{}\\
-\lnot\lexists[u][(
-\lforall[x][\lforall[y][((Y(x)\land Y(y)\land
-\eq[u(x)][u(y)])\lif\eq[x][y])]]\land{}\\
-\lforall[x][(Y(x)\lif X(u(x)))])])]]]
+  \lforall[X][\lforall[Y][\lforall[R][(\fn{Pow}(Y, R, X) \lif \\
+      \lnot \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
+            \eq[x][y])]] \land {}\\
+        \lforall[x][(Y(x) \lif X(u(x)))])])]]]
 \end{multline*}
 est valide.
 \end{prop}
@@ -110,25 +108,23 @@ La taille de $\Pow{\Nat}$ est appelée la
 \emph{puissance du continu}, car c'est aussi
 la taille de la droite réelle~$\Real$.
 Si le !!{domain} est assez grand pour coder
-l'ensemble des parties d'un ensemble~$X$ de
-cardinal~$\aleph_0$, un ensemble~$Y$ a la
-taille du continu lorsqu'il correspond
-bijectivement aux sous-ensembles de~$X$ qu'il
-code. Si le !!{domain} est trop petit pour
-contenir un sous-ensemble équipotent à~$\Real$,
-aucune relation n'y code ainsi tout
-$\Pow{X}$ pour un tel~$X$.
+l'ensemble des parties d'un ensemble !!{denumerable},
+nous pouvons exprimer qu'un ensemble a la taille du continu
+en disant qu'il est équipotent à un ensemble~$Y$ quelconque qui
+code l'ensemble des parties d'un ensemble~$X$ de taille~$\aleph_0$.
+(Si le domaine n'est pas assez grand, c'est-à-dire s'il ne
+contient aucun sous-ensemble équipotent à~$\Real$, alors il ne
+peut exister non plus aucune relation qui code~$\Pow{X}$.)
 \end{explain}
 
 \begin{prop}
 Si $\cardle{\Real}{\Domain{M}}$, la !!{formula}
 \begin{multline*}
-\fn{Cont}(Y)\ident
-\lexists[X][\lexists[R][(
-\fn{Aleph}_0(X)\land\fn{Pow}(Y,R,X)\land{}\\
-\lforall[x][\lforall[y][((Y(x)\land Y(y)\land
-\lforall[z][(R(x,z)\liff R(y,z))])
-\lif\eq[x][y])]])]]
+\fn{Cont}(Y) \ident 
+\lexists[X][\lexists[R][((\fn{Aleph}_0(X) \land
+      \fn{Pow}(Y, R, X)) \land \\ 
+      \lforall[x][\lforall[y][((Y(x) \land {} 
+      Y(y) \land \lforall[z][(R(x,z) \liff R(y,z))]) \lif \eq[x][y])]])]]
 \end{multline*}
 exprime que $\cardeq{s(Y)}{\Real}$.
 \end{prop}
@@ -136,28 +132,22 @@ exprime que $\cardeq{s(Y)}{\Real}$.
 \begin{proof}
 $\fn{Pow}(Y,R,X)$ dit que $s(Y)$ code
 par~$s(R)$ tous les sous-ensembles de~$s(X)$,
-et $\fn{Aleph}_0(X)$ dit que $s(X)$ est
-!!{denumerable}. L'ensemble $s(Y)$ a donc
-au moins la taille du continu, mais il
-pourrait être plus grand si plusieurs de ses
-!!{element}s codaient le même sous-ensemble
-de~$s(X)$. Le dernier conjoint l'exclut :
-il rend !!{injective} l'association qui envoie
-un !!{element} de~$s(Y)$ sur l'ensemble
-qu'il code par~$s(R)$. Réciproquement, si $s(Y)$ a la taille du continu, choisissons un sous-ensemble dénombrable infini $X_0$ du domaine et une bijection $b\colon s(Y)\to\Pow{X_0}$. Définissons $R_0$ par $R_0(a,z)$ si et seulement si $a\in s(Y)$ et $z\in b(a)$, les lignes hors de~$s(Y)$ étant vides. Sous la sémantique standard, $X_0$ et $R_0$ fournissent les témoins de $\fn{Cont}(Y)$.
+dont $\fn{Aleph}_0(X)$ dit qu'il est
+dénombrable. L'ensemble $s(Y)$ a donc
+au moins la taille du continu, bien qu'il
+puisse être plus grand (si plusieurs !!{element}s de~$s(Y)$
+codaient le même sous-ensemble de~$X$). Cela est exclu par
+le dernier conjoint, qui exige que l'association entre les
+!!{element}s de~$s(Y)$ et les sous-ensembles de~$s(Z)$ via
+$s(R)$ soit !!{injective}.
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ si et seulement si
 \begin{multline*}
-\Sat{M}{\lexists[Y][(\fn{Cont}(Y)\land
-\lexists[u][(
-\lforall[x][Y(u(x))]\land{}\\
-\lforall[x][\lforall[y][(\eq[u(x)][u(y)]
-\lif\eq[x][y])]]\land{}\\
-\lforall[y][(Y(y)\lif
-\lexists[x][\eq[y][u(x)]])])])]}.
-\end{multline*}
+  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+        \end{multline*}
 \end{prop}
 
 \begin{explain}
@@ -168,13 +158,12 @@ $\Pow{\Nat}$ est de cardinal~$\aleph_1$.
 \end{explain}
 
 \begin{prop}
-Dans le cadre usuel avec choix, l'hypothèse du
-continu est vraie si et seulement si l'!!{sentence}
+L'hypothèse du continu est vraie si et seulement si
 \[
 \fn{CH}\ident
 \lforall[X][(\fn{Aleph}_1(X)\liff\fn{Cont}(X))]
 \]
-est valide sous la sémantique standard.
+est valide.
 \end{prop}
 
 La validité de $\lnot\fn{CH}$ n'équivaut pas
@@ -187,8 +176,7 @@ un autre !!{sentence} dont la validité
 équivaut à la négation de l'hypothèse.
 
 \begin{prop}
-Dans le cadre usuel avec choix, l'hypothèse du
-continu est fausse si et seulement si l'!!{sentence}
+L'hypothèse du continu est fausse si et seulement si
 \[
 \fn{NCH}\ident
 \lforall[X][(\fn{Cont}(X)\lif
@@ -196,7 +184,7 @@ continu est fausse si et seulement si l'!!{sentence}
 \lnot\fn{Count}(Y)\land
 \lnot\cardeq{X}{Y})])]
 \]
-est valide sous la sémantique standard.
+est valide.
 \end{prop}
 
 \end{document}

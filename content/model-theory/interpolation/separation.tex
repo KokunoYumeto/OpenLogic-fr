@@ -12,15 +12,15 @@
 Il nous faut quelques résultats préliminaires
 avant de démontrer le théorème d'interpolation.
 Un interpolant de~$!A$ et~$!B$ est
-!!a{sentence}~$!C$ de leur langage commun tel que
+!!a{sentence}~$!C$ tel que
 $!A\Entails !C$ et $!C\Entails !B$.
 Par contraposition, la seconde condition
 équivaut à $\lnot !B\Entails\lnot !C$.
 Un tel !!{sentence}~$!C$ \emph{sépare}
 donc~$!A$ de~$\lnot !B$.
-Chercher un interpolant revient ainsi
-à chercher un !!{sentence} de leur langage commun qui sépare
-ces deux énoncés. Comme souvent, il sera
+Trouver un interpolant pour $!A$ et $!B$ revient ainsi
+à trouver un !!{sentence} qui sépare
+$!A$ et $\lnot !B$. Comme souvent, il sera
 utile de généraliser cette notion à la
 séparation de deux \emph{ensembles}
 d'!!{sentence}s.
@@ -65,64 +65,36 @@ dans~$\Gamma$ et dans~$\Delta$.
 Soit $\Lang{L}'_0$ le langage obtenu
 en lui adjoignant une infinité de
 nouvelles !!{constant}s
-$\Obj c_n$, pour $n\geq0$, ne figurant ni dans~$\Gamma$ ni dans~$\Delta$.
+$\Obj c_n$ pour $n \ge 0$.
 Si $\Gamma$ et~$\Delta$ sont
 inséparables dans~$\Lang{L}_0$,
 ils le restent dans~$\Lang{L}'_0$.
 \end{lem}
 
 \begin{proof}
-Raisonnons par l'absurde. Supposons qu'un
-!!{sentence}~$!D$ de~$\Lang{L}'_0$
-sépare $\Gamma$ et~$\Delta$.
-Il ne contient qu'un nombre fini de
-nouvelles constantes. S'il n'en contient
-aucune, il sépare déjà les deux ensembles
-dans~$\Lang{L}_0$, ce qui est impossible.
-Traitons le cas où seule~$c$ y figure,
-et, après renommage des variables liées pour éviter toute capture de~$x$, écrivons
-$!D=\Subst{!C}{c}{x}$,
-où $!C$ est une !!{formula} de~$\Lang{L}_0$
-dont $x$ est la seule !!{variable} libre
-éventuelle.
-Par compacité, il existe des sous-ensembles
-finis $\Gamma_0\subseteq\Gamma$ et
-$\Delta_0\subseteq\Delta$ tels que
-$\Gamma_0\Entails\Subst{!C}{c}{x}$
-et
-$\Delta_0\Entails\lnot\Subst{!C}{c}{x}$.
-Notons $!G$ et~$!H$ les conjonctions
-respectives de ces ensembles finis
-(une conjonction vide étant une tautologie).
-Ainsi,
+Raisonnons indirectement : supposons par l'absurde que $\Gamma$ et
+$\Delta$ soient séparés dans $\Lang{L}'_0$. Alors $\Gamma \Entails
+\Subst{!C}{c}{x}$ et $\Delta \Entails \lnot \Subst{!C}{c}{x}$ pour un certain
+$!C \in \Lang{L}_0$ (où $c$ est une nouvelle !!{constant} --- le cas où $!C$
+contient plus d'une telle nouvelle !!{constant} est analogue). Par
+compacité, il existe des sous-ensembles \emph{finis} $\Gamma_0$ de $\Gamma$
+et $\Delta_0$ de $\Delta$ tels que $\Gamma_0 \Entails \Subst{!C}{c}{x}$
+et $\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$. Soit $!G$ la conjonction de
+toutes les !!{formula}s de $\Gamma_0$ et $!H$ la conjonction de toutes les
+!!{formula}s de $\Delta_0$. Alors
 \begin{align*}
-  !G &\Entails\Subst{!C}{c}{x},
-  &
-  !H &\Entails\lnot\Subst{!C}{c}{x}.
+  !G & \Entails \Subst{!C}{c}{x}, & !H \Entails \lnot \Subst{!C}{c}{x}.
 \end{align*}
-Puisque $c$ est nouvelle et ne figure
-ni dans~$!G$ ni dans~$!H$,
-$!G\Entails\lforall[x][!C]$ et
-$!H\Entails\lforall[x][\lnot !C]$.
-En particulier,
-$!H\Entails\lnot\lforall[x][!C]$.
-Par monotonie,
+De la première, par généralisation, nous avons $!G \Entails
+\lforall[x][!C]$, et de la seconde, par contraposition,
+$\Subst{!C}{c}{x} \Entails \lnot !H$, d'où aussi $\lforall[x][!C]
+\Entails \lnot \delta$. La contraposition donne à nouveau $!H \Entails
+\lnot \lforall[x][!C]$. Par monotonie,
 \begin{align*}
-  \Gamma &\Entails\lforall[x][!C],
-  &
-  \Delta &\Entails\lnot\lforall[x][!C].
+  \Gamma &\Entails \lforall[x][!C], &
+  \Delta & \Entails \lnot \lforall[x][!C],
 \end{align*}
-Le !!{sentence}~$\lforall[x][!C]$
-séparerait donc $\Gamma$ et~$\Delta$
-dans~$\Lang{L}_0$, contradiction.
-Si~$!D$ contient plusieurs nouvelles
-constantes, on en choisit une et
-on applique le même raisonnement
-dans le langage qui contient encore
-toutes les autres. Chaque étape
-diminue leur nombre; on finit donc
-par obtenir un séparateur dans
-$\Lang{L}_0$, contradiction.
+de sorte que $\lforall[x][!C]$ sépare $\Gamma$ et $\Delta$ dans $\Lang{L}_0$.
 \end{proof}
 
 \begin{lem}
@@ -155,37 +127,20 @@ Distinguons deux cas :
   est satisfaisable; sinon~$!C$
   séparerait déjà
   $\Gamma\cup\{\lexists[x][!S]\}$
-  de~$\Delta$. Dans un modèle de cet
-  ensemble, on interprète~$c$ par un
-  témoin de~$\lexists[x][!S]$.
-  Le modèle obtenu satisfait aussi
-  $\Subst{!S}{c}{x}$ et~$\lnot !C$,
-  contrairement au choix de~$!C$.
-\item Si $c$ figure dans~$!C$,
-  écrivons $!C=\Subst{!D}{c}{x}$,
-  après renommage des variables liées pour éviter toute capture de~$x$, avec $!D$ ne contenant pas~$c$ et dont la seule variable éventuellement libre est~$x$.
-  L'hypothèse donne
+  de~$\Delta$). Il le reste si l'on ajoute $\Subst{!S}{c}{x}$,
+  de sorte que $!C$ ne sépare finalement pas
+  $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ et $\Delta$.
+\item Si $c$ figure dans~$!C$, de sorte que $!C$ a la forme
+  $\Subst{!C}{c}{x}$. Nous avons alors
   \[
-  \Gamma\cup
-  \{\lexists[x][!S],\Subst{!S}{c}{x}\}
-  \Entails\Subst{!D}{c}{x}.
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
   \]
-  Comme~$c$ est nouvelle,
-  le théorème de déduction et la
-  généralisation donnent
-  $\Gamma\cup\{\lexists[x][!S]\}
-  \Entails\lforall[x][(!S\lif !D)]$,
-  donc
-  $\Gamma\cup\{\lexists[x][!S]\}
-  \Entails\lexists[x][!D]$.
-  D'autre part,
-  $\Delta\Entails
-  \lnot\Subst{!D}{c}{x}$,
-  d'où, par la même fraîcheur de~$c$,
-  $\Delta\Entails\lnot\lexists[x][!D]$.
-  Le !!{sentence}~$\lexists[x][!D]$
-  séparerait donc les deux ensembles
-  supposés inséparables : contradiction.
+  d'où $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$
+  par le théorème de déduction et la généralisation, et enfin
+  $\Gamma \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$. D'autre part,
+  $\Delta \Entails \lnot \Subst{!C}{c}{x}$ et donc, par généralisation,
+  $\Delta \Entails \lnot \lexists[x][!C]$. Ainsi $\Gamma \cup \{\lexists[x][!S] \}$
+  et $\Delta$ sont séparables, contradiction.
 \end{enumerate}
 \end{proof}
 

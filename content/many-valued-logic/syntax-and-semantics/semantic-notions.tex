@@ -21,8 +21,8 @@ $\Log L$ les notions sémantiques usuelles.
   \emph{satisfaisable} s'il existe
   une valuation~$\pAssign{v}$ telle
   que $\pSat{v}{!A}$; elle est
-  \emph{insatisfaisable} si aucune
-  valuation ne la satisfait.
+  \emph{insatisfaisable} si, pour aucune
+  valuation~$\pAssign{v}$, $\pSat{v}{!A}$;
 \item Une formule~$!A$ est une
   \emph{tautologie} si
   $\pSat{v}{!A}$ pour toute
@@ -30,14 +30,14 @@ $\Log L$ les notions sémantiques usuelles.
 \item Si~$\Gamma$ est un ensemble
   de formules, $\Gamma\Entails !A$
   (« $\Gamma$ entraîne~$!A$ »)
-  si et seulement si toute valuation
-  $\pAssign{v}$ qui satisfait
-  $\Gamma$ satisfait aussi~$!A$.
-\item Un ensemble de formules~$\Gamma$
-  est \emph{satisfaisable} s'il existe
+  si et seulement si $\pSat{v}{!A}$ pour toute valuation
+  $\pAssign{v}$ pour laquelle
+  $\pSat{v}{\Gamma}$.
+\item Si $\Gamma$ est un ensemble de formules,
+  $\Gamma$ est \emph{satisfaisable} s'il existe
   une valuation~$\pAssign{v}$ telle
   que $\pSat{v}{\Gamma}$; sinon,
-  il est \emph{insatisfaisable}.
+  $\Gamma$ est \emph{insatisfaisable}.
 \end{enumerate}
 \end{defn}
 
@@ -79,8 +79,7 @@ le \emph{modus ponens} est valide :
 si $\Gamma\Entails !A$ et
 $\Gamma\Entails !A\lif !B$,
 alors $\Gamma\Entails !B$.
-Le théorème sémantique de déduction
-donne une autre relation :
+Une autre relation importante entre $\Entails$ et $\lif$ en logique classique est le théorème sémantique de déduction :
 $\Gamma\Entails !A\lif !B$
 si et seulement si
 $\Gamma\cup\{!A\}\Entails !B$.

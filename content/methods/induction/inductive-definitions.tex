@@ -55,7 +55,7 @@ s'il y a des crochets ;
 et chaque $\circ$
 relie deux expressions
 correctes encadrées
-par des crochets.
+par une paire de parenthèses.
 
 Nous voulons préciser
 ce que sont ces
@@ -205,7 +205,7 @@ inductive précise
 ses formes possibles :
 soit $t$ est une
 lettre, soit
-$t=[s_1 \circ s_2]$
+$t$ est $[s_1 \circ s_2]$
 pour deux termes
 bien formés
 $s_1$ et~$s_2$.
@@ -235,9 +235,8 @@ sur tous les~$n$ :
 pour chaque~$n$,
 tout terme bien
 formé de longueur~$n$
-contient moins de
-$n/2$ crochets
-ouvrants.
+a un nombre de $[$ qui est
+$< n/2$.
 
 \begin{prop}
   Pour tout~$n$,
@@ -252,22 +251,20 @@ ouvrants.
 \begin{proof}
 Pour démontrer ce
 résultat par récurrence
-forte, il faut établir, pour tout entier naturel~$k$,
+forte, il faut établir
 l'implication suivante :
 \begin{quote}
   Si, pour chaque
   $l<k$, tout terme
   bien formé de
   longueur~$l$
-  possède moins
-  de $l/2$
+  possède $< l/2$
   crochets ouvrants
   $[$, alors
   tout terme bien
   formé de
   longueur~$k$
-  possède moins
-  de $k/2$
+  possède $< k/2$
   crochets
   ouvrants $[$.
 \end{quote}
@@ -276,9 +273,8 @@ de cette implication :
 pour tout $l<k$,
 les termes bien
 formés de longueur~$l$
-contiennent moins
-de $l/2$ crochets
-ouvrants. C'est
+contiennent $< l/2$
+crochets ouvrants $[$. C'est
 l'hypothèse de
 récurrence. Montrons
 que la même propriété
@@ -301,14 +297,13 @@ $s_1$ et~$s_2$.
 \item Si $t$ est
   une lettre,
   alors $k=1$
-  et $t$ ne
-  contient aucun
-  crochet ouvrant.
+  et le nombre de $[$
+  dans $t$ est~$0$.
   Comme $0<1/2$,
   la propriété
   est vérifiée.
-\item Supposons
-  $t=[s_1 \circ s_2]$
+\item $t$ est
+  $[s_1 \circ s_2]$
   pour deux termes
   bien formés
   $s_1$ et~$s_2$.
@@ -317,53 +312,41 @@ $s_1$ et~$s_2$.
   de~$s_1$ et
   $l_2$ celle
   de~$s_2$.
-  La longueur
-  de~$t$ vaut
-  $k=l_1+l_2+3$ :
-  les longueurs
-  des deux sous-termes,
+  Alors la longueur~$k$
+  de~$t$ est
+  $l_1+l_2+3$ (les longueurs
+  de $s_1$ et $s_2$,
   plus les trois
   symboles $[$,
-  $\circ$ et $]$.
-  Donc $l_1<k$
-  et $l_2<k$.
+  $\circ$ et $]$).
+  Puisque $l_1+l_2+3$ est toujours supérieur à $l_1$, $l_1<k$.
+  De même, $l_2<k$.
   L'hypothèse de
   récurrence s'applique
   ainsi à $s_1$
   et à~$s_2$ :
   le nombre~$m_1$
-  de crochets
-  ouvrants dans~$s_1$
+  de $[$ dans~$s_1$
   est $<l_1/2$,
-  et leur nombre~$m_2$
-  dans~$s_2$
+  et le nombre~$m_2$
+  de $[$ dans~$s_2$
   est $<l_2/2$.
 
-  Le nombre de
-  crochets ouvrants
-  de~$t$ est
-  $m_1+m_2+1$ :
-  ceux des deux
-  sous-termes,
-  plus le crochet
-  ouvrant extérieur.
+  Le nombre de $[$
+  dans~$t$ est le nombre de $[$ dans~$s_1$,
+  plus le nombre de $[$ dans~$s_2$, plus~$1$,
+  c'est-à-dire $m_1+m_2+1$.
   Puisque
   $m_1<l_1/2$
   et $m_2<l_2/2$,
   nous obtenons :
   \[
-  \begin{aligned}m_1 + m_2 + 1 &
-  < \frac{l_1}{2}
-    + \frac{l_2}{2} + 1
-  = \frac{l_1+l_2+2}{2}
-  \\ &< \frac{l_1+l_2+3}{2}
-  = k/2.\end{aligned}
+  m_1 + m_2 + 1 < \frac{l_1}{2} + \frac{l_2}{2} + 1 = \frac{l_1+l_2+2}{2} < \frac{l_1+l_2+3}{2} = k/2.
   \]
 \end{enumerate}
 Dans chaque cas,
-le nombre de
-crochets ouvrants
-de~$t$ est $<k/2$.
+le nombre de $[$
+ dans~$t$ est $<k/2$.
 La récurrence
 forte démontre
 donc la proposition.

@@ -36,9 +36,10 @@ des graphes. Voici la représentation d’un arbre fini :
 \end{center}
 
 Dans cet arbre, le nœud~$r$, situé tout en bas, est la racine.
-Tout autre nœud possède exactement un parent, situé immédiatement
-au-dessous de lui. Un nœud~$x$ est un \emph{ancêtre} de~$y$ si
-l’on atteint~$y$ depuis~$x$ en remontant une ou plusieurs arêtes.
+Tout nœud autre que~$r$ possède exactement un parent, situé immédiatement
+au-dessous de lui. On peut penser à la relation qu’entretient un nœud~$x$
+avec un nœud~$y$ si l’on peut atteindre~$y$ depuis~$x$ en suivant des arêtes
+vers le haut comme au fait que $x$ est un \emph{ancêtre} de~$y$.
 %
 
 La relation d’ascendance dans un arbre est un ordre partiel strict.
@@ -84,7 +85,7 @@ pas être tous deux des prédécesseurs de~$x$.
 
 \begin{defn}
 Un arbre $T = \tuple{A, \le}$ est dit \emph{infini} si $A$ est infini,
-et \emph{fini} sinon. Si chaque $x \in A$ possède un nombre fini
+et \emph{fini} sinon. Si $T$ est tel que chaque $x \in A$ possède un nombre fini
 de successeurs, on dit que $T$ est \emph{à branchement fini}.
 \end{defn}
 
@@ -115,9 +116,9 @@ Plus généralement, l’ensemble des suites finies d’entiers naturels~$\Nat^*
 muni de la relation de prolongement~$\sqsubseteq$, est aussi un arbre.
 Il n’est manifestement pas à branchement fini : chaque $s \in \Nat^*$
 possède une infinité de successeurs~$sn$, un pour chaque $n \in \Nat$.
-Toute partie non vide $A \subseteq \Nat^*$ stable par passage aux
-segments initiaux est un \emph{sous-arbre} de~$\Nat^*$.
-(Autrement dit, si $s \in A$ et $s' \sqsubseteq s$, alors $s' \in A$.)
+Tout $A \subseteq \Nat^*$ qui est stable par~$\sqsubseteq$ est un
+\emph{sous-arbre} de~$\Nat^*$.
+(Autrement dit, $A$ est tel que, si $s \in A$ et $s' \sqsubseteq s$, alors aussi $s' \in A$.)
 
 %
 Tout arbre fini peut être représenté par un sous-arbre fini de~$\Nat^*$.

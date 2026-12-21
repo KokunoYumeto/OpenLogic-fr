@@ -70,7 +70,7 @@ valide, ce qui n'a rien de surprenant, mais demande une preuve.
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{par définition de $\mSat{M}{}[w]$}.
+        &\qquad \text{par définition de $\pSat{v}{}$}.
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -121,7 +121,7 @@ valide, ce qui n'a rien de surprenant, mais demande une preuve.
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
-        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
         \text{soit } \pSat{v}{!B} \text{ et } \pSat{v}{!C}\\
         & \text{soit } \pSat/{v}{!B} \text{ et } \pSat/{v}{!C}\\
         &\qquad \text{par définition de $\pSat{v}{}$}\\

@@ -99,24 +99,21 @@ conclusion d'une règle d'introduction ou de~\FalseInt,
 soit~$n>1$.
 \end{defn}
 
-Un segment de coupure de longueur supérieure à un
-ne commence donc pas nécessairement par la conclusion
-d'une règle d'introduction. Pour une coupure de
-longueur~$1$, en revanche, l'unique occurrence doit
-être la conclusion d'une introduction \emph{ou
-de~\FalseInt}, conformément à la définition.
+Notons qu'un segment de coupure ne commence pas
+nécessairement par la conclusion d'une règle d'!!{introduction}.
+Tout ce qui est exigé, c'est qu'il se termine par la prémisse majeure
+d'une règle d'!!{elimination}. Cependant, un segment de longueur~$1$
+doit bien être la conclusion de règles d'!!{introduction} pour compter
+comme une coupure.
 
 \begin{defn}
-Le \emph{rang} d'une coupure sur~$!A$ est~$\depth{!A}$.
+Le \emph{rang} d'une coupure est~$\depth{!A}$.
 Le \emph{rang de coupure}~$\cutrank{\delta}$ d'une
-!!{proof}~$\delta$ est le rang maximal de ses coupures.
+!!{proof}~$\delta$ est le rang maximal des coupures dans~$\delta$.
 Une coupure est \emph{maximale} dans~$\delta$ si son
-rang est~$\cutrank{\delta}$.
+rang est~$\cutrank{\delta}$, c'est-à-dire si elle a le rang maximal.
 La \emph{longueur de coupure} de~$\delta$ est la somme
 des longueurs de toutes ses coupures maximales.
-Si la preuve ne comporte aucune coupure, nous
-convenons que son rang et sa longueur de coupure
-valent tous deux zéro.
 \end{defn}
 
 

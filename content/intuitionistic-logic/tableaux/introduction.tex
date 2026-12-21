@@ -40,7 +40,7 @@ pour hypothèses
 Pour la logique intuitionniste, il faut étendre la notion de
 !!{signed formula} et adapter les règles des connecteurs. Outre un
 signe ($\True$ ou $\False$), les !!{formula}s des !!{tableau}s
-intuitionnistes portent des \emph{préfixes}~$\sigma$. Ces préfixes
+modaux portent des \emph{préfixes}~$\sigma$. Ces préfixes
 sont des suites non vides d'entiers strictement positifs : $\sigma
 \in (\PosInt)^* \setminus \{\emptyseq\}$. Nous les écrivons sans
 les chevrons $\tuple{\ }$ et séparons leurs !!{element}s par des
@@ -60,11 +60,12 @@ $\sigma$ désigne un monde, alors $\sigma.n$ désigne un monde
 accessible depuis celui que désigne~$\sigma$.
 
 Dans les modèles intuitionnistes, la relation d'accessibilité est
-réflexive et transitive. Dans le tableau, $\sigma.*$ désigne
-le préfixe~$\sigma$ lui-même ou une extension de la forme
-$\sigma.n_1.\cdots.n_k$. Par réflexivité et transitivité, chacun
-de ces préfixes désigne un monde accessible depuis celui que
-désigne~$\sigma$. On appelle ces préfixes, dans le tableau,
-les préfixes accessibles depuis~$\sigma$.
+réflexive et transitive. En termes de préfixes, cela signifie que
+$\sigma$ est accessible depuis $\sigma$ lui-même, tout comme tout
+préfixe qui prolonge~$\sigma$, c'est-à-dire tout préfixe de la forme
+$\sigma.n_1.\cdots.n_k$. Introduisons la notation $\sigma.*$ pour
+désigner $\sigma$ lui-même ainsi que toute extension de celui-ci.
+Autrement dit, les préfixes $\sigma.*$ sont exactement les préfixes
+accessibles depuis~$\sigma$.
 
 \end{document}

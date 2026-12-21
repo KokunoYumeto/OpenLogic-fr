@@ -19,7 +19,7 @@ Tout bon ordre est isomorphe à un unique ordinal.
 \begin{proof}
 Soit $\tuple{A, <}$ un bon ordre. Par la
 \olref[basic]{ordisoidentity}, il est isomorphe à au plus un ordinal.
-Pour raisonner par l'absurde, supposons qu'il ne soit isomorphe à
+Pour raisonner par l'absurde, supposons que $\tuple{A, <}$ ne soit isomorphe à
 \emph{aucun} ordinal. Nous allons d'abord rendre $\tuple{A, <}$
 «~aussi petit que possible~». Plus précisément, s'il existe un
 segment initial propre $\tuple{A_a, <_a}$ qui n'est isomorphe à
@@ -42,7 +42,7 @@ Il est clair que $\ran{f} = B$. Par le
 $\gamma \in \beta$ si et seulement si
 $f(\gamma) \lessdot f(\beta)$. Pour montrer que $\dom{f}$ est un
 ordinal, il suffit, par le \olref[basic]{corordtransitiveord}, de
-montrer qu'il est transitif. Fixons donc $\beta \in \dom{f}$ : pour
+montrer que $\dom{f}$ est transitif. Fixons donc $\beta \in \dom{f}$ : pour
 un certain $b$, nous avons
 $\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$. Si
 $\gamma \in \beta$, alors $\gamma \in \dom{f}$ par le
@@ -75,17 +75,12 @@ seconde affirmation, posons $\ordtype{A, <} = \alpha$ et
 $\ordtype{B, \lessdot} = \beta$, et soit
 $f \colon \beta \to \tuple {B, \lessdot}$ notre isomorphisme. Alors :
 \begin{align*}
-\alpha \in \beta&\text{ ssi }
-  \ordeq{\alpha}{\tuple{B_b,\lessdot_b}}\text{ pour un certain $b\in B$}\\
-&\text{ ssi }
-  \ordeq{\tuple{A,<}}{\tuple{B_b,\lessdot_b}}\text{ pour un certain $b\in B$}
+	\alpha \in \beta&\text{ ssi }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ est un isomorphisme}\\
+	&\text{ ssi }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ ssi }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ pour un certain $b \in B$}
 \end{align*}
 d'après la \olref[iso]{ordisounique}, le \olref[iso]{wellordinitialsegment}
-et le \olref[basic]{ordissetofsmallerord}. Pour la première implication, de
-gauche à droite, restreignons $f$ à~$\alpha$ et prenons $b=f(\alpha)$.
-Réciproquement, étant donné $b\in B$, posons $\gamma=f^{-1}(b)\in\beta$. La
-restriction de~$f$ à~$\gamma$ montre que $\gamma$ a le type d'ordre
-de~$B_b$ ; l'unicité donne donc $\alpha=\gamma\in\beta$.
+et le \olref[basic]{ordissetofsmallerord}.
 \end{proof}
 
 \end{document}

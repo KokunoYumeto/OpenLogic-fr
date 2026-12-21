@@ -23,7 +23,7 @@ d'applications $h_1$, $h_2$, $h_3$, \dots\@ Nous décrirons d'abord
 la construction, puis montrerons que son image remplit le carré
 et qu'elle définit bien une courbe.
 
-L'image recherchée est le carré unité $\unitsquare$. Voici la
+L'image de~$h$ est le carré unité $\unitsquare$. Voici la
 première approximation de $h$, c'est-à-dire $h_1$ :
 \begin{center}
 	\begin{tikzpicture}
@@ -99,104 +99,73 @@ puis raccordées au bord du carré par des segments !!{colorC}s.
 	\end{scope}
 	\end{tikzpicture}
 \end{center}
-Précisons la paramétrisation. Numérotons les $4^n$ cellules fermées
-selon l'ordre de parcours du dessin : $C_{n,0},\ldots,C_{n,4^n-1}$.
-Cet ordre se définit récursivement : partons du carré unité au niveau~$0$,
-puis, à chaque niveau, concaténons dans l'ordre les quatre images
-de la liste ordonnée précédente par les applications
+On voit ainsi le schéma général permettant de définir $h_{n+1}$ à
+partir de $h_n$. Enfin, nous définissons la courbe $h$ \emph{elle-même}
+comme la limite point par point de ces applications successives
+$h_1$, $h_2$, \dots\@ Autrement dit, pour chaque $x \in \unitsquare$ :
 \begin{align*}
- S_0(u,v)&=(v/2,u/2),\\ S_1(u,v)&=(u/2,(v+1)/2),\\
- S_2(u,v)&=((u+1)/2,(v+1)/2),\\ S_3(u,v)&=(1-v/2,(1-u)/2).
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
 \end{align*}
-Les quatre cellules filles de chaque cellule se suivent donc, et deux
-cellules consécutives partagent une arête.
-
-Associons à $C_{n,j}$ l'intervalle fermé de paramètres
-$I_{n,j}=[j/4^n,(j+1)/4^n]$, et prenons pour
-$h_n((j+1/2)/4^n)$ le centre de cette cellule. Au paramètre~$0$,
-prenons $(2^{-(n+1)},0)$ si $n$ est impair et $(0,2^{-(n+1)})$
-si $n$ est pair ; au paramètre~$1$, prenons le symétrique de ce point
-par rapport à la médiane verticale du carré. Ce sont les extrémités
-extérieures des deux segments !!{colorC}s du dessin.
-Interpolons linéairement entre ces valeurs successives.
-Ces choix définissent des applications polygonales continues $h_n$
-dont les tracés sont exactement ceux des dessins.
-
-Pour tout $m\geq n$, on a $h_m(I_{n,j})\subseteq C_{n,j}$.
-En effet, les centres des cellules plus fines associés à cet intervalle
-appartiennent tous à $C_{n,j}$. À une extrémité commune avec l'intervalle
-suivant, le segment reliant les centres fins consécutifs rencontre leur
-arête commune en son milieu, situé sur le bord de $C_{n,j}$.
-En $0$ et en $1$, les extrémités !!{colorC}s appartiennent aux première
-et dernière cellules. La convexité des cellules fermées donne alors
-l'inclusion annoncée. Cela traite aussi les paramètres sur les bords
-des cellules.
-
-Par conséquent, pour tous $x\in\unitline$ et $m\geq n$,
-\[
- \|h_m(x)-h_n(x)\|\leq\sqrt{2}\,2^{-n}.
-\]
-La suite est uniformément de Cauchy ; la complétude de~$\Real^2$ donne donc
-une limite $h(x)=\lim_n h_n(x)$, avec
-$\sup_x\|h(x)-h_n(x)\|\leq\sqrt{2}\,2^{-n}$. La limite existe donc et la
-convergence est uniforme.
-
-Montrons maintenant que cette courbe remplit l'espace. Lorsque nous traçons
-la courbe~$h_n$, nous superposons à~$\unitsquare$ une grille
-$2^n \times 2^n$. D'après le théorème de Pythagore, la diagonale de chaque
-cellule de la grille a pour longueur :
+Montrons maintenant que cette courbe remplit l'espace. Lorsque nous
+traçons la courbe $h_n$, nous superposons à $\unitsquare$ une grille
+$2^n \times 2^n$. D'après le théorème de Pythagore, la diagonale de
+chaque cellule de la grille a pour longueur :
 \[
 \sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
 \]
-et $h_n$ passe par le centre de chaque cellule. Étant donné
-$p\in\unitsquare$, choisissons une cellule qui le contient et soit $x_n$ le
-paramètre du centre de cette cellule. Alors
-$\|h_n(x_n)-p\|\leq\sqrt{2}\,2^{-n}$. L'argument de continuité donné plus
-bas montre que $h$ est continue. Par compacité de~$\unitline$, une
-sous-suite~$x_{n_k}$ tend vers un $x\in\unitline$. Par conséquent,
+et, de toute évidence, $h_n$ traverse chaque cellule de la grille.
+Chaque point de $\unitsquare$ se trouve donc à une distance \emph{au
+plus égale à} $2^{(\frac{1}{2}-n)}$ d'un point de $h_n$. Or $h$ est
+définie comme la limite des applications $h_1$, $h_2$, $h_3$, \dots\@
+La distance maximale de tout point à $h$ est donc donnée par :
 \[
-\begin{aligned}
- \|h(x)-p\|&\leq \|h(x)-h(x_{n_k})\|+
- \|h(x_{n_k})-h_{n_k}(x_{n_k})\|\\
- &\quad{}+\|h_{n_k}(x_{n_k})-p\|\longrightarrow0.
-\end{aligned}
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
 \]
-Le premier terme tend vers zéro par continuité, et les deux autres d'après
-la borne uniforme et celle de la grille. Donc $h(x)=p$, et chaque point du
-carré a un antécédent : $h$ remplit l'espace.
+Autrement dit, tout point de $\unitsquare$ est à distance $0$ de~$h$.
+En d'autres termes, chaque point de $\unitsquare$ appartient \emph{à}
+la courbe. Donc $h$ remplit l'espace !{}
 
-Il reste à vérifier que $h$ est bien une \emph{courbe}. Pour cela,
-nous devons définir cette notion. La définition moderne s'appuie sur celle donnée
-par Jordan en 1887, quelques années seulement avant la première
-courbe remplissant l'espace :
+Il reste à montrer que $h$ est bien une \emph{courbe}. Pour cela,
+nous devons définir cette notion. La définition moderne s'appuie sur
+celle donnée par Jordan en 1887 (quelques années seulement avant la
+première courbe remplissant l'espace) :
 
 \begin{defn}
 Une courbe est une application continue de $\unitline$ dans
 $\Real^2$.
 \end{defn}
 
-C'est assez intuitif : une courbe est une application continue de
-l'intervalle unité dans le plan~$\Real^2$. Notre application~$h$ est bien
-une application de~$\unitline$ dans~$\Real^2$. Il suffit donc de montrer
-que $h$ est continue. Nous avons défini la continuité dans la
-\olref[limits]{sec} à l'aide de la notation $\epsilon$/$\delta$. Dans le
-langage courant : fixons un point $x_0\in\unitline$ quelconque et posons
-$p=h(x_0)$. Pour tout $\epsilon>0$, il faut trouver $\delta>0$ tel que
-tout $x\in\unitline$ avec $|x-x_0|<\delta$ vérifie $\|h(x)-p\|<\epsilon$.
+C'est assez intuitif : une courbe est, intuitivement, une application
+«~lisse~» qui applique un segment canonique sur le plan $\Real^2$.
+Notre application, $h$, est bien une application de $\unitline$ dans
+$\Real^2$. Il suffit donc de montrer que $h$ est continue. Nous avons
+défini la continuité dans la \olref[limits]{sec} à l'aide de la
+notation $\epsilon$/$\delta$. En langage courant, nous voulons établir
+ceci : \emph{si vous choisissez un point $p$ dans $\unitsquare$, ainsi
+que n'importe quel niveau de précision voulu $\epsilon$, nous pouvons
+trouver une portion ouverte de $\unitline$ telle que, pour tout $x$
+dans cette portion ouverte, $h(x)$ soit à moins de $\epsilon$ de $p$.}
 
-Choisissons $n$ assez grand pour que $\sqrt{2}\,2^{-n}<\epsilon/3$.
-Puisque l'application polygonale~$h_n$ est continue, choisissons
-$\delta>0$ tel que $|x-x_0|<\delta$ implique
-$\|h_n(x)-h_n(x_0)\|<\epsilon/3$. La borne uniforme donne alors
-\[
-\begin{aligned}\|h(x)-h(x_0)\| & \leq \|h(x)-h_n(x)\|
-  +\|h_n(x)-h_n(x_0)\| \\
-  &\quad {}+\|h_n(x_0)-h(x_0)\| <\epsilon.\end{aligned}
-\]
-Le voisinage est pris dans~$\unitline$ : la même démonstration traite
-donc $x_0=0$ et $x_0=1$. Géométriquement, les deux erreurs uniformes
-viennent des petites cellules de la grille, et la continuité d'une seule
-approximation polygonale contrôle l'erreur centrale. Ainsi, $h$ est une
-courbe continue.
+Supposons donc que vous ayez choisi $p$ et $\epsilon$. Cela revient à
+tracer un cercle de centre $p$ et de rayon $\epsilon$ sur
+$\unitsquare$. (Le cercle peut déborder du bord de $\unitsquare$, mais
+cela n'a pas d'importance.) Rappelons maintenant que, lors de la
+description de la fonction $h_n$, nous avons tracé une grille
+$2^n \times 2^n$ sur $\unitsquare$. Il est évident que, aussi petit que
+soit $\epsilon$, il existe un $n$ tel qu'une cellule individuelle de
+la grille $2^n \times 2^n$ sur $\unitsquare$ soit entièrement contenue
+dans le cercle de centre $p$ et de rayon $\epsilon$.
+
+Prenons donc ce $n$, et soit $I$ la plus grande portion ouverte de
+$\unitline$ que $h_n$ applique entièrement dans la cellule considérée.
+(Il est clair que $(a,b)$ existe, puisque nous avons déjà remarqué que
+$h_n$ traverse chaque cellule de la grille $2^n\times 2^n$.) Il suffit
+maintenant de montrer que, dès que $x \in I$, le point $h(x)$ appartient
+à cette même cellule. Et pour \emph{cela}, il suffit de montrer que
+$h_m(x)$ appartient à cette même cellule pour tout $m > n$. Mais c'est
+évident : si nous examinons ce qui se passe avec $h_m$ pour $m > n$,
+nous voyons qu'exactement la «~même partie~» de l'intervalle unité est
+appliquée dans la même cellule ; nous l'appliquons simplement dans cette
+région de manière de plus en plus étirée et sinueuse.
 
 \end{document}

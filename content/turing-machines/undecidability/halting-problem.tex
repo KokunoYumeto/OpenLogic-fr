@@ -37,7 +37,7 @@ h(e,n) =
 \begin{defn}[Problème de l'arrêt]
 Le \emph{problème de l'arrêt} consiste à déterminer, pour tous
 $e$ et~$n$, si la machine de Turing~$M_e$ s'arrête sur une entrée
-de~$n$ symboles $\TMstroke$.
+de~$n$ traits.
 \end{defn}
 
 \begin{explain}
@@ -65,35 +65,34 @@ La fonction~$s$ n'est pas calculable par machine de Turing.
 \end{lem}
 
 \begin{proof}
-Supposons au contraire que~$s$ soit calculable par une machine
-de Turing~$S$. Nous pouvons supposer sans perte de généralité
-que~$S$ est disciplinée. En particulier, à l'arrêt, sa tête lit
-la case~$1$. Raccordons~$S$ à une machine~$J$ qui s'arrête si elle
+Supposons au contraire que la fonction~$s$ soit calculable par machine
+de Turing. Il existerait alors une machine de Turing~$S$ qui calcule~$s$.
+Nous pouvons supposer sans perte de généralité que lorsque~$S$ s'arrête,
+elle le fait en lisant la première case (c'est-à-dire qu'elle est disciplinée).
+Cette machine peut être raccordée à une autre machine~$J$, qui s'arrête si elle
 reçoit l'entrée~$0$, c'est-à-dire si, dans son état initial,
 elle lit~$\TMblank$ dans la case située immédiatement à droite
-du marqueur de début. Sur toute autre entrée, $J$ avance sans
-fin vers la droite et ne s'arrête jamais. La machine raccordée
-$S \concat J$ est une machine de Turing; elle apparaît donc dans
+du marqueur de début, et sinon avance sans fin vers la droite sans jamais
+s'arrêter. $S \concat J$, la machine obtenue en raccordant $S$ à~$J$, est une machine de Turing; elle apparaît donc dans
 l'énumération sous un certain indice~$e$ : c'est~$M_e$.
 Lançons~$M_e$ sur une entrée de~$e$ symboles $\TMstroke$.
 Deux cas sont possibles : ou bien~$M_e$ s'arrête, ou bien
 elle ne s'arrête pas.
 \begin{enumerate}
-\item Supposons que~$M_e$ s'arrête sur cette entrée. Alors
+\item Supposons que~$M_e$ s'arrête sur une entrée de $e$ $\TMstroke$. Alors
   $s(e)=1$. Lancée sur~$e$, la machine~$S$ s'arrête donc avec
   un seul~$\TMstroke$ en sortie. La machine~$J$ démarre alors
-  sur un ruban portant ce symbole et ne s'arrête pas. Or~$M_e$
+  avec un~$\TMstroke$ sur le ruban. Dans ce cas, $J$ ne s'arrête pas. Or~$M_e$
   est précisément $S \concat J$ : elle devrait exécuter~$S$,
-  puis~$J$, et donc avancer indéfiniment vers la droite. Elle
-  ne peut donc pas s'arrêter sur l'entrée de~$e$ symboles
+  puis~$J$, et donc avancer indéfiniment vers la droite. Ainsi, $M_e$
+  ne peut donc pas s'arrêter sur une entrée de~$e$ symboles
   $\TMstroke$.
 
-\item Supposons maintenant que~$M_e$ ne s'arrête pas sur cette
-  entrée. Alors $s(e)=0$ et~$S$, lancée sur~$e$, s'arrête avec
-  la sortie vide qui représente~$0$. Lisant la case~$1$ blanche, $J$ s'arrête
-  immédiatement. La machine~$M_e=S \concat J$ doit donc elle
-  aussi s'arrêter sur l'entrée de~$e$ symboles $\TMstroke$,
-  ce qui contredit à nouveau notre supposition.
+\item Supposons maintenant que~$M_e$ ne s'arrête pas sur une entrée
+  de $e$ $\TMstroke$. Alors $s(e)=0$ et~$S$, lancée sur~$e$, s'arrête avec
+  un ruban blanc. Lancée sur un ruban blanc, $J$ s'arrête
+  immédiatement. De nouveau, $M_e$ fait ce que ferait $S$ suivie de~$J$,
+  donc $M_e$ doit s'arrêter sur une entrée de~$e$ symboles $\TMstroke$.
 \end{enumerate}
 Dans les deux cas, nous aboutissons à une contradiction avec
 notre hypothèse. Il ne peut donc pas exister de telle machine~$S$ :
@@ -108,7 +107,7 @@ pas calculable par machine de Turing.
 
 \begin{proof}
 Supposons que~$h$ soit calculable par une machine de Turing~$H$.
-Nous pourrions construire une machine calculant~$s$ : elle ferait
+Nous pourrions utiliser $H$ pour construire une machine calculant~$s$ : elle ferait
 d'abord une copie de l'entrée, séparée de l'original par un
 symbole~$\TMblank$, reviendrait au début du ruban puis
 exécuterait~$H$. Une machine peut effectuer la copie
@@ -129,7 +128,7 @@ que ce problème est insoluble.
 
 \begin{prob}
 Montrez que si le problème de l'arrêt était soluble pour les
-couples machine--entrée $M_e,n$ avec $e\neq n$, il le serait
+couples machine--entrée $M_e$ et~$n$ avec $e\neq n$, il le serait
 aussi pour les cas où $e=n$.
 \end{prob}
 

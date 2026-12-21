@@ -40,11 +40,10 @@ langage~$\Lang{L}$. Une relation
 $R\subseteq\Domain{M}^2$ est
 \emph{définissable} dans~$\Lang{L}$ s'il existe
 une !!{formula}~$!A_R(x,y)$ dont les seules
-!!{variable}s libres sont $x$ et~$y$, telle que,
-pour tous $a,b\in\Domain{M}$ et toute
-assignation~$s$ avec $s(x)=a$ et $s(y)=b$,
-$R(a,b)$, c'est-à-dire $\tuple{a,b}\in R$,
-si et seulement si $\Sat{M}{!A_R(x,y)}[s]$.
+!!{variable}s libres sont $x$ et~$y$, telle que
+$R(a,b)$ a lieu, c'est-à-dire $\tuple{a,b}\in R$,
+si et seulement si $\Sat{M}{!A_R(x,y)}[s]$ pour
+$s(x)=a$ et $s(y)=b$.
 \end{defn}
 
 \begin{ex}
@@ -55,8 +54,8 @@ $\Setabs{\tuple{a,a}}{a\in\Domain{M}}$.
 Au second ordre, nous pouvons la définir
 \emph{sans~$\eq$}. Si $a$ et $b$ sont le même
 !!{element} de~$\Domain{M}$, ils appartiennent
-exactement aux mêmes sous-ensembles de ce
-!!{domain}. Réciproquement, s'ils sont distincts,
+aux mêmes sous-ensembles de~$\Domain{M}$.
+Réciproquement, si $a$ et $b$ sont distincts,
 ils n'appartiennent pas aux mêmes sous-ensembles :
 par exemple, $a\in\{a\}$ mais $b\notin\{a\}$
 si $a\neq b$. La propriété « appartenir aux
@@ -82,8 +81,8 @@ Attention : il s'agit de $\lif$, non de~$\liff$!
 Si $R$ est un !!{predicate} binaire,
 $\Assign{R}{M}$ est une relation binaire
 sur~$\Domain{M}$. Au risque d'une certaine
-confusion, nous noterons~$R$ aussi bien le
-!!{predicate} que la relation
+confusion, nous utiliserons~$R$ comme
+!!{predicate} pour~$R$ et pour la relation
 $\Assign{R}{M}$ elle-même. La
 \emph{fermeture transitive}~$R^*$ de~$R$
 relie $a$ à~$b$ si, pour certains
@@ -116,8 +115,8 @@ R^*(X)\ident !B_R(X)\land
 \lforall[x][\lforall[y][(X(x,y)\lif Y(x,y))]])].
 \]
 On a $\Sat{M}{R^*(X)}[s]$ si et seulement si
-$s(X)=R^*$. Aucune !!{formula} du premier ordre ne définit uniformément
-la fermeture transitive de~$R$ dans toutes les !!{structure}s.
+$s(X)=R^*$. La fermeture transitive de~$R$ ne peut pas être
+exprimée en logique du premier ordre.
 \end{ex}
 
 \end{document}

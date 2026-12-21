@@ -12,7 +12,7 @@
 
 \begin{explain}
 Le lemme du point fixe affirme que, pour toute
-!!{formula}~$!B(x)$ à une seule variable libre, il existe un !!{sentence}~$!A$
+!!{formula}~$!B(x)$, il existe un !!{sentence}~$!A$
 tel que $\Th{T}\Proves !A\liff !B(\gn{!A})$,
 pourvu que $\Th{T}$ étende~$\Th{Q}$. Dans le cas de
 la phrase du menteur, nous voudrions que $!A$ soit
@@ -44,7 +44,7 @@ en calculant son numéro de Gödel, puis en substituant
 diagonalisée de~$!E(x)$ est $!E(\num{n})$, où
 $n=\Gn{!E(x)}$. Désormais, abrégeons
 $\num{\Gn{!E(x)}}$ en $\gn{!E(x)}$. Si $!B(x)$
-exprime « $x$ code un !!{sentence} faux », alors
+exprime « est une fausseté », alors
 « donne une phrase fausse quand on le fait précéder
 de sa propre citation » revient à « donne un
 !!{sentence} faux quand on lui applique le numéro
@@ -67,12 +67,11 @@ le numéro de Gödel de sa diagonalisée ».
 
 Pour formaliser ce raisonnement dans~$\Th{T}$,
 il faut représenter la fonction~$\fn{diag}$.
-Elle est calculable, et même récursive primitive :
-si $n$ code une !!{formula}~$!E(x)$ dont les variables libres
-sont parmi~$x$, alors $\fn{diag}(n)$ renvoie
-le code de~$!E(\gn{!E(x)})$; sinon, posons $\fn{diag}(n)=0$.
-Rappelons que $\gn{!E(x)}$ est le numéral standard
-du nombre $\Gn{!E(x)}$, soit $\num{\Gn{!E(x)}}$.
+La fonction $\fn{diag}(n)$ est calculable, et même récursive primitive :
+si $n$ est le numéro de Gödel d'une !!{formula}~$!E(x)$, alors
+$\fn{diag}(n)$ renvoie le numéro de Gödel de~$!E(\gn{!E(x)})$.
+Rappelons que $\gn{!E(x)}$ est le numéral standard du numéro de Gödel
+de~$!E(x)$, soit $\num{\Gn{!E(x)}}$.
 Si $\Obj{diag}$ était un symbole de fonction de
 $\Th{T}$ représentant $\fn{diag}$, nous pourrions
 prendre pour $!A$ la !!{formula}
@@ -112,8 +111,8 @@ tel que $\Th{Q}\Proves !A\liff !B(\gn{!A})$.
 \end{lem}
 
 \begin{proof}
-Étant donnée $!B(x)$, posons
-$!E(x)=\lexists[y][(!D_{\fn{diag}}(x,y)\land !B(y))]$,
+Étant donnée $!B(x)$, soit $!E(x)$ la !!{formula}
+$\lexists[y][(!D_{\fn{diag}}(x,y)\land !B(y))]$,
 et prenons pour~$!A$ sa diagonalisée, c'est-à-dire
 $!E(\gn{!E(x)})$.
 
@@ -131,14 +130,13 @@ Nous raisonnerons informellement, en n'utilisant que
 la logique et les faits démontrables dans~$\Th{Q}$.
 
 Supposons d'abord~$!A$, soit $!E(\gn{!E(x)})$.
-Par définition de~$!E(x)$, cet énoncé est
+Par définition de~$!E(x)$, $!E(\gn{!E(x)})$ est simplement
 \[
 \lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y)
 \land !B(y))].
 \]
-Prenons un tel~$y$. La condition d'unicité de la
-représentation donne $y=\gn{!A}$, comme l'indique
-la seconde formule ci-dessus (\olref{repdiag2}).
+Prenons un tel~$y$. Puisque $!D_{\fn{diag}}(\gn{!E(x)},y)$,
+l'\olref{repdiag2} donne $y=\gn{!A}$.
 De $!B(y)$, nous déduisons donc $!B(\gn{!A})$.
 
 Supposons maintenant $!B(\gn{!A})$. La première

@@ -13,14 +13,14 @@
 Les conversions par réduction et permutation étudiées
 précédemment se définissent aussi directement dans
 \Log{tN2i} et \Log{tN3i}.
-Dans \Log{tN3i}, le type d'un terme lambda~$N$
-relativement au contexte~$\Gamma$ est la formule~$!A$
-pour laquelle $\Gamma \Sequent N : !A$ est prouvable.
-La relation déclarée de conversion des termes reflète les conversions
-correspondantes des preuves. Ces conversions préservent le type dans
-le même contexte~$\Gamma$, et leur sous-relation de réduction bêta le
-préserve en particulier.
-C'est la \emph{conservation des types}.
+Le système \Log{tN3i} définit le type d'un $\lambd$-terme~$N$
+relativement au contexte~$\Gamma$ comme la !!{formula}~$!A$ telle que
+$\Gamma \Sequent N : !A$ possède une !!{proof} dans \Log{tN3i}.
+Le fait que les règles de $\beta$-réduction pour les $\lambd$-termes
+reflètent exactement les conversions par réduction et par permutation
+des !!{proof}s a une conséquence importante : le type d'un $\lambd$-terme
+relativement à un contexte~$\Gamma$ reste le même après $\beta$-conversion.
+Cette propriété est appelée \emph{conservation des types}.
 
 \begin{prop}
 Si $N$ a le type~$!A$ relativement à $\Gamma$
@@ -29,31 +29,20 @@ relativement à~$\Gamma$.
 \end{prop}
 
 \begin{proof}
-Établissons d'abord le lemme de substitution typée.
-Si $\Gamma,x:!B \Sequent P:!C$ et
-$\Gamma \Sequent Q:!B$, alors
-$\Gamma \Sequent \Subst{P}{Q}{x}:!C$.
-On renomme les lieurs pour éviter toute capture.
-Dans \Log{tN3i}, on peut ajouter une affectation
-fraîche à chaque contexte d'une dérivation. Les axiomes
-et les règles restent valides après renommage des lieurs
-si nécessaire. On peut donc affaiblir le typage de~$Q$.
+Par récurrence sur~$N$ et sur la hauteur des !!{proof}s~$\delta$ de
+$\Gamma \Sequent N : !A$, nous établissons facilement ce qui suit :
+si $M$ est un sous-terme de~$N$, alors $\delta$ contient une
+sous-!!{proof}~$\delta_1$ se terminant par $\Gamma' \Sequent M : !B$.
+Si $M$ est un redex, alors une conversion s'applique à~$\delta_1$.
+En appliquant la réduction à $\delta_1$, nous obtenons une
+!!{proof}~$\delta_1'$ de $\Gamma' \Sequent M' : !B$. Par inspection
+des conversions de \Log{tN3i}, $M'$ est le réduit de~$M$. Remplacer
+$\delta_1$ dans~$\delta$ par $\delta_1'$ donne une !!{proof}~$\delta'$
+de $\Gamma \Sequent N' : !A$, où $N'$ résulte de~$N$ en remplaçant le
+sous-terme~$M$ par~$M'$.
 
-On raisonne par récurrence sur le typage de~$P$.
-Pour $x$, on utilise le typage de~$Q$. Les autres
-variables gardent leur axiome. Sous une abstraction
-ou dans une branche d'analyse par cas, on applique
-l'hypothèse de récurrence dans le contexte étendu,
-puis on réapplique la règle. Pour les autres
-constructeurs, on applique l'hypothèse de récurrence
-aux sous-termes dans leur contexte initial.
-%
-Le type final est ainsi conservé.
-
-Ce lemme traite les réductions de fonction et de somme ;
-la réduction d'un produit choisit directement l'une
-des deux preuves de composante. Par exemple, l'introduction
-d'un couple suivie de sa projection donne :
+Par exemple, considérons la conversion par réduction pour~\Intro{\land}
+suivie de \Elim{\land} :
 \[
   \bottomAlignProof
   \AxiomC{}
@@ -71,8 +60,10 @@ d'un couple suivie de sa projection donne :
   \Deduce$\Gamma \fCenter N_i : !B_i$
   \DisplayProof
   \]
-Le terme de la preuve à droite est~$N_i$,
-exactement le réduit de $\proj{i}{\pair{N_1}{N_2}}$.
+Nous voyons que le terme de preuve de la !!{proof} de droite,
+c'est-à-dire $\delta_1'$, est $N_i$. C'est exactement le résultat de
+l'application de la $\beta$-conversion au terme de preuve
+$\proj{i}{\pair{N_1}{N_2}}$ de la !!{proof} de gauche~($\delta_1$).
 
 Pour une \Intro{\lif} suivie d'une \Elim{\lif},
 la conversion s'écrit :
@@ -97,49 +88,30 @@ la conversion s'écrit :
   \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
   \DisplayProof
   \end{multline*}
-Le terme de la preuve à droite est
-$\Subst{N}{M}{x}$, le réduit du terme de gauche.
-La sous-preuve~$\delta_2$ se transforme par le lemme
-de substitution : ses axiomes pour $x:!B_1$,
-de la forme $\Gamma' \Sequent x:!B_1$, sont remplacés après avoir renommé
-la variable liée~$x$ et les lieurs intermédiaires pour les rendre frais
-pour~$\Gamma$ et~$M$. Chaque axiome reçoit une copie de~$\delta_3$,
-affaiblie de~$\Gamma$ à $\Gamma'\setminus\{x:!B_1\}$, et l'on supprime
-$x:!B_1$ de chaque contexte affecté. Le résultat est une preuve de
-$\Gamma \Sequent \Subst{N}{M}{x}:!B_2$.
-
-Les conversions de permutation conservent également
-le type. Dans l'exemple de la projection après une
-analyse par cas, chaque branche avait un type produit ;
-projeter dans chaque branche donne le même type de
-composante que projeter après l'analyse.
-Enfin, considérons une preuve~$\delta$ et un sous-terme
-redex~$M$ dont la sous-dérivation~$\delta_1$ aboutit
-à $\Gamma' \Sequent M:!B$. Une réduction produit
-un terme~$M'$ ; le cas à la racine fournit une
-sous-dérivation~$\delta_1'$ de
-$\Gamma' \Sequent M':!B$.
-En remplaçant $\delta_1$ par~$\delta_1'$ puis en
-réappliquant les règles qui entouraient le sous-terme,
-on obtient une preuve~$\delta'$ de
-$\Gamma \Sequent N':!A$.
+De nouveau, le terme de preuve de la !!{proof} de droite est exactement
+le résultat de la $\beta$-réduction du terme de preuve de la !!{proof} de
+gauche. Bien entendu, il faudrait vérifier soigneusement (par récurrence
+sur la hauteur de~$\delta_2$) que le remplacement de tous les axiomes de la
+forme $\Gamma' \Sequent x:!B_1$ dans~$\delta_2$ par la !!{proof}~$\delta_3$
+de $\Gamma \Sequent M:!B_1$ donne effectivement une !!{proof}
+$\Subst{\delta_2}{\delta_3}{x:!B_1}$ de $\Gamma \Sequent \Subst{N}{M}{x} : !B_2$.
 \end{proof}
 
-La correspondance entre les preuves et la réduction
-des termes donne aussi une propriété de
-\emph{progression}.
-Si un terme bien typé~$N$ n'est pas en forme normale,
-il contient un redex~$M$. La sous-dérivation de typage
-qui aboutit à $\Gamma' \Sequent M:!B$ admet la conversion
-correspondante. En remplaçant ce redex par son réduit,
-on obtient un terme~$N'$ et, par conservation des types,
-une preuve de $\Gamma \Sequent N':!A$.
-Ainsi, un terme bien typé qui n'est pas normal peut
-encore se réduire. Cette progression, jointe à la
-conservation des types, signifie qu'une réduction
-ne reste pas bloquée sur un terme bien typé non normal :
-elle produit un autre terme bien typé de même type.
-Elle n'affirme pas à elle seule que toutes les suites
-de réduction terminent.
+L'étroite correspondance entre les !!{proof}s et les $\lambd$-termes a une
+autre conséquence. Si $N$ est un $\lambd$-terme de type $!A$ relativement à
+un contexte~$\Gamma$ et contient un redex~$M$ (c'est-à-dire qu'il n'est pas
+en forme normale), alors la preuve~$\delta$ correspondante dans \Log{tN3i}
+de $\Gamma \Sequent N : !A$ contient une sous-!!{proof} (se terminant par
+$\Gamma' \Sequent M: !B$) à laquelle une conversion peut être appliquée.
+Si $N \redone N'$ en remplaçant $M$ par son réduit, le résultat correspondant
+de l'application de la réduction à~$\delta$ est une !!{proof} de
+$\Gamma \Sequent N' : !A$. Par conséquent, tout $\lambd$-terme qui n'est
+pas en forme normale se $\beta$-réduit en un autre. Cette propriété est
+appelée \emph{progression}.
+
+La progression jointe à la conservation des types assure que la
+$\beta$-réduction des $\lambd$-termes ne «~se bloque~» jamais : si un
+terme est bien typé et n'est pas en forme normale, il se réduit en un autre
+terme bien typé (et ce terme est du même type).
 
 \end{document}

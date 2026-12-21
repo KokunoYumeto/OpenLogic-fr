@@ -7,124 +7,67 @@
 \begin{document}
 
 \olfileid[fr]{lam}{int}{min}
-\olsection{Les fonctions \texorpdfstring{$\lambd$}{λ}-définissables et la minimisation}
+\olsection{Les fonctions lambda-définissables et la minimisation}
 
 \begin{lem}
-Supposons que $f(x,y)$ soit $\lambd$-définissable.
+Supposons que $f(x,y)$ soit lambda-définissable.
 Soit $g$ la fonction donnée par
 \[
-g(x)\simeq\umin{y}{f(x,y)}.
+g(x) \simeq \umin{y}{f(x,y)}.
 \]
-Alors $g$ est $\lambd$-définissable.
+Alors $g$ est lambda-définissable.
 \end{lem}
 
 \begin{proof}
-Supposons d'abord que $f$ soit totale; le cas partiel arbitraire sera
-traité à la fin. Choisissons un représentant fermé, en remplaçant ses
-éventuelles variables libres par des termes fermés : puisque chaque entrée
-numérique se réduit à un numéral fermé, toutes les valeurs requises sont
-préservées.
-Voici l'idée. Étant donné~$x$, nous utiliserons
-un combinateur de point fixe~$Y$ pour définir
-une fonction $h_x(n)$ qui cherche un~$y$ à partir
-de~$n$; alors $g(x)=h_x(0)$. La recherche
-séquentielle voulue s'exprime par
+L'idée est grosso modo la suivante. Étant donné~$x$, nous utiliserons
+le lambda-terme de point fixe~$Y$ pour définir une fonction $h_x(n)$
+qui cherche un~$y$ à partir de~$n$ ; alors $g(x)$ est simplement
+$h_x(0)$. La fonction~$h_x$ peut s'exprimer comme solution d'une
+équation de point fixe :
 \[
-h_x(n)\simeq
+h_x(n) \simeq
 \begin{cases}
-n & \text{si $f(x,n)=0$},\\
-h_x(n+1) & \text{si $f(x,n)$ est défini et non nul},\\
-\text{indéfini} & \text{si $f(x,n)$ est indéfini}.
+n & \text{si $f(x,n) = 0$} \\
+h_x(n+1) & \text{sinon.}
 \end{cases}
 \]
 
-Passons aux détails. Puisque $f$ est
-$\lambd$-définissable par hypothèse, un
-terme~$F$ la définit. Rappelons le terme~$D$ :
-$D(M,N,\num{0})\red M$ et
-$D(M,N,\num{1})\red N$. La même définition
-donne $D(M,N,\num{r})\red N$ pour tout~$r\ge1$.
-Choisissons des variables $x$, $h$ et~$z$ distinctes, hors de $\FV{F}$. Pour définir $h_x$,
-cherchons un terme~$H$, qui dépend de~$x$, tel que
+Voici les détails. Puisque $f$ est récursive primitive, elle est
+lambda-définie par un certain terme~$F$. Rappelons que nous avons
+aussi un lambda-terme~$D$ tel que $D(M, N, \bar{0}) \red M$ et
+$D(M, N, \bar{1}) \red N$. En fixant $x$ pour le moment, pour
+lambda-définir $h_x$, nous voulons trouver un terme~$H$ (dépendant
+de~$x$) satisfaisant
 \[
-H(\num{n})\equiv
-D(\num{n},H(\fn{Succ}(\num{n})),F(x,\num{n})).
+H(\num{n}) \equiv D(\num{n}, H(S(\num{n})), F(x, \num{n})).
 \]
-Prenons pour~$Y$ le combinateur de Turing
-de la section précédente. Définissons d'abord
+Nous pouvons le faire à l'aide du terme de point fixe~$Y$. D'abord,
+soit $U$ le terme
 \[
-U\ident\lambd[h][\lambd[z][D(z,h(\fn{Succ}(z)),F(x,z))]],
+\lambd[h][\lambd[z][D(z,(h(Sz)),F(x,z))]],
 \]
-puis $H\ident YU$. Si~$F$ est fermé, la seule
-variable libre de~$H$ est~$x$. Comme
-le combinateur de Turing vérifie
-$Y U\red U(Y U)$, nous avons
+puis soit $H$ le terme~$YU$. Remarquons que la seule variable libre
+dans~$H$ est~$x$. Montrons que $H$ satisfait l'équation ci-dessus.
+
+Par la définition de $Y$, nous avons
 \[
-H=YU\red U(YU)=U(H).
+H = YU \equiv U(YU) = U(H).
 \]
-En particulier, pour tout entier naturel~$n$,
+En particulier, pour chaque entier naturel~$n$, nous avons
 \begin{align*}
-H(\num{n}) & \red U(H,\num{n}) \\
-& \red D(\num{n},H(\fn{Succ}(\num{n})),F(x,\num{n})),
+H(\num{n}) & \equiv U(H, \num{n}) \\
+& \red D(\num{n}, H(S(\num{n})), F(x, \num{n})),
 \end{align*}
-comme voulu. Si nous remplaçons~$x$ par un
-numéral~$\num{m}$, cette expression se réduit
-à~$\num{n}$ lorsque $F(\num{m},\num{n})$
-se réduit à~$\num{0}$; elle se réduit à
-$H(\fn{Succ}(\num{n}))$ lorsque
-$F(\num{m},\num{n})$ se réduit à un autre
-numéral.
+comme voulu. Remarquons que si vous substituez un numéral $\num{m}$
+à~$x$ dans la dernière ligne, l'expression se réduit à $\num{n}$ si
+$F(\num{m}, \num{n})$ se réduit à $\num{0}$, et elle se réduit à
+$H(S(\num{n}))$ si $F(\num{m}, \num{n})$ se réduit à n'importe quel
+autre numéral.
 
-Pour achever le cas du test total, posons $G\ident\lambd[x][H(\num{0})]$.
-Si la recherche réussit pour la première fois en~$n$, un nombre fini de
-dépliements donne $G(\num{m})\red\num{n}$. Si aucun candidat ne réussit,
-la réduction externe gauche évalue continuellement le test suivant et
-revient à l'appel récursif en position de tête. Elle n'atteint jamais de
-forme normale. Nous utilisons ici le théorème de normalisation : la
-réduction externe gauche atteint une forme normale~$\beta$ dès qu'il en
-existe une.
-Une recherche infructueuse n'a donc pas de forme normale. Exhiber une
-quelconque suite infinie de réductions ne suffirait pas.
-
-Nous pouvons maintenant achever le \olref[lrp]{thm:computable-lambda} sans
-utiliser la fermeture par composition partielle arbitraire. Soient $r$ et~$u$
-les fonctions récursives primitives totales de son esquisse de preuve, et
-$R$ et~$U_0$ des termes fermés qui les représentent. Avec des variables
-fraîches, posons
-\[
- Q=\lambd[h][\lambd[n][\lambd[\vec x][
- D(U_0(n),h(\fn{Succ}(n),\vec x),R(\vec x,n))]]],
- \qquad L=YQ.
-\]
-Alors $\lambd[\vec x][L(\num 0,\vec x)]$ représente~$f$. Si le premier
-test réussi est~$n$, la recherche sélectionne $U_0(\num{n})$, qui se
-réduit au numéral de~$u(n)$. Si aucun test ne réussit, le même argument
-par réduction externe gauche exclut toute forme normale. Le décodeur se
-trouve dans la branche de succès et ne peut donc effacer une recherche
-infructueuse.
-
-Enfin, des composantes partielles lambda-définissables arbitraires sont
-partielles calculables par le \olref[cmp]{thm:lambda-computable}. La
-composition stricte calcule chaque valeur intérieure avant d'appliquer
-la fonction extérieure; la récurrence primitive stricte calcule la base
-et toutes les valeurs précédentes; la minimisation stricte teste les
-candidats dans l'ordre et reste indéfinie si un test requis est indéfini.
-Ces procédures sont partielles calculables; le théorème que nous venons
-d'achever fournit donc leurs représentants lambda. Cela établit les
-versions partielles générales des trois lemmes de fermeture.
+Pour achever la preuve, soit $G$ le terme $\lambd[x][H(\num 0)]$.
+Alors $G$ lambda-définit~$g$ ; autrement dit, pour tout~$m$,
+$G(\num m)$ se réduit à~$\overline {g(m)}$ si $g(m)$ est défini,
+et n'a pas de forme normale sinon.
 \end{proof}
-
-Avec un test partiel, l'expression $D(M,N,F(x,\num{n}))$ peut
-sélectionner une branche alors que le troisième argument n'a pas
-de forme normale. Posons
-$B\ident\lambd[p][\lambd[q][p\Omega]]$,
-où $\Omega\ident(\lambd[z][zz])(\lambd[z][zz])$,
-et $F(x,n)\ident D(B,\num{0},n)$. Alors $F(x,\num{0})$
-n'a pas de forme normale et $F(x,\num{n})\red\num{0}$ pour
-tout~$n\ge1$. Pourtant, $D(\num{0},N,B)\red N$, car
-$K(N)$ efface $\Omega$. La recherche passe alors au test suivant,
-alors que la minimisation stricte est indéfinie dès ce premier
-test. La fermeture pour la minimisation stricte découle de
-la caractérisation par les fonctions récursives partielles.
 
 \end{document}

@@ -144,8 +144,6 @@ de la !!{formula} classique~$!A$ :
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
-(\lnot !A)^N & \ident \lnot !A^N \\
-(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -214,9 +212,7 @@ représentent des « mondes » ou des « états de connaissance »;
 un élément $v \geq u$ représente un « état futur possible »
 de~$u$, et les variables propositionnelles assignées à~$u$
 correspondent aux propositions connues comme vraies à l'état~$u$.
-Dans les clauses de forçage ci-dessous, lire $\lnot !A$ comme $!A\lif\lfalse$,
-$!A\liff !B$ comme $(!A\lif !B)\land(!B\lif !A)$ et $\ltrue$ comme
-$\lfalse\lif\lfalse$. La relation de forçage $\mSat{M}{!A}[w]$ étend alors cette
+La relation de forçage $\mSat{M}{!A}[w]$ étend alors cette
 interprétation à toutes les !!{formula}s du langage; on lit
 $\mSat{M}{!A}[w]$ : « $!A$ est vraie à l'état~$w$ ».
 On la définit par induction :

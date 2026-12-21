@@ -23,7 +23,7 @@ alors $\Gamma \Proves \lforall[x][!A(x)]$.
 
 \begin{proof}
 Supposons que $\Gamma \Proves !A(c)$. Il existe donc
-$!B_1, \dots, !B_n \in \Gamma$ et un !!{tableau} fermé pour
+$!B_1$, \dots, $!B_n \in \Gamma$ et un !!{tableau} fermé pour
 \begin{align*}
 \{ \sFmla{\False}{!A(c)}, &
 \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n} \}.
@@ -51,18 +51,17 @@ $\sFmla{\False}{!A(c)}$ après les hypothèses.
         [][][]]]]]]
 \end{tableau}
 \end{center}
-La ligne insérée résulte de $\TRule{\False}{\lforall}$ :
-la !!{constant}~$c$ est absente de $!B_1$, \dots, $!B_n$ et de
-$\lforall[x][!A(x)]$. Si le témoin est vide, cette ligne suit
-immédiatement l'hypothèse unique. Toutes les anciennes hypothèses
-sont maintenant disponibles. La nouvelle universelle n'introduit
-aucune constante absente de $!A(c)$. Les inférences qui suivent
-restent donc correctes et le !!{tableau} demeure fermé.
+Le tableau demeure fermé, car tous les !!{sentence}s disponibles
+auparavant comme hypothèses le sont toujours au sommet du !!{tableau}.
+La ligne insérée résulte d'une application correcte de
+$\TRule{\False}{\lforall}$, car la !!{constant}~$c$ ne figure pas
+dans $!B_1$, \dots, $!B_n$ ni dans $\lforall[x][!A(x)]$, c'est-à-dire
+qu'elle ne figure pas au-dessus de la ligne insérée dans le nouveau
+!!{tableau}.
 \end{proof}
 
 \begin{prop}
 \ollabel{prop:provability-quantifiers}
-Pour tout terme clos~$t$, on a :
 \begin{tagenumerate}{prvEx,prvAll}
 \tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
 \tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}

@@ -6,7 +6,7 @@
 
 \begin{document}
 
-\olfileid[fr]{nml}{prf}{int}
+\olfileid[fr]{nml}{axs}{int}
 
 \olsection{Introduction}
 
@@ -34,15 +34,15 @@ Dans un système de !!{derivation} de type Hilbert, une
 conduit de certains axiomes à cette formule au moyen de quelques
 règles d'inférence. Pour que le système corresponde à la sémantique,
 les formules !!{derivable}s doivent être vraies dans tous les modèles,
-ou dans tous les modèles où chaque instance par substitution de chaque
-axiome est vraie. Nous isolerons
+ou dans tous les modèles où tous les axiomes
+sont vrais. Nous isolerons
 d'abord les propriétés requises des logiques modales dites
 \emph{normales}. Pour ces logiques, deux règles d'inférence suffisent :
 le modus ponens et la nécessitation. Les axiomes comprennent toutes
 les instances par substitution des tautologies et, selon la logique
 modale considérée, certains axiomes modaux. Même si nous ne retenons
 que la classe de tous les modèles, il faut aussi compter comme axiomes
-toutes les instances par substitution de~$\Ax{K}$\iftag{prvDiamond}{ et de~$\Dual$}{}.
+toutes les instances par substitution de~$\Ax{K}$\iftag{notprvDiamond}{}{ et de~$\Ax{Dual}$}.
 On obtient ainsi la plus petite logique modale normale,~$\Log K$.
 
 \begin{defn}
@@ -85,12 +85,10 @@ disons que $!A$ est \emph{!!{derivable} de $\Sigma$}, ce que nous
 notons $\Sigma \Proves !A$.
 \end{defn}
 
-Lorsque $\Sigma$ contient~$\Ax{K}$\iftag{prvDiamond}{ et~$\Dual$}{},
-les formules !!{derivable}s de~$\Sigma$ forment une logique modale
-normale. Plus généralement, soit un modèle dans lequel toutes les
-instances de substitution des axiomes de~$\Sigma$ sont vraies en
-chaque monde. Toute !!{formula} !!{derivable} de~$\Sigma$ est alors
-vraie dans ce modèle. C'est la \emph{correction} de la dérivation.
-La \emph{complétude} consiste à établir la réciproque pour le
-système considéré.
+Avec cette définition, il s'avérera que l'ensemble des formules
+!!{derivable}s forme une logique modale normale, et que toute
+!!{formula} !!{derivable} est vraie dans tout modèle dans lequel
+chaque axiome est vrai. Cette propriété des !!{derivation}s
+s'appelle la \emph{correction}. La réciproque, la
+\emph{complétude}, est plus difficile à démontrer.
 \end{document}

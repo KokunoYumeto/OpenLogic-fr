@@ -36,30 +36,27 @@
   denses sans extrémités !!{enumerable}s, avec
   ${<_1} = \Assign{<}{M_1}$ et ${<_2} = \Assign{<}{M_2}$.
   Soit $\PIso{I}$ l'ensemble de tous les isomorphismes
-  partiels entre ces deux structures. Il est non vide,
-  puisque $\emptyset \in \PIso{I}$. Montrons qu'il
+  partiels entre ces deux structures. $\PIso{I}$ est non vide,
+  puisque $\emptyset \in \PIso{I}$. Montrons que $\PIso{I}$
   possède la propriété de va-et-vient; alors
   $\Struct{M_1} \iso[p] \Struct{M_2}$, et le théorème
   découlera du \olref[pis]{thm:p-isom1}.
 
-  Pour la propriété d'aller, prenons $p \in \PIso{I}$
+  Pour montrer que $\PIso{I}$ satisfait la propriété d'aller, prenons $p \in \PIso{I}$
   et supposons $p(a_i) = b_i$ pour $i = 1$, \dots,~$n$,
   avec, quitte à réindexer,
   $a_1 <_1 a_2 <_1 \cdots <_1 a_n$.
-  Soit $a \in \Domain{M_1}$. Si $a$ appartient déjà
-  au domaine de $p$, prenons $q=p$. Sinon, si
-  $n=0$, choisissons n'importe quel
-  $b\in\Domain{M_2}$. Pour $n>0$, choisissons
-  $b \in \Domain{M_2}$ selon la position de $a$ :
+  Étant donné $a \in \Domain{M_1}$, si $a = a_i$ pour un certain~$i$, alors $q = p$
+  convient. Sinon, trouvons $b \in \Domain{M_2}$ comme suit :
   \begin{enumerate}
-  \item si $a <_1 a_1$, prenons $b$ tel que $b <_2 b_1$;
-  \item si $a_n <_1 a$, prenons $b$ tel que $b_n <_2 b$;
+  \item si $p = \emptyset$, choisissons $b \in \Domain{M_2}$ arbitraire;
+  \item si $a <_1 a_1$, prenons $b \in \Domain{M_2}$ tel que $b <_2 b_1$;
+  \item si $a_n <_1 a$, prenons $b \in \Domain{M_2}$ tel que $b_n <_2 b$;
   \item si $a_i <_1 a <_1 a_{i+1}$ pour un certain $i$,
-    prenons $b$ tel que $b_i <_2 b <_2 b_{i+1}$.
+    prenons $b \in \Domain{M_2}$ tel que $b_i <_2 b <_2 b_{i+1}$.
   \end{enumerate}
-  Un tel $b$ existe parce que $\Struct{M_2}$ est un
-  ordre linéaire dense sans extrémités. Dans les cas
-  où $a$ n'appartient pas au domaine de $p$, posons
+  Il est toujours possible de trouver un $b$ ayant la propriété voulue puisque
+  $\Struct{M_2}$ est un ordre linéaire dense sans extrémités. Définissons
   $q = p \cup \{ \langle a, b \rangle \}$.
   On obtient $q \in \PIso{I}$, prolongement voulu de
   $p$. Cela établit la propriété d'aller. La propriété

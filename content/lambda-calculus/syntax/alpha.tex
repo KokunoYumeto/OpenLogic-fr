@@ -20,8 +20,7 @@ de l'autre. C'est ce qu'on appelle une
 
 \begin{defn}[Changement de variable liée, $\aconvone$]
 Si un terme $M$ contient une occurrence de
-$\lambd[x][N]$, si $x\neq y$,
-$y \notin \FV{N}$ et si $\Subst{N}{y}{x}$
+$\lambd[x][N]$, si $y \notin \FV{N}$ et si $\Subst{N}{y}{x}$
 est définie, remplacer cette occurrence par
 \begin{equation*}
   \lambd[y][\Subst{N}{y}{x}]
@@ -30,13 +29,6 @@ donne un terme $M'$ et constitue un
 \emph{changement de variable liée}, noté
 $M \redone[\alpha] M'$.
 \end{defn}
-
-\begin{explain}
-Le changement élémentaire exige deux noms distincts, même si
-le corps ne contient aucune occurrence libre de la variable
-du lieur. La conversion en zéro changement donnera ensuite
-la réflexivité de l'$\alpha$-conversion.
-\end{explain}
 
 \begin{defn}[Compatibilité d'une relation]
 Une relation $R$ sur les termes est dite
@@ -155,11 +147,6 @@ $\alpha$-convertibles?
 \end{enumerate}
 \end{prob}
 
-\begin{explain}
-Les deux derniers items de l'exercice portent sur le même
-couple de termes.
-\end{explain}
-
 \begin{lem}\ollabel{lem:fv-one}
 Si $P \aconvone Q$, alors
 $\FV{P} = \FV{Q}$.
@@ -178,7 +165,7 @@ de $P \aconvone Q$.
   Distinguons deux cas selon que
   $x \in \FV{N}$ ou non :
   \begin{enumerate}
-  \item Si $x \in \FV{N}$, alors :
+  \item Si $x \in FV(N)$, alors :
     \begin{align*}
       \FV{\lambd[y][\Subst{N}{y}{x}]}
       &= \FV{\Subst{N}{y}{x}} \setminus \{y\}\\
@@ -188,14 +175,12 @@ de $P \aconvone Q$.
       &= \FV{N} \setminus \{x\}\\
       &= \FV{\lambd[x][N]}.
     \end{align*}
-  \item Si $x \notin \FV{N}$, alors :
+  \item Si $x \notin FV(N)$, alors :
     \begin{align*}
       \FV{\lambd[y][\Subst{N}{y}{x}]}
       &= \FV{\Subst{N}{y}{x}} \setminus \{y\}\\
-      &= \FV{N} \setminus \{y\}
-         && \text{par le \olref[sub]{thm:notinfv}}\\
       &= \FV{N} \setminus \{x\}
-         && \text{car $x,y\notin\FV{N}$}\\
+         && \text{par le \olref[sub]{thm:notinfv}}\\
       &= \FV{\lambd[x][N]}.
     \end{align*}
   \end{enumerate}
@@ -203,13 +188,6 @@ de $P \aconvone Q$.
   en exercice.
 \end{enumerate}
 \end{proof}
-
-\begin{explain}
-Si $x$ et $y$ sont absentes des variables libres du corps,
-retirer l'une ou l'autre de cet ensemble le laisse inchangé.
-C'est le cas du changement de nom d'un lieur sans occurrence
-à lier dans son corps.
-\end{explain}
 
 \begin{prob}
 Compléter la preuve du
@@ -232,7 +210,7 @@ de $P \aconvone Q$.
   $x \neq y$, $y \notin \FV{N}$ et
   $\Subst{N}{y}{x}$ est définie.
   D'après le \olref[sub]{thm:clr}, on a
-  $x \notin \FV{\Subst{N}{y}{x}}$.
+  $y \notin \FV{\Subst{N}{y}{x}}$.
   D'après le \olref[sub]{thm:inv}, la substitution
   $\Subst{\Subst{N}{y}{x}}{x}{y}$ est définie
   et vaut~$N$. Dès lors,
@@ -242,11 +220,6 @@ de $P \aconvone Q$.
   = \lambd[x][N]$.
 \end{enumerate}
 \end{proof}
-\begin{explain}
-Pour revenir au nom~$x$, il faut que $x$ soit absent des
-variables libres du corps obtenu. Par exemple, si $N=x$,
-le nouveau corps est~$y$ et contient $y$ libre.
-\end{explain}
 \begin{prob}
 Compléter la preuve du
 \olref[lam][syn][alp]{lem:inv}.
@@ -260,9 +233,9 @@ réflexive, symétrique et transitive.
 
 \begin{proof}
 \begin{enumerate}
-\item Chaque terme $M$ peut être transformé
-  en lui-même par \emph{zéro} changement
-  de variable liée.
+\item Pour chaque terme $M$, $M$ peut être transformé
+  en $M$ par \emph{zéro} changement
+  de variables liées.
 \item Si $P$ se $\alpha$-convertit en $Q$
   par une suite de changements de variables
   liées, on peut, à partir de $Q$, inverser
@@ -326,80 +299,52 @@ $\Subst{M'}{R}{y} \aeq
 \end{thm}
 
 \begin{proof}
-Commençons par une observation sur l'$\alpha$-équivalence.
-Dans l'arbre d'un terme, gardons les nœuds d'application et
-d'abstraction et effaçons les noms portés par les abstractions.
-À chaque occurrence de variable, inscrivons son nom si elle est
-libre. Si elle est liée, inscrivons le nombre d'abstractions à
-franchir jusqu'à son lieur, en comptant à partir de zéro pour
-l'abstraction la plus proche.
+Par induction sur la formation de $M$ :
+\begin{enumerate}
+\item $M$ est une variable~$z$ : exercice.
+\item Supposons que $M$ soit de la forme $\lambd[x][N]$. Choisissons
+  une variable $z$ distincte de $x$ et de $y$ telle que
+  $z \notin \FV{N}$ et $z \notin \FV{R}$. Par hypothèse d'induction,
+  il existe $N'$ tel que $N' \aeq N$ et $\Subst{N'}{z}{x}$ soit
+  définie. Alors $\lambd[x][N] \aeq \lambd[x][N']$ également, par la
+  \olref{defn:aconvone}\olref{defn:aconvone1}. Maintenant,
+  $\lambd[x][N'] \aeq \lambd[z][\Subst{N'}{z}{x}]$ par la
+  \olref{defn:aconvone}\olref{defn:aconvone4}. Nous pouvons le faire
+  car $z \ne x$, $z \notin FV(N')$ et $\Subst{N'}{z}{x}$ est définie.
+  Enfin, $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ est définie,
+  car $z \neq y$ et $z \notin FV(R)$.
 
-Un changement de variable liée conserve cet arbre. En effet, dans
-la \olref{defn:aconvone}, la clause \olref{defn:aconvone4}
-change exactement les occurrences liées par l'abstraction visée.
-Les conditions sur le nouveau nom et la substitution interdisent
-toute capture. La clause \olref{defn:aconvone1} permet
-d'effectuer ces changements sous une autre abstraction. Les deux
-clauses d'application permettent de les effectuer dans chaque
-branche. Il s'ensuit que des termes $\alpha$-équivalents ont le
-même arbre ainsi étiqueté.
-
-Réciproquement, supposons que deux termes aient le même arbre.
-Associons à chaque position d'abstraction un nom distinct, absent
-des deux termes. Dans chacun d'eux, parcourons les abstractions de l'intérieur
-vers l'extérieur et renommons chaque lieur par le nom choisi
-pour sa position. Au moment de renommer un lieur, tous ceux de
-son corps portent déjà des noms frais et distincts. Aucun ne
-porte donc l'ancien nom du lieur visé. Le nouveau nom est encore
-absent du terme. La substitution de renommage est ainsi définie,
-par induction sur le corps de l'abstraction. Après ce parcours,
-les deux termes sont identiques.
-En effet, les occurrences libres ont gardé leur nom et chaque
-occurrence liée porte le nouveau nom du lieur indiqué par son
-étiquette. Les deux termes sont donc $\alpha$-équivalents.
-
-Pour l'existence, appliquons le même procédé à $M$, en choisissant
-les noms des lieurs en dehors des noms de $M$, de $\FV{R}$ et de
-$\{y\}$. Le résultat $M'$ est $\alpha$-équivalent à $M$. Tout
-lieur de $M'$ est distinct de $y$ et absent de $\FV{R}$. Les
-clauses de la substitution donnent donc, par induction sur $M'$,
-que $\Subst{M'}{R}{y}$ est définie.
-
-Pour l'unicité, considérons une substitution définie
-$\Subst{U}{V}{y}$. Son arbre étiqueté s'obtient en remplaçant
-chaque feuille libre de nom $y$ de l'arbre de $U$ par l'arbre
-étiqueté de $V$. Cela se vérifie par induction sur $U$. À une
-abstraction, la condition sur le lieur assure que les variables
-libres du terme inséré restent libres. Les distances des
-occurrences liées dans ce terme restent les mêmes, puisque
-leurs lieurs se trouvent à l'intérieur du terme inséré. Comme
-$M' \aeq M''$ et $R \aeq R''$, les deux substitutions de
-l'énoncé donnent le même arbre étiqueté. La réciproque établie
-plus haut donne leur $\alpha$-équivalence.
+  De plus, s'il existe d'autres $N''$ et $R''$ satisfaisant les mêmes
+  conditions,
+  \begin{multline*}
+    \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
+  \begin{aligned}
+    &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+    &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{par le
+      \olref{lem:sub:R}}\\
+    &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+    && \text{par hypothèse d'induction}\\
+    &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+  \end{aligned}
+  \end{multline*}
+\item $M$ est de la forme $(PQ)$ : exercice.
+\end{enumerate}
 \end{proof}
 
 \begin{prob}
-Dans la preuve du \olref[lam][syn][alp]{thm:sub}, détailler
-l'induction qui décrit l'arbre du résultat d'une substitution
-définie. Traiter le cas d'une variable, celui d'une application
-et celui d'une abstraction.
+Compléter la preuve du \olref[lam][syn][alp]{thm:sub}.
 \end{prob}
 
 \begin{cor}\ollabel{cor:sub}
-Pour tous $M$, $R$ et~$y$, il existe un couple
-$M'$, $R'$ tel que $M' \aeq M$,
-$R \aeq R'$ et que $\Subst{M'}{R'}{y}$
-soit définie. De plus, si un autre couple
-$M'' \aeq M$, $R'' \aeq R$ vérifie
-$\Subst{M''}{R''}{y}$ définie, alors
-$\Subst{M'}{R'}{y} \aeq
-\Subst{M''}{R''}{y}$.
+Pour tous $M$, $R$ et~$y$, il existe un couple de $M'$ et $R'$ tel que
+$M' \aeq M$, $R \aeq R'$ et $\Subst{M'}{R'}{y}$ soit définie. De
+plus, s'il existe un autre couple $M'' \aeq M$ et $R''$ avec
+$\Subst{M'}{R'}{y}$ définie, alors
+$\Subst{M'}{R'}{y} \aeq \Subst{M''}{R''}{y}$.
 \end{cor}
 
 \begin{proof}
-Pour l'existence, prenons $R'=R$ et appliquons le
-\olref{thm:sub}. Pour l'unicité, appliquons ce même
-théorème au terme de départ $M$ et au couple $M'',R''$.
+Immédiat d'après le \olref{thm:sub}.
 \end{proof}
 
 \end{document}

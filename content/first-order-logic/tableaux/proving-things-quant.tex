@@ -36,9 +36,10 @@ $\TRule{\False}{\lif}$ :
   ]
 ]
 \end{oltableau}
-Appliquons $\TRule{\True}{\lexists}$ à la ligne~$2$.
-La règle exige une !!{constant} absente de la branche.
-Choisissons-en une et appelons-la~$a$.
+La ligne suivante à traiter est la ligne~$2$. Nous utilisons
+$\TRule{\True}{\lexists}$. Cela exige une nouvelle !!{constant} ;
+comme aucune !!{constant} ne figure encore, nous pouvons en choisir
+n'importe laquelle, par exemple~$a$.
 %
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
@@ -112,9 +113,10 @@ Comme d'habitude, commençons par les hypothèses :
     ]
   ]
 \end{oltableau}
-Appliquons d'abord $\TRule{\True}{\lexists}$ à la ligne~$2$.
-Choisissons pour cela une !!{constant}~$a$ absente de toutes les
-hypothèses de la branche. Elle est donc distincte de~$b$.
+Nous devons toujours appliquer d'abord une règle soumise à la condition
+sur l'eigenvariable ; ici, il s'agit de $\TRule{\True}{\lexists}$ à
+la ligne~$2$. Comme les hypothèses contiennent la !!{constant}~$b$,
+nous devons en utiliser une autre ; choisissons encore~$a$.
 %
 \begin{oltableau}
   [\sFmla{\False}{\lexists[x][\formula{C}(x,b)]}, just=\TAss
@@ -128,11 +130,11 @@ hypothèses de la branche. Elle est donc distincte de~$b$.
     ]
   ]
 \end{oltableau}
-Pour appliquer $\TRule{\False}{\lexists}$ à la ligne~$1$ ou
-$\TRule{\True}{\lforall}$ à la ligne~$3$, il faut décider quel terme
-clos~$t$ substituer à~$x$. Ces règles ne comportent pas de condition sur
-l'eigenvariable ; nous pouvons donc choisir tout terme clos. Il faut
-même parfois appliquer la règle plusieurs fois avec différents termes.
+Si nous appliquons maintenant $\TRule{\False}{\lexists}$ à la ligne~$1$
+ou $\TRule{\True}{\lforall}$ à la ligne~$3$, il faut décider quel terme~$t$
+substituer à~$x$. Ces règles ne comportent pas de condition sur
+l'eigenvariable ; nous pouvons donc choisir le terme que nous voulons. Il faut
+même parfois appliquer la règle plusieurs fois avec différents~$t$.
 En général, il est avantageux de prendre l'un des termes qui figurent
 déjà dans le !!{tableau}---ici, $a$ et~$b$. Dans le cas présent, on peut
 prévoir que $a$ conduira plus probablement à une branche fermée.
@@ -262,8 +264,8 @@ appliquons d'abord $\TRule{\True}{\lif}$ à la ligne~$2$.
     ]
   ]
 \end{oltableau}
-Appliquons aux deux nouvelles !!{signed formula}s les règles à eigenvariable.
-Notons $b$ et $c$ les constantes choisies fraîches sur leurs branches respectives.
+Les deux nouvelles !!{signed formula}s exigent des règles soumises à
+la condition sur l'eigenvariable ; elles doivent donc venir ensuite :
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif
@@ -282,11 +284,11 @@ Notons $b$ et $c$ les constantes choisies fraîches sur leurs branches respectiv
     ]
   ]
 \end{oltableau}
-Pour fermer la branche gauche, appliquons \TRule{\True}{\lforall}
-à la ligne~$1$ avec le terme clos $b$. Pour fermer la branche droite,
-appliquons \TRule{\False}{\lexists} à la ligne~$4$ avec le terme clos
-$c$. Ces deux règles permettent de réutiliser les constantes ainsi
-introduites sur leurs branches respectives.
+Pour fermer les branches, nous devons utiliser les !!{signed formula}s
+des lignes $1$ et~$3$. Les règles correspondantes
+(\TRule{\True}{\lforall} et \TRule{\False}{\lexists}) ne comportent
+pas de condition sur l'eigenvariable ; nous sommes donc libres de choisir
+les termes qui conviennent. Ici, ce sont respectivement $b$ et~$c$.
 \begin{oltableau}
   [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just=\TAss
     [\sFmla{\True}{\lforall[x][\formula{A}(x)] \lif

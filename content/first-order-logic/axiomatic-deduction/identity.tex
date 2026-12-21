@@ -10,16 +10,17 @@
 
 \olsection{\usetoken{P}{derivation} avec l'\usetoken{s}{identity}}
 
-Les !!{derivation}s avec égalité utilisent les mêmes règles
-d'inférence et les schémas d'axiomes supplémentaires ci-dessous.
+Pour intégrer $\eq$ aux !!{derivation}s, nous ajoutons simplement de
+nouveaux schémas d'axiomes. La définition de !!{derivation} et de
+$\Proves$ reste la même ; nous autorisons simplement aussi les nouveaux
+axiomes.
 
 \begin{defn}[Axiomes de l'égalité]
-Pour des termes clos $t$, $t_1$ et~$t_2$, les schémas sont les
-suivants. On note $!B(t_i)$ la substitution $\Subst{!B}{t_i}{x}$.
 \begin{align}
 \ollabel{ax:id1} & \eq[t][t], \\
 \ollabel{ax:id2} & \eq[t_1][t_2] \lif (!B(t_1) \lif !B(t_2)),
 \end{align}
+pour tous termes clos $t$, $t_1$, $t_2$.
 \end{defn}
 
 \begin{prop}\ollabel{prop:sound}
@@ -35,13 +36,12 @@ Démontrer la \olref[fol][axd][ide]{prop:sound}.
 \end{prob}
 
 \begin{prop}\ollabel{prop:iden1}
-$\Gamma \Proves \eq[t][t]$ pour tout terme clos~$t$ et tout
+$\Gamma \Proves \eq[t][t]$ pour tout terme~$t$ et tout
 ensemble~$\Gamma$.
 \end{prop}
 
 \begin{prop}\ollabel{prop:iden2}
-Si $\Gamma \Proves !A(t_1)$ et $\Gamma \Proves \eq[t_1][t_2]$, où
-$t_1$ et $t_2$ sont des termes clos, alors
+Si $\Gamma \Proves !A(t_1)$ et $\Gamma \Proves \eq[t_1][t_2]$, alors
 $\Gamma \Proves !A(t_2)$.
 \end{prop}
 

@@ -10,13 +10,10 @@
 
 \olsection{\Log{S5} est décidable}
 
-Pour une classe de modèles dont les modèles finis sont effectivement énumérables,
-la propriété du modèle fini, avec une axiomatisation effective, la correction
-et la complétude, montre que le système est \emph{décidable} :
-il existe une procédure calculable qui détermine si une !!{formula}
-est !!{derivable} dans le système. Ces conditions sont remplies pour
-$\Log{S5}$ : sa base axiomatique est finie et effective, et ses modèles
-universels finis sont effectivement énumérables.
+La propriété du modèle fini nous donne un moyen simple de montrer que
+les systèmes de logique modale donnés par des schémas sont
+\emph{décidables}, c'est-à-dire que l'on peut concevoir un algorithme
+pour décider si une !!{formula} donnée est !!{derivable} ou non.
 
 \begin{thm}
   \Log{S5} est décidable.
@@ -29,10 +26,9 @@ universels finis sont effectivement énumérables.
   attribuant des valeurs à $p_1$, \dots, $p_k$. Nous pouvons donc
   mener \emph{en parallèle} deux énumérations : celle de tous les
   théorèmes de \Log{S5}, en engendrant systématiquement les
-  démonstrations, et celle des modèles universels sur $W=\{1,\dots,n\}$ pour
-  $n=1,2,\dots$, en attribuant à chacun des $p_1,\dots,p_k$ tous
-  les sous-ensembles possibles de~$W$, et l'ensemble vide aux autres
-  variables, puis en vérifiant si $!A$ est fausse dans l'un de leurs mondes. L'un de ces deux procédés donnera nécessairement une réponse :
+  démonstrations, et celle de tous les modèles contenant $1$, $2$, \dots
+  mondes, en vérifiant si $!A$ est fausse en un monde d'un tel modèle.
+  L'un de ces deux procédés donnera nécessairement une réponse :
   par le \olref[com][fra]{thm:generaldet} et le
   \olref[fmp]{cor:S5fmp}, soit $!A$ est !!{derivable}, soit elle est
   fausse dans un modèle universel fini.
@@ -42,10 +38,4 @@ Cette démonstration fonctionne pour \Log{S5}, car les filtrations de
 modèles universels sont toujours universelles. Il en va de même de la
 réflexivité et de la sérialité, mais d'autres propriétés demandent
 davantage de travail.
-Le contre-modèle doit être cherché parmi les modèles de
-$\Log{S5}$. Par exemple, la formule $\Box p\lif p$ est
-un théorème de $\Log{S5}$, mais elle est fausse dans un
-modèle à un monde sans flèche, lorsque $p$ y est fausse.
-Les modèles universels finis énumérés dans la preuve
-valident tous les théorèmes de~$\Log{S5}$.
 \end{document}

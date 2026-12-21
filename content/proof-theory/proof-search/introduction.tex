@@ -10,11 +10,6 @@
 
 \olsection{Introduction}
 
-Pour la recherche de preuves, développer récursivement $\ltrue$ en
-$\lnot\lfalse$ et $!A\liff!B$ en $(!A\lif!B)\land(!B\lif!A)$ avant
-d'appliquer l'algorithme ou ses mesures de complexité. Ces développements
-préservent la vérité ; les contre-modèles réfutent donc aussi l'entrée initiale.
-
 Les axiomes et les règles d'inférence de systèmes tels que
 \Log{G3c} ou \Log{N1i} déterminent quels arbres de séquents ou
 de formules constituent des preuves correctes. Lorsqu'un tel
@@ -27,7 +22,7 @@ plus difficile : celui de la \emph{recherche de preuves}.
 
 Une procédure élémentaire consiste à énumérer les preuves.
 On peut représenter les formules par des suites de symboles
-sur un alphabet fini, en codant au besoin les noms et les indices.
+sur un alphabet fini.
 On peut également coder les séquents et les arbres de séquents
 ou de formules par de telles suites, avec des délimiteurs
 pour indiquer les ramifications. Les axiomes et les règles
@@ -38,9 +33,7 @@ qui codent des preuves. Pour chercher une preuve du séquent
 donné, on poursuit cette énumération jusqu'à en trouver une
 dont il soit la conclusion. Pour une formule et des hypothèses
 données, on demande de même que les hypothèses ouvertes
-appartiennent à l'ensemble autorisé ; cette vérification est
-mécanique lorsque l'appartenance à cet ensemble est décidable,
-en particulier lorsqu'il est fini.
+figurent parmi celles qui sont données.
 
 Une méthode plus directe reprend la démarche usuelle d'une
 recherche à la main. On part du séquent final, on choisit une
@@ -75,9 +68,8 @@ et ainsi de suite.
 
 Dans \Log{G2c}, l'application à rebours de \RightR{\land}
 exige en outre de répartir les contextes : il faut choisir
-$\Gamma_1$, $\Gamma_2$ tels que $\Gamma = \Gamma_1 \uplus \Gamma_2$
-et $\Delta_1$, $\Delta_2$ tels que $\Delta = \Delta_1 \uplus \Delta_2$,
-où l'union des multiensembles additionne les multiplicités.
+$\Gamma_1$, $\Gamma_2$ tels que $\Gamma = \Gamma_1 \cup \Gamma_2$
+et $\Delta_1$, $\Delta_2$ tels que $\Delta = \Delta_1 \cup \Delta_2$.
 On cherche ensuite des preuves de
 $\Gamma_1 \Sequent \Delta_1, !A$ et
 $\Gamma_2 \Sequent \Delta_2, !B$.
@@ -105,14 +97,12 @@ Il faut montrer que, s'il ne trouve aucune preuve, aucune
 preuve n'existe. Un algorithme mal conçu peut manquer une
 preuve existante. L'énumération exhaustive évite ce défaut,
 puisqu'elle examine toutes les preuves possibles, mais
-elle est peu efficace. On souhaite une procédure qui réduise
-le travail de recherche ; la complétude ne garantit à elle
-seule ni l'efficacité ni un effort minimal.
+elle est peu efficace. Mais un algorithme de recherche de preuves
+est censé être efficace et exiger un minimum d'effort.
 
 L'idée essentielle est de tirer du déroulement d'une recherche
 infructueuse un \emph{contre-modèle} du séquent initial.
-Dans ce chapitre, nous considérons des séquents finis de phrases du premier
-ordre sans égalité. Pour ceux-ci, $\Gamma \Sequent \Delta$
+En logique classique du premier ordre, les séquents valides $\Gamma \Sequent \Delta$
 est valide si, dans toute structure, au moins une formule
 de $\Gamma$ est fausse ou au moins une formule de~$\Delta$
 est vraie. Le calcul \Log{G3c} est \emph{correct} :
@@ -131,17 +121,6 @@ si $\Gamma \Sequent \Delta$ est valide, il possède une
 preuve dans ce calcul. Toute recherche menée selon
 l'algorithme complet décrit ci-dessous réussit donc sur
 un séquent valide.
-
-La procédure et le modèle de termes de ce chapitre portent
-sur des séquents de formules closes, dans un langage sans
-égalité logique. Les constantes servent de paramètres
-et les termes d'instanciation sont clos. En présence de
-variables libres ou d'égalité logique, il faut des
-conventions ou des règles supplémentaires.
-
-Une recherche infructueuse peut se poursuivre indéfiniment.
-L'argument du contre-modèle établit alors l'invalidité du
-séquent, même si la procédure poursuit la recherche.
 
 
 

@@ -17,11 +17,11 @@ $\lnot$, $\land$, $\lor$, $\lif$ et
 $\liff$. Sa sémantique emploie les deux
 valeurs de vérité $\True$ et~$\False$.
 Une valuation~$\pAssign{v}$ attribue
-l'une de ces valeurs à chaque variable
-propositionnelle. Elle détermine alors
+ces valeurs de vérité $\True$, $\False$ aux variables
+propositionnelles. Elle détermine alors
 une valeur~$\pValue{v}(!A)$ pour chaque
-formule~$!A$. La formule~$!A$ est
-satisfaite dans cette valuation,
+formule~$!A$, et une formule est
+satisfaite dans une valuation~$\pAssign{v}$,
 $\pSat{v}{!A}$, si et seulement si
 $\pValue{v}(!A)=\True$.
 
@@ -39,11 +39,11 @@ permettent alors de calculer
 $\pValue{v}(!A)$.
 
 Dès que l'on ajoute d'autres valeurs,
-plusieurs fonctions peuvent
-interpréter les connecteurs que nous
+plusieurs choix naturels s'offrent pour
+calculer~$\pValue{v}(!A)$ pour les connecteurs que nous
 lisons « et », « ou », « non » et
-« si... alors ». Pour définir l'évaluation des formules, on fixe,
-en plus de l'ensemble~$V$, une \emph{fonction de vérité} pour
+« si... alors ». Une logique plurivalente est donc déterminée
+non seulement par l'ensemble des valeurs de vérité, mais aussi par les \emph{fonctions de vérité} retenues pour
 chaque connecteur. Une fois ces fonctions fixées pour une
 logique~$\Log L$, la valuation détermine de manière unique la
 valeur $\pValue{v}(!A)[\Log L]$ de chaque formule. Comme la
@@ -63,19 +63,17 @@ compris entre~$0$ et~$1$; la valeur~$1$
 y joue généralement le rôle de~$\True$.
 Dans d'autres logiques, plusieurs
 valeurs jouent ce rôle. Nous distinguons
-donc un sous-ensemble~$V^+\subseteq V$
+donc un ensemble~$V^+$
 de \emph{valeurs désignées}.
 
-Une formule~$!A$ est satisfaite dans
-la valuation~$\pAssign{v}$ pour la
-logique~$\Log L$, ce que nous notons
+Une formule est satisfaite dans
+une valuation~$\pAssign{v}$,
 $\pSat{v}{!A}[\Log L]$, si et seulement
 si $\pValue{v}(!A)[\Log L]\in V^+$.
-Elle est une tautologie de~$\Log L$,
-$\Entails[\Log L] !A$, si cette
-appartenance vaut pour toute valuation.
-Enfin, un ensemble de formules~$\Gamma$
-entraîne~$!A$, ce que nous notons
+Une formule~$!A$ est une tautologie de la logique,
+$\Entails[\Log L] !A$, si et seulement si
+$\pValue{v}(!A) \in V^+$ pour toute valuation~$\pAssign{v}$.
+Enfin, nous disons que $!A$ est entraînée par un ensemble de formules,
 $\Gamma\Entails[\Log L] !A$, si toute
 valuation qui satisfait toutes les
 formules de~$\Gamma$ satisfait aussi~$!A$.

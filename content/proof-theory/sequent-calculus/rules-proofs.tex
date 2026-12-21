@@ -63,9 +63,9 @@ dans la prémisse la formule active~$\Subst{!A}{a}{x}$,
 où $a$ est une constante. On appelle cette constante
 la \emph{constante propre}, ou \emph{eigenvariable},
 de l'inférence \RightR{\lforall}.
-L'inférence n'est conforme à la règle que si $a$
-n'apparaît pas dans le séquent inférieur, donc ni
-dans $\Gamma$, ni dans $\Delta$, ni dans~$!A$.
+L'inférence n'est correcte que si le séquent inférieur ne
+contient pas~$a$, c'est-à-dire si $a$ n'apparaît ni dans
+$\Gamma$, ni dans $\Delta$, ni dans~$!A$.
 C'est la \emph{condition sur la constante propre}.
 
 Un calcul des séquents tel que \Log{G1c} ou \Log{G3c}
@@ -141,11 +141,9 @@ de cette inférence.
 
 Il faut souvent mesurer la complexité d'une preuve
 par un entier naturel. On pourrait compter ses séquents,
-mais une mesure souvent plus utile est sa hauteur :
-le nombre maximal d'inférences sur un chemin reliant
-le séquent final à un séquent initial. On compte donc
-les arêtes de ce chemin ; une preuve réduite à un axiome
-a hauteur zéro. Cette notion se définit aussi inductivement.
+mais une mesure souvent plus utile est la hauteur d'une preuve :
+c'est le nombre maximal de séquents entre le séquent final et un
+séquent initial. Nous pouvons aussi en donner une définition inductive.
 
 \begin{defn}
 La \emph{hauteur}~$\pheight{\pi}$ d'une preuve~$\pi$
@@ -175,10 +173,9 @@ Par exemple, en prenant $!C \ident !E$,
 $\Gamma = \{!D\}$ et $\Delta = \emptyset$
 dans $!C, \Gamma \Sequent \Delta, !C$,
 on obtient précisément $!D, !E \Sequent !E$.
-Rappelons que les contextes sont des multiensembles :
-$!D, !E \Sequent !E$ et $!E, !D \Sequent !E$
-sont donc le même séquent, puisque seul l'ordre
-des formules de l'antécédent a changé.
+(Rappelons que nous manipulons des multi\emph{ensembles} et
+qu'ainsi $!D, !E \Sequent !E$ et $!E, !D \Sequent !D$
+sont le même séquent.)
 
 Le séquent $!D, !E \Sequent !D$, instance d'un axiome
 de~\Log{G3c}, constitue à lui seul une preuve
@@ -222,8 +219,6 @@ $\pheight{\pi_3} = 1$ et $\pheight{\pi_4} = 2$.
 On a donc montré que
 $\Log{G3c} \Proves[4] !D \land !E  \fCenter !D \land !E$
 pour tous $!D$ et~$!E$ atomiques.
-La borne quatre est valable, mais non optimale :
-la preuve construite a hauteur deux.
 \end{ex}
 
 \end{document}

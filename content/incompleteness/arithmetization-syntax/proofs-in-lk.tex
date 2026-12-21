@@ -24,7 +24,7 @@ Si $\Gamma$ est une suite finie d'!!{sentence}s,
 $\Gamma = \tuple{!A_1, \dots, !A_n}$, alors
 $\Gn{\Gamma} = \tuple{\Gn{!A_1}, \dots, \Gn{!A_n}}$.
 
-Si $\Gamma \Sequent \Delta$ est un séquent, son numéro de G\"odel est
+Si $\Gamma \Sequent \Delta$ est un séquent, un numéro de G\"odel de $\Gamma \Sequent \Delta$ est
 \[
 \Gn{\Gamma \Sequent \Delta} = \tuple{\Gn{\Gamma}, \Gn{\Delta}}
 \]
@@ -99,12 +99,12 @@ montrer que nous pouvons les manipuler par des opérations récursives
 primitives et exprimer de la même façon leurs propriétés et relations
 essentielles. Certaines opérations sont simples : si $p$ est le
 numéro de G\"odel d'!!a{derivation},
-$\fn{EndSequent}(p) = (p)_{(p)_0+1}$ donne le numéro de G\"odel de
+$\fn{EndSeq}(p) = (p)_{(p)_0+1}$ donne le numéro de G\"odel de
 son séquent final et $\fn{LastRule}(p) = (p)_{(p)_0+2}$ le code de sa
 dernière règle. La propriété $\fn{Sequent}(s)$, définie par
-\begin{multline*}
-  \fn{SeqCode}(s)\land\len{s}=2\land\fn{SeqCode}((s)_0)\land\fn{SeqCode}((s)_1)\land{}\\ \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
-\end{multline*}
+\[
+  \len{s} = 2 \land \bforall{i<\len{(s)_0} + \len{(s)_1}}{\fn{Sent}(((s)_0 \concat (s)_1)_i)}
+\]
 est vraie de $s$ si et seulement si $s$ est le numéro de G\"odel
 d'un séquent composé d'!!{sentence}s. D'autres propriétés sont bien
 plus difficiles à traiter; nous en esquisserons au moins la méthode.
@@ -112,18 +112,6 @@ Notre objectif est de montrer que la relation « $\pi$ est
 !!a{derivation} de~$!A$ à partir de~$\Gamma$ » est récursive
 primitive sur les numéros de G\"odel de $\pi$ et de~$!A$.
 \end{explain}
-
-Ici, $\fn{SentSeq}(u)$ abrège
-$\fn{Seq}(u)\land\bforall{i<\len{u}}{\fn{Sent}((u)_i)}$.
-Nous utiliserons aussi le prédicat récursif primitif $\fn{Node}(p)$ :
-\begin{multline*}
-\fn{Seq}(p)\land\fn{Sequent}(\fn{EndSequent}(p))\land{}\\
-[((p)_0=0\land\len{p}=2)\lor
- ((p)_0=1\land\len{p}=4)\lor{}\\
- ((p)_0=2\land\len{p}=5)].
-\end{multline*}
-Il vérifie la forme prescrite du tuple et le séquent final; la correction
-de l'inférence et celle de ses sous-dérivations sont vérifiées séparément.
 
 \begin{prop}\ollabel{prop:followsby}
   La propriété $\fn{Correct}(p)$, vraie si et seulement si la
@@ -133,33 +121,27 @@ de l'inférence et celle de ses sous-dérivations sont vérifiées séparément.
 
 \begin{proof}
   $\Gamma \Sequent \Delta$ est un séquent initial s'il existe soit
-  !!a{sentence}~$!A$ tel que ce séquent soit $!A \Sequent !A$,
-  soit un terme clos~$t$ tel qu'il soit $\emptyset \Sequent \eq[t][t]$.
+  !!a{sentence}~$!A$ tel que $\Gamma \Sequent \Delta$ soit $!A \Sequent !A$,
+  soit un terme~$t$ tel que $\Gamma \Sequent \Delta$ soit $\emptyset \Sequent \eq[t][t]$.
   En termes de numéros de G\"odel, $\fn{InitSeq}(s)$ est vraie si et
   seulement si
   \begin{align*}
   \bexists{x < s}{} (\fn{Sent}(x) & \land
   s = \tuple{\tuple{x},\tuple{x}})
   \lor {}\\
-  \bexists{t<s}{} (\fn{ClTerm}(t) & \land
-  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}})
-  \iftag{prvTrue}{\\
-  {}\lor s &= \tuple{0,\tuple{\Gn{\ltrue}}}}{}
-  \iftag{prvFalse}{\\
-  {}\lor s &= \tuple{\tuple{\Gn{\lfalse}},0}}{}.
+  \bexists{t<s}{} (\fn{Term}(t) & \land
+  s = \tuple{0, \tuple{\Gn{{\eq}(} \concat t \concat \Gn{,} \concat t \concat \Gn{)}}}).
   \end{align*}
-  \iftag{prvTrue}{Le séquent initial du vrai est également inclus.}{}
-  \iftag{prvFalse}{Le séquent initial du faux est également inclus.}{}
 
   Il faut encore montrer que, pour chaque règle d'inférence~$R$,
-  la relation $\fn{FollowsBy}_R(p)$ est récursive primitive. Elle
-  est vraie si et seulement si $p$ est le numéro de G\"odel
-  d'!!a{derivation}~$\pi$ dont le séquent final résulte d'une
+  la relation $\fn{FollowsBy}_R(p)$ est récursive primitive, où
+  $\fn{FollowsBy}_R(p)$ est vraie si et seulement si $p$ est le numéro de G\"odel
+  d'!!a{derivation}~$\pi$ et le séquent final de~$\pi$ résulte d'une
   application correcte de~$R$ aux sous-!!{derivation}s immédiates
   de~$\pi$.
 
   Le cas de la règle \RightR{\land} est simple. Si $\pi$ se termine
-  par une application correcte de cette règle, elle a la forme
+  par une application correcte de~$\RightR{\land}$, elle a la forme
   \begin{prooftree}
     \AxiomC{}
     \RightLabel{$\pi_1$}
@@ -185,9 +167,6 @@ de l'inférence et celle de ses sous-dérivations sont vérifiées séparément.
   $\fn{FollowsBy}_{\RightR{\land}}(p)$ est vraie si et seulement si
 \begin{align*}
 & \bexists{g < p}{\bexists{d < p}{\bexists{a < p}{\bexists{b < p}{\quad}}}} \\
-& \fn{Node}(p)\land\fn{Node}((p)_1)\land\fn{Node}((p)_2)\land{}\\
-& \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land
-  \fn{Sent}(a)\land\fn{Sent}(b)\land{}\\
 & \qquad \fn{EndSequent}(p) =
   \tuple{g, d \concat
     \tuple{\Gn{(} \concat a \concat \Gn{\land} \concat b \concat \Gn{)}}} \land {} \\
@@ -207,7 +186,7 @@ $\RightR\land$, codée par~$10$.
 
 La dernière inférence de~$\pi$ est une application correcte de
 $\RightR\lexists$ s'il existe des suites $\Gamma$ et $\Delta$,
-!!a{formula}~$!A$, une variable~$x$ et un terme clos~$t$, tels que
+!!a{formula}~$!A$, une variable~$x$ et un terme~$t$, tels que
 le séquent final de $\pi$ soit
 $\Gamma \Sequent \Delta, \lexists[x][!A]$ et celui de $\pi_1$
 soit $\Gamma \Sequent \Delta, \Subst{!A}{t}{x}$. En numéros de
@@ -215,8 +194,6 @@ G\"odel, $\fn{FollowsBy}_{\RightR\lexists}(p)$ est donc vraie si et
 seulement si
 \begin{align*}
   & \bexists{g<p}{\bexists{d<p}{\bexists{a<p}{\bexists{x<p}{\bexists{t<p}{\quad}}}}}\\
-  & \fn{Node}(p)\land\fn{Node}((p)_1)\land{}\\
-  & \qquad \fn{SentSeq}(g)\land\fn{SentSeq}(d)\land{}\\
   & \qquad \fn{EndSequent}(p) =
   \tuple{
     g,
@@ -227,18 +204,18 @@ seulement si
     g,
     d \concat \tuple{\fn{Subst}(a, t, x)}
   } \land {}\\
-  & \qquad \fn{Frm}(a)\land\fn{Var}(x)\land\fn{ClTerm}(t)\land{}\\ & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
+  & \qquad (p)_0 = 1 \land \fn{LastRule}(p) = 18.
 \end{align*}
-Appelons $\fn{ShapeLK}(p)$ la condition $\fn{SeqCode}(p)$ et, selon $(p)_0=0,1,2$, respectivement $\len{p}=2,4,5$ ; toute autre arité est exclue. Nous définissons alors $\fn{Correct}(p)$ par
+Nous définissons alors $\fn{Correct}(p)$ par
 \begin{multline*}
-  \fn{ShapeLK}(p)\land\fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
+  \fn{Sequent}(\fn{EndSequent}(p)) \land {}\\
   [(\fn{LastRule}(p) = 1 \land
   \fn{FollowsBy}_{\LeftR\Weakening}(p)) \lor \dots \lor {}\\
   (\fn{LastRule}(p) = 20 \land \fn{FollowsBy}_{\eq}(p)) \lor {}\\
   (p)_0 = 0 \land \fn{InitSeq}(\fn{EndSequent}(p))]
 \end{multline*}
-La première ligne garantit que le séquent final de la dérivation
-codée par~$p$ est bien composé d'!!{sentence}s. La dernière traite
+La première ligne garantit que le séquent final de~$d$ est bien
+composé d'!!{sentence}s. La dernière traite
 le cas où $p$ code uniquement un séquent initial.
 \end{proof}
 
@@ -269,7 +246,7 @@ le cas où $p$ code uniquement un séquent initial.
   !!^a{derivation}~$\pi$ est correcte si chacune de ses inférences
   est une application correcte d'une règle, autrement dit si chacune
   de ses sous-!!{derivation}s se termine par une inférence correcte.
-  Ainsi, $\fn{Deriv}(p)$ est vraie si et seulement si
+  Ainsi, $\fn{Deriv}(d)$ est vraie si et seulement si
   \[
   \bforall{i<\len{\fn{SubtreeSeq}(p)}}{\fn{Correct}((\fn{SubtreeSeq}(p))_i)}.
   \]
@@ -285,7 +262,7 @@ est récursive primitive.
 \end{prop}
 
 \begin{proof}
-Supposons que l'appartenance à~$\Gamma$ soit donnée, sur les codes,
+Supposons que « $y \in \Gamma$ » soit donnée
 par le prédicat récursif primitif~$R_\Gamma(y)$. Nous devons montrer
 que $\Prf[\Gamma](x, y)$, vraie si et seulement si $y$ est le
 numéro de G\"odel d'un énoncé~$!A$ et que $x$ est le code d'!!a{derivation}
@@ -300,7 +277,7 @@ $(\fn{EndSequent}(x))_0$ code son côté gauche et
 $(\fn{EndSequent}(x))_1$ son côté droit. Nous pouvons donc exprimer
 « le côté droit du séquent final de~$\pi$ est~$!A$ » par
 $\len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 =
-y$. Le côté gauche est nécessairement fini; il reste seulement à
+x$. Le côté gauche du séquent final de~$\pi$ est bien sûr automatiquement fini; il reste seulement à
 exprimer que chacun de ses énoncés appartient à~$\Gamma$. Nous
 pouvons ainsi définir $\Prf[\Gamma](x, y)$ par
 \begin{align*}
@@ -311,17 +288,5 @@ pouvons ainsi définir $\Prf[\Gamma](x, y)$ par
 & \len{(\fn{EndSequent}(x))_1} = 1 \land ((\fn{EndSequent}(x))_1)_0 = y.
 \end{align*}
 \end{proof}
-
-\begin{explain}
-Pour vérifier un code de dérivation, on contrôle d'abord la forme du
-tuple à chaque nœud, puis les deux suites d'énoncés qui composent
-son séquent. À un nœud initial, on vérifie le séquent initial.
-Aux autres nœuds, on vérifie la règle indiquée par le dernier
-champ du tuple à partir des séquents des prémisses. Les schémas
-qui emploient un terme clos exigent le test $\fn{ClTerm}$ sur
-son code. Enfin, pour $\Prf[\Gamma](x,y)$, le séquent final doit
-avoir pour seul énoncé à droite celui de code~$y$ et pour
-énoncés à gauche des éléments de~$\Gamma$.
-\end{explain}
 
 \end{document}

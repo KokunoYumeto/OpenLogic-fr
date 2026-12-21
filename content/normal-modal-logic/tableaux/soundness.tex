@@ -21,13 +21,6 @@
 \end{editorial}
 
 \begin{explain}
-Comme pour les tableaux propositionnels signés, on démontre la
-correction en suivant une branche satisfaisable. Les règles
-modales demandent aussi une interprétation des préfixes qui
-respecte les relations entre un préfixe et ses successeurs.
-\end{explain}
-
-\begin{explain}
   Pour montrer que les !!{tableau}s préfixés sont corrects, nous devons
   montrer que, si
   \[
@@ -93,7 +86,7 @@ respecte les relations entre un préfixe et ses successeurs.
 
 \begin{thm}[Correction]
   \ollabel{thm:tableau-soundness}
-  Supposons $P(\Gamma)$ clos par préfixes non vides. Si $\Gamma$ admet un !!{tableau} fermé,
+  Si $\Gamma$ admet un !!{tableau} fermé,
   alors $\Gamma$ n'est pas satisfaisable.
 \end{thm}
 
@@ -103,7 +96,7 @@ seulement si l'ensemble des !!{signed formula}s qui y figurent est
 satisfaisable ; !!a{tableau} est satisfaisable s'il possède au moins
 une branche satisfaisable.
 
-La clôture par préfixes non vides est préservée par les règles ; un préfixe nouveau n’a donc aucun descendant déjà présent. Montrons qu'une application d'une règle d'inférence à un !!{tableau}
+Montrons qu'une application d'une règle d'inférence à un !!{tableau}
 satisfaisable produit toujours un !!{tableau} satisfaisable. Cela
 établira le théorème : tout !!{tableau} fermé résulte d'applications
 de règles d'inférence au !!{tableau} formé des seules hypothèses
@@ -129,7 +122,8 @@ conclusions de la règle, reste satisfaisable. Si la règle scinde la
 branche, nous devons montrer qu'au moins une des deux branches
 obtenues est satisfaisable.
 
-Examinons d'abord les règles qui ne scindent pas la branche.
+\tagfalse{prvDiamond}
+Examinons d'abord les inférences possibles à une seule prémisse.
 \begin{enumerate}
 \item On prolonge la branche en appliquant $\TRule{\True}{\lnot}$ à
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. La branche prolongée
@@ -150,7 +144,7 @@ Examinons d'abord les règles qui ne scindent pas la branche.
   $\sFmla{\True}{!B}[\sigma]$ et $\sFmla{\True}{!C}[\sigma]$
   relativement à~$f$.
 \item On prolonge la branche en appliquant $\TRule{\False}{\lor}$ à
-  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ : exercice.
+  $\sFmla{\False}{!B \lor !C} \in \Gamma$ : exercice.
 \item On prolonge la branche en appliquant $\TRule{\False}{\lif}$ à
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$. Cela ajoute deux
   !!{signed formula}s à la branche : $\sFmla{\True}{!B}[\sigma]$ et
@@ -178,7 +172,7 @@ Examinons d'abord les règles qui ne scindent pas la branche.
 \item On prolonge la branche en appliquant $\TRule{\False}{\Box}$ à
   $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ :
   \iftag{probBox}{Exercice.}{Cela ajoute une nouvelle !!{signed
-      formula}~$\sFmla{\False}{!B}[\sigma.n]$, où $\sigma.n$ est un
+      formula}~$\sFmla{\False}{!A}[\sigma.n]$, où $\sigma.n$ est un
     nouveau préfixe sur la branche, c'est-à-dire $\sigma.n \notin P(\Gamma)$.
     Puisque $\Gamma$ est satisfaisable, il existe un $\mModel{M}$ et
     une interprétation~$f$ de $P(\Gamma)$ tels que $\mSat{M}{\Gamma}[f]$,
@@ -202,7 +196,7 @@ Examinons d'abord les règles qui ne scindent pas la branche.
 \item On prolonge la branche en appliquant $\TRule{\True}{\Diamond}$ à
   $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ :
   \iftag{probDiamond}{Exercice.}{Cela ajoute une nouvelle !!{signed
-      formula}~$\sFmla{\True}{!B}[\sigma.n]$, où $\sigma.n$ est un
+      formula}~$\sFmla{\True}{!A}[\sigma.n]$, où $\sigma.n$ est un
     nouveau préfixe sur la branche, c'est-à-dire $\sigma.n \notin P(\Gamma)$.
     Puisque $\Gamma$ est satisfaisable, il existe un $\mModel{M}$ et
     une interprétation~$f$ de $P(\Gamma)$ tels que $\mSat{M}{\Gamma}[f]$,
@@ -233,7 +227,7 @@ Examinons d'abord les règles qui ne scindent pas la branche.
     satisfait $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}
 \end{enumerate}
-Examinons maintenant les règles qui scindent la branche en deux.
+Examinons maintenant les inférences possibles à deux prémisses.
 \begin{enumerate}
 \item On prolonge la branche en appliquant $\TRule{\False}{\land}$ à
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, ce qui produit
@@ -251,7 +245,7 @@ Examinons maintenant les règles qui scindent la branche en deux.
 \item On prolonge la branche en appliquant $\TRule{\True}{\lif}$ à
     $\sFmla{\True}{!B \lif !C}[\sigma] \in \Gamma$ : exercice.
 \end{enumerate}
-\iftag{prvFalse,prvTrue}{Les fermetures par constante sont impossibles à satisfaire par leur sémantique.}{} \iftag{prvIff}{Pour le biconditionnel vrai, les deux opérandes ont la même valeur : la branche prolongée avec leurs deux signes vrais, ou avec leurs deux signes faux, est satisfaite. Pour le biconditionnel faux, leurs valeurs sont opposées : l’une des deux branches prolongées avec ces signes est satisfaite. Le préfixe reste le même.}{}\end{proof}
+\end{proof}
 
 \begin{prob}
 Complétez la démonstration du \olref[nml][tab][sou]{thm:tableau-soundness}.
@@ -274,19 +268,11 @@ Si $\Gamma \Proves !A$, alors $\Gamma \Entails !A$.
   satisfait~$\Delta$ relativement à~$f$. Or, d'après le
   \olref{thm:tableau-soundness}, $\Delta$ n'est pas satisfaisable,
   puisqu'il admet un !!{tableau} fermé : contradiction. Donc
-  $\Gamma \Entails !A$.
+  $\Gamma \Proves !A$.
 \end{proof}
 
 \begin{cor}
 \ollabel{cor:weak-soundness}
 Si $\Proves !A$, alors $!A$ est vraie dans tous les modèles.
 \end{cor}
-\begin{explain}
-Si l'ensemble des préfixes est clos par segments initiaux non
-vides, un préfixe nouveau ne peut avoir de descendant sur la
-branche. On peut donc l'interpréter par un monde témoin accessible
-depuis le monde de son parent, sans imposer de nouvelle
-condition d'accessibilité vers un monde déjà attribué à un
-préfixe de la branche.
-\end{explain}
 \end{document}

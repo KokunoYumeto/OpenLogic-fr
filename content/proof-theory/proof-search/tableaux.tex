@@ -19,8 +19,7 @@ reflètent celles du calcul des séquents, à la différence
 des règles de déduction naturelle. Construire un tableau
 revient à chercher explicitement un modèle ; on parle
 donc aussi de \emph{tableaux sémantiques} ou
-d'\emph{arbres de vérité}. Une preuve est obtenue
-lorsque cette recherche clôt toutes les branches.
+d'\emph{arbres de vérité}.
 
 Un tableau \emph{signé} est un arbre de formules
 signées, de la forme $\sFmla{\True}{!A}$ ou
@@ -49,13 +48,11 @@ Ces règles correspondent aux règles de \Log{G3c}
 lues à rebours. Les signes $\True$ et $\False$
 indiquent respectivement une formule principale
 dans l'antécédent ou dans le conséquent.
-Dans le tableau, les formules antérieures restent
-visibles sur la branche après leur traitement.
 
 Une branche est \emph{close} si elle contient
 à la fois $\sFmla{\True}{!A}$ et
 $\sFmla{\False}{!A}$, ou si elle contient
-l'absurde marqué vrai. Un tableau est clos
+$\sFmla{\True}{\lfalse}$. Un tableau est clos
 lorsque toutes ses branches le sont.
 Voici un tableau clos pour
 $!A \lor (!B \land !C) \Sequent (!A \lor !B) \land
@@ -132,67 +129,37 @@ Les numéros après les règles désignent la ligne
 de la formule signée à laquelle la règle
 est appliquée, sur la même branche.
 
-À l'étape $0$, on écrit les formules initiales en haut
-du tableau. Sans formule initiale, on part d'une branche
-vide. À l'étape $n+1$, pour chaque branche encore
-ouverte, on cherche, de haut en bas, la première
-formule signée non atomique encore à traiter sur cette branche,
-hors des deux formes quantifiées réutilisables.
-Si elle existe, on applique sa règle et on note ce traitement sur la branche.
-Sinon, on passe aux quantificateurs réutilisables ci-dessous. On coche
-une formule ordinaire après l'avoir traitée
-sur toutes les branches ouvertes concernées.
-Le tableau ci-dessus illustre ces développements
-propositionnels.
+La recherche de preuves est simple avec les tableaux. Nous engendrons
+un tableau par étapes. À l'étape $0$, on écrit simplement les !!{formula}s
+initiales en haut. À l'étape $n+1$, on fait ce qui suit pour chaque nœud
+feuille : trouver la première (la plus haute) formule signée non atomique
+non encore cochée qui n'est pas de la forme $\sFmla{\True}{\lforall}$ ou
+$\sFmla{\False}{\lexists}$. Appliquer la règle de prolongement de branche
+à cette formule. Une fois que la règle a été appliquée dans chaque branche
+qui inclut la formule signée en question, on la coche. (L'exemple ci-dessus
+est engendré à l'aide de cet algorithme.)
 
-Les formes $\sFmla{\True}{\lforall}$ et
-$\sFmla{\False}{\lexists}$ ne sont pas cochées
-définitivement : elles demandent un traitement
-particulier. Les règles $\TRule{\True}{\forall}$
-et $\TRule{\False}{\lexists}$ doivent produire
-toutes les instances requises par les termes
-clos. À chaque étape, après le traitement
-ordinaire, on applique donc la règle, sur chaque
-branche restée ouverte, aux occurrences réutilisables
-déjà présentes au début de l'étape. On conserve pour
-chacune, sur cette branche, l'historique des termes
-déjà employés.
+Les !!{formula}s signées de la forme $\sFmla{\True}{\lforall}$ et
+$\sFmla{\False}{\lexists}$ ne sont jamais cochées et doivent donc être
+traitées spécialement. Si elles sont présentes, nous devons garantir que
+les règles $\TRule{\True}{\forall}$ et $\TRule{\False}{\lexists}$
+soient finalement appliquées pour tous les termes applicables. Cela peut
+être garanti, par exemple, en les appliquant à chaque étape à toutes ces
+formules sur chaque branche (après avoir traité la !!{formula} signée la
+plus haute qui n'est pas de cette forme). Le terme $t$ à utiliser est le
+premier terme~$t$ qui peut être construit à partir des !!{constant}s
+apparaissant déjà sur la branche (ou $\Obj c_0$ si aucune !!{constant}
+n'apparaît) et des !!{function}s apparaissant dans les !!{formula}s
+initiales, et tel que la !!{formula} signée correspondante
+$\sFmla{\True}{!B(t)}$ ou~$\sFmla{\False}{!B(t)}$ n'apparaisse pas déjà
+sur la branche.
 
-Le terme $t$ choisi est le premier terme~$t$
-non encore employé pour cette occurrence,
-construit à partir des constantes de la branche
-et des symboles de fonction des formules
-initiales. L'ensemble associé contient au
-départ les constantes initiales, ou $\Obj c_0$
-s'il n'y en a aucune ; il conserve ensuite
-les constantes ajoutées. On ajoute l'instance
-$\sFmla{\True}{!B(t)}$ ou~$\sFmla{\False}{!B(t)}$,
-même si elle apparaît déjà sur la branche.
-Sans fonction d'arité positive, on teste si la liste
-finie des constantes a été épuisée. Dans ce cas, on
-passe à l'occurrence suivante. Avec une telle fonction,
-le parcours trouve toujours un terme encore inutilisé.
-Les règles à constante propre choisissent
-une constante absente de l'ensemble associé,
-et l'y ajoutent. Les historiques et ensembles
-sont copiés lors des ramifications.
-
-La recherche s'arrête avec succès dès que toutes
-les branches sont closes. Si une étape n'ajoute
-aucun nœud et qu'une branche reste ouverte,
-elle s'arrête sans succès : une telle branche
-est finie et saturée.
-
-Si cette recherche ne produit pas un tableau
-clos, elle fournit soit une branche ouverte
-finie saturée, soit un arbre infini à
-ramifications finies, qui possède une branche
-infinie. Dans le cas fini, toutes les règles
-ordinaires ont été appliquées et toutes les
-instances réutilisables sur le domaine de
-termes ont été produites. Dans le cas infini,
-l'équité et l'énumération assurent la même
-saturation. Comme dans la \olref[cpl]{sec},
+Si cette recherche de preuve ne produit pas un tableau clos, soit elle
+contient une branche ouverte finie dans laquelle toutes les !!{formula}s
+non atomiques sont cochées, sauf celles de la forme $\sFmla{\True}{\lforall}$
+et $\sFmla{\False}{\lexists}$, qui ont été appliquées à tout terme disponible,
+soit la recherche produit un arbre infini à ramifications finies, qui doit
+contenir une branche infinie. Comme dans la \olref[cpl]{sec},
 on définit une structure~$\Struct{M}$ telle que
 $\Sat{M}{!A}$ lorsque $\sFmla{\True}{!A}$
 figure sur la branche, et $\Sat/{M}{!A}$
@@ -213,9 +180,9 @@ $\sFmla{\True}{!A}$, son séquent a la forme
 $!A, \Pi \Sequent \Lambda$ ; pour
 $\sFmla{\False}{!A}$, il a la forme
 $\Pi \Sequent \Lambda, !A$.
-Une règle \TRule{\True}{\star} correspond
-à \LeftR{\star}, avec la même formule
-principale ; une règle \TRule{\False}{\star}
+Là où le tableau applique une règle \TRule{\True}{\star}, on applique
+la règle \LeftR{\star} au séquent (avec $!A$ principale) ; là où il applique
+une règle \TRule{\False}{\star},
 correspond à \RightR{\star}.
 Les prémisses sont les séquents associés
 aux branches après l'ajout du bloc de formules.
@@ -224,75 +191,25 @@ et $\sFmla{\False}{!A}$ correspond un
 séquent $!A, \Pi \Sequent \Lambda, !A$.
 Plusieurs nœuds successifs d'un même bloc
 peuvent recevoir le même séquent ; on
-supprime ces répétitions dans la preuve.
+supprime ces répétitions dans la preuve. Par exemple, le tableau ci-dessus
+se traduit en la !!{proof} :
 
-La clôture sur $\sFmla{\True}{\lfalse}$
-%
-correspond à l'axiome de l'absurde de \Log{G3c}.
-Une clôture sur une formule composée utilise
-la preuve d'identité de la
-\olref[pt][seq][ex]{prop:G3c-axioms}.
-Ces deux conventions sont nécessaires pour
-que « tableau clos » donne une preuve du
-calcul avec ses seuls axiomes atomiques.
-
-Pour une conversion générale, on garde
-dans le séquent de branche toutes les
-formules déjà présentes, y compris celles
-qui ont été traitées, avec leurs multiplicités.
-Une expansion ordinaire ajoute ses formules
-actives tout en laissant la principale dans
-le contexte. En appliquant la règle logique
-de \Log{G3c} aux preuves des branches ainsi
-prolongées, on obtient donc deux copies
-de la principale dans la conclusion.
-On les contracte par la
-\olref[pt][seq][inv]{prop:G3c-cont-adm}.
-Pour l'universelle vraie et l'existentielle
-fausse, la règle de \Log{G3c} conserve déjà
-la principale ; aucune duplication
-supplémentaire n'est nécessaire.
-Les règles à constante propre satisfont
-leur condition, puisque la constante choisie
-est absente de toute la branche antérieure.
-
-Une récurrence, depuis les feuilles closes
-vers la racine du tableau fini, fournit ainsi
-les preuves de tous les séquents de branche.
-La contraction est admissible : on remplace
-chacune de ses utilisations par la transformation
-de preuves correspondante. Le résultat final
-emploie uniquement les règles de \Log{G3c}.
-Les contractions réconcilient la persistance des
-formules dans le tableau avec leur traitement
-%
-dans le calcul des séquents.
-
-Pour l'exemple précédent, on peut obtenir
-la preuve plus concise suivante. Si les
-formules aux feuilles d'identité ne sont
-pas atomiques, ces feuilles sont à développer
-en leurs preuves d'identité.
 \begin{maxwidth}
 $
-\AxiomC{}
-\Deduce$!A \fCenter !A, !B$
+\Axiom$!A \fCenter !A, !B$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!A \fCenter !A \lor !B$
-\AxiomC{}
-\Deduce$!A \fCenter !A, !C$
+\Axiom$!A \fCenter !A, !C$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!A \fCenter !A \lor !C$
 \RightLabel{\RightR{\land}}
 \BinaryInf$!A \fCenter (!A \lor !B) \land (!A \lor !C)$
-\AxiomC{}
-\Deduce$!B, !C \fCenter !A, !B$
+\Axiom$!B, !C \fCenter !A, !B$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!B, !C \fCenter !A \lor !B$
 \RightLabel{\LeftR{\land}}
 \UnaryInf$!B \land !C \fCenter !A \lor !B$
-\AxiomC{}
-\Deduce$!B, !C \fCenter !A, !C$
+\Axiom$!B, !C \fCenter !A, !C$
 \RightLabel{\RightR{\lor}}
 \UnaryInf$!B, !C \fCenter !A \lor !C$
 \RightLabel{\LeftR{\land}}

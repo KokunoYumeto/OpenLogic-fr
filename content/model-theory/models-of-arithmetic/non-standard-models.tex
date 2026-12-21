@@ -11,8 +11,9 @@
 
 \begin{explain}
 Une !!{structure} pour $\Lang{L_A}$ est dite standard
-si elle est isomorphe à~$\Struct{N}$; sinon, on
-la dit non standard.
+si elle est isomorphe à~$\Struct{N}$. Si une
+!!{structure} n'est pas isomorphe à~$\Struct{N}$,
+on la dit non standard.
 \end{explain}
 
 \begin{defn}
@@ -26,22 +27,18 @@ de~$\Struct{M}$; les autres sont ses
 \end{defn}
 
 \begin{explain}
-D'après la \olref[stm]{prop:standard-domain}, une
-!!{structure} standard ne contient que des nombres
-standards. La réciproque est fausse pour une
-!!{structure} arbitraire, comme le montre l'exercice
-suivant cette proposition : une !!{structure} non
-standard peut avoir tous ses éléments nommés par
-des numéraux. Si elle est en outre un modèle
-de~$\Th{Q}$, la \olref[stm]{prop:thq-standard} exclut
-ce cas. En revanche, la présence d'un nombre
-non standard suffit toujours à montrer que
-la !!{structure} est non standard.
+D'après la \olref[stm]{prop:standard-domain}, toute
+!!{structure} standard pour~$\Lang{L_A}$ ne contient
+que des !!{element}s standards. Par conséquent, une
+!!{structure} non standard doit contenir au moins un
+élément non standard. En fait, l'existence d'un
+!!{element} non standard garantit que la !!{structure}
+est non standard.
 \end{explain}
 
 \begin{prop}
 Si une !!{structure}~$\Struct{M}$ pour $\Lang{L_A}$
-contient un nombre non standard, elle est non standard.
+contient un nombre non standard, $\Struct{M}$ est non standard.
 \end{prop}
 
 \begin{proof}
@@ -51,10 +48,10 @@ Soit $g\colon\Nat\to\Domain{M}$ un isomorphisme.
 Par récurrence sur~$n$,
 $g(\Value{\num{n}}{N})=\Value{\num{n}}{M}$ :
 $g$ envoie donc les nombres standards de~$\Struct{N}$
-sur les nombres standards de~$\Struct{M}$. Comme
-tout élément de~$\Nat$ est la valeur d'un numéral,
-$x$ n'appartient pas à l'image de~$g$. Cela
-contredit la surjectivité de~$g$.
+sur les nombres standards de~$\Struct{M}$. Si
+$\Struct{M}$ contient un nombre non standard, $g$
+ne peut pas être !!{surjective}, contrairement à
+l'hypothèse.
 \end{proof}
 
 \begin{prob}
@@ -77,7 +74,7 @@ telles que
 \item $\Sat/{M_3}{!Q_1}$, $\Sat{M_3}{!Q_2}$,
   $\Sat{M_3}{!Q_3}$.
 \end{enumerate}
-Il suffit de préciser, pour chaque~$i$, les valeurs
+Il suffit de préciser, pour chacune, les valeurs
 de $\Assign{\Obj{0}}{M_i}$ et
 de~$\Assign{\prime}{M_i}$.
 \end{prob}
@@ -87,13 +84,13 @@ Il est facile de décrire une !!{structure} non standard
 pour $\Lang{L_A}$ : prenons $\Int$ comme domaine et
 interprétons tous les symboles non logiques de la façon
 habituelle. Aucun entier négatif n'est la valeur
-d'un numéral~$\num{n}$; cette !!{structure} est donc
+de~$\num{n}$ pour aucun~$n$; cette !!{structure} est donc
 non standard. Elle n'est cependant pas un modèle
 d'une théorie arithmétique qui rende vrais les
 mêmes !!{sentence}s que~$\Struct{N}$.
 Par exemple,
 $\lforall[x][\eq/[x'][\Obj{0}]]$
-y est faux, car $(-1)'=0$. La compacité permet
+y est faux. La compacité permet
 néanmoins de construire des modèles non standards
 de l'arithmétique.
 \end{explain}
@@ -114,37 +111,35 @@ Ajoutons au !!{language}~$\Lang{L_A}$ une nouvelle
   \{\eq/[c][\num{0}],\eq/[c][\num{1}],
     \eq/[c][\num{2}],\dots\}.
 \]
-Dans tout modèle~$\Struct{M^c}$ de~$\Gamma$,
-l'élément $x=\Assign{c}{M^c}$ est distinct de
-$\Value{\num{n}}{M^c}$ pour tout~$n$.
-Le réduit~$\Struct{M}$ de $\Struct{M^c}$ au
-!!{language}~$\Lang{L_A}$ contient toujours
-cet élément non standard et satisfait~$\Th{TA}$,
-car $c$ n'apparaît dans aucun de ses énoncés.
+Tout modèle~$\Struct{M^c}$ de~$\Gamma$ contiendrait
+un !!{element}~$x = \Assign{c}{M}$ qui est non standard,
+puisque $x \neq \Value{\num{n}}{M}$ pour tout $n \in \Nat$.
+De plus, évidemment, $\Sat{M^c}{\Th{TA}}$, puisque
+$\Th{TA} \subseteq \Gamma$. Si nous transformons
+$\Struct{M^c}$ en une !!{structure}~$\Struct{M}$ pour
+$\Lang{L_A}$ simplement en oubliant~$c$, son domaine
+contient toujours le non standard~$x$, et on a aussi
+$\Sat{M}{\Th{TA}}$. Ce dernier point est garanti
+puisque $c$ n'apparaît pas dans~$\Th{TA}$. Il suffit
+donc de montrer que $\Gamma$ a un modèle.
 
-Montrons donc que $\Gamma$ a un modèle.
-Soit $\Gamma_0\subseteq\Gamma$ fini. Si
-$\Gamma_0$ contient des inégalités
-$\eq/[c][\num{n}]$, choisissons~$k$ plus
-grand que tous les indices~$n$ qui y figurent;
-s'il n'en contient aucune, choisissons par exemple
-$k=0$. Développons $\Struct{N}$ en
-$\Struct{N_k}$ en posant
-$\Assign{c}{N_k}=k+1$.
-Tous les énoncés de
-$\Gamma_0\cap\Th{TA}$ y sont vrais, car
-$c$ n'y apparaît pas. Les inégalités de
-$\Gamma_0$ y sont vraies aussi, puisque leurs
-indices sont inférieurs à~$k+1$.
-Ainsi, tout sous-ensemble fini de~$\Gamma$
-est satisfaisable; par compacité, $\Gamma$
-possède un modèle. Enfin, le langage étendu
-est dénombrable et tout modèle de~$\Gamma$
-est infini, puisque les numéraux y désignent
-des éléments distincts. Le théorème de
-L\"owenheim--Skolem descendant fournit donc
-un modèle dénombrable de~$\Gamma$; son réduit
-à $\Lang{L_A}$ est le modèle annoncé.
+Nous utilisons le théorème de compacité pour montrer
+que~$\Gamma$ a un modèle. Si tout sous-ensemble fini
+de~$\Gamma$ est satisfaisable, alors $\Gamma$ l'est
+aussi. Considérons un sous-ensemble fini quelconque
+$\Gamma_0 \subseteq \Gamma$. $\Gamma_0$ comprend
+quelques !!{sentence}s de~$\Th{TA}$ et quelques-uns de
+la forme~$\eq/[c][\num{n}]$, mais seulement un nombre
+fini. Supposons que $k$ soit le plus grand nombre tel
+que $\eq/[c][\num{k}] \in \Gamma_0$. Définissons
+$\Struct{N_k}$ en développant~$\Struct{N}$ pour inclure
+l'interprétation~$\Assign{c}{N_k} = k+1$.
+$\Sat{N_k}{\Gamma_0}$ : si $!A \in \Th{TA}$, alors
+$\Sat{N_k}{!A}$ puisque $\Struct{N_k}$ est identique
+à~$\Struct{N}$ à tous égards sauf~$c$, et $c$ n'apparaît
+pas dans~$!A$. Et $\Sat{N_k}{\eq/[c][\num{n}]}$, puisque
+$n \le k$ et $\Value{c}{N_k} = k+1$. Ainsi, tout
+sous-ensemble fini de~$\Gamma$ est satisfaisable.
 \end{proof}
 
 \end{document}

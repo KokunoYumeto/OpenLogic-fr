@@ -15,9 +15,9 @@ et la composition.
 
 \begin{defn}
   \ollabel{defn:primitive-recursion} Soit $f$ une fonction à $k$
-  arguments ($k\ge 1$) et $g$ une fonction à $k+2$ arguments.
+  arguments ($k\ge 1$) et $g$ une fonction à $(k+2)$ arguments.
   La fonction \emph{définie par récurrence primitive à partir de
-  $f$ et de $g$} est la fonction~$h$ à $k+1$ arguments donnée par
+  $f$ et de $g$} est la fonction~$h$ à $(k+1)$ arguments donnée par
   les équations
   \begin{align*}
     h(x_0,\dots,x_{k-1},0) & =  f(x_0,\dots,x_{k-1}) \\
@@ -27,9 +27,9 @@ et la composition.
 
 \begin{defn}
   \ollabel{defn:composition} Soit $f$ une fonction à $k$ arguments
-  et soient $g_0,\dots,g_{k-1}$ des fonctions à $n$ arguments.
+  et soient $g_0$, \dots, $g_{k-1}$ des fonctions au nombre de $k$, toutes à $n$ arguments.
   La fonction \emph{définie par composition de $f$ avec
-    $g_0,\dots,g_{k-1}$} est la fonction~$h$ à $n$ arguments
+    $g_0$, \dots,~$g_{k-1}$} est la fonction~$h$ à $n$ arguments
   donnée par
   \[
   h(x_0, \dots, x_{n-1}) =
@@ -47,16 +47,16 @@ $\Zero(x)=0$.
 
 \begin{defn}
   L'ensemble des fonctions récursives primitives est l'ensemble
-  des fonctions de $\Nat^n$ dans $\Nat$, pour $n\geq1$, défini inductivement
+  des fonctions de $\Nat^n$ dans $\Nat$, défini inductivement
   par les clauses suivantes :
   \begin{enumerate}
   \item $\Zero$ est récursive primitive.
   \item $\Succ$ est récursive primitive.
   \item Chaque projection $\Proj{n}{i}$ est récursive primitive.
   \item Si $f$ est une fonction récursive primitive à $k$ arguments
-    et si $g_0,\dots,g_{k-1}$ sont des fonctions récursives
+    et si $g_0$, \dots,~$g_{k-1}$ sont des fonctions récursives
     primitives à $n$ arguments, la composition de $f$ avec
-    $g_0,\dots,g_{k-1}$ est récursive primitive.
+    $g_0$, \dots,~$g_{k-1}$ est récursive primitive.
   \item Si $f$ est une fonction récursive primitive à $k$ arguments
     et $g$ une fonction récursive primitive à $k+2$ arguments,
     la fonction définie par récurrence primitive à partir de
@@ -73,9 +73,8 @@ par récurrence primitive.
 On peut aussi décrire cet ensemble par « étapes ». Soit $S_0$
 l'ensemble des fonctions de base : $\Zero$, $\Succ$ et les
 projections. Ce sont les fonctions récursives primitives de
-l'étape~$0$. Une fois $S_i$ défini, on obtient $S_{i+1}$ en
-conservant les fonctions de~$S_i$ et en y ajoutant toutes celles
-que donne une seule application de la composition ou de la
+l'étape~$0$. Une fois $S_i$ défini, soit $S_{i+1}$ l'ensemble
+de toutes les fonctions que donne une seule application de la composition ou de la
 récurrence primitive à des fonctions de~$S_i$. Alors
 \[
 S = \bigcup_{i \in \Nat} S_i
@@ -98,15 +97,16 @@ forme exigée par la \olref{defn:primitive-recursion} :
   \Add(x_0, y+1) & = g(x_0, y, \Add(x_0, y)) =
   \Succ(\Add(x_0, y))
 \end{align*}
-Il suffit donc de montrer que $f$ et $g$ sont elles-mêmes
-récursives primitives. Or $f(x_0)=x_0=\Proj{1}{0}(x_0)$ :
+Ainsi, $\Add$ est récursive primitive pourvu que $f$ et $g$
+le soient aussi. Or $f(x_0)=x_0=\Proj{1}{0}(x_0)$ :
 les projections étant récursives primitives, $f$ l'est.
-La fonction~$g$ à trois arguments est définie par
+La fonction~$g$ est la fonction à trois arguments $g(x_0, y, z)$ définie par
 \[
 g(x_0, y, z) = \Succ(z).
 \]
-Cela ne suffit pas encore à conclure : $\Succ$ n'a qu'un
-argument, tandis que $g$ en a trois. Mais on peut définir
+Cela ne nous dit pas encore que $g$ est récursive primitive,
+puisque $g$ et $\Succ$ ne sont pas tout à fait la même fonction :
+$\Succ$ n'a qu'un argument, tandis que $g$ doit en avoir trois. Mais on peut définir
 $g$ par composition, de façon explicite :
 \[
 g(x_0, y, z) = \Succ(\Proj{3}{2}(x_0, y, z))
@@ -165,7 +165,7 @@ $f(z)=\Succ(\Zero(z))$. Une fois $h'$ obtenue, la composition
 permet encore de poser
 $h(y)=h'(\Proj{1}{0}(y),\Proj{1}{0}(y))$.
 Ainsi, $h$ se définit à partir des fonctions de base par une
-suite de compositions et de récurrences primitives : elle est
+suite de compositions et de récurrences primitives : $h$ est
 donc récursive primitive.
 \end{ex}
 

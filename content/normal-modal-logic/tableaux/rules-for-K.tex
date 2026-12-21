@@ -17,10 +17,9 @@ ajoute des préfixes. Dans chaque cas, la règle appliquée à une
 !!{formula}s portant elles aussi le préfixe~$\sigma$. Cela se
 comprend intuitivement : si, par exemple, $!A \land !B$ est vraie au
 monde désigné par~$\sigma$, alors $!A$ et $!B$ sont vraies en
-$\sigma$ (sans que cela impose leur vérité aux autres mondes). Les
+$\sigma$ (et non en un autre monde). Les
 règles propositionnelles sont rassemblées dans la
 \olref{tab:prop-rules}.
-\iftag{prvIff}{Pour le biconditionnel primitif, $\sFmla{\True}{!A\liff!B}[\sigma]$ scinde la branche en deux : l’une reçoit $\sFmla{\True}{!A}[\sigma]$ et $\sFmla{\True}{!B}[\sigma]$, l’autre $\sFmla{\False}{!A}[\sigma]$ et $\sFmla{\False}{!B}[\sigma]$. De même, $\sFmla{\False}{!A\liff!B}[\sigma]$ produit une branche avec $\sFmla{\True}{!A}[\sigma]$ et $\sFmla{\False}{!B}[\sigma]$, et une autre avec $\sFmla{\False}{!A}[\sigma]$ et $\sFmla{\True}{!B}[\sigma]$. Chaque branche reçoit les deux formules indiquées au même préfixe.}{}
 \begin{table}
   \[\def\arraystretch{3}\begin{array}{|c|c|}
     \hline
@@ -91,7 +90,6 @@ contient à la fois
 \sFmla{\True}{!A}[\sigma] \quad\text{et}\quad \sFmla{\False}{!A}[\sigma]
 \]
 pour un certain préfixe $\sigma$ et une !!{formula}~$!A$.
-\iftag{prvFalse}{Une branche contenant $\sFmla{\True}{\lfalse}[\sigma]$ est également fermée ; $\sFmla{\False}{\lfalse}[\sigma]$ n’exige aucune décomposition.}{} \iftag{prvTrue}{Une branche contenant $\sFmla{\False}{\ltrue}[\sigma]$ est également fermée ; $\sFmla{\True}{\ltrue}[\sigma]$ n’exige aucune décomposition.}{}
 Les règles qui posent les hypothèses sont elles aussi celles des
 !!{tableau}s ordinaires, sauf que nous attribuons toujours aux
 hypothèses le préfixe~$1$. (Le choix du préfixe importe peu, pourvu
@@ -113,8 +111,8 @@ $n$ dépendent du signe~$\True$ ou~$\False$.
 
 \iftag{prvBox}{La règle $\TRule{\True}{\Box}$ prolonge une branche
   contenant $\sFmla{\True}{\Box !A}[\sigma]$ par
-  $\sFmla{\True}{!A}[\sigma.n]$.}{}
-\iftag{prvDiamond}{La règle $\TRule{\False}{\Diamond}$ prolonge une
+  $\sFmla{\True}{!A}[\sigma.n]$.\iftag{prvDiamond}{ De même, l}{}}{L}\iftag{prvDiamond}{a
+  règle $\TRule{\False}{\Diamond}$ prolonge une
   branche contenant $\sFmla{\False}{\Diamond !A}[\sigma]$ par
   $\sFmla{\False}{!A}[\sigma.n]$.}{}
 \iftag{notprvBox,notprvDiamond}{Cette règle}{Chacune de ces règles}
@@ -124,8 +122,8 @@ sur la branche considérée. Nous dirons qu'un tel préfixe est
 
 \iftag{prvBox}{La règle $\TRule{\False}{\Box}$ prolonge une branche
   contenant $\sFmla{\False}{\Box !A}[\sigma]$ par
-  $\sFmla{\False}{!A}[\sigma.n]$.}{}
-\iftag{prvDiamond}{La règle $\TRule{\True}{\Diamond}$ prolonge une
+  $\sFmla{\False}{!A}[\sigma.n]$.\iftag{prvDiamond}{ De même, l}{}}{L}\iftag{prvDiamond}{a
+  règle $\TRule{\True}{\Diamond}$ prolonge une
   branche contenant $\sFmla{\True}{\Diamond !A}[\sigma]$ par
   $\sFmla{\True}{!A}[\sigma.n]$.}{}
 \iftag{notprvBox,notprvDiamond}{Cette règle}{Chacune de ces règles},
@@ -204,7 +202,7 @@ suivant comme fermé :
             [\pFmla{\False}{\lnot\formula{A}}{1.1},
               just = {\TRule{\False}{\Diamond}[4]}
               [\pFmla{\True}{\formula{A}}{1.1},
-                  just ={\TRule{\False}{\lnot}[5]}, close]
+                  just ={\TRule{\True}{\lnot}[5]}, close]
             ]
           ]
         ]
@@ -233,7 +231,7 @@ on obtiendrait le tableau fermé suivant : \iftag{notprvBox,notprvDiamond}{%
   \begin{oltableau}
     [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
       [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
-        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Box}[2]}
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
           [\pFmla{\False}{\Box\lnot\formula{A}}{1},
             just ={\TRule{\True}{\lnot}[1]}
             [\pFmla{\False}{\lnot\formula{A}}{1.1},
@@ -274,11 +272,4 @@ on obtiendrait le tableau fermé suivant : \iftag{notprvBox,notprvDiamond}{%
       ]
     ]
   \end{oltableau}}
-\begin{explain}
-Les règles propositionnelles décomposent les formules au monde
-désigné par le préfixe. Les règles modales qui exigent un préfixe
-successeur déjà utilisé exploitent une relation d'accessibilité
-déjà établie. Celles qui exigent un préfixe nouveau introduisent
-un témoin dont on peut choisir le monde.
-\end{explain}
 \end{document}

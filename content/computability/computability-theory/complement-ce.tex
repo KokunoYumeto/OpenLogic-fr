@@ -9,7 +9,7 @@
 \olfileid[fr]{cmp}{thy}{cmp}
 \olsection{Les ensembles effectivement énumérables ne sont pas stables par complémentation}
 
-Si $A$ est effectivement énumérable, son complémentaire
+Si $A$ est effectivement énumérable, le complémentaire de~$A$,
 $\Complement{A}=\Nat\setminus A$ l'est-il toujours ?
 Le théorème et le corollaire suivants répondent
 par la négative.
@@ -43,19 +43,18 @@ s'arrête. Si $x\in A$, la première recherche
 réussit; si $x\in\Complement{A}$, c'est la
 seconde. Ainsi $h$ est totale et calculable.
 Pour tout~$x$, on a alors $x\in A$ si et seulement
-si $T(d,x,h(x))$, c'est-à-dire si le calcul de
-$\cfind{d}$ s'arrête. Comme
-$T(d,x,h(x))$ est une relation calculable,
+si $T(e, x, h(x))$, c'est-à-dire si $\cfind{e}$ est celle
+qui est définie. Comme
+$T(e, x, h(x))$ est une relation calculable,
 $A$ est calculable.
 \end{proof}
 
 \begin{explain}
-On peut aussi le voir directement : pour décider
-si $x\in A$, on cherche en parallèle des calculs
-qui s'arrêtent pour $\cfind{d}$ et $\cfind{e}$.
-L'un des deux doit être trouvé. Si c'est celui
-de $\cfind{d}$, alors $x\in A$; sinon,
-$x\in\Complement{A}$.
+On peut aussi le voir directement : pour décider $A$,
+sur l'entrée~$x$ on cherche des calculs qui s'arrêtent
+pour $\cfind{e}$ et $\cfind{f}$. L'un des deux doit
+s'arrêter; si c'est $\cfind{e}$, alors $x$ appartient
+à~$A$, et sinon, $x$ appartient à~$\Complement{A}$.
 \end{explain}
 
 \begin{cor}

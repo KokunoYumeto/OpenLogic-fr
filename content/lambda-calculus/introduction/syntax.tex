@@ -27,10 +27,10 @@ $(\lambd[x][M])$ sont des \emph{abstractions}.
 
 Le système dépourvu de constantes s'appelle
 le \emph{lambda-calcul pur}. Nous travaillerons
-surtout dans ce système; toutes les lettres
+surtout dans le $\lambd$-calcul pur ; toutes les lettres
 minuscules y désigneront donc des variables.
 Les lettres majuscules ($M$, $N$, etc.)
-désigneront des termes du lambda-calcul.
+désigneront des termes du $\lambd$-calcul.
 
 Nous adopterons quelques conventions de
 notation :
@@ -67,7 +67,7 @@ habituerez, et elles finiront par vous
 agacer moins qu'un enchevêtrement de
 parenthèses.
 
-Deux termes qui ne diffèrent que par un renommage sans capture
+Deux termes qui ne diffèrent que par les noms
 de leurs variables liées sont dits
 $\alpha$-équivalents; c'est le cas de
 $\lambd[x][x]$ et $\lambd[y][y]$. Il sera
@@ -75,16 +75,12 @@ commode de les considérer comme le « même »
 terme : lorsque nous dirons que $M$ et $N$
 sont identiques, nous l'entendrons aussi à
 un renommage des variables liées près.
-Une occurrence de variable est \emph{liée} si elle se trouve
-dans le corps d'une abstraction qui porte son nom.
-Son lieur est alors l'abstraction de ce nom la plus proche.
-Toute occurrence de variable qui n'a pas de lieur est \emph{libre}.
-Les termes $\lambd[x][x]$ et $\lambd[y][y]$ n'ont aucune
-variable libre. Dans
+Les variables qui se trouvent dans la portée d'un $\lambd$ sont
+appelées «~liées~», tandis que les autres sont appelées «~libres~».
+Il n'y a aucune variable libre dans l'exemple précédent ; mais dans
 \[
 (\lambd[z][yz])x,
 \]
-l'occurrence de $z$ dans le corps est liée par $\lambd[z]$.
-Les occurrences de $y$ et de $x$ sont libres.
+$y$ et $x$ sont libres, et $z$ est liée.
 
 \end{document}

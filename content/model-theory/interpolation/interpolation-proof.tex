@@ -12,7 +12,7 @@
 
 \begin{thm}[Théorème d'interpolation de Craig]
 \ollabel{thm:interpol}
-Pour des !!{sentence}s $!A$ et $!B$, si $\Entails !A\lif !B$, il existe
+Si $\Entails !A\lif !B$, il existe
 !!a{sentence}~$!C$ tel que
 $\Entails !A\lif !C$ et
 $\Entails !C\lif !B$.
@@ -32,232 +32,165 @@ $\Lang{L}'_i$ en ajoutant à
 $\Lang{L}_i$ les mêmes constantes
 nouvelles $\Obj c_0,\Obj c_1,\Obj c_2,\dots$.
 
-Si~$!A$ est insatisfaisable, la
-contradiction $\lforall[x][\lnot\eq[x][x]]$
+Si~$!A$ est insatisfaisable, $\lexists[x][\eq/[x][x]]$
 est un interpolant. Si~$\lnot !B$ est
-insatisfaisable, la tautologie
-$\lexists[x][\eq[x][x]]$ en est un.
-Supposons donc $!A$ et~$\lnot !B$
-satisfaisables. Pour démontrer la
-contraposée du théorème, supposons
-qu'il n'existe aucun interpolant.
-Autrement dit, $\{!A\}$ et
-$\{\lnot !B\}$ sont inséparables
+insatisfaisable (et donc $!B$ est valide),
+$\lexists[x][\eq[x][x]]$ est un interpolant.
+Nous pouvons donc aussi supposer que $!A$ et~$\lnot !B$
+sont tous deux satisfaisables.
+
+Pour démontrer la contraposée du théorème d'interpolation, supposons
+qu'il n'existe aucun interpolant pour $!A$ et~$!B$. Autrement dit,
+supposons que $\{!A\}$ et $\{\lnot !B\}$ sont inséparables
 dans~$\Lang{L}_0$.
 
-Nous allons étendre cette paire à
-une paire maximalement inséparable
-$(\Gamma^*,\Delta^*)$.
-Énumérons les !!{sentence}s de
-$\Lang{L}'_1$ sous la forme
-$!A_0,!A_1,!A_2,\dots$, et ceux de
-$\Lang{L}'_2$ sous la forme
-$!B_0,!B_1,!B_2,\dots$.
-Choisissons des énumérations dans
-lesquelles chaque !!{sentence}
-revient une infinité de fois.
-Posons $\Gamma_0=\{!A\}$ et
-$\Delta_0=\{\lnot !B\}$, puis
-construisons par récurrence des paires
-croissantes $(\Gamma_n,\Delta_n)$.
-À l'étape~$n$ :
+Notre but est d'étendre la paire $(\{ !A \}, \{\lnot!B\})$ à
+une paire maximalement inséparable $(\Gamma^*, \Delta^*)$.
+Soient $!A_0$, $!A_1$, $!A_2$, \dots une énumération des !!{sentence}s de
+$\Lang{L}_1$, et $!B_0$, $!B_1$, $!B_2$, \dots une énumération des !!{sentence}s
+de~$\Lang{L}_2$. Nous définissons deux suites croissantes d'ensembles de
+!!{sentence}s $(\Gamma_n, \Delta_n)$, pour $n \ge 0$, comme suit. Posons
+$\Gamma_0 = \{ !A\}$ et $\Delta_0 = \{\lnot !B \}$. En supposant
+$(\Gamma_n, \Delta_n)$ déjà définis, définissons $\Gamma_{n+1}$ et
+$\Delta_{n+1}$ par :
 \begin{enumerate}
-\item Si $\Gamma_n\cup\{!A_n\}$ et
-  $\Delta_n$ sont inséparables dans
-  $\Lang{L}'_0$, ajoutons $!A_n$ à
-  $\Gamma_{n+1}$. Si $!A_n$ a la forme
-  $\lexists[x][!S]$, ajoutons aussi
-  $\Subst{!S}{c}{x}$, où~$c$ est
-  une constante de la famille commune $\Obj c_j$, absente de
-  $\Gamma_n$, $\Delta_n$, $!A_n$
-  et~$!B_n$. Si la paire $\Gamma_n\cup\{!A_n\}$, $\Delta_n$ est séparable,
-  posons $\Gamma_{n+1}=\Gamma_n$.
-\item Si $\Gamma_{n+1}$ et
-  $\Delta_n\cup\{!B_n\}$ sont
-  inséparables dans $\Lang{L}'_0$,
-  ajoutons $!B_n$ à $\Delta_{n+1}$.
-  Si $!B_n=\lexists[x][!S]$, ajoutons
-  également $\Subst{!S}{d}{x}$ pour
-  une constante~$d$ de la famille commune $\Obj c_j$, absente
-  de $\Gamma_{n+1}$, $\Delta_n$,
-  $!A_n$ et~$!B_n$. Si la paire $\Gamma_{n+1}$, $\Delta_n\cup\{!B_n\}$ est séparable, posons
-  $\Delta_{n+1}=\Delta_n$.
+\item Si $\Gamma_n \cup \{!A_n \}$ et $\Delta_n$ sont inséparables dans
+  $\Lang{L}'_0$, mettons $!A_n$ dans $\Gamma_{n+1}$. De plus, si $!A_n$ est
+  une !!{formula} existentielle $\lexists[x][!S]$, choisissons une nouvelle
+  !!{constant} $c$ n'apparaissant ni dans $\Gamma_n$, $\Delta_n$, $!A_n$ ni dans
+  $!B_n$, et mettons $\Subst{!S}{c}{x}$ dans $\Gamma_{n+1}$.
+\item Si $\Gamma_{n+1}$ et $\Delta_n \cup \{!B_n \}$ sont inséparables
+  dans $\Lang{L}'_0$, mettons $!B_n$ dans $\Delta_{n+1}$. De plus, si $!B_n$
+  est une !!{formula} existentielle $\lexists[x][!S]$, choisissons une nouvelle
+  !!{constant} $c$ n'apparaissant ni dans $\Gamma_{n+1}$, $\Delta_n$, $!A_n$
+  ni dans $!B_n$, et mettons $\Subst{!S}{c}{x}$ dans $\Delta_{n+1}$.
 \end{enumerate}
-Enfin, posons
+Enfin, posons :
 \begin{align*}
-  \Gamma^*&=\bigcup_{n\geq0}\Gamma_n,
-  &
-  \Delta^*&=\bigcup_{n\geq0}\Delta_n.
+  \Gamma^* & = \bigcup_{n\ge 0} \Gamma_n, &
+  \Delta^* & = \bigcup_{n\ge 0} \Delta_n.
 \end{align*}
-
-Vérifions simultanément par récurrence
-les deux affirmations suivantes :
+Par induction simultanée sur $n$, nous pouvons maintenant démontrer :
 \begin{enumerate}
-\item\ollabel{part-a}
-  $\Gamma_n$ et~$\Delta_n$ sont
-  inséparables pour tout~$n$;
-\item\ollabel{part-b}
-  $\Gamma_{n+1}$ et~$\Delta_n$
-  sont inséparables pour tout~$n$.
+\item\ollabel{part-a} $\Gamma_n$ et $\Delta_n$ sont inséparables dans
+  $\Lang{L}'_0$;
+\item\ollabel{part-b} $\Gamma_{n+1}$ et $\Delta_n$ sont inséparables dans
+  $\Lang{L}'_0$.
 \end{enumerate}
-Le cas initial résulte du
-\olref[sep]{lem:sep1}. À chaque
-demi-étape, si l'énoncé considéré
-est rejeté, la paire ne change pas.
-S'il est ajouté sans témoin, elle
-reste inséparable par le critère
-de l'étape. S'il est existentiel,
-le \olref[sep]{lem:sep2} garantit
-qu'elle reste inséparable après
-l'adjonction du témoin frais.
-Cela prouve \olref{part-a} et
-\olref{part-b} à toutes les étapes.
-Si un !!{sentence} séparait
-$\Gamma^*$ et~$\Delta^*$, la
-compacité donnerait des sous-ensembles
-finis séparés, contenus dans
-$\Gamma_n$ et~$\Delta_n$ pour un
-même~$n$. C'est impossible.
-Chacun des deux ensembles limites
-est donc cohérent : s'il était
-incohérent, une contradiction ou
-une tautologie du langage commun
-séparerait la paire.
+Le cas de base pour \olref{part-a} est donné par le \olref[sep]{lem:sep1}. Pour
+la partie \olref{part-b}, nous devons distinguer trois cas :
+\begin{enumerate}
+\item Si $\Gamma_0 \cup \{!A_0 \}$ et $\Delta_0$ sont séparables, alors
+  $\Gamma_1 = \Gamma_0$ et \olref{part-b} n'est autre que \olref{part-a};
+\item Si $\Gamma_1 = \Gamma_0 \cup\{ !A_0\}$, alors $\Gamma_1$ et
+  $\Delta_0$ sont inséparables par construction.
+\item Il reste à considérer le cas où $!A_0$ est existentiel, de sorte
+  que $\Gamma_1 = \Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$.
+  Par construction, $\Gamma_0 \cup \{ \lexists[x][!S]\}$ et
+  $\Delta_0$ sont inséparables, de sorte que par le \olref[sep]{lem:sep2}
+  $\Gamma_0 \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ et
+  $\Delta_0$ sont aussi inséparables.
+\end{enumerate}
+Cela achève le cas de base de l'induction pour \olref{part-a} et
+\olref{part-b} ci-dessus. Passons à l'étape d'induction. Pour \olref{part-a}, si
+$\Delta_{n+1} = \Delta_n \cup \{ !B_n \}$, alors $\Gamma_{n+1}$ et
+$\Delta_{n+1}$ sont inséparables par construction (même lorsque $!B_n$ est
+existentiel, par le \olref[sep]{lem:sep2}) ; si $\Delta_{n+1} = \Delta_n$
+(parce que $\Gamma_{n+1}$ et $\Delta_n \cup \{!B_n\}$ sont séparables),
+alors nous utilisons l'hypothèse d'induction sur \olref{part-b}. Pour l'étape
+d'induction de \olref{part-b}, si $\Gamma_{n+2} = \Gamma_{n+1} \cup
+\{!A_{n+1} \}$, alors $\Gamma_{n+2}$ et $\Delta_{n+1}$ sont
+inséparables par construction (même lorsque $!A_{n+1}$ est existentiel,
+par le \olref[sep]{lem:sep2}) ; et si $\Gamma_{n+2} = \Gamma_{n+1}$, alors
+nous utilisons le cas inductif pour \olref{part-a} qui vient d'être démontré.
+Cela conclut l'induction sur \olref{part-a} et \olref{part-b}.
 
-Montrons que $\Gamma^*$ est
-maximalement cohérent dans
-$\Lang{L}'_1$. Supposons qu'un
-!!{sentence}~$!E$ et sa négation
-soient tous deux absents de
-$\Gamma^*$. Prenons une étape~$n$
-où $!A_n=!E$. Comme $!E$ n'a pas
-été ajouté, il existe un
-!!{sentence}~$!C$ de~$\Lang{L}'_0$
-tel que
+Il s'ensuit que $\Gamma^*$ et $\Delta^*$ sont inséparables ; sinon, par
+compacité, il existe $n \ge 0$ qui sépare $\Gamma_n$ et $\Delta_n$,
+contre \olref{part-a}. En particulier, $\Gamma^*$ et $\Delta^*$ sont
+cohérents : car si le premier ou le second est incohérent, ils sont
+séparés par $\lexists[x][\eq/[x][x]]$ ou $\lforall[x][\eq[x][x]]$,
+respectivement.
+
+Nous montrons maintenant que $\Gamma^*$ est maximalement cohérent dans
+$\Lang{L}'_1$ et de même $\Delta^*$ dans $\Lang{L}'_2$. Pour le premier,
+supposons que $!A_n \notin \Gamma^*$ et $\lnot !A_n \notin \Gamma^*$,
+pour un certain $n \ge 0$. Si $!A_n \notin \Gamma^*$, alors
+$\Gamma_n \cup \{!A_n \}$ est séparable de $\Delta_n$, et il existe donc
+$!C \in \Lang{L}'_0$ tel que l'on ait à la fois :
 \begin{align*}
-  \Gamma_n\cup\{!E\}&\Entails !C,
-  &
-  \Delta_n&\Entails\lnot !C.
+  \Gamma^* & \Entails !A_n \lif !C, &
+  \Delta^* & \Entails \lnot !C.
 \end{align*}
-Ainsi $\Gamma^*\Entails !E\lif !C$
-et $\Delta^*\Entails\lnot !C$.
-À une étape où $\lnot !E$ est
-considéré et rejeté, on obtient
-de même un $!C'$ tel que
-$\Gamma^*\Entails\lnot !E\lif !C'$
-et $\Delta^*\Entails\lnot !C'$.
-Alors $\Gamma^*\Entails !C\lor !C'$,
-tandis que
-$\Delta^*\Entails\lnot(!C\lor !C')$,
-contradiction. Le même raisonnement,
-en échangeant les deux côtés,
-montre que $\Delta^*$ est
-maximalement cohérent dans
-$\Lang{L}'_2$.
+De même, si $\lnot !A_n \notin \Gamma^*$, il existe $!C' \in \Lang{L}'_0$
+tel que l'on ait à la fois :
+\begin{align*}
+  \Gamma^* & \Entails \lnot !A_n \lif !C', &
+  \Delta^* & \Entails \lnot !C'.
+\end{align*}
+Par logique propositionnelle, $\Gamma^* \Entails !C \lor !C'$ et
+$\Delta^* \Entails \lnot (!C \lor !C')$, donc $!C \lor !C'$ sépare
+$\Gamma^*$ et $\Delta^*$. Un argument analogue établit que $\Delta^*$
+est maximal.
 
-Leur intersection est maximalement
-cohérente dans~$\Lang{L}'_0$.
-Elle est cohérente, puisqu'elle
-est contenue dans chacun des deux
-ensembles cohérents. Pour tout
-!!{sentence} commun~$!S$, chacun
-des deux ensembles limites contient
-exactement l'un de $!S$ et~$\lnot !S$.
-Ils ne peuvent faire des choix
-opposés : $!S$ ou~$\lnot !S$
-les séparerait. Ils font donc
-le même choix, qui appartient
-à leur intersection.
+Enfin, nous montrons que $\Gamma^* \cap \Delta^*$ est maximalement cohérent
+dans $\Lang{L}'_0$. Il est évidemment cohérent, puisque c'est l'intersection
+d'ensembles cohérents. Pour montrer la maximalité, soit $!S \in \Lang{L}'_0$.
+Or $\Gamma^*$ est maximal dans $\Lang{L'_1} \supseteq \Lang{L'_0}$, et de même
+$\Delta^*$ est maximal dans $\Lang{L'_2} \supseteq \Lang{L'_0}$. Il s'ensuit que
+soit $!S \in \Gamma^*$ soit $\lnot !S \in \Gamma^*$, et soit $!S \in \Delta^*$
+soit $\lnot !S \in \Delta^*$. Si $!S \in \Gamma^*$ et $\lnot !S \in \Delta^*$,
+alors $!S$ séparerait $\Gamma^*$ et $\Delta^*$ ; et si $\lnot !S \in \Gamma^*$
+et $!S \in \Delta^*$, alors $\Gamma^*$ et $\Delta^*$ seraient séparés par
+$\lnot !S$. Donc, soit $!S \in \Gamma^* \cap \Delta^*$ soit
+$\lnot !S \in \Gamma^* \cap \Delta^*$, et $\Gamma^* \cap \Delta^*$ est maximal.
 
-Les répétitions dans nos
-énumérations assurent aussi la
-propriété des témoins. Si
-$\lexists[x][!S]$ entre dans
-$\Gamma^*$, il est de nouveau
-considéré après cette entrée;
-un témoin $\Subst{!S}{c}{x}$
-est alors ajouté. Il en va de
-même pour~$\Delta^*$. Prenons
-les modèles canoniques de termes
-$\Struct{M}'_1$ et~$\Struct{M}'_2$
-de ces deux théories complètes et
-pourvues de témoins, comme dans
-la preuve du théorème de complétude
-(\olref[fol][com][cth]{thm:completeness}).
-Tout élément de chacun de ces
-modèles est nommé par une constante de la famille commune $\Obj c_j$ :
-pour tout terme clos~$t$, l'!!{sentence} $\lexists[x][\eq[x][t]]$
-est valide et obtient finalement
-un témoin constant égal à~$t$.
+Comme $\Gamma^*$ est maximalement cohérent, il possède un modèle
+$\Struct{M}'_1$ dont le !!{domain} $\Domain{M'_1}$ comprend tous les éléments
+$\Assign{c}{M'_1}$ interprétant les !!{constant}s, et eux seuls --- exactement
+comme dans la preuve du théorème de complétude
+(\olref[fol][com][cth]{thm:completeness}). De même, $\Delta^*$ possède un
+modèle $\Struct{M}'_2$ dont le !!{domain} $\Domain{M'_2}$ est donné par les
+interprétations $\Assign{c}{M'_2}$ des !!{constant}s.
 
-Réduisons $\Struct{M}'_1$ et
-$\Struct{M}'_2$ au langage commun
-$\Lang{L}'_0$, et notons les
-structures obtenues $\Struct{M_1}$
-et~$\Struct{M_2}$. L'application
-\[
-  h\colon\Domain{M_1}\longrightarrow
-  \Domain{M_2},\qquad
-  h(\Assign{c}{M'_1})=\Assign{c}{M'_2}
-\]
-pour $c$ dans la famille commune $\Obj c_j$, est bien définie : une égalité
-entre constantes est vraie dans
-un modèle si et seulement si elle
-appartient à sa théorie complète,
-et les deux théories s'accordent
-sur tous les !!{sentence}s de
-$\Lang{L}'_0$. Le même argument
-donne l'injectivité et, puisque
-tout élément est nommé, la
-surjectivité. Les !!{sentence}s
-atomiques communes portant sur
-des constantes montrent que~$h$
-préserve les !!{predicate}s et
-les !!{function}s. C'est donc
-un isomorphisme des structures
-réduites.
+Soit $\Struct{M_1}$ obtenu à partir de $\Struct{M'_1}$ en omettant les
+interprétations des !!{constant}s, !!{function}s et !!{predicate}s dans
+$\Lang{L'_1} \setminus \Lang{L'_0}$, et de même pour $\Struct{M_2}$.
+Alors l'application $h \colon M_1 \to M_2$ définie par
+$h(\Assign{c}{M'_1}) = \Assign{c}{M'_2}$ est un isomorphisme dans
+$\Lang{L}'_0$, parce que $\Gamma^* \cap \Delta^*$ est maximalement cohérent
+dans $\Lang{L}'_0$, comme on l'a montré. Cela suit du fait que tout
+!!{sentence} de $\Lang{L}'_0$ appartient soit à la fois à $\Gamma^*$ et
+$\Delta^*$, soit à aucun des deux : ainsi $\Assign{c}{M'_1} \in
+\Assign{P}{M'_1}$ si et seulement si $\Atom{P}{c} \in \Gamma^*$ si et seulement si
+$\Atom{P}{c} \in \Delta^*$ si et seulement si $\Assign{c}{M'_2} \in
+\Assign{P}{M'_2}$. Les autres conditions satisfaites par les isomorphismes
+peuvent être établies de manière analogue.
 
-Construisons une structure
-$\Struct{M}$ du langage
-$\Lang{L}'_1\cup\Lang{L}'_2$
-sur le domaine $\Domain{M_2}$.
-Pour les symboles de
-$\Lang{L}'_2$, conservons leur
-interprétation dans
-$\Struct{M}'_2$. Pour un
-!!{predicate}~$P$ de
-$\Lang{L}'_1\setminus\Lang{L}'_2$,
-transportons l'interprétation
-de~$\Struct{M}'_1$ par~$h$ :
-\[
-  \tuple{h(a_1),\dots,h(a_k)}
-  \in\Assign{P}{M}
-  \quad\Longleftrightarrow\quad
-  \tuple{a_1,\dots,a_k}
-  \in\Assign{P}{M'_1}.
-\]
-Pour un !!{function}~$f$
-propre à~$\Lang{L}'_1$, posons
-\[
-\Assign{f}{M}(h(a_1),\dots,h(a_k))
-=h\bigl(\Assign{f}{M'_1}(a_1,\dots,a_k)\bigr).
-\]
-La même règle couvre les
-constantes. Sur les symboles
-communs, les deux prescriptions
-coïncident puisque~$h$ est un
-isomorphisme. Par récurrence
-sur les !!{formula}s,
-$\Struct{M}$ satisfait les mêmes
-!!{sentence}s de $\Lang{L}'_1$
-que~$\Struct{M}'_1$ et les mêmes
-!!{sentence}s de $\Lang{L}'_2$
-que~$\Struct{M}'_2$. Ainsi
-$\Struct{M}\Entails\Gamma^*\cup\Delta^*$,
-en particulier
-$\Struct{M}\Entails !A$ et
-$\Struct{M}\Entails\lnot !B$.
-Cela contredit $\Entails !A\lif !B$.
+Définissons maintenant un modèle $\Struct{M}$ pour le !!{language}
+$\Lang{L_1} \cup \Lang{L_2}$ comme suit :
+\begin{enumerate}
+\item Le !!{domain} $\Domain{M}$ est simplement $\Domain{M_2}$, c'est-à-dire
+  l'ensemble de tous les éléments $\Assign{c}{M'_2}$ ;
+\item Si un !!{predicate}~$P$ est dans $\Lang{L_2} \setminus \Lang{L_1}$, alors
+  $\Assign{P}{M} = \Assign{P}{M'_2}$ ;
+\item Si un prédicat $P$ est dans $\Lang{L}_1\setminus \Lang{L}_2$, alors
+  $\Assign{P}{M} = h(\Assign{P}{M'_2})$, c'est-à-dire
+  $\tuple{\Assign{c_1}{M'_2}, \dots, \Assign{c_n}{M'_2}} \in \Assign{P}{M}$
+  si et seulement si $\tuple{\Assign{c_1}{M'_1}, \dots, \Assign{c_n}{M'_1}}
+  \in \Assign{P}{M'_1}$.
+\item Si un !!{predicate} $P$ est dans $\Lang{L}_0$, alors
+  $\Assign{P}{M} = \Assign{P}{M'_2} = h(\Assign{P}{M'_1})$.
+\item Les !!{function}s de $\Lang{L}_1 \cup \Lang{L}_2$, y compris les
+  !!{constant}s, sont traitées de manière analogue.
+\end{enumerate}
+
+Enfin, on montre par induction sur les !!{formula}s que $\Struct{M}$ s'accorde
+avec $\Struct{M'_1}$ sur toutes les !!{formula}s de $\Lang{L'_1}$ et avec
+$\Struct{M'_2}$ sur toutes les !!{formula}s de $\Lang{L'_2}$. En particulier,
+$\Struct{M} \Entails \Gamma^* \cup \Delta^*$, d'où $\Struct{M} \Entails !A$
+et $\Struct{M} \Entails \lnot!B$, et $\not\Entails !A \lif !B$. Cela conclut
+la preuve du théorème d'interpolation de Craig.
 \end{proof}
 
 \end{document}

@@ -36,8 +36,7 @@ celui de l'énumération d'un ensemble~$A$, il faut donner un moyen
 de transformer une énumération de~$A$ en une énumération de~$B$.
 Le plus simple est de définir une !!{surjection} $f\colon A \to B$.
 Si $x_1$, $x_2$, \dots{} énumèrent~$A$, la liste $f(x_1)$,
-$f(x_2)$, \dots{} parcourt tout~$B$ ; en retirant les répétitions,
-on obtient une énumération de~$B$. 
+$f(x_2)$, \dots{} énuméreraient~$B$.
 %
 %
 Dans notre cas, nous cherchons une !!{surjection}
@@ -55,9 +54,9 @@ Supposons que $\Pow{\Nat}$ soit !!{enumerable}, et soit
 $N_{1}$, $N_{2}$, $N_{3}$, \dots{} une énumération de ses
 éléments. 
 
-Définissons $f \colon \Pow{\Nat} \to \Bin^\omega$ en associant
-à $N$ la suite $s$ telle que $s(n) = 1$ si et seulement si
-$n \in N$, et $s(n) = 0$ sinon.
+Définissons la fonction $f \colon \Pow{\Nat} \to \Bin^\omega$ en posant
+que $f(N)$ est la suite $s_{k}$ telle que $s_{k}(n) = 1$ si et seulement si
+$n \in N$, et $s_k(n) = 0$ sinon.
 %
 %
 
@@ -120,9 +119,7 @@ $\Pow{\Nat}$ est !!{nonenumerable}.
 %\end{explain}
 %
 
-\begin{prob}\label{sfr:siz:red-alt:prob:nat-nat}
-  % Le label source red:prob:nat-nat est aussi défini dans reduction.tex.
-  % Le nom red-alt évite ce doublon dans le lecteur intégrant les variantes.
+\begin{prob}\label{sfr:siz:red:prob:nat-nat}
   Montrer par réduction que l'ensemble~$X$ de toutes les fonctions
   $f\colon \Nat \to \Nat$ est !!{nonenumerable}. Indication :
   donner une fonction surjective de $X$ dans~$\Bin^\omega$.

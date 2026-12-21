@@ -21,8 +21,8 @@ $A \cup (C \setminus A) = C$.
     Observons d'abord que l'énoncé est une
     implication. Un quantificateur universel
     y est sous-entendu : la proposition vaut
-    pour tous ensembles $A$ et $C$. Ces lettres
-    désignent donc des ensembles arbitraires.
+    pour tous ensembles $A$ et $C$. Ainsi $A$ et $C$
+    sont des variables pour des ensembles arbitraires.
     Pour démontrer l'implication, nous supposons
     son antécédent et établissons son conséquent.
 
@@ -56,23 +56,24 @@ $A \cup (C \setminus A) = C$.
     ses deux membres. Pour le premier,
     il faut montrer que tout !!{element}
     de $A \cup (C \setminus A)$ est
-    !!a{element} de~$C$. Prenons donc
-    un $z$ arbitraire appartenant à
-    $A \cup (C \setminus A)$ et montrons
-    qu'il appartient à~$C$. Par définition
+    !!a{element} de~$C$, nous supposons
+    $z \in A \cup (C \setminus A)$ pour un
+    $z$ arbitraire et nous montrons que
+    $z \in C$. Par définition
     de $\cup$, nous pouvons conclure que
-    $z \in A$ ou $z \in C \setminus A$.
+    $z \in A$ ou $z \in C \setminus A$
+    à partir de $z \in A \cup (C \setminus A)$.
     Vous commencez sans doute à voir
     comment procéder.
   \end{quote}
   $A \cup (C \setminus A) = C$ si et
   seulement si
   $A \cup (C \setminus A) \subseteq C$
-  et $C \subseteq A \cup (C \setminus A)$.
+  et $C \subseteq (A \cup (C \setminus A))$.
   Montrons d'abord
   $A \cup (C \setminus A) \subseteq C$.
   Soit $z \in A \cup (C \setminus A)$.
-  Alors $z \in A$ ou $z \in C \setminus A$.
+  Alors $z \in A$ ou $z \in (C \setminus A)$.
   \begin{quote}
     Nous avons une disjonction et voulons
     en déduire $z \in C$. Distinguons
@@ -85,7 +86,7 @@ $A \cup (C \setminus A) = C$.
     Nous avons utilisé le fait tiré plus
     haut de l'hypothèse $A \subseteq C$.
     Le premier cas est achevé. Dans le
-    second, $z \in C \setminus A$.
+    second, $z \in (C \setminus A)$.
     Rappelons que $C \setminus A$ désigne
     la \emph{différence} des deux ensembles :
     l'ensemble des !!{element}s de~$C$
@@ -94,7 +95,7 @@ $A \cup (C \setminus A) = C$.
     pas dans~$A$ est, en particulier,
     !!a{element} de~$C$.
   \end{quote}
-  Cas 2 : $z \in C \setminus A$. Cela
+  Cas 2 : $z \in (C \setminus A)$. Cela
   signifie que $z \in C$ et
   $z \notin A$. En particulier,
   $z \in C$.

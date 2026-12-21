@@ -20,9 +20,9 @@ Nous savons déjà que les couples de nombres naturels sont les !!{element}s de 
 Cette idée est en fait trop naïve. Nous voulons bien entendu que $0- 2 = 4 - 6$. Or $\tuple{0, 2 }\neq \tuple{4, 6}$. Nous ne pouvons donc pas simplement déclarer que $\Nat^2$ est l'ensemble des entiers relatifs.
 
 En généralisant le problème précédent, voici la propriété recherchée :
-	$$a - b = c - d \liff a + d = c + b$$
+	$$a - b = c - d \text{ ssi }a + d = c + b$$
 (C'est bien ainsi que les entiers relatifs sont \emph{censés} se comporter : il suffit d'ajouter $b$ et $d$ aux deux membres.) Pour garantir cette propriété, définissons sur les couples une relation d'équivalence $\Intequiv$ par :
-$$\tuple{ a, b } \Intequiv \tuple{c, d}\liff a + d = c + b$$
+$$\tuple{ a, b } \Intequiv \tuple{c, d}\text{ ssi }a + d = c + b$$
 Il faut maintenant vérifier qu'il s'agit bien d'une relation d'équivalence.
 \begin{prop} $\Intequiv$ est une relation d'équivalence.
 \end{prop}
@@ -33,7 +33,7 @@ Il faut maintenant vérifier qu'il s'agit bien d'une relation d'équivalence.
 	
 	\emph{Symétrie :} Supposons que $\tuple{a, b} \Intequiv \tuple{c, d}$, c'est-à-dire que $a + d = c + b$. Alors $c + b = a + d$, donc $\tuple{c, d} \Intequiv \tuple{a, b}$.
 	
-	\emph{Transitivité :} Supposons que $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$. Nous avons donc $a + d = c + b$ et $c + n = m + d$. Par addition, $a + d + c + n = c + b + m + d$, d'où $a + n = m + b$ par simplification dans $\Nat$. Ainsi, $\tuple{a, b } \Intequiv \tuple{m, n}$.
+	\emph{Transitivité :} Supposons que $\tuple{a, b} \Intequiv \tuple{c, d}\Intequiv \tuple{m, n}$. Nous avons donc $a + d = c + b$ et $c + n = m + d$. Par addition, $a + d + c + n = c + b + m + d$, d'où $a + n = m + b$. Ainsi, $\tuple{a, b } \Intequiv \tuple{m, n}$.
 \end{proof}
 
 Nous pouvons à présent former les classes d'équivalence pour cette relation :
@@ -50,7 +50,7 @@ Posons maintenant :
 	\begin{align*}
 		\equivrep{a, b}{\Intequiv} + \equivrep{c, d}{\Intequiv} &= \equivrep{a + c, b + d}{\Intequiv}\\
 		\equivrep{a, b}{\Intequiv} \times \equivrep{c, d}{\Intequiv} &= \equivrep{a c + b  d, a  d + b c}{\Intequiv}\\
-		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\liff a + d \leq b + c
+		\equivrep{a, b}{\Intequiv} \leq \equivrep{c, d}{\Intequiv} &\text{ ssi }a + d \leq b + c
 	\end{align*}
 (Comme il est d'usage, nous écrivons $ab$ pour $(a \times b)$ afin d'alléger les formules.) Il reste à nous assurer que ces définitions ont bien les propriétés \emph{attendues}. Préciser ces propriétés et les vérifier demande un travail assez long ; les détails sont reportés à la \olref[check]{sec}. Retenons pour l'instant que tout fonctionne !{}
 

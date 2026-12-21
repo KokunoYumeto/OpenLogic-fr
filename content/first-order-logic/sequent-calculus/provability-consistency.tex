@@ -22,11 +22,12 @@ alors $\Gamma$ est incohérent.
 \end{prop}
 
 \begin{proof}
-Il existe des parties finies $\Gamma_0 \subseteq \Gamma$ et
+Il existe des parties finies $\Gamma_0$ et
 $\Gamma_1 \subseteq \Gamma$ telles que $\Log{LK}$ !!{derive}s
 $\Gamma_0 \Sequent !A$ et $!A, \Gamma_1 \Sequent \quad$.
-Notons $\pi_0$ et $\pi_1$ les !!{derivation}s respectives de ces
-deux séquents dans $\Log{LK}$.
+Notons $\pi_0$ la !!{derivation} dans $\Log{LK}$ de
+$\Gamma_0 \Sequent !A$ et $\pi_1$ la !!{derivation} dans $\Log{LK}$
+de $\Gamma_1, !A \Sequent \quad$.
 %
 %
 Nous pouvons alors !!{derive} :
@@ -53,34 +54,29 @@ $\Gamma \cup \{\lnot !A\}$ est incohérent.
 \end{prop}
 
 \begin{proof}
-Supposons d'abord $\Gamma \Proves !A$. Il existe une partie finie
-$\Gamma_0 \subseteq \Gamma$ et une !!{derivation}~$\pi_0$ de
-$\Gamma_0 \Sequent !A$. En ajoutant une inférence $\LeftR{\lnot}$,
-on obtient une !!{derivation} de
-$\lnot !A, \Gamma_0 \Sequent \quad$. L'ensemble
-$\Gamma \cup \{\lnot !A\}$ est donc incohérent.
+Supposons d'abord $\Gamma \Proves !A$, c'est-à-dire qu'il existe une
+!!{derivation}~$\pi_0$ de $\Gamma \Sequent !A$. En ajoutant une
+règle $\LeftR{\lnot}$, on obtient une !!{derivation} de
+$\lnot !A, \Gamma \Sequent \quad$, c'est-à-dire que
+$\Gamma \cup \{\lnot !A\}$ est incohérent.
 %
 %
 %
 %
 
-Réciproquement, si $\Gamma \cup \{\lnot !A\}$ est incohérent,
-il existe une partie finie $\Gamma_0 \subseteq \Gamma$ et une
-!!{derivation}~$\pi_1$ de $\lnot !A, \Gamma_0 \Sequent \quad$,
-en ajoutant au besoin $\lnot !A$ par affaiblissement.
-L'arbre suivant est une !!{derivation} de $\Gamma_0 \Sequent !A$ :
+Si $\Gamma \cup \{\lnot !A\}$ est incohérent, il existe une
+!!{derivation}~$\pi_1$ de $\lnot !A, \Gamma \Sequent \quad$.
+L'arbre suivant est une !!{derivation} de $\Gamma \Sequent !A$ :
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma_0 \fCenter$
+  \Deduce$\lnot !A, \Gamma \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma_0 \fCenter !A$
+  \BinaryInf$\Gamma \fCenter !A$
 \end{prooftree}
-Puisque $\Gamma_0 \subseteq \Gamma$, il en résulte
-$\Gamma \Proves !A$.
 \end{proof}
 
 \begin{prob}

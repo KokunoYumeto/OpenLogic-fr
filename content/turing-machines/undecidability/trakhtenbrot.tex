@@ -33,10 +33,10 @@ avons construit un modèle~$\Struct M$ de~$!T(M,w)$ qui décrit exactement
 ce que fait la machine~$M$ lorsqu'on la lance sur l'entrée~$w$. Le domaine
 de ce modèle était~$\Nat$, donc infini. Mais si~$M$ s'arrête effectivement
 sur l'entrée~$w$, nous pouvons construire de la même manière un modèle
-fini~$\Struct{M'}$. Supposons que~$M$, lancée sur l'entrée~$w$, s'arrête
+fini~$\Struct M'$. Supposons que~$M$, lancée sur l'entrée~$w$, s'arrête
 après~$k$ étapes. Prenons pour domaine~$\Domain{M'}$ l'ensemble
 $\{0,\dots,n\}$, où $n$ est le plus grand des deux nombres $k$ et
-longueur de~$w$, augmenté de~$1$, et posons
+longueur de~$w$, et posons
 \[
 \Assign{\prime}{M'}(x)=
 \begin{cases}
@@ -72,13 +72,13 @@ Nous allons modifier~$!T(M,w)$ pour exclure ce type de
 \begin{prob}
 Soit~$M$ une machine de Turing ayant pour seul état~$q_0$
 et pour seule instruction
-$\delta(q_0,\TMblank)=\tuple{q_0,\TMblank,\TMstay}$.
+$\delta(q_0,\TMblank)=\tuple{q,\TMblank,\TMstay}$.
 Prenez $\Domain{M''}=\{0,1,2\}$,
-$\Assign{\prime}{M''}(0)=\Assign{\prime}{M''}(1)=1$,
+$\Assign{\prime}{M''}(0)=\Assign{\prime}{M'}(1)=1$,
 $\Assign{\prime}{M''}(2)=2$, et
 $\Assign{<}{M''}=\{\tuple{0,1},\tuple{1,1},\tuple{2,2}\}$.
-Définissez les interprétations de~$\Obj Q_{q_0}$,
-$\Obj S_{\TMblank}$ et~$\Obj S_{\TMendtape}$ de façon à rendre
+Définissez $\Assign{\Obj Q_{q_0}}{M''}$,
+$\Assign{\Obj S_{\TMblank}}{M''}$ et~$\Assign{\Obj S_{\TMendtape}}{M''}$ de façon à rendre
 vrais $!T(M,\emptyseq)$ et~$!E(M,\emptyseq)$; expliquez pourquoi
 ils le sont. Indication : $\delta(q_0,\TMendtape)$ n'est pas
 définie. Faites en sorte que
@@ -116,7 +116,7 @@ Gardons la définition précédente de~$!A(x,y)$ et posons
   l'!!{sentence} :
 \begin{align*}
 & \lforall[x][\lforall[y][(
-  (\Obj Q_{q_i}(x,y)\land\Obj S_\sigma(x,y))\lif {}]]\\
+  (\Obj Q_{q_i}(x,y)\land\Obj S_{\sigma}(x,y))\lif {}]]\\
 &\qquad (\Obj Q_{q_j}(x',y')\land
   \Obj S_{\sigma'}(x,y')\land !A(x,y)\land !B(y')))
 \end{align*}
@@ -125,13 +125,13 @@ Gardons la définition précédente de~$!A(x,y)$ et posons
   l'!!{sentence} :
 \begin{align*}
 & \lforall[x][\lforall[y][(
-  (\Obj Q_{q_i}(x',y)\land\Obj S_\sigma(x',y))\lif {}]]\\
+  (\Obj Q_{q_i}(x',y)\land\Obj S_{\sigma}(x',y))\lif {}]]\\
 &\qquad (\Obj Q_{q_j}(x,y')\land
   \Obj S_{\sigma'}(x',y')\land
-  !A(x',y)\land !B(y')))\land {}\\
+  !A(x,y)))\land {}\\
 & \lforall[y][(
   (\Obj Q_{q_i}(\num{0},y)\land
-  \Obj S_\sigma(\num{0},y))\lif {}]\\
+  \Obj S_{\sigma}(\num{0},y))\lif {}]\\
 &\qquad (\Obj Q_{q_j}(\num{0},y')\land
   \Obj S_{\sigma'}(\num{0},y')\land
   !A(\num{0},y)\land !B(y')))
@@ -141,13 +141,13 @@ Gardons la définition précédente de~$!A(x,y)$ et posons
   l'!!{sentence} :
 \begin{align*}
 & \lforall[x][\lforall[y][(
-  (\Obj Q_{q_i}(x,y)\land\Obj S_\sigma(x,y))\lif {}]]\\
+  (\Obj Q_{q_i}(x,y)\land\Obj S_{\sigma}(x,y))\lif {}]]\\
 &\qquad (\Obj Q_{q_j}(x,y')\land
   \Obj S_{\sigma'}(x,y')\land !A(x,y)\land !B(y')))
 \end{align*}
 \end{enumerate}
-Ces !!{sentence}s reprennent les clauses de transition de~$!T(M,w)$
-en leur ajoutant $!B(y')$. Cette dernière formule assure que
+Les !!{sentence}s décrivant les transitions de~$M$ reprennent les clauses de transition de~$!T(M,w)$
+en leur ajoutant $!B(y')$. $!B(y')$ assure que
 l'instant~$y'$ de la nouvelle configuration diffère de tous les
 instants précédents~$\Obj 0$, $\Obj 0'$, \dots{}.
 % Conditions de cohérence proposées dans la source, mais inactives :
@@ -194,7 +194,7 @@ Soit $\Struct{M'}$ comme dans la preuve du
 \tuple{x,y}\in\Assign{<}{M'}
 &\text{ si et seulement si $x<y$ ou $x=y=n$,}
 \end{align*}
-où $n=\max(k,\len{w})+1$ et où $k$~est le plus petit nombre tel que~$M$,
+où $n=\max(k,\len{w})$ et où $k$~est le plus petit nombre tel que~$M$,
 lancée sur l'entrée~$w$, se soit arrêtée après~$k$ étapes. Nous laissons
 en exercice la vérification de
 $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
@@ -202,7 +202,7 @@ $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
 
 \begin{prob}
 Complétez la preuve du \olref[tur][und][tra]{lem:halts-sat} en montrant
-que $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
+que $\Sat{M'}{!T(M,w)\land E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -213,16 +213,15 @@ s'arrête sur l'entrée~$w$.
 \begin{proof}
 Raisonnons par contraposition. Supposons que~$M$ ne s'arrête pas
 sur~$w$. Si $!T'(M,w)\land !E(M,w)$ n'a aucun modèle, il n'y a rien
-à démontrer. Supposons donc que~$\Struct M$ soit un modèle
-de~$!T'(M,w)\land !E(M,w)$. Nous devons montrer qu'il ne peut pas
+à démontrer. Supposons donc que~$\Struct{M}$ soit un modèle
+de~$!T(M,w)\land !E(M,w)$. Nous devons montrer qu'il ne peut pas
 être fini.
 
 On peut montrer, exactement comme pour le \olref[ver]{lem:config}, que
 si~$M$, lancée sur l'entrée~$w$, ne s'est pas arrêtée après~$n$ étapes,
-alors $!T'(M,w)\Entails !C(M,w,n)$, et aussi
-$!T'(M,w)\Entails !B(\num{n})$ si $n>0$. Puisque~$M$ ne s'arrête pas sur
+alors $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$. Puisque~$M$ ne s'arrête pas sur
 l'entrée~$w$, $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$ pour
-tout~$n>0$. Remarquons que, d'après la \olref[rep]{prop:mlessk},
+tout~$n\in\Nat$. Remarquons que, d'après la \olref[rep]{prop:mlessk},
 $!T'(M,w)\Entails\num{k}<\num{n}$ pour tout~$k<n$. De plus,
 $!B(\num{n})\Entails\num{k}<\num{n}\lif\eq/[\num{k}][\num{n}]$. On a donc
 $\Sat{M}{\eq/[\num{k}][\num{n}]}$ pour tout~$k<n$ : les termes~$\num{k}$,
@@ -235,7 +234,7 @@ de~$!T'(M,w)\land !E(M,w)$.
 \begin{prob}
 Complétez la preuve du \olref[tur][und][tra]{lem:sat-halts} en montrant
 que, si~$M$, lancée sur l'entrée~$w$, ne s'est pas arrêtée après~$n$
-étapes et si $n>0$, alors $!T'(M,w)\Entails !B(\num{n})$.
+étapes, alors $!T'(M,w)\Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Théorème de Trakhtenbrot]

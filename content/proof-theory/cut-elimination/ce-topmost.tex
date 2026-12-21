@@ -10,9 +10,6 @@
 
 \olsection{Élimination des coupures les plus hautes}
 
-On élimine d'abord une coupure dont les deux prémisses ont
-des preuves sans coupure, puis on répète cette opération.
-
 
 
 
@@ -45,7 +42,7 @@ Considérons une !!{proof}~$\pi$ qui se termine par une règle
 et ne contient aucune autre inférence \CutCS.
 La \emph{hauteur de coupure} de~$\pi$ est
 $\cheight{\pi}=\pheight{\pi_1}+\pheight{\pi_2}$.
-Son \emph{rang de coupure} est
+Le \emph{rang de coupure} de~$\pi$ est
 $\cutrank{\pi}=\depth{!A}$.
 \end{defn}
 
@@ -77,13 +74,12 @@ Au cas initial, $\cheight{\pi}=0$ et $\cutrank{\pi}=0$.
 Puisque $\cheight{\pi}=\pheight{\pi_1}+\pheight{\pi_2}=0$,
 les séquents $\Gamma\Sequent\Delta,!A$ et
 $!A,\Gamma\Sequent\Delta$ sont tous deux des axiomes.
-Pour les axiomes d'identité, deux cas se présentent :
+Deux cas se présentent :
 (a)~$!A$ n'est pas principal dans
 l'un d'eux, ou (b)~$!A$ est principal dans les deux.
-Nous montrerons ci-dessous que, dans chaque cas,
+Nous montrerons ci-dessous que, dans les deux cas,
 $\Gamma\Sequent\Delta$ est un axiome, sans utiliser
-l'hypothèse de récurrence. Les axiomes de fausseté sont
-traités dans la variante qui suit.
+l'hypothèse de récurrence.
 
 Distinguons maintenant les cas suivant que $\pi_1$ et $\pi_2$
 sont des axiomes ou se terminent par une inférence, et suivant
@@ -94,33 +90,29 @@ $\cutrank{\pi}>0$, ou les deux. L'hypothèse de récurrence
 permet de supprimer l'unique coupure finale d'une !!{proof}
 si son rang est $=\cutrank{\pi}$ et sa hauteur de coupure
 est $<\cheight{\pi}$, ou si son rang est~$<\cutrank{\pi}$.
-Dans cette dernière situation, sa hauteur de coupure peut
-être quelconque. Le cas $\cheight{\pi}=0$ est couvert
-par A et~B, et les cas $\cheight{\pi}>0$ par C--E.
-
-Les premières versions des cas A et B supposent des axiomes d'identité
-atomique ; les variantes ci-dessous couvrent aussi les axiomes de fausseté.
+Le cas $\cheight{\pi}=0$ est couvert
+par A et~B, et les cas $\cheight{\pi}>0$ par C--D.
 
 \paragraph{Cas A.}
 Une formule $!B$ figure à la fois dans $\Gamma$ et dans~$\Delta$.
 Alors $\Gamma\Sequent\Delta$ est un axiome si $!B$ est atomique;
 sinon, \olref[seq][ex]{prop:G3c-axioms} en fournit une
 !!{proof}~$\pi'$ dans \Log{G3c}, sans \CutCS.
-Cela couvre le cas~(a) initial pour les axiomes d'identité :
-si les deux prémisses sont des axiomes d'identité et que $!A$ n'est pas principal dans
+Cela couvre le cas~(a) initial :
+si $!A$ n'est pas principal dans
 $\Gamma\Sequent\Delta,!A$ ou dans
-$!A,\Gamma\Sequent\Delta$, un autre atome~$!B$ figure
-des deux côtés. Cela couvre aussi l'étape de récurrence
-lorsqu'une prémisse est un axiome d'identité où $!A$ n'est pas principal,
+$!A,\Gamma\Sequent\Delta$ et que ce sont des axiomes, un autre atome~$!B$ figure
+à la fois dans $\Gamma$ et dans~$\Delta$. Cela couvre aussi l'étape de récurrence
+lorsqu'une prémisse est un axiome où $!A$ n'est pas principal,
 même si l'autre prémisse est la conclusion d'une règle.
 
 \paragraph{Cas B.}
-Les deux prémisses sont des axiomes d'identité et $!A$ est principal,
+Les deux prémisses sont des axiomes et $!A$ est principal,
 donc atomique. Dans la prémisse gauche,
-$\Gamma\Sequent\Delta,!A$, la formule $!A$ doit aussi
-figurer dans $\Gamma$, sans quoi ce séquent ne serait pas
-un axiome. De même, la prémisse droite
-$!A,\Gamma\Sequent\Delta$ exige que $!A$ figure dans $\Delta$.
+$\Gamma\Sequent\Delta,!A$, puisque $!A$ est principal, elle doit
+figurer dans $\Gamma$ (sans quoi $\Gamma\Sequent\Delta,!A$ ne serait pas
+un axiome). De même, $!A$ doit figurer dans $\Delta$, sans quoi
+$!A,\Gamma\Sequent\Delta$ ne serait pas un axiome.
 La formule atomique $!A$ se trouve donc dans $\Gamma$
 et dans $\Delta$; $\Gamma\Sequent\Delta$ est un axiome.
 Cela couvre le cas~(b) initial.
@@ -132,7 +124,7 @@ Variante des cas A et B
 \paragraph{Cas A.}
 Une prémisse de la coupure est un axiome
 $!C,\Gamma'\Sequent\Delta',!C$, avec $!C$ atomique.
-Si $!C$ n'est pas la !!{formula} coupée~$!A$, il figure
+Si $!C$ n'est pas la !!{formula} coupée~$!A$, alors $!C$ figure
 dans $\Gamma$ et dans~$\Delta$.
 Le séquent $\Gamma\Sequent\Delta$ est alors un axiome
 et constitue la preuve~$\pi'$ recherchée.
@@ -144,9 +136,8 @@ $!A,!A,\Gamma'\Sequent\Delta$;
 l'admissibilité de \LeftR{\Contraction},
 \olref[seq][inv]{prop:G3c-cont-adm}, donne une preuve
 de $\Gamma\Sequent\Delta$.
-Lorsque la prémisse droite est l'axiome, on a
-$!A\in\Delta$ et $\Delta=\Delta',!A$.
-C'est alors $\pi_1$ qui !!{prove}s
+Dans le second cas, on a $!A\in\Delta$ et $\Delta=\Delta',!A$.
+C'est alors $\pi_2$ qui !!{prove}s
 $\Gamma\Sequent\Delta',!A,!A$.
 L'admissibilité de $\RightR{\Contraction}$ donne
 $\Gamma\Sequent\Delta$.
@@ -157,7 +148,7 @@ $\lfalse,\Gamma'\Sequent\Delta'$.
 Si c'est la prémisse gauche, $\lfalse\in\Gamma$
 et $\Gamma\Sequent\Delta$ est aussi un axiome.
 Si c'est la prémisse droite, soit $\lfalse\in\Gamma$,
-et le résultat est encore immédiat, soit $!A\ident\lfalse$.
+auquel cas $\Gamma\Sequent\Delta$ est encore un axiome, soit $!A\ident\lfalse$.
 Dans ce dernier cas, $\pi_1$ !!{prove}s
 $\Gamma\Sequent\Delta,\lfalse$.
 On obtient une !!{proof} de~$\Gamma\Sequent\Delta$
@@ -172,11 +163,10 @@ On a $\cheight{\pi}>0$ : au moins une prémisse
 est la conclusion d'une inférence.
 
 \paragraph{Cas C et D : permutation des coupures.}
-Ces cas suivent un même schéma.
-Une règle~$R$ précède la coupure \CutCS, et la !!{formula}
-coupée~$!A$ n'est pas principale dans cette règle;
-une autre formule~$!D$ l'est.
-Schématiquement :
+Ces cas suivent un même schéma : une prémisse est obtenue par
+une règle~$R$ dans laquelle la !!{formula} coupée~$!A$ n'est pas
+principale (une autre formule~$!D$ l'est). Dans cette !!{proof},
+\CutCS suit la règle~$R$, ce qui s'écrit schématiquement :
 \[
 \AxiomC{}
 \RightLabel{$\pi_1$}
@@ -192,15 +182,15 @@ Schématiquement :
 \DisplayProof
 \]
 Ce diagramme représente seulement une règle droite~$R$
-à une prémisse. La formule $!A$ n'est pas principale,
+à une prémisse, où $A$ n'est pas la !!{formula} principale de~$R$,
 et la !!{formula} principale~$!D$ figure dans le succédent
 de la prémisse droite de \CutCS.
-Si $!D$ figurait dans l'antécédent, ou si $R$ s'appliquait
+Si $!D$ figurait dans l'antécédent (c'est-à-dire si $R$ était une règle gauche), ou
 dans la prémisse gauche de la coupure, le diagramme serait
 différent. Les !!{formula}s de $\Pi$ et de~$\Lambda$
 sont les formules actives de~$R$.
 
-Inversons l'ordre de ces deux inférences :
+Inversons cet ordre et considérons une !!{proof} où $R$ suit \CutCS :
 \[
 \AxiomC{}
 \RightLabel{$\pi_1'$}
@@ -211,14 +201,14 @@ Inversons l'ordre de ces deux inférences :
 \RightLabel{\CutCS}
 \BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
 \RightLabel{$R$}
-\UnaryInf$\Gamma \fCenter \Delta', !D, !D$
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
 \DisplayProof
 \]
 Les preuves $ \pi_1'$ et $\pi_3'$ sont obtenues à partir
 de $\pi_1$ et de $\pi_3$ par affaiblissement sans
 augmentation de hauteur.
 
-On dit qu'on \emph{permute la coupure vers le haut à travers~$R$}.
+Parce qu'on échange l'ordre de \CutCS et de~$R$, on dit qu'on \emph{permute la coupure vers le haut à travers~$R$}.
 La sous-!!{proof} conduisant à la prémisse droite de la
 nouvelle coupure perd une inférence.
 Les hauteurs des deux sous-!!{proof}s de cette coupure
@@ -232,12 +222,13 @@ supplémentaire de~$!D$ par admissibilité de
 \paragraph{Cas C.}
 Au moins une des preuves $\pi_1$, $\pi_2$ se termine
 par une règle~$R$ à une prémisse où $!A$ n'est pas principal.
-Il y a 18 cas : deux choix du côté de la coupure et neuf
-choix de règle, à savoir \LeftR{\lnot}, \RightR{\lnot},
-\RightR{\lor}, \LeftR{\land}, \RightR{\lif} et les quatre
-règles quantifiées. Nous traitons deux exemples où
+Il y a 18 cas, selon que $!A$ n'est pas principal dans la prémisse
+gauche ou droite de~\CutCS, et selon laquelle des neuf règles à une
+prémisse (\LeftR{\lnot}, \RightR{\lnot}, \RightR{\lor},
+\LeftR{\land}, \RightR{\lif} et les quatre règles quantifiées)
+est la règle~$R$. Nous traitons deux exemples où
 $!A$ n'est pas principal dans la dernière inférence
-de~$\pi_2$ : \RightR{\lif} et \LeftR{\lexists}.
+de~$\pi_2$, qui se termine par~$\RightR{\lif}$ ou par \LeftR{\lexists}.
 Les autres cas sont analogues et laissés en exercice.
 
 Supposons que $\pi$ se termine par
@@ -277,8 +268,8 @@ L'hypothèse de récurrence s'applique à
 \BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
 \DisplayProof
 \]
-La !!{formula} coupée est $!A$; le rang est inchangé,
-mais la hauteur de coupure a diminué.
+La !!{formula} coupée est $!A$; cette !!{proof} a le même rang de coupure
+et une hauteur de coupure inférieure à celle de~$\pi$.
 On obtient une !!{proof}~$\pi_4$ dans \Log{G3c}
 de~$!B,\Gamma\fCenter\Delta',!B\lif!C,!C$.
 La règle $\RightR{\lif}$ donne
@@ -308,7 +299,7 @@ Supposons maintenant que $\pi$ se termine par
 \UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
 \RightSubproofLabel{$\pi_2$}
 \RightLabel{\CutCS}
-\BinaryInf$\lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\BinaryInf$\Gamma' \fCenter \Delta$
 \DisplayProof
 \]
 L'hypothèse de récurrence s'applique de nouveau à la
@@ -337,7 +328,7 @@ reconstruite. On termine par la
 \paragraph{Cas D.}
 Au moins une des preuves $\pi_1$, $\pi_2$ se termine
 par une règle~$R$ à deux prémisses où $!A$ n'est pas principal.
-Il y a six cas. Traitons celui où $\pi_2$ se termine
+Il y a six cas. Traitons celui où $!A$ n'est pas principal dans la dernière inférence de~$\pi_2$, qui se termine
 par~$\RightR{\land}$; les autres sont analogues.
 
 Supposons que $\pi$ se termine par
@@ -374,7 +365,7 @@ et
 \[
 \AxiomC{}
 \RightLabel{$\pi_1''$}
-\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C, !A$
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
 \AxiomC{}
 \RightLabel{$\pi_4'$}
 \Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
@@ -387,8 +378,8 @@ proviennent de~$\pi_1$ par affaiblissement sans
 augmentation de hauteur,
 \olref[seq][adm]{prop:weak-G3c-adm} :
 on ajoute respectivement $!B$ et $!C$ à droite.
-Les !!{proof}s $\pi_3'$ et~$\pi_4'$ proviennent de
-$\pi_3$ et de~$\pi_4$ par le même affaiblissement,
+Les !!{proof}s $\pi_3'$ et~$\pi_4'$ s'obtiennent à partir de
+$\pi_3$ et de~$\pi_4$, également par affaiblissement sans augmentation de hauteur à partir de $\pi_3$ et de~$\pi_4$ respectivement,
 en ajoutant $!B\land!C$ à droite.
 
 L'hypothèse de récurrence fournit des !!{proof}s
@@ -405,7 +396,7 @@ obtenir $\Gamma\Sequent\Delta',!B\land!C,!B\land!C$ :
 \RightLabel{$\pi_6$}
 \Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
 \RightLabel{\RightR{\land}}
-\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B \land !C$
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
 \DisplayProof
 \]
 On applique enfin \olref[seq][inv]{prop:G3c-cont-adm}
@@ -415,11 +406,11 @@ c'est-à-dire $\Gamma\fCenter\Delta',!B\land!C$.
 \paragraph{Cas E : réduction des coupures.}
 Les preuves $\pi_1$ et $\pi_2$ se terminent toutes deux
 par des inférences où $!A$ est principal.
-Il y a six cas, un pour chaque !!{main operator} possible.
-Dans chacun d'eux, on remplace la coupure sur~$!A$
-par une ou plusieurs coupures sur ses sous-!!{formula}s propres ou
-sur des instances de sa matrice quantifiée, toutes de profondeur plus
-petite : ce sont les formules actives des inférences précédentes.
+Il y a six cas, un pour chaque !!{main operator} possible de~$!A$.
+Dans chacun d'eux, on remplace une coupure \CutCS sur~$!A$
+par une ou plusieurs coupures sur des sous-!!{formula}s de~$!A$,
+à savoir sur les formules actives des inférences dont~$!A$ est
+la !!{formula} principale.
 On parle de \emph{réduction} ou de \emph{conversion}
 de l'inférence de coupure.
 
@@ -535,22 +526,19 @@ de $\Gamma\fCenter\Delta$.
 \BinaryInf$\Gamma \fCenter \Delta$
 \DisplayProof
 \]
-La !!{proof} suivante se termine par une coupure de rang inférieur :
+La !!{proof} suivante, qui se termine par \CutCS,
 \[
 \AxiomC{}
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
-Dans la seconde prémisse, l'annotation
-$\pi_2''[!B\Sequent{}]$ indique l'affaiblissement
-de la preuve $\pi_2''$ par $!B$ à gauche, sans augmentation
-de hauteur. Les deux prémisses ont ainsi le même contexte.
+a un rang de coupure inférieur à celui de~$\pi$.
 L'hypothèse de récurrence fournit une !!{proof}~$\pi_1''$
 de $!B,\Gamma\fCenter\Delta$.
 Considérons ensuite
@@ -612,14 +600,11 @@ Ainsi, $c$ n'apparaît ni dans~$!B(x)$, ni dans
 $\Gamma$, ni dans~$\Delta$.
 Nous supposons la preuve~$\pi$ régulière :
 la constante $c$ n'est la variable propre que de cette
-inférence universelle, et elle apparaît seulement
-au-dessus d'elle, donc dans~$\pi_1'$.
-Elle n'est la variable propre d'aucune inférence
-interne à cette sous-preuve.
-Si $x$ n'est pas libre dans~$!B(x)$, choisissons pour~$t$ une constante
-fraîche, ce qui ne change pas~$!B(t)$. Renommons en constantes fraîches
-les variables propres de~$\pi_1'$ qui figurent dans~$t$, sans changer
-le séquent final ni la hauteur.
+inférence~$\RightR{\lforall}$ suivante, et elle apparaît seulement
+au-dessus d'elle, c'est-à-dire uniquement dans~$\pi_1'$, et n'est
+la variable propre d'aucune inférence dans~$\pi_1'$.
+Puisque $c$ n'apparaît pas dans~$\pi_2$, elle ne peut pas
+apparaître dans~$t$.
 Par le \olref[seq][qua]{lem:subst-regular},
 $\Subst{\pi_1'}{t}{c}$ est une !!{proof} de
 $\Gamma\Sequent\Delta,!B(t)$.
@@ -653,7 +638,7 @@ dans ce cas.
 \end{prob}
 
 \begin{prob}
-Vérifier le sous-cas du cas~C dans la preuve du
+Vérifier le sous-cas du cas~D dans la preuve du
 \olref{lem:cut-adm-G3c} où $!A$ n'est pas principal
 dans la dernière inférence de~$\pi_1$, qui se termine
 par~$\LeftR{\lforall}$.
@@ -686,24 +671,22 @@ deux inférences \CutCS :
 \RightLabel{$\pi_1'$}
 \Deduce$!B, \Gamma \fCenter \Delta, !C$
 \AxiomC{}
-\RightLabel{$\pi_2''[!B \Sequent {}]$}
-\Deduce$!C, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
 \RightLabel{\CutCS}
 \BinaryInf$!B, \Gamma \fCenter \Delta$
 \RightSubproofLabel{$\pi_1''$}
 \RightLabel{\CutCS}
-\BinaryInf$\Gamma \fCenter \Delta$
+\BinaryInf$!B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
-La coupure supérieure, entre $\pi_1'$ et la preuve
-affaiblie $\pi_2''$, a un rang et une hauteur de coupure
-plus petits que ceux de~$\pi$.
-Mais la !!{proof}~$\pi_1''$ obtenue par récurrence
-peut avoir une hauteur supérieure.
-La coupure inférieure porte toutefois sur la
-!!{formula} $!B$, et son \emph{rang} reste inférieur
-à celui de~$\pi$. C'est pourquoi la récurrence
-lexicographique privilégie le rang.
+La coupure supérieure, entre $\pi_1'$ et $\pi_2''$,
+a un rang et une hauteur de coupure plus petits que ceux de~$\pi$.
+Mais la !!{proof}~$\pi_1''$ --- résultat de l'application de
+l'hypothèse de récurrence --- n'a plus une hauteur de coupure
+inférieure à celle de~$\pi$. Puisque la !!{formula} de coupure
+de la coupure inférieure est $!B$, son \emph{rang} de coupure
+est toutefois inférieur au rang de coupure de~$\pi$.
 
 Le \olref{lem:cut-adm-G3c} permet de supprimer une unique
 inférence \CutCS la plus haute d'une !!{proof}.
@@ -721,7 +704,7 @@ du même séquent final.
 \begin{proof}
 Raisonnons par récurrence sur le nombre~$n$
 d'inférences \CutCS dans~$\pi$.
-Si $n=0$, la preuve est déjà dans~\Log{G3c}.
+Si $n=0$, il n'y a rien à faire : $\pi$ est déjà une !!{proof} dans~\Log{G3c}.
 Sinon, choisissons la sous-!!{proof}~$\pi'$
 qui se termine par une coupure la plus haute.
 Elle ne contient qu'une seule inférence \CutCS,

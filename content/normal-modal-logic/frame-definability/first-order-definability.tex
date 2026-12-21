@@ -59,38 +59,27 @@ Il n'existe cependant aucun énoncé du premier ordre qui définisse
 la classe des relations transitives et inversement bien fondées.
 Supposons en effet que~$\Sat{M}{!F}$ si et seulement si
 $R = \Assign{Q}{M}$ est transitive et inversement bien fondée.
-Étendons le langage par de nouvelles constantes
-$a_1$, $a_2$, \dots{} et, pour chaque $n \ge 2$,
-définissons l'!!{sentence}~$!A_n$ par
+Soit $!A_n$ la !!{formula}
 \[
 (\Atom{Q}{a_1,a_2} \land \dots \land
     \Atom{Q}{a_{n-1},a_{n}})
 \]
-Considérons alors l'ensemble d'!!{sentence}s
+Considérons alors l'ensemble de !!{formula}s
 \[
-\Gamma = \{!F, !A_2, !A_3, \dots\}.
+\Gamma = \{!F, !A_1, !A_2, \dots\}.
 \]
-Tout sous-ensemble fini de $\Gamma$ est satisfaisable.
-Choisissons $k \ge 2$ au moins aussi grand que tous les indices
-$i$ pour lesquels $!A_i$ appartient au sous-ensemble considéré;
-si aucun n'y figure, prenons $k = 2$. Construisons une
-!!{structure}~$\Struct{M_k}$ telle que
-$\Domain{M_k} = \{1, \dots, k\}$ et
-$\Assign{Q}{M_k} = <$, avec
-$\Assign{a_i}{M_k} = i$ pour $i \le k$ et
-$\Assign{a_i}{M_k} = 1$ pour $i > k$.
-La relation $<$ sur $\{1, \dots, k\}$ est transitive et
-inversement bien fondée, donc $\Sat{M_k}{!F}$.
-Par construction, $\Sat{M_k}{!A_i}$ pour tout $i$ tel que
-$2 \le i \le k$.
-Le théorème de compacité du premier ordre donne alors un
-modèle~$\Struct{M}$ de $\Gamma$. Puisque
-$\Sat{M}{!F}$, la relation $\Assign{Q}{M}$ est
-inversement bien fondée par hypothèse. Or, puisque
-tous les $!A_n$ appartiennent à $\Gamma$, la suite
-$\Assign{a_1}{M}$, $\Assign{a_2}{M}$, \dots{}
-forme une chaîne infinie pour $\Assign{Q}{M}$,
-contrairement à cette propriété.
+Tout sous-ensemble fini de $\Gamma$ est satisfaisable : soit $k$ le
+plus grand entier tel que $!A_k$ appartienne au sous-ensemble,
+$\Domain{M_k} = \{1, \dots, k\}$, $\Assign{a_i}{M_k} = i$, et
+$\Assign{Q}{M_k} = <$. Puisque $<$ sur $\{1, \dots, k\}$ est
+transitive et inversement bien fondée, $\Sat{M_k}{!F}$.
+Par construction, $\Sat{M_k}{!A_i}$ pour tout $i \le k$.
+Par le théorème de compacité de la logique du premier ordre,
+$\Gamma$ est satisfaisable dans une !!{structure}~$\Struct{M}$.
+Par hypothèse, puisque $\Sat{M}{!F}$, la relation $\Assign{Q}{M}$ est
+inversement bien fondée. Mais manifestement, $\Assign{a_1}{M}$,
+$\Assign{a_2}{M}$, \dots{} formerait une suite infinie du type
+exclu par le fait d'être inversement bien fondée.
 
 La propriété d'universalité fournit un contre-exemple à la
 seconde affirmation : $Ruv$ pour tous les mondes $u$ et $v$.
@@ -100,17 +89,9 @@ Cependant, aucune formule modale n'est valide dans tous les
 cadres universels et dans ceux-là seulement. En effet, les
 formules valides dans tous les cadres universels sont
 exactement celles qui sont valides dans tous les cadres
-réflexifs, symétriques et transitifs. Tout cadre de ce
-dernier type se décompose en classes d'équivalence; dans
-chacune, la relation est universelle, et la vérité d'une
-formule modale en un monde ne dépend que de sa classe.
-Or certains cadres réflexifs, symétriques et transitifs ne
+réflexifs, symétriques et transitifs ; or certains cadres
+réflexifs, symétriques et transitifs ne
 sont pas universels. Toute !!{formula} valide dans tous
 les cadres universels est donc également valide dans
 certains cadres non universels.
-Dans la dernière preuve, l'invariance par restriction à une
-classe d'équivalence se vérifie par induction sur les formules.
-La valuation se restreint à cette classe et, à tout monde de
-la classe, l'ensemble des mondes accessibles reste exactement
-le même. Les clauses des modalités sont donc préservées.
 \end{document}

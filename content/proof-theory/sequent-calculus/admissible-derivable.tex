@@ -91,7 +91,7 @@ de la forme $S_1$, \dots,~$S_n$.
 
 La preuve de l'\olref{ex:land-deriv} montre que
 $\LeftR{\land}_3$ est dérivable dans~\Log{G1c}.
-Elle donne un schéma de preuve de sa conclusion
+Elle donne un schéma de preuve de la conclusion de $\LeftR{\land}_3$
 à partir des prémisses de $\LeftR{\land}_3$,
 prises comme séquents initiaux, par les seules
 règles de \Log{G1c}. Aucun axiome de \Log{G1c}
@@ -116,13 +116,12 @@ Montrer que la règle $\RightR{\lor}$ de
 \begin{prob}
 Supposons que $\liff$ soit un opérateur défini :
 $!A \liff !B$ abrège $(!A \lif !B) \land (!B \lif !A)$.
-Montrer que les deux règles sont dérivables dans \Log{G1c}. Dans \Log{G3c},
-montrer que la règle droite est dérivable et que les deux sont admissibles.
+Montrer que les règles
 \begin{enumerate}
 \item \Axiom$\Gamma, !A, !B \fCenter \Delta$
 \Axiom$\Gamma \fCenter \Delta, !A, !B$
 \RightLabel{\LeftR{\liff}}
-\BinaryInf$!A \liff !B, \Gamma \fCenter \Delta$
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
 \DisplayProof
 \item
 \Axiom$!A, \Gamma \fCenter \Delta, !B$
@@ -131,6 +130,7 @@ montrer que la règle droite est dérivable et que les deux sont admissibles.
 \BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
 \DisplayProof
 \end{enumerate}
+sont dérivables dans (a)~\Log{G1c} et (b)~\Log{G3c}.
 \end{prob}
 
 \begin{ex}\ollabel{ex:weak-adm}
@@ -143,32 +143,29 @@ La règle $\RightR{\Weakening}$ de \Log{G1c},
 \]
 est admissible dans~\Log{G3c}.
 Supposons donnée une preuve~$\pi$ de la prémisse
-$\Gamma \Sequent \Delta$. Après avoir renommé
-ses constantes propres, sans modifier la hauteur, pour qu'elles soient
-absentes de~$!A$, on ajoute $!A$ au conséquent
-de chaque séquent de~$\pi$. Les axiomes restent
-des axiomes et les inférences restent correctes,
-y compris les inférences quantifiées.
-Le séquent final devient $\Gamma \Sequent \Delta, !A$.
+$\Gamma \Sequent \Delta$ dans~\Log{G3c}. On ajoute la formule~$!A$
+au conséquent de chaque séquent de~$\pi$. Les axiomes restent
+des axiomes et les inférences correctes restent des inférences
+correctes. La formule finale de la nouvelle preuve est
+$\Gamma \Sequent \Delta, !A$.
 
 La règle $\RightR{\Weakening}$ n'est pourtant
-pas dérivable dans~\Log{G3c}. Supposons qu'il
-existe un schéma uniforme de preuve de
-$\Gamma \Sequent \Delta, !A$ utilisant les
+pas dérivable dans~\Log{G3c}. Supposons en effet qu'elle le soit,
+c'est-à-dire qu'on puisse trouver une preuve de
+$\Gamma \Sequent \Delta, !A$ utilisant uniquement les
 axiomes et règles de~\Log{G3c}, avec éventuellement
-$\Gamma \Sequent \Delta$ comme séquent initial
-supplémentaire. En donnant à $\Gamma$ et~$\Delta$
-la valeur vide, ce schéma fournirait une
-preuve de~$\Sequent !A$.
-Les séquents initiaux supplémentaires
+le séquent initial supplémentaire~$\Gamma \Sequent \Delta$.
+Si cette preuve est, comme l'exigerait la dérivabilité de
+$\RightR{\Weakening}$, purement schématique, nous pourrions
+la transformer en une preuve de~$\Sequent !A$ en supprimant
+$\Gamma$ et~$\Delta$. Les séquents initiaux supplémentaires
 $\Gamma \Sequent \Delta$ deviendraient alors
 le séquent vide~$\quad \Sequent \quad$.
-Or toutes les règles de~\Log{G3c} exigent
-au moins une formule active dans leurs
-prémisses. Un séquent vide ne peut donc
-être prémisse d'aucune de ces inférences.
-Il ne peut pas non plus être le séquent
-final recherché. Le schéma ne peut donc
+Comme le séquent vide ne contient aucune formule alors que
+toutes les règles de~\Log{G3c} exigent au moins une formule
+active dans leurs prémisses, le séquent vide ne peut être
+prémisse d'aucune inférence de cette preuve schématique.
+Par conséquent, la preuve ne peut être schématique que si elle
 effectivement utiliser le séquent supplémentaire
 $\Gamma \Sequent \Delta$.
 Il donnerait une preuve de
@@ -201,7 +198,7 @@ Une règle~$R$,
 \]
 est \emph{admissible sans augmentation de hauteur},
 ou \emph{hp-admissible}, si $\Proves[h_i] S_i$
-pour $i = 1$, \dots,~$n$ entraîne $\Proves[m] S$,
+pour $i = 1$, \dots,~$n$, alors $\Proves_m S$
 où $m = \max(h_1, \dots, h_n)$.
 \end{defn}
 
@@ -227,24 +224,19 @@ de hauteur dans~\Log{G3c}.
 
 \begin{proof}
 Supposons $\Log{G3c} \Proves \Gamma \Sequent \Delta$
-avec une preuve~$\pi$ de hauteur~$\pheight{\pi} = n$.
-Après renommage de ses constantes propres,
-qui conserve sa hauteur et son séquent final,
-on les suppose absentes de la formule ajoutée.
-Il faut construire une preuve~$\pi'$ de
-$\Gamma \Sequent \Delta, !A$ dans \Log{G3c},
-avec $\pheight{\pi'} = n$.
-On raisonne par récurrence sur~$n$.
+avec une preuve~$\pi$ de hauteur~$\pheight{\pi} = n$,
+alors il existe une preuve~$\pi'$ dans \Log{G3c} de
+$\Gamma \Sequent \Delta, !A$ avec $\pheight{\pi'} = n$.
+On le démontre par récurrence sur~$n$.
 
-Si $n=0$, $\pi$ est l'axiome
-$\Gamma \Sequent \Delta$ : soit une même
-formule atomique~$!C$ figure dans $\Gamma$
-et~$\Delta$, soit l'antécédent contient
-l'absurde. Dans les deux cas,
-$\Gamma \Sequent \Delta, !A$ reste un axiome.
+Si $n=0$, $\pi$ est simplement l'axiome
+$\Gamma \Sequent \Delta$ (c'est-à-dire qu'une formule
+atomique~$!C$ figure à la fois dans $\Gamma$ et~$\Delta$),
+et il en est de même de $\Gamma \Sequent \Delta, !A$.
 
-Si $n = \pheight{\pi} >0$, on distingue
-les dernières inférences. Voici le cas
+Si $n = \pheight{\pi} >0$, la preuve~$\pi$ possède une
+dernière inférence. On distingue les cas selon la règle
+utilisée. Nous donnons un seul exemple : supposons que la dernière inférence soit
 $\RightR{\land}$. On a $\Delta = \Delta', !B \land !C$,
 et les sous-preuves immédiates $\pi_1$ et~$\pi_2$
 se terminent respectivement par
@@ -284,12 +276,6 @@ de $\Gamma \Sequent \Delta', !B \land !C, !A$ :
 Sa hauteur est
 $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1
 = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1 = \pheight{\pi}$.
-Les autres règles se traitent de la même manière :
-on garde l'inférence et on ajoute la formule
-au contexte des prémisses et de la conclusion.
-Pour les règles à constante propre, le renommage
-préalable assure toujours leur condition.
-L'affaiblissement à gauche se prouve de même.
 \end{proof}
 
 La \olref{prop:weak-G3c-adm}
@@ -301,21 +287,5 @@ $\Gamma \Sequent \Delta$ : on ajoute
 à gauche les formules de~$\Pi$, et à droite
 celles de~$\Lambda$. On obtient ainsi une
 preuve de $\Gamma, \Pi \Sequent \Delta, \Lambda$.
-
-Le renommage des constantes propres s'applique aussi
-lorsque les formules ajoutées sont closes. Une telle
-formule peut contenir une constante employée comme
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-constante propre dans une inférence intérieure.
 
 \end{document}

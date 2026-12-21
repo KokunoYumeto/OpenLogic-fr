@@ -26,7 +26,7 @@ semble d'abord peu plausible; il a fallu beaucoup de travail pour
 ce vocabulaire austère. Pour simplifier, limitons-nous à présent à
 l'arithmétique, c'est-à-dire à la partie des mathématiques qui traite
 des nombres naturels~$\Nat$. Nous retiendrons pour exprimer les
-faits arithmétiques le langage~$\Lang L_A$. Il contient un seul !!{predicate}
+faits arithmétiques le langage~$\Lang L_A$. $\Lang L_A$ contient un seul !!{predicate}
 binaire~$<$, une seule !!{constant}~$\Obj 0$, un !!{function} unaire
 $\prime$, et deux !!{function}s binaires~$+$ et~$\times$.
 
@@ -56,8 +56,8 @@ N$ définie ainsi :
 \end{enumerate}
 \end{defn}
 
-Distinguons $\times$ de~$\cdot$. Le premier est un symbole du langage
-arithmétique. Il évoque certes la multiplication, mais ce n'est pas
+Notons la différence entre « $\times$ » et « $\cdot$ » : $\times$ est un symbole du langage
+arithmétique. Nous l'avons certes choisi pour évoquer la multiplication, mais $\times$ n'est pas
 l'opération de multiplication : c'est un symbole de fonction binaire
 (officiellement, $\Obj f^2_1$). En revanche, $\cdot$ est la fonction
 ordinaire de multiplication. Ainsi, $n\cdot m$ désigne le produit des
@@ -85,8 +85,8 @@ La seconde façon de définir une théorie~$\Gamma$ consiste à prendre
 l'ensemble des !!{sentence}s qui découlent d'un ensemble
 d'énoncés~$\Gamma_0$. $\Gamma$ est alors la « clôture » de~$\Gamma_0$
 par conséquence logique. Cette présentation n'est intéressante que
-si~$\Gamma_0$ est donné explicitement, par exemple par une liste ou
-un schéma d'axiomes. Pour les axiomatisations effectives étudiées ici, nous demandons que~$\Gamma_0$ soit
+si~$\Gamma_0$ est donné explicitement, par exemple si les !!{element}s
+de~$\Gamma_0$ sont énumérés. À tout le moins, $\Gamma_0$ doit être
 décidable : il doit exister un test calculable permettant de savoir
 si un !!{sentence} appartient à~$\Gamma_0$. Les !!{sentence}s
 de~$\Gamma_0$ sont appelés \emph{axiomes} de~$\Gamma$, et l'on dit
@@ -102,7 +102,7 @@ seulement si
 
 \begin{defn}
 La théorie $\Th{Q}$ axiomatisée par les !!{sentence}s suivants
-s'appelle \emph{arithmétique de Robinson}; c'est une théorie
+est connue sous le nom de « $\Th{Q}$ de Robinson »; c'est une théorie
 arithmétique très simple.
 \begin{align*}
 & \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]] \tag{$!Q_1$}\\
@@ -115,7 +115,7 @@ arithmétique très simple.
 & \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]] \tag{$!Q_8$}
 \end{align*}
 Les !!{sentence}s $!Q_1,\dots,!Q_8$ sont les axiomes de
-$\Th{Q}$; cette théorie contient donc tous les !!{sentence}s qui
+$\Th{Q}$; ainsi $\Th{Q}$ consiste en tous les !!{sentence}s qui
 en découlent :
 \[
 \Th{Q} = \Setabs{!A}{\{!Q_1, \dots, !Q_8\} \Entails !A}.
@@ -129,9 +129,7 @@ sont~$x$ et $y_1$, \dots, $y_n$. Tout !!{sentence} de la forme
 \lforall[y_1][\dots\lforall[y_n][((!A(\Obj 0) \land \lforall[x][(!A(x)
 \lif !A(x'))]) \lif \lforall[x][!A(x)])]]
 \]
-est une instance du \emph{schéma d'induction}. Les paramètres
-$y_1$, \dots, $y_n$ de~$!A$ sont sous-entendus dans les occurrences
-$!A(\Obj 0)$, $!A(x)$ et $!A(x')$.
+est une instance du \emph{schéma d'induction}.
 
 L'\emph{arithmétique de Peano}~$\Th{PA}$ est la théorie axiomatisée
 par les axiomes de~$\Th{Q}$ et toutes les instances du schéma
@@ -142,7 +140,7 @@ d'induction.
 Toute instance du schéma d'induction est vraie dans~$\Struct{N}$.
 Le cas le plus simple est celui où la !!{formula}~$!A$ n'a que la
 variable libre~$x$. Alors $!A(x)$ définit un sous-ensemble~$X_{!A}$
-de~$\Nat$ dans~$\Struct{N}$ : il contient précisément les
+de~$\Nat$ dans~$\Struct{N}$. $X_{!A}$ est l'ensemble de tous les
 $n\in\Nat$ tels que $\Sat{N}{!A(x)}[s]$ lorsque $s(x)=n$.
 L'instance correspondante du schéma est
 \[
@@ -150,9 +148,9 @@ L'instance correspondante du schéma est
   \lforall[x][!A(x)]).
 \]
 Si son antécédent est vrai dans~$\Struct{N}$, alors $0\in X_{!A}$
-et, dès que $n\in X_{!A}$, on a aussi $n+1\in X_{!A}$. De
-$0\in X_{!A}$ on déduit $1\in X_{!A}$, puis $2\in X_{!A}$,
-et ainsi de suite. Donc tout $n\in\Nat$ appartient à~$X_{!A}$,
+et, dès que $n\in X_{!A}$, il en va de même de~$n+1$. De
+$0\in X_{!A}$ on déduit $1\in X_{!A}$. Avec $1\in X_{!A}$, on déduit $2\in X_{!A}$,
+et ainsi de suite. Donc, pour tout $n\in\Nat$, $n\in X_{!A}$,
 ce qui signifie que $\lforall[x][!A(x)]$ est satisfait
 dans~$\Struct{N}$.
 \end{explain}
@@ -160,13 +158,12 @@ dans~$\Struct{N}$.
 $\Th{Q}$ et $\Th{PA}$ sont toutes deux des théories axiomatisées.
 Mais quelle est leur force ? $\Th{PA}$ peut-elle, par exemple,
 démontrer toutes les vérités sur~$\Nat$ exprimables dans~$\Lang L_A$ ?
-Ses axiomes tranchent-ils toutes les questions formulables dans ce
-langage ?
+Les axiomes de~$\Th{PA}$ tranchent-ils toutes les questions formulables dans~$\Lang L_A$ ?
 
 Autrement dit, a-t-on $\Th{PA}=\Th{TA}$ ? La théorie~$\Th{TA}$
 contient, par définition, toutes les vérités sur~$\Nat$ et tranche
 toutes les questions exprimables dans~$\Lang L_A$ : pour tout
-!!{sentence}~$!A$ de ce langage, on a soit $\Sat{N}{!A}$, soit
+!!{sentence}~$!A$ de~$\Lang L_A$, on a soit $\Sat{N}{!A}$, soit
 $\Sat{N}{\lnot !A}$, et donc soit $\Th{TA}\Entails !A$, soit
 $\Th{TA}\Entails\lnot !A$. On appelle une telle théorie
 \emph{complète}.
@@ -219,16 +216,16 @@ $\Th{Q}$, par exemple, est donc !!{axiomatizable}.
 Les théories axiomatisées par schéma, comme~$\Th{PA}$, sont elles
 aussi !!{axiomatizable}s. Pour tester si~$!B$ est un axiome
 de~$\Th{PA}$, c'est-à-dire calculer la fonction~$\Char{X}$ qui vaut
-$\Char{X}(!B)=1$ si~$!B$ en est un et~$0$ sinon, procédons ainsi.
+$\Char{X}(!B)=1$ si~$!B$ est un axiome de~$\Th{PA}$ et~$= 0$ sinon, procédons ainsi.
 Vérifions d'abord si~$!B$ est l'un des axiomes de~$\Th{Q}$ : si oui,
 la réponse est « oui » et $\Char{X}(!B)=1$. Sinon, vérifions si~$!B$
 est une instance du schéma d'induction. Cela se fait mécaniquement.
 Toute instance commence par un nombre éventuellement nul de
 quantificateurs universels, suivi d'une sous-!!{formula} qui est une
 implication. Le conséquent de cette implication est
-$\lforall[x][!A(x,y_1,\dots,y_n)]$, où $x,y_1,\dots,y_n$ sont les
+$\lforall[x][!A(x,y_1,\dots,y_n)]$, où $x$ et $y_1$, \dots, $y_n$ sont toutes les
 variables libres de~$!A$; les quantificateurs initiaux de~$!B$
-lient~$y_1,\dots,y_n$. Après avoir extrait~$!A$ et vérifié que ses
+lient les variables~$y_1$, \dots,~$y_n$. Après avoir extrait~$!A$ et vérifié que ses
 variables libres correspondent à celles liées par les quantificateurs
 initiaux et par~$\lforall[x]$, on vérifie que l'antécédent est bien
 \[
@@ -260,15 +257,17 @@ valeurs des fonctions calculables pour chacun de leurs arguments.
 Être « assez forte » signifie que la théorie compte ces
 !!{sentence}s parmi ses théorèmes. Prenons, par exemple, l'addition.
 La valeur de~$+$ pour les arguments~$2$ et~$3$ est~$5$, soit
-$2+3=5$. Le langage arithmétique exprime ce fait par l'!!{sentence}
-$(\num{2}+\num{3})=\num{5}$, que~$\Th{Q}$ démontre.
+$2+3=5$. Un énoncé du langage de l'arithmétique qui exprime que la
+valeur de~$+$ pour les arguments $2$ et $3$ est~$5$ est :
+$(\num{2}+\num{3})=\num{5}$. Et, par exemple, $\Th{Q}$ démontre cet énoncé.
 Plus généralement, pour chaque fonction calculable~$f(x_1,x_2)$,
 nous voudrions disposer d'une !!{formula}~$!A_f(x_1,x_2,y)$
 de~$\Lang{L_A}$ telle que $\Th{Q}\Proves
 !A_f(\num{n_1},\num{n_2},\num{m})$ dès que $f(n_1,n_2)=m$.
-Ainsi, $\Th{Q}$ démontre que la valeur de~$f$ en $n_1,n_2$
-est~$m$. Nous exigerons en réalité davantage : que la théorie
-démontre qu'aucun autre nombre n'est cette valeur. Il en va de
+Ainsi, $\Th{Q}$ démontre que la valeur de~$f$ pour les arguments $n_1$, $n_2$
+est~$m$. En fait, nous exigerons un peu plus, à savoir qu'elle
+démontre qu'aucun autre nombre n'est la valeur de~$f$ pour les arguments
+$n_1$,~$n_2$. Il en va de
 même des relations !!{decidable}s. Les deux définitions suivantes
 précisent ces exigences.
 
@@ -285,7 +284,7 @@ y) \lif y = \num{m})$.
 
 \begin{defn}
 Une !!{formula}~$!A(x_1,\dots,x_k)$ \emph{!!{represents}} la
-relation $R\subseteq\Nat^k$ \emph{dans~$\Gamma$} si et seulement si :
+relation $R\subseteq\Nat^k$ si et seulement si :
 \begin{enumerate}
 \item si $R(n_1,\dots,n_k)$, alors $\Gamma \Proves !A(\num{n_1},
 \dots, \num{n_k})$;
@@ -299,16 +298,22 @@ elle !!{represents} toutes les fonctions calculables et toutes les
 relations !!{decidable}s. $\Th{Q}$ et ses extensions satisfont cette
 condition, mais il nous faudra du temps pour le démontrer. C'est un
 fait non trivial sur ce que~$\Th{Q}$ peut prouver, d'autant que cette
-théorie ne possède qu'un petit nombre d'axiomes. $\Th{Q}$ est
-pourtant très faible. Bien qu'il soit difficile d'établir qu'elle
+$\Th{Q}$ ne possède qu'un petit nombre d'axiomes à partir desquels
+nous devrons démontrer tous ces faits. $\Th{Q}$ est
+pourtant très faible. Ainsi, bien qu'il soit difficile d'établir que $\Th{Q}$
 représente toutes les fonctions calculables, la plupart des théories
-intéressantes sont plus fortes qu'elle : elles démontrent au moins
-tout ce qu'elle démontre. Toute extension de~$\Th{Q}$ représente donc
-elle aussi toutes les fonctions calculables et les relations
-!!{decidable}s. Beaucoup de théories intéressantes remplissent
-ainsi les hypothèses des théorèmes d'incomplétude. En particulier,
-toute théorie censée formaliser « toutes les mathématiques » doit
-rendre compte des calculs élémentaires ; nous demanderons ici qu'elle
-étende~$\Th{Q}$, en plus des autres hypothèses des théorèmes.
+intéressantes sont plus fortes que~$\Th{Q}$, c'est-à-dire démontrent davantage
+que ce que $\Th{Q}$ démontre. Et si $\Th{Q}$ démontre quelque chose, toute
+théorie plus forte le démontre aussi; puisque $\Th{Q}$ représente toutes
+les fonctions calculables, toute théorie plus forte les représente aussi.
+Beaucoup de théories intéressantes remplissent
+ainsi cette condition des théorèmes d'incomplétude. Notre dur labeur
+portera donc ses fruits, puisqu'il montre que les théorèmes d'incomplétude
+s'appliquent à un large éventail de théories. Assurément, toute théorie
+visant à formaliser « toutes les mathématiques » doit démontrer tout ce que
+$\Th{Q}$ démontre, puisqu'elle devrait au minimum être capable de rendre
+compte des résultats des calculs élémentaires. Ainsi, toute théorie
+candidate au rôle de théorie de « toutes les mathématiques » sera une
+théorie à laquelle les théorèmes d'incomplétude s'appliquent.
 
 \end{document}

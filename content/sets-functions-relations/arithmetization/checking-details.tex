@@ -84,7 +84,6 @@ $j = \equivrep{a_2,b_2}{}$ et $k = \equivrep{a_3, b_3}{}$. Alors :
   &= \equivrep{a_1, b_1}{} \times \equivrep{a_2 + a_3,b_2+b_3}{}\\
   &= \equivrep{a_1 (a_2 + a_3) + b_1 (b_2+b_3), a_1 (b_2 + b_3) + b_1 (a_2 + a_3)}{}\\
   &= \equivrep{a_1 a_2 + a_1a_3 + b_1 b_2+b_1b_3, a_1 b_2 + a_1b_3 + a_2b_1 + a_3b_1}{}\\
-% Ligne inactive de la source, erronée par répétition du terme b_1b_2 :
 % &= \equivrep{a_1 a_2 + b_1b_2 + a_1a_3 + b_1 b_2+b_1b_3, a_1 b_2 + a_1b_3 + a_2b_1 + a_3b_1}{}\\
   &= \equivrep{a_1a_2 + b_1b_2, a_1b_2 + a_2b_1}{} + \equivrep{a_1a_3 + b_1b_3, a_1b_3 + a_3b_1}{}\\
   &= (\equivrep{a_1, b_1}{} \times \equivrep{a_2,b_2}{}) + (\equivrep{a_1, b_1}{} \times \equivrep{a_3, b_3}{})\\
@@ -109,14 +108,14 @@ Plus précisément, il faut montrer que $\Int$ est un anneau
 \olref[sfr][rel][ord]{def:linearorder}, qu'un ordre total est une
 relation réflexive, transitive, antisymétrique et connexe. À propos des relations d'ordre, la connexité est parfois appelée
 \emph{trichotomie}, puisque, pour tous $a$ et~$b$, on a
-$a < b \lor a = b \lor a > b$.}
+$a \leq b \lor a = b \lor a \geq b$.}
 %
 %
 %
 
 \begin{defn}
-Un \emph{anneau ordonné} est un anneau commutatif $S$ muni d’un
-ordre total $\leq$ tel que, pour tous $a,b,c\in S$ :
+Un \emph{anneau ordonné} est un anneau commutatif qui est aussi muni d'une
+relation d'ordre total $\leq$ telle que :
 \begin{align*}
   a \leq b &\lif a + c \leq b + c\\
   (a \leq b \land 0 \leq c) &\lif a \times c \leq b \times c
@@ -136,8 +135,7 @@ propriétés très semblables pour les rationnels. Plus précisément, nous
 devons montrer qu'avec nos définitions de $+$, $\times$ et $\leq$, les
 rationnels forment un \emph{corps} ordonné :
 \begin{defn}\ollabel{orderedfield}
-Un \emph{corps ordonné} est un anneau ordonné $S$ dans lequel
-$0\neq1$ et qui satisfait en outre :
+Un \emph{corps ordonné} est un anneau ordonné qui satisfait en outre :
 \begin{align*}
   \emph{Existence d'un inverse}& &
   (\forall a \in S \setminus \{0\})(\exists b \in S) a\times b& = 1

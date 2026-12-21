@@ -33,12 +33,11 @@
 
 \begin{proof}
   \begin{enumerate}
-  \item Supposons $\mSat{M}{\Gamma}[w]$. Puisque
-    $\Gamma \Entails !A$, la définition de la conséquence donne
-    immédiatement $\mSat{M}{!A}[w]$.
-  \item Si $\mSat{M}{\Gamma}$, alors $\mSat{M}{\Gamma}[u]$ pour tout
-    $u \in W$. Par \olref{prop:sat-entails1}, $\mSat{M}{!A}[u]$ pour tout
-    $u \in W$ ; donc $\mSat{M}{!A}$.
+  \item Supposons $\mSat{M}{\Gamma}$. Puisque $\Gamma \Entails !A$,
+    nous savons que si $\mSat{M}{\Gamma}[w]$, alors $\mSat{M}{!A}[w]$.
+    Puisque $\mSat{M}{\Gamma}[u]$ pour tout $u \in W$, nous avons
+    $\mSat{M}{\Gamma}[w]$. Donc $\mSat{M}{!A}[w]$.
+  \item Découle immédiatement de \olref{prop:sat-entails1}.
   \end{enumerate}
 \end{proof}
 

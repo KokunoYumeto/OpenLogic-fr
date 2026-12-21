@@ -21,14 +21,10 @@ $A\cap B$ et $A\cup B$ le sont aussi.
 Le \olref[eqc]{thm:ce-equiv} permet d'utiliser
 diverses caractérisations de ces ensembles.
 Nous allons donner plusieurs démonstrations.
-Si $A$ ou~$B$ est vide, l'intersection est vide
-et la réunion est l'autre ensemble : le résultat
-est immédiat. Supposons donc $A$ et~$B$ non vides
-pour les constructions qui suivent.
 
-Pour la première preuve, supposons que $f$ énumère
-$A$ et que $g$ énumère~$B$, avec $f$ et~$g$
-calculables. Posons
+Pour la première preuve, supposons que $A$ soit
+énuméré par une fonction calculable~$f$ et que $B$
+soit énuméré par une fonction calculable~$g$. Posons
 \begin{align*}
 h(x) & = \umin{y}{(f(y) = x \lor g(y) = x)} \text{ et}\\
 j(x) & = \umin{y}{(f((y)_0) = x \land g((y)_1) = x)}.
@@ -39,9 +35,10 @@ $A\cap B$ celui de~$j$.
 \begin{explain}
 En termes de calcul, si des procédures énumèrent
 $A$ et~$B$, on peut semi-décider l'appartenance
-d'un élément~$x$ à $A\cup B$ en le cherchant dans
-l'une ou l'autre énumération; pour $A\cap B$, on
-le cherche simultanément dans les deux.
+d'un élément~$x$ à $A\cup B$ en cherchant~$x$ dans
+l'une ou l'autre énumération; et l'on peut semi-décider
+si un élément~$x$ appartient à $A\cap B$ en cherchant~$x$
+simultanément dans les deux énumérations.
 \end{explain}
 
 Pour la deuxième preuve, supposons encore que
@@ -52,12 +49,12 @@ f(x/2) & \text{si $x$ est pair} \\
 g((x-1)/2) & \text{si $x$ est impair.}
 \end{cases}
 \]
-La fonction $k$ énumère $A\cup B$ en alternant
-les valeurs fournies par $f$ et~$g$. Pour
+La fonction $k$ énumère $A\cup B$ ; l'idée est que $k$
+alterne simplement entre les énumérations fournies par $f$ et~$g$. Pour
 $A\cap B$, la construction est plus délicate.
-Si l'intersection est vide, elle est effectivement
-énumérable par définition. Sinon, choisissons
-$c\in A\cap B$ et définissons $l$ par
+Si $A\cap B$ est vide, il est effectivement
+énumérable par définition. Sinon, soit $c$ un élément
+quelconque de $A\cap B$, et définissons $l$ par
 \[
 l(x) = \begin{cases}
 f((x)_0) & \text{si $f((x)_0) = g((x)_1)$} \\
@@ -69,16 +66,16 @@ produites par $f$ et~$g$, et renvoie chaque valeur
 commune; en l'absence de coïncidence, elle renvoie~$c$.
 
 Pour la dernière preuve, supposons que $A$ soit
-le \emph{domaine} d'une fonction calculable partielle
-$m(x)$ et $B$ celui d'une fonction calculable
-partielle $n(x)$. Alors $A\cap B$ est le domaine
+le \emph{domaine} de la fonction partielle
+$m(x)$ et $B$ celui de la fonction partielle
+$n(x)$. Alors $A\cap B$ est le domaine
 de la fonction partielle $m(x)+n(x)$.
 
 \begin{explain}
 En termes de calcul, si $A$ est l'ensemble des
 entrées sur lesquelles $m$ s'arrête et $B$ celui
-des entrées sur lesquelles $n$ s'arrête, leur
-intersection est l'ensemble des entrées où les
+des entrées sur lesquelles $n$ s'arrête, $A \cap B$
+est l'ensemble des entrées où les
 deux procédures s'arrêtent.
 \end{explain}
 
@@ -86,7 +83,7 @@ Exprimer $A\cup B$ comme domaine d'une fonction
 calculable partielle exige de simuler $m$ et~$n$
 en parallèle. Soient $d$ et~$e$ des indices de
 $m$ et~$n$, respectivement, donc
-$m\simeq\cfind{d}$ et $n\simeq\cfind{e}$.
+$m = \cfind{d}$ et $n = \cfind{e}$.
 Alors $A\cup B$ est le domaine de la fonction
 \[
 p(x) = \umin{y}{(T(d,x,y) \lor T(e,x,y))}.

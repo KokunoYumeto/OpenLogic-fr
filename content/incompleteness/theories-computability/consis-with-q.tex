@@ -27,33 +27,29 @@ $!Q_1$, \dots, $!Q_8$. Nous pouvons les remplacer
 par l'axiome unique $!E=!Q_1\land\dots\land !Q_8$.
 
 Supposons $\Th{T}$ décidable et cohérente avec
-$\Th{Q}$. Posons, pour les !!{sentence}s arithmétiques,
+$\Th{Q}$. Posons
 \[
 C=\Setabs{!A}{\Th{T}\Proves !E\lif !A}.
 \]
-Le test des codes d'!!{sentence}s est calculable. Comme $!E$ est fixé
-et que $\Th{T}$ est décidable, $C$ est calculable; les autres codes sont exclus de~$C$.
-Montrons qu'il sépare $\Th{Q}$ de $\Th{\bar Q}$,
-ce qui contredira leur inséparabilité effective.
+Nous montrons que $C$ serait une séparation calculable de $\Th{Q}$ et
+de $\Th{\bar Q}$, ce qui est une contradiction.
 
-Si $!A$ appartient à~$\Th{Q}$, il est démontrable
-à partir de ses axiomes. Le théorème de la déduction
-donne alors une !!{derivation}, en logique du premier
-ordre, de $!E\lif !A$. Cette implication est donc
-un théorème de~$\Th{T}$, et $!A\in C$.
+Tout d'abord, si $!A$ appartient à~$\Th{Q}$, alors $!A$ est démontrable
+à partir des axiomes de~$\Th{Q}$; par le théorème de la déduction,
+il existe une !!{derivation} de $!E\lif !A$ en logique du premier ordre.
+Donc $!A$ appartient à~$C$.
 
-Si, en revanche, $!A$ appartient à~$\Th{\bar Q}$,
-la logique du premier ordre démontre
-$!E\lif\lnot !A$. Si $\Th{T}$ démontrait aussi
-$!E\lif !A$, elle démontrerait $\lnot !E$;
-$\Th{T}\cup\Th{Q}$ serait alors incohérente.
-Notre hypothèse l'exclut. Ainsi $\Th{T}$ ne
-démontre pas $!E\lif !A$, donc $!A\notin C$.
+En revanche, si $!A$ appartient à~$\Th{\bar Q}$, alors il existe une
+preuve de $!E\lif\lnot !A$ en logique du premier ordre. Si $\Th{T}$
+démontre aussi $!E\lif !A$, alors $\Th{T}$ démontre $\lnot !E$, auquel
+cas $\Th{T}\cup\Th{Q}$ est incohérente. Mais nous supposons que
+$\Th{T}\cup\Th{Q}$ est cohérente, donc $\Th{T}$ ne démontre pas
+$!E\lif !A$, et donc $!A$ n'appartient pas à~$C$.
 
-Nous avons $\Th{Q}\subseteq C$ et
-$\Th{\bar Q}\subseteq\Complement{C}$.
-L'ensemble calculable~$C$ serait un séparateur,
-contradiction.
+Nous avons montré que si $!A$ appartient à~$\Th{Q}$, il appartient à~$C$,
+et si $!A$ appartient à~$\Th{\bar Q}$, il appartient à~$\Complement{C}$.
+Donc $C$ est une séparation calculable, ce qui est la contradiction
+cherchée.
 \end{proof}
 
 Ce théorème a une portée considérable. Il implique

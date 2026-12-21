@@ -172,25 +172,21 @@ les logiques indiquées à la~\olref{tab:logics-rules}.
       \hline
       Logique & $R$ est \dots & Règles\\
       \hline
-      $\Log{T} = \Log{KT}$ & réflexive & \iftag{prvBox}{$\Box$\iftag{prvDiamond}{, }{}}{}%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{T} = \Log{KT}$ & réflexive & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
-      $\Log{D} = \Log{KD}$ & sérielle & \iftag{prvBox}{$\Box$\iftag{prvDiamond}{, }{}}{}%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{D} = \Log{KD}$ & sérielle & $\Box$,
       \iftag{prvBox}{%
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
-      $\Log{K4}$ & transitive & \iftag{prvBox}{$\Box$\iftag{prvDiamond}{, }{}}{}%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{K4}$ & transitive & $\Box$,
       \iftag{prvBox}{4$\Box$}{}% 
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{B} = \Log{KTB}$ & réflexive, & \iftag{prvBox}{$\Box$\iftag{prvDiamond}{, }{}}{}%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{B} = \Log{KTB}$ & réflexive, & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -199,8 +195,7 @@ les logiques indiquées à la~\olref{tab:logics-rules}.
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
-      $\Log{S4} = \Log{KT4}$ & réflexive, & \iftag{prvBox}{$\Box$\iftag{prvDiamond}{, }{}}{}%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{S4} = \Log{KT4}$ & réflexive, & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -209,8 +204,7 @@ les logiques indiquées à la~\olref{tab:logics-rules}.
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{S5} = \Log{KT5}$ & réflexive, & \iftag{prvBox}{$\Box$\iftag{prvDiamond}{, }{}}{}%
-      \iftag{prvDiamond}{$\Diamond$}{},
+      $\Log{S5} = \Log{KT5}$ & réflexive, & $\Box$,
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -274,8 +268,6 @@ les logiques indiquées à la~\olref{tab:logics-rules}.
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
-    \RightLabel{\RightR{\Exchange}}
-    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
@@ -300,11 +292,10 @@ les logiques indiquées à la~\olref{tab:logics-rules}.
 \end{ex}
 }
 \begin{ex}
-Le calcul des séquents pour \Log{S5} défini ici n'est pas complet sans
+Le calcul des séquents pour \Log{S5} n'est pas complet sans
 la règle \Cut{} ; par exemple, \iftag{prvBox}{$\Diamond\Box !A \lif !A$}{$!A \lif
 \Box\Diamond !A$}, qui est valide dans~$\Log{S5}$, n'a pas de démonstration
-sans~\Cut lorsque $!A$ est une !!{propositional variable}. Voici
-!!a{derivation}, valable pour tout $!A$, utilisant~\Cut :
+sans~\Cut. Voici !!a{derivation} utilisant~\Cut :
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{% both [] and <> primitive
 \Axiom$\Box !A \fCenter \Box!A$
@@ -332,8 +323,6 @@ sans~\Cut lorsque $!A$ est une !!{propositional variable}. Voici
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
-\RightLabel{\RightR{\Exchange}}
-\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -348,13 +337,11 @@ sans~\Cut lorsque $!A$ est une !!{propositional variable}. Voici
 \UnaryInf$\lnot\Diamond!A , \Diamond!A \fCenter$
 \RightLabel{5$\Diamond$}
 \UnaryInf$\Diamond\lnot\Diamond!A , \Diamond!A\fCenter$
-\RightLabel{\LeftR{\Exchange}}
+\RightLabel{\RightR{\Exchange}}
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
-\RightLabel{\LeftR{\Exchange}}
-\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}

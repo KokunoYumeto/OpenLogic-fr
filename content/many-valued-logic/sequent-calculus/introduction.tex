@@ -19,19 +19,18 @@ règles d'inférence dans le cas classique.
 
 Rappelons qu'un séquent
 \begin{align*}
-    !A_1, \dots, !A_m & \Sequent !B_1, \dots, !B_n
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
 \intertext{peut s'interpréter comme la !!{formula}}
     (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
 !B_n)
 \end{align*}
-La conjonction vide vaut $\True$ et la disjonction vide vaut $\False$.
 Autrement dit, !!^a{valuation}~$\pAssign{v}$ \emph{satisfait} un
 séquent $\Gamma \Sequent \Delta$ si et seulement si
 $\pValue{v}(!A)=\False$ pour au moins une formule $!A\in\Gamma$,
 ou $\pValue{v}(!A)=\True$ pour au moins une formule $!A\in\Delta$.
 Dans cette interprétation, les séquents initiaux
 $!A \Sequent !A$ sont toujours satisfaits : on a soit
-$\pValue{v}(!A)=\True$, soit $\pValue{v}(!A)=\False$.
+$\pValue v(!A) = \True$, soit $\pValue(!A) = \False$.
 
 Voici les règles d'inférence pour l'implication dans~$\Log{LK}$,
 en omettant les formules de contexte $\Gamma$ et~$\Delta$ :
@@ -50,12 +49,12 @@ en omettant les formules de contexte $\Gamma$ et~$\Delta$ :
 \end{defish}
 
 Selon l'interprétation sémantique précédente, la règle
-$\LeftR{\lif}$ dit que, si $\pValue{v}(!A)=\True$ et
-$\pValue{v}(!B)=\False$, alors
-$\pValue{v}(!A\lif !B)=\False$. De même, la règle
-$\RightR{\lif}$ dit que, si $\pValue{v}(!A)=\False$ ou
-$\pValue{v}(!B)=\True$, alors
-$\pValue{v}(!A\lif !B)=\True$. En fait, ces deux implications
+$\LeftR{\lif}$ dit que, si $\pValue v(!A) = \True$ et
+$\pValue v(!B) = \False$, alors
+$\pValue v(!A \lif !B) = \False$. De même, la règle
+$\RightR{\lif}$ dit que, si $\pValue v(!A) = \False$ ou
+$\pValue v(!B) = \True$, alors
+$\pValue v(!A \lif !B) = \True$. En fait, ces deux implications
 sémantiques sont des équivalences. Pour les formulations usuelles des
 règles $\LeftR{\land}$ et $\RightR{\lor}$, les implications
 correspondantes ne seraient pas des équivalences. Mais elles le
@@ -78,12 +77,11 @@ calcul des séquents à $n$ places plutôt qu'à deux, une pour chaque
 valeur de vérité. Pour une logique à trois valeurs avec
 $V=\{\False,\Undef,\True\}$, un séquent est une expression
 $\Gamma\mid\Pi\mid\Delta$. Il est satisfait par
-!!a{valuation}~$\pAssign{v}$ si et seulement si
+!!a{valuation}~$\pAssign v$ si et seulement si
 $\pValue{v}(!A)=\False$ pour au moins une formule $!A\in\Gamma$,
 ou $\pValue{v}(!A)=\True$ pour au moins une formule $!A\in\Delta$,
 ou encore $\pValue{v}(!A)=\Undef$ pour au moins une formule
-$!A\in\Pi$. Dans un séquent initial $!A\mid !A\mid !A$, quelle que
-soit la valeur de~$!A$, la place qui lui correspond contient~$!A$.
-Toute valuation satisfait donc ce séquent.
+$!A\in\Pi$. Par conséquent, les séquents initiaux
+$!A \mid !A \mid !A$ sont toujours satisfaits.
 
 \end{document}

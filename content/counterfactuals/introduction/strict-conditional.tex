@@ -25,14 +25,14 @@ conditionnel strict $!A \strictif !B$ n'est pas non plus équivalent à
 $\lnot !A \lor !B$ : sa valeur de vérité ne dépend pas seulement des
 valeurs de vérité de l'antécédent et du conséquent au monde considéré.
 
-Dans \Log{S5}, on a les relations suivantes :
+Nous avons :
 \begin{align}
   !A \strictif !B & \Entails \lnot !A \lor !B
   \text{ mais :}\\
   \lnot !A \lor !B & \Entails/ !A \strictif !B\\
   !B & \Entails/ !A \strictif !B\\
   \lnot !A & \Entails/ !A \strictif !B\\
-  \lnot(!A \strictif !B) & \Entails/ !A \land \lnot !B
+  \lnot(!A \lif !B) & \Entails/ !A \land \lnot !B
   \text{ mais :}\\
   !A \land \lnot !B & \Entails \lnot(!A \strictif !B)
   \intertext{Le conditionnel strict admet néanmoins le modus ponens :}
@@ -47,13 +47,6 @@ Dans \Log{S5}, on a les relations suivantes :
   !A \strictif !B & \Entails \lnot !B \strictif \lnot !A\\
   \lnot !B \strictif \lnot !A & \Entails !A \strictif !B
 \end{align}
-
-La non-conséquence portant sur la négation tient à la possibilité
-d'un contre-exemple dans un autre monde. Prenons deux mondes
-$w,v$ et la relation d'accessibilité universelle. Que $p$ soit
-vrai seulement en~$v$ et que $q$ soit faux aux deux mondes.
-En~$w$, $\lnot(p\strictif q)$ est vrai, car $p$ est vrai et $q$
-faux en~$v$. Pourtant $p\land\lnot q$ est faux en~$w$.
 
 \begin{prob}
   Donnez des contre-exemples dans \Log{S5} aux relations de conséquence
@@ -87,7 +80,7 @@ Le conditionnel strict a pourtant ses propres « paradoxes ». De même
 qu'un conditionnel matériel est vrai si son antécédent est faux ou son
 conséquent vrai, un conditionnel strict est vrai si son antécédent est
 \emph{nécessairement} faux ou son conséquent nécessairement vrai. En
-outre, dans \Log{S5}, tout conditionnel strict vrai est nécessairement
+outre, tout conditionnel strict vrai est nécessairement
 vrai, et tout conditionnel strict faux est nécessairement faux. On a
 donc :
 \begin{align}

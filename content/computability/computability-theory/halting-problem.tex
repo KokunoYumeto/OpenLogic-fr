@@ -56,7 +56,7 @@ exemple définir $g$ par récurrence primitive :
 g(0, e, x) & \simeq 0 \\
 g(y+1, e, x) & \simeq \fn{Un}(e,x);
 \end{align*}
-Cette récurrence conserve $g(0,e,x)=0$ même si $\fn{Un}(e,x)$ diverge ; elle ne calcule $\fn{Un}(e,x)$ qu'aux rangs positifs. On obtient alors
+On obtient alors
 \[
 \fn{Un'}(e,x) \simeq g(h(e,x),e,x).
 \]
@@ -83,20 +83,19 @@ On peut, par exemple, la définir par
 $\umin{y}{h(x,x)=0}$. Elle possède donc
 un indice~$e$ tel que
 $g(x) \simeq \fn{Un}(e,x)$ pour tout~$x$.
-La valeur $g(e)$ est-elle définie ?
-Si elle l'est, la définition de~$g$
-donne $h(e,e)=0$ (puisque $h$ est totale
-par définition et ne prend que les
-valeurs~$0$ et~$1$). Par définition de~$h$,
+La fonction $g$ est-elle définie en~$e$ ?
+Si elle l'est, alors, par la définition de~$g$,
+$h(e,e)=0$ ($h$~ne peut prendre la valeur~$0$
+que si elle est définie). Par définition de~$h$,
 $\fn{Un}(e,e)$ est alors indéfinie.
-L'égalité extensionnelle
-$g(x) \simeq \fn{Un}(e,x)$ implique que
-$g(e)$ est indéfinie : contradiction.
+Par notre hypothèse que $g(x) \simeq \fn{Un}(e,x)$
+pour tout~$x$, nous avons que $g(e)$ est indéfinie :
+contradiction.
 Si, au contraire, $g(e)$ est indéfinie,
 alors $h(e,e)\neq 0$, donc $h(e,e)=1$.
-Il s'ensuit que $\fn{Un}(e,e)$ est définie
-et, par la même égalité extensionnelle,
-que $g(e)$ est définie : nouvelle
+Il s'ensuit que $\fn{Un}(e,e)$ est définie.
+Mais puisque $g(x) \simeq \fn{Un}(e, x)$, alors
+$g(e)$ serait aussi définie : nouvelle
 contradiction.
 \end{proof}
 
@@ -111,9 +110,9 @@ une machine~$G$ qui, recevant une seule
 entrée~$x$, fait exécuter~$H$ afin de savoir
 si la machine $M_x$ d'indice~$x$ s'arrête
 sur l'entrée~$x$, puis adopte le comportement
-opposé. Si $H$ annonce que $M_x$ s'arrête,
+opposé. Si $H$ annonce que $M_x$ s'arrête sur l'entrée~$x$,
 $G$ entre dans une boucle infinie; si
-$H$ annonce que $M_x$ ne s'arrête pas,
+$H$ annonce que $M_x$ ne s'arrête pas sur l'entrée~$x$,
 $G$ s'arrête aussitôt. Que ferait $G$
 sur son propre indice ? Elle s'arrêterait
 si et seulement si elle ne s'arrêtait

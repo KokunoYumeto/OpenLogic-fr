@@ -26,10 +26,9 @@ arbre fini de séquents qui satisfait aux conditions suivantes :
 \begin{enumerate}
 \item Les séquents situés tout en haut de l'arbre sont des séquents initiaux.
 \item Le séquent situé tout en bas de l'arbre est~$S$.
-\item À chaque nœud qui n'est pas une feuille, la liste complète et ordonnée
-  des séquents immédiatement au-dessus de lui et le séquent de ce nœud
-  forment une application correcte d'une règle d'inférence, y compris
-  ses conditions sur les eigenvariables.
+\item Tout séquent de l'arbre, sauf $S$, est une prémisse d'une
+  application correcte d'une règle d'inférence dont la conclusion se
+  trouve immédiatement au-dessous de ce séquent dans l'arbre.
 \end{enumerate}
 On dit alors que $S$ est le \emph{séquent final} de la
 !!{derivation} et que $S$ est \emph{!!{derivable} dans $\Log{LK}$}

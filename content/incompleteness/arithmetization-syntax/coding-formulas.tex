@@ -23,7 +23,7 @@ numéro de G\"odel d'!!a{formula} atomique, est récursive primitive.
 Le nombre $x$ est le numéro de G\"odel d'!!a{formula} atomique si
 et seulement si l'un des cas suivants se présente :
 \begin{enumerate}
-\item Il existe $0<n<x$, $j<x$ et $z<\fn{sequenceBound}(x,\len{x})$ tels que $\fn{SeqCode}(z)$, $\len{z}=n$ et, pour chaque $i<n$,
+\item Il existe $n$, $j < x$ et $z < x$ tels que, pour chaque $i < n$,
   $\fn{Term}((z)_i)$, avec $x = $
 \[
 \Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
@@ -48,23 +48,9 @@ numéro de G\"odel d'!!a{formula}, est récursive primitive.
 Une suite de symboles~$s$ est !!a{formula} si et seulement s'il
 existe une suite de formation $s_0$, \dots, $s_{k-1} = s$ de
 !!{formula}s consignant la construction de~$s$ à partir de
-!!{formula}s atomiques selon les règles de formation. Pour borner
-la recherche d'une telle suite, posons $m=\len{x}$, où $x$ est le
-numéro de G\"odel de~$s$. On peut choisir une suite de formation
-comportant au plus $m$ sous-formules. Chaque code de symbole de~$s$
-est au plus~$x$; par le codage en puissances de nombres premiers,
-le numéro de G\"odel de chaque $s_i$ est donc au plus
-$B(x)=\prod_{r<m}p_r^{x+1}$. Le code de la suite de formation
-$\tuple{s_0, \dots, s_{k-1}}$ est alors au plus
-$C(x)=\prod_{r<m}p_r^{B(x)+1}$. Ces bornes sont
-récursives primitives. Le dernier terme de la suite a pour code~$x$,
-et le code de la suite entière peut dépasser~$x$. On vérifie donc que
-$x$ est un code de suite, puis on cherche parmi les codes au plus
-égaux à~$C(x)$ un code de suite de formation non vide se terminant
-par~$x$. Pour chaque terme de cette suite, on teste s'il code une
-formule atomique ou s'il s'obtient à partir de termes antérieurs
-par une règle de formation. Tous ces tests s'effectuent par
-quantifications bornées.
+!!{formula}s atomiques selon les règles de formation. Le code de chaque
+$s_i$ (et en fait celui de la suite $\tuple{s_0, \dots, s_{k-1}}$) est
+inférieur au code~$x$ de~$s$.
 \end{proof}
 
 \begin{prob}
@@ -100,7 +86,7 @@ numéro de G\"odel d'!!a{sentence}, est récursive primitive.
 Un !!{sentence} est !!a{formula} sans occurrence libre de
 !!{variable}s. Donc $\fn{Sent}(x)$ est vraie si et seulement si
 \begin{multline*}
-\fn{Frm}(x)\land\bforall{i<\len{x}}{\bforall{z<x}{}}\\
+\bforall{i<\len{x}}{\bforall{z<x}{}}\\
 (\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).
 \end{multline*}
 \end{proof}
