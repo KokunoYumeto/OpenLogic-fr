@@ -13,7 +13,7 @@ Le texte intégral réunit tout le contenu de la branche `main`, dans un ordre r
 
 ## Manuels
 
-Deux manuels du projet sont traduits. Ils montrent comment on peut composer un livre à partir des textes de l’Open Logic Project.
+Les sept manuels du projet sont traduits. Ils montrent comment on peut composer un livre à partir des textes de l’Open Logic Project.
 
 ### [*Ensembles, logique et calcul (Sets, Logic, Computation)*](textbooks/sets-logic-computation/)
 
