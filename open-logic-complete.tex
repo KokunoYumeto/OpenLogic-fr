@@ -140,8 +140,11 @@
 \RequirePackage{needspace}
 \def\OLP@bio{bio}
 \AddToHook{cmd/section/before}{\edef\OLP@tmp{\theolchapter}%
-  \ifx\OLP@tmp\OLP@bio\Needspace{8\baselineskip}\else\Needspace{7\baselineskip}\fi}
-\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
+  \ifx\OLP@tmp\OLP@bio\Needspace{8\baselineskip}\else\if@nobreak\else\Needspace{7\baselineskip}\fi\fi}
+\AddToHook{cmd/subsection/before}{\if@nobreak\else\Needspace{6\baselineskip}\fi}
+% a heading directly after another one (a subsection after its section) asks for no room of its own, which would
+% break the page between the two; and the label a section writes after its heading allows no page break there
+\AddToHook{cmd/olsection/after}{\nobreak}
 \makeatother
 
 % the name in a cross-reference link (« chapitre 6 ») is not hyphenated, so that the link cannot run from one page to the
