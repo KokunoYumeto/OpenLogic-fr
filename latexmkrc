@@ -13,3 +13,6 @@ sub frgloss {
   my ($base)=@_;
   return system('makeindex','-s',"$base.ist",'-t',"$base.glg",'-o',"$base.gls","$base.glo");
 }
+
+# With biblatex, a text needs a few more passes than the default of 5
+$max_repeat = 8;

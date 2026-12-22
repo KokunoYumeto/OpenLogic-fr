@@ -136,11 +136,12 @@ licence Creative Commons Attribution 4.0 International.}
 \renewcommand*{\olremixedby}
   {Remixé par \OLPauthor}
 \renewcommand*{\olacknowledgements}
-  {L'Open Logic Project remercie de leur généreux soutien le
-  \href{https://taylorinstitute.ucalgary.ca/}{Taylor Institute of Teaching
-  and Learning} de l'Université de Calgary et l'Alberta Open Educational
-  Resources (ABOER) Initiative, rendue possible par un investissement
-  du gouvernement de l'Alberta.}
+  {L'Open Logic Project remercie de leur généreux soutien le Taylor
+  Institute of Teaching and Learning de l'Université de Calgary et l'Alberta
+  Open Educational Resources (ABOER) Initiative, rendue possible par un
+  investissement du gouvernement de l'Alberta, ainsi que le Conseil de
+  recherches en sciences naturelles et en génie du Canada (CRSNG) de son
+  soutien.}
 \renewcommand*{\olillustrations}
   {Illustrations de couverture de \href{http://mattleadbeater.com}{Matthew
   Leadbeater}, utilisées sous
@@ -151,3 +152,35 @@ licence Creative Commons Attribution 4.0 International.}
 \renewcommand*{\olbookrevision}
   {Cette version du manuel \emph{\OLPbooktitle} est produite à partir de la révision \gitAbbrevHash{} (\gitAuthorDate) de la traduction française. Téléchargement gratuit :\\[.5ex]
   \url{\OLPsourcelink}}
+
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
+
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother
+
+% The words of the bibliography, for biblatex
+\DefineBibliographyStrings{french}{%
+  correctedreprint = {réimpression corrigée},
+  audiorecording = {enregistrement sonore},
+  audiobooks = {collection de livres audio du domaine public},
+  interview = {entretien},
+  motionpicture = {film},
+  podcast = {épisode de balado},
+  videointerview = {entretien filmé},
+  videolecture = {conférence filmée},
+  englishtranslationin = {traduction anglaise dans},
+  translationin = {traduction dans},
+  reprintedtranslatedin = {repris et traduit dans},
+  correctedreprintof = {réimpression corrigée de},}
+
+% the quotation marks of the language
+\RequirePackage{csquotes}
