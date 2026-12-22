@@ -12,21 +12,20 @@
 Le \emph{modèle standard} de l'arithmétique est la
 !!{structure}~$\Struct{N}$ de domaine $\Domain{N}=\Nat$, où
 $\Obj{0}$, $\prime$, $+$, $\times$ et $<$ ont leur interprétation
-habituelle. En particulier, $\Obj{0}$ désigne $0$, $\prime$
+habituelle. C'est-à-dire que $\Obj{0}$ désigne $0$, $\prime$
 la fonction successeur, $+$ l'addition et $\times$ la
-multiplication sur~$\Nat$ :
+multiplication des nombres de~$\Nat$. Plus précisément,
 \begin{align*}
   \Assign{\Obj{0}}{N} & = 0\\
   \Assign{\prime}{N}(n) & = n+1\\
   \Assign{+}{N}(n,m) & = n+m\\
   \Assign{\times}{N}(n,m) & = nm.
 \end{align*}
-
 Il existe bien sûr des !!{structure}s pour $\Lang{L_A}$ dont
 le domaine n'est pas~$\Nat$. Prenons, par exemple, la
 !!{structure}~$\Struct{M}$ de domaine
-$\Domain{M}=\{a\}^*$, l'ensemble des mots finis formés avec
-la seule lettre~$a$ : $\emptyset$, $a$, $aa$, $aaa$, \dots.
+$\Domain{M}=\{a\}^*$ (les suites finies du seul symbole~$a$,
+c'est-à-dire $\emptyset$, $a$, $aa$, $aaa$, \dots),
 et les interprétations
 \begin{align*}
   \Assign{\Obj{0}}{M} & = \emptyset\\
@@ -34,28 +33,29 @@ et les interprétations
   \Assign{+}{M}(n, m) & = a^{n + m}\\
   \Assign{\times}{M}(n, m) & = a^{nm}
 \end{align*}
-Les deux !!{structure}s sont « essentiellement les mêmes » :
-leurs !!{element}s diffèrent, mais non les relations établies
-entre eux par les interprétations des symboles. On les dit
-\emph{isomorphes}.
+Ces deux !!{structure}s sont « essentiellement les mêmes » au sens
+où la seule différence réside dans les !!{element}s des !!{domain}s,
+et non dans la manière dont les fonctions d'interprétation relient
+entre eux les !!{element}s des !!{domain}s. Nous disons que les deux
+!!{structure}s sont \emph{isomorphes}.
 
 Le théorème de compacité implique facilement que toute théorie
 vraie dans~$\Struct{N}$ possède également des modèles qui ne
 sont pas isomorphes à~$\Struct{N}$. On appelle ces !!{structure}s
-\emph{non standard}. Dans un modèle standard, c'est-à-dire
-dans $\Struct{N}$ ou dans toute !!{structure} qui lui est
-isomorphe, les valeurs des numéraux standards~$\num{n}$
-épuisent le domaine :
+\emph{non standard}. Ce qui est intéressant à leur sujet, c'est que,
+alors que les !!{element}s d'un modèle standard (c'est-à-dire
+$\Struct{N}$, mais aussi toutes les !!{structure}s qui lui sont
+isomorphes) sont épuisés par les valeurs des numéraux standards~$\num{n}$, c'est-à-dire
 \[
-  \Domain{N}=\Setabs{\Value{\num{n}}{N}}{n\in\Nat}.
+  \Domain{N}=\Setabs{\Value{\num{n}}{N}}{n\in\Nat}
 \]
-Dans un modèle non standard, il n'en est rien : si $\Struct{M}$
+ce n'est pas le cas dans les modèles non standards : si $\Struct{M}$
 est non standard, alors il existe au moins un $x \in \Domain{M}$
 tel que $x \neq \Value{\num{n}}{M}$ pour tout~$n$.
 
-On peut considérer ces !!{element}s non standards comme des
-« entiers naturels infinis ». Leur existence éclaire aussi,
-en un sens, les phénomènes d'incomplétude. Considérons
+Ces !!{element}s non standards sont assez remarquables : ce sont des
+« entiers naturels infinis ». Mais leur existence explique aussi,
+en un sens, les phénomènes d'incomplétude. Considérons un exemple :
 l'énoncé de cohérence de l'arithmétique de Peano
 $\OCon[\Th{PA}]$, c'est-à-dire
 $\lnot\lexists[x][\OPrf[\Th{PA}](x,\gn{\lfalse})]$.
@@ -70,7 +70,7 @@ doivent être non standards. Les modèles de
 $\Th{PA} \cup \{\lnot \OCon[\Th{PA}]\}$ doivent contenir
 un !!{element} qui sert de témoin rendant vrai
 $\lexists[x][\OPrf[\Th{PA}](\gn{\lfalse})]$,
-le modèle le traite comme le numéro de Gödel d'une
+c'est-à-dire un numéro de Gödel d'une
 !!{derivation} d'une contradiction à partir de~$\Th{PA}$.
 Ce témoin ne peut être standard, puisque, pour tout~$n$,
 $\Th{PA}\Proves

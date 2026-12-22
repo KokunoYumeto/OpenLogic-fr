@@ -12,8 +12,8 @@
 
 Stephen Kleene a introduit deux
 logiques à trois valeurs motivées
-par une interprétation où les valeurs
-de vérité sont les résultats de
+par une logique où les valeurs
+de vérité sont conçues comme les résultats de
 procédures de calcul. Une procédure
 peut fournir $\True$ ou $\False$,
 mais elle peut aussi ne pas terminer.
@@ -58,14 +58,12 @@ vrai : le résultat doit être vrai.
 Dans cette approche, nous pouvons
 donc connaître la valeur d'un énoncé
 composé même si celle d'un de ses
-composants est indéfinie. Nous pouvons
-alors lire $\Undef$ comme «~inconnue~»
+composants est indéfinie. Dans cette
+interprétation, nous pourrions lire $\Undef$ comme «~inconnue~»
 plutôt que comme «~indéfinie~».
 
-L'évaluation qui attend les deux résultats correspond aux tables
-de la logique faible de Kleene. Celle qui peut s'arrêter dès
-qu'un résultat suffit correspond aux tables de la logique forte.
-Dans les deux cas, le conditionnel se définit comme équivalent à
+Les deux interprétations donnent lieu à la logique forte et à la
+logique faible de Kleene. Le conditionnel est défini comme équivalent à
 $\lnot !A\lor !B$.
 
 \begin{defn}
@@ -174,7 +172,7 @@ suivante :
 
 \begin{proof}
   Si $\pAssign v(p) = \Undef$ pour
-  toute variable propositionnelle~$p$,
+  toute !!{propositional variable}~$p$,
   alors toute formule~$!A$ a la
   valeur $\pValue v(!A) = \Undef$,
   car, dans les deux logiques,
@@ -188,7 +186,7 @@ suivante :
   Or $\Undef\notin V^+$ pour
   $\LogKs$ comme pour $\LogKw$;
   $!A$ n'est donc pas désignée
-  dans cette valuation.
+  dans cette !!{valuation}.
 \end{proof}
 
 Bien que les logiques forte et faible
@@ -245,8 +243,8 @@ supplémentaires, dont deux sont la
   Peut-on définir $\sim$ dans la
   logique de Bochvar à partir de
   $\lnot$ et de~$+$? Autrement dit,
-  peut-on trouver une formule contenant
-  seulement la variable propositionnelle
+  peut-on trouver !!a{formula} contenant
+  seulement la !!{propositional variable}
   $p$, mais pas~$\sim$, et prenant
   toujours la même valeur de vérité
   que~$\mathord{\sim}p$? Donner une

@@ -67,15 +67,15 @@ approprié.
 
 Cette description n'est pas encore tout à fait précise : notre
 procédure manipule des !!{derivation}s et des !!{formula}s, et
-non seulement des nombres, et nous n'avons pas expliqué pourquoi
-on peut énumérer mécaniquement toutes les !!{derivation}s
-possibles. Mais nous avons vu comment coder les termes, les
+non seulement des nombres, et nous n'avons pas expliqué exactement pourquoi
+« énumérer toutes les !!{derivation}s possibles » peut se faire
+mécaniquement. Mais nous avons vu comment coder les termes, les
 !!{formula}s et les !!{derivation}s par des numéros de G\"odel.
 Nous avons aussi défini un modèle précis de calcul, celui des
-fonctions récursives générales. La relation
-$\Prf[\Th{Q}](d,y)$, qui vérifie qu'un code~$d$ est un témoin de
-preuve, à partir des axiomes de~$\Th{Q}$, de la !!{formula} de
-numéro de G\"odel~$y$, est récursive primitive. Les autres fonctions
+fonctions récursives générales. Et nous avons vu que la relation
+$\Prf[\Th{Q}](d,y)$, vraie si et seulement si $d$ est le numéro de G\"odel
+d'!!a{derivation}, à partir des axiomes de~$\Th{Q}$, de la !!{formula} de
+numéro de G\"odel~$y$, est récursive (primitive). Les autres fonctions
 récursives primitives dont nous aurons besoin sont $\fn{num}$
 (\olref[art][trm]{prop:num-primrec}) et $\fn{Subst}$
 (\olref[art][sub]{prop:subst-primrec}). Elles permettront de
@@ -101,10 +101,10 @@ Si nous pouvons trouver un~$s$ vérifiant $R(n_0,\dots,n_k,s)$, nous
 avons trouvé une paire de nombres --- $(s)_0$ et~$(s)_1$ --- telle que
 $(s)_0$ est le numéro de G\"odel d'!!a{derivation} de
 $A_f(\num{n_0},\dots,\num{n_k},(s)_1)$. Chercher~$s$ revient donc à
-chercher les nombres $d$ et $m$ de l'argument informel. Une fonction
-calculable qui trouve un tel~$s$ se définit par minimisation régulière.
+chercher les nombres $d$ et $m$ de l'argument informel. Et une fonction
+calculable qui « cherche » un tel~$s$ peut se définir par minimisation régulière.
 Remarquons que $R$ est régulière : pour tous $n_0$, \dots, $n_k$,
-il existe un témoin de preuve~$\delta$ attestant
+il existe !!a{derivation}~$\delta$ de
 $\Th{Q} \Proves !A_f(\num{n_0},\dots,\num{n_k},
 \num{f(n_0,\dots,n_k)})$, de sorte que $R(n_0,\dots,n_k,s)$
 est vraie pour

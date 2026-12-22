@@ -13,7 +13,7 @@
 Peut-on renforcer la preuve de Gödel en remplaçant
 la « $\omega$-cohérence » par la seule « cohérence »?
 Oui, grâce à une astuce de Rosser : employer un
-prédicat de démontrabilité « modifié »
+prédicat de !!{derivability} « modifié »
 $\ORProv_T(y)$ à la place de
 $\OProv[\Th{T}](y)$.
 
@@ -28,8 +28,8 @@ incomplète.
 Rappelons que $\OProv[\Th{T}](y)$ est défini par
 $\lexists[x][\OPrf[\Th{T}](x,y)]$ : la
 !!{formula}~$\OPrf[\Th{T}](x,y)$ représente la
-relation décidable selon laquelle $x$ est le numéro
-de Gödel d'une !!{derivation}, dans~$\Th{T}$,
+relation décidable qui vaut si et seulement si $x$ est le numéro
+de Gödel d'une !!{derivation}
 de l'!!{sentence} de numéro~$y$.
 La relation qui lie $x$ et~$y$ lorsque $x$ est le numéro de Gödel d'une
 \emph{réfutation} de l'!!{sentence} de numéro de Gödel~$y$ est elle
@@ -52,32 +52,32 @@ En gros, $\ORProv[\Th{T}](y)$ dit : « il existe une preuve de~$y$
 dans~$\Th{T}$, et il n'y a aucune réfutation plus courte de~$y$ ».
 Si $\Th{T}$ est cohérente,
 $\ORProv[\Th{T}](y)$ et $\OProv[\Th{T}](y)$
-sont vraies des mêmes nombres. Du point de vue de
-ce que $\Th{T}$ peut \emph{démontrer}, leurs
-propriétés diffèrent pourtant : vérité et
-démontrabilité ne se confondent pas. Si $\Th{T}$
+sont vraies des mêmes nombres; mais du point de vue de
+la \emph{démontrabilité} dans~$\Th{T}$ (et nous savons maintenant
+que vérité et démontrabilité diffèrent !) les deux ont des
+propriétés différentes. Si $\Th{T}$
 est \emph{incohérente}, alors les deux ne valent \emph{pas} pour les
-mêmes nombres!{} On lit parfois
+mêmes nombres!{} (On lit souvent
 $\ORProv[\Th{T}](y)$ « $y$ est démontrable au
 sens de Rosser ». Cette expression pourrait laisser
 croire qu'il s'agit d'une sorte particulière de
-démontrabilité; or, dans une théorie incohérente,
+démontrabilité; or, comme nous venons de le voir, dans une théorie incohérente,
 certains !!{sentence}s peuvent être démontrables sans
 l'être au sens de Rosser. Pour éviter cette
-confusion, on pourrait plutôt lire « $y$ est shmovable ».
+confusion, on pourrait plutôt lire « $y$ est shmovable ».)
 
-Par le lemme du point fixe, il existe un
-!!{sentence}~$!R_\Th{T}$ tel que
+Par le lemme du point fixe, il existe une
+formule~$!R_\Th{T}$ telle que
 \begin{equation}
 \Th{Q}\Proves !R_\Th{T}\liff
 \lnot\ORProv[\Th{T}](\gn{!R_\Th{T}}).
 \ollabel{RT}
 \end{equation}
-Contrairement à la preuve du premier théorème
-d'incomplétude (\olref[1in]{thm:first-incompleteness}),
-nous affirmons ici que, si $\Th{T}$ est cohérente, $\Th{T}$ ne démontre pas
-$!R_\Th{T}$ et $\Th{T}$ ne démontre pas non plus $\lnot !R_\Th{T}$, sans supposer
-la $\omega$-cohérence.
+Contrairement à la preuve du
+\olref[1in]{thm:first-incompleteness},
+nous affirmons ici que, si $\Th{T}$ est cohérente, $\Th{T}$ ne !!{derive}s pas
+$!R_\Th{T}$ et $\Th{T}$ ne !!{derive}s pas non plus $\lnot !R_\Th{T}$. (Autrement dit,
+nous n'avons pas besoin de l'hypothèse de $\omega$-cohérence.)
 
 Montrons d'abord que $\Th{T}\Proves/ !R_{\Th{T}}$.
 Supposons le contraire et soit $n$ le numéro de
@@ -89,10 +89,8 @@ De plus, pour chaque $k<n$, $k$ n'est pas le numéro de Gödel d'une
 !!{derivation} de $\lnot !R_{\Th{T}}$, puisque $\Th{T}$ est cohérente.
 Ainsi, pour chaque $k<n$,
 $\Th{Q}\Proves\lnot\ORefut[\Th{T}](\num{k},
-\gn{!R_{\Th{T}}})$. La borne finie sur les
-entiers naturels
-(\olref[req][min]{lem:less-nsucc}) permet d'en
-déduire
+\gn{!R_{\Th{T}}})$. D'après le
+\olref[req][min]{lem:less-nsucc},
 $\Th{Q}\Proves\lforall[z][(z<\num{n}\lif
 \lnot\ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))]$.
 Ainsi,
@@ -103,7 +101,7 @@ Ainsi,
 \lnot\ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])],
 \]
 c'est-à-dire $\ORProv[\Th{T}](\gn{!R_{\Th{T}}})$.
-L'équivalence ci-dessus (\olref{RT}) donne alors
+D'après l'\olref{RT},
 $\Th{Q}\Proves\lnot !R_{\Th{T}}$; puisque
 $\Th{T}$ étend~$\Th{Q}$, on a aussi
 $\Th{T}\Proves\lnot !R_{\Th{T}}$. Or nous avons supposé que
@@ -117,9 +115,9 @@ de numéro de Gödel~$n$. Alors
 $\Refut[\Th{T}](n,\Gn{!R_{\Th{T}}})$ vaut et,
 puisque $\ORefut[\Th{T}]$ représente $\Refut[\Th{T}]$ dans~$\Th{Q}$,
 $\Th{Q}\Proves\ORefut[\Th{T}](\num{n},
-\gn{!R_{\Th{T}}})$. Nous allons montrer que
-$\Th{T}$ démontrerait aussi $!R_{\Th{T}}$ et
-serait incohérente. Comme
+\gn{!R_{\Th{T}}})$. Nous allons de nouveau montrer que
+$\Th{T}$ serait alors incohérente, car elle !!{derive}s aussi
+$!R_{\Th{T}}$. Comme
 \begin{align*}
 \Th{Q} & \Proves !R_{\Th{T}}\liff
 \lnot\ORProv[\Th{T}](\gn{!R_{\Th{T}}}),
@@ -140,8 +138,8 @@ L'!!{sentence} $\lnot\ORProv[\Th{T}]
 \lexists[z][(z<x\land
 \ORefut[\Th{T}](z,\gn{!R_{\Th{T}}}))])].
 \end{align*}
-Raisonnons informellement à l'intérieur de
-$\Th{Q}$, en utilisant ce qu'elle démontre.
+Raisonnons informellement au moyen de la logique, en utilisant
+des faits sur ce que $\Th{Q}$ !!{derive}s.
 Soit $x$ quelconque et supposons
 $\OPrf[\Th{T}](x,\gn{!R_{\Th{T}}})$.
 Nous savons déjà que
@@ -151,11 +149,9 @@ $\Th{Q}\Proves\lnot\OPrf[\Th{T}](\num{k},
 il s'ensuit que $\eq/[x][\num{k}]$.
 En particulier, nous avons (a) $\eq/[x][\num{n}]$. Nous avons aussi
 $\lnot(\eq[x][\num{0}]\lor\eq[x][\num{1}]
-\lor\dots\lor\eq[x][\num{n-1}])$.
-La propriété des bornes finies
-(\olref[req][min]{lem:less-nsucc}) en tire
-$\lnot(x<\num{n})$. Avec la trichotomie
-(\olref[req][min]{lem:trichotomy}), il s'ensuit
+\lor\dots\lor\eq[x][\num{n-1}])$ et donc, d'après le
+\olref[req][min]{lem:less-nsucc}, (b) $\lnot(x<\num{n})$.
+D'après le \olref[req][min]{lem:trichotomy},
 $\num{n}<x$. Puisque
 $\Th{Q}\Proves\ORefut[\Th{T}](\num{n},
 \gn{!R_{\Th{T}}})$, nous obtenons

@@ -1,18 +1,18 @@
-La \emph{sémantique} d'un langage du premier ordre fait intervenir une
+La \emph{sémantique} d'un langage du premier ordre est donnée par une
 \frterme{structure}{structure} pour ce langage. Celle-ci comporte un
-\frterme{sdomain}{domaine}. À chaque constante on associe un élément
+\frterme{sdomain}{domaine}. À chaque symbole de constante on associe un élément
 de ce domaine. Les symboles de fonction s'interprètent par des
 fonctions et les symboles de relation par des relations sur le domaine.
 Une fonction de l'ensemble des variables dans le domaine est une
 \frterme{variable assignment}{assignation de variables}. La relation
 de \emph{satisfaction} met en rapport les structures, les assignations
 de variables et les formules. On définit $\Sat{M}{!A}[s]$ par induction
-sur la structure de $!A$. La \frterme{sat-extensionality}{satisfaction}
+sur la structure de $!A$. $\Sat{M}{!A}[s]$
 ne dépend que de l'interprétation des symboles qui figurent
-effectivement dans $!A$. En particulier, elle ne dépend pas de $s$ si
-$!A$ ne contient aucune variable libre. Ainsi, pour un énoncé $!A$,
-on a $\Sat{M}{!A}$ si et seulement si $\Sat{M}{!A}[s]$ pour une
-assignation $s$ quelconque (ou, ce qui revient au même, pour toutes).
+effectivement dans $!A$, et en particulier ne dépend pas de $s$ si
+$!A$ ne contient aucune variable libre. Ainsi, si $!A$ est un énoncé,
+on a $\Sat{M}{!A}$ si $\Sat{M}{!A}[s]$ pour une
+assignation $s$ quelconque (ou pour toutes).
 
 La relation de satisfaction fonde toutes les notions sémantiques.
 Un énoncé $!A$ est \frterme{valid}{valide}, ce qu'on écrit

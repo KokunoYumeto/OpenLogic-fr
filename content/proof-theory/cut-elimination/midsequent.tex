@@ -12,24 +12,21 @@
 
 Le théorème du séquent médian est une conséquence importante de
 l'élimination des coupures. Il affirme que, s'il existe une
-!!{proof}~$\pi$ de~$\Gamma \Sequent \Delta$ dont toutes les formules
-du séquent final sont prénexes, il existe une !!{proof}~$\pi'$
+!!{proof}~$\pi$ de~$\Gamma \Sequent \Delta$ dans laquelle toute !!{formula}
+est prénexe, il existe une !!{proof}~$\pi'$
 contenant un séquent $S \ident \Pi \Sequent \Lambda$, appelé
 \emph{séquent médian}, tel que les inférences situées au-dessus de~$S$
 dans~$\pi'$ soient propositionnelles et celles situées au-dessous de~$S$ soient
 des inférences de quantification.
-
-Une !!{formula}~$!A$ est \emph{prénexe}, ou \emph{en forme prénexe},
+(Une !!{formula}~$!A$ est \emph{prénexe}, ou \emph{en forme prénexe},
 si elle est de la forme
 \[\mathsf{Q}_1x_1\dots\mathsf{Q}_nx_n\,!B(x_1,\dots,x_n)\]
-où chaque $\mathsf{Q}_i$ est $\lforall$ ou~$\lexists$.
-
+où chaque $\mathsf{Q}_i$ est $\lforall$ ou~$\lexists$.)
 Le théorème du séquent médian a pour conséquence importante le
-théorème de Herbrand. Son cas général est plus délicat à formuler.
-Schématiquement, à tout !!{sentence} démontrable~$!A$ de logique
-du premier ordre correspond une tautologie propositionnelle~$!A'$
-permettant de démontrer $!A$ par les instanciations et inférences
-de quantification appropriées. Voici la version pour les
+théorème de Herbrand. Son cas général est un peu difficile à décrire,
+mais, très généralement, il prend la forme suivante : pour tout !!{sentence} !!{provable}~$!A$ de la logique
+du premier ordre, il existe une tautologie propositionnelle~$!A'$
+à partir de laquelle on peut !!{prove}~$!A$. Voici la version pour les
 !!{sentence}s de la forme~$\lexists[x][!B(x)]$, avec $!B$
 sans quantificateurs.
 
@@ -43,17 +40,16 @@ $\Proves !B(t_1) \lor \dots \lor !B(t_n)$.
 La !!{formula}~$!B(t_1) \lor \dots \lor !B(t_n)$ est appelée
 \emph{disjonction de Herbrand} de~$\lexists[x][!B(x)]$.
 Puisque $!B$ est sans quantificateurs, cette disjonction l'est
-également. Si elle est !!{provable}, l'élimination des coupures
-et la propriété des sous-formules fournissent une preuve sans
-coupure ne comportant que des inférences propositionnelles.
-Elle est donc une tautologie.
+également. Donc, si elle est !!{provable}, elle est !!{provable} par une preuve
+sans coupure et, par conséquent, par une !!{proof} qui n'utilise que des
+inférences propositionnelles. C'est donc une tautologie.
 
 La difficulté du théorème de Herbrand est d'établir l'existence
-d'une disjonction de Herbrand pour toute formule démontrable
-$\lexists[x][!B(x)]$. La réciproque est facile : si
-$\lexists[x][!B(x)]$ possède une disjonction de Herbrand
-démontrable, cette formule existentielle est démontrable.
-La disjonction entraîne en effet $\lexists[x][!B(x)]$.
+d'une disjonction de Herbrand pour toute !!{formula} !!{provable}
+$\lexists[x][!B(x)]$. La réciproque, c'est-à-dire que, si
+$\lexists[x][!B(x)]$ possède une disjonction de Herbrand,
+elle est démontrable, est facile.
+En fait, la disjonction de Herbrand entraîne $\lexists[x][!B(x)]$.
 Voici par exemple une preuve dans~$\Log{G3c}$ pour le cas $n=2$ :
 \[
 \Axiom$!B(t_1) \fCenter \lexists[x][!B(x)], !B(t_1), !B(t_2)$
@@ -87,11 +83,10 @@ ne contient aucune autre inférence quantifiée : $!B(x)$ n'a pas
 de quantificateurs, et le séquent final n'a aucune formule à gauche.
 Ainsi, $ \fCenter \lexists[x][!B(x)], !B(t_1),
 \dots, !B(t_n)$ est le séquent médian de~$\pi$.
-
-Au-dessus de ce séquent, il n'y a pas d'inférence quantifiée.
-Les occurrences de $\lexists[x][!B(x)]$ n'y sont donc ni actives
-ni principales. Supprimons les occurrences de cette formule
-dans la sous-preuve~$\pi_1$ : nous obtenons une preuve de
+De plus, comme il n'y a pas d'inférence quantifiée au-dessus du séquent médian,
+tous les séquents au-dessus de lui contiennent $\lexists[x][!B(x)]$, et ces occurrences
+ne sont ni actives ni principales. Elles peuvent donc être supprimées
+de la !!{proof}~$\pi_1$ : nous obtenons une preuve de
 $\fCenter !B(t_1), \dots, !B(t_n)$, puis, par $n-1$ applications
 de $\RightR{\lor}$, une preuve de la disjonction
 $\Sequent !B(t_1) \lor \dots \lor !B(t_n)$.
@@ -116,8 +111,7 @@ propositionnelles.
 Définissons l'\emph{ordre} d'une inférence quantifiée de~$\pi$
 comme le nombre d'inférences propositionnelles situées au-dessous.
 L'ordre~$o(\pi)$ de $\pi$ est la somme des ordres de ses inférences
-quantifiées. Nous raisonnons par récurrence sur cet ordre.
-
+quantifiées.
 Si $o(\pi) = 0$, aucune inférence quantifiée n'a d'inférence
 propositionnelle au-dessous, et nous avons terminé : comme toutes
 les inférences quantifiées n'ont qu'une seule prémisse, il existe une
@@ -126,22 +120,21 @@ médian.
 
 Si $o(\pi) > 0$, choisissons une inférence quantifiée d'ordre $>0$
 la plus basse possible. Puisqu'elle est d'ordre $>0$, une inférence propositionnelle se trouve
-au-dessous. La conclusion de l'inférence choisie ne peut être
-la prémisse d'une autre inférence quantifiée : cette inférence
-plus basse aurait elle aussi une inférence propositionnelle
-au-dessous, contrairement au choix effectué.
-Nous distinguons les cas selon les deux règles successives.
-
+au-dessous. Comme c'est une inférence la plus basse, sa conclusion ne peut être
+la prémisse d'une inférence quantifiée : sinon, cette seconde inférence
+quantifiée, plus basse, aurait elle aussi une inférence propositionnelle
+au-dessous.
+Nous distinguons (de nombreux !) cas selon l'inférence quantifiée en jeu
+et selon l'inférence propositionnelle qui se trouve au-dessous d'elle.
 Puisque le séquent final ne contient que des formules prénexes,
 la formule principale de l'inférence quantifiée ne peut être
 active dans l'inférence propositionnelle suivante. Sinon,
 la formule principale de cette dernière contiendrait un
 quantificateur dans la portée d'un connecteur propositionnel.
-La propriété des sous-!!{formula}s, prise avec les instances
-de termes qu'autorise ce calcul, imposerait alors une telle
-configuration dans une !!{formula} du séquent final.
-La formule principale quantifiée appartient donc au contexte
-de l'inférence propositionnelle inférieure.
+Par la propriété des sous-!!{formula}s, celle-ci devrait être une
+sous-!!{formula} d'une !!{formula} du séquent final.
+La !!{formula} principale de l'inférence quantifiée est donc !!a{element}
+du contexte de l'inférence propositionnelle inférieure.
 
 Voici deux exemples.
 
@@ -205,11 +198,11 @@ est d'ordre inférieur, puisque au moins l'ordre de l'inférence
 $\RightR{\lforall}$ a été réduit d'au moins~$1$.
 Appliquons maintenant l'hypothèse de récurrence.
 
-Le cas de \RightR{\lexists} est plus simple : aucune contraction
+Le cas où l'inférence quantifiée est \RightR{\lexists} est encore plus simple : aucune contraction
 n'est nécessaire et cette règle n'impose pas de condition de
 constante propre. Supposons, par exemple, que
 $\RightR{\lexists}$ soit suivie de $\RightR{\land}$,
-cette fois dans sa prémisse gauche. La sous-!!{proof}~$\pi_1$ est
+cette fois dans sa prémisse gauche. La sous-!!{proof} pertinente est~$\pi_1$ :
 \[
 \AxiomC{}
 \RightLabel{$\pi_2$}
@@ -238,11 +231,9 @@ Remplaçons $\pi_1$ dans~$\pi$ par $\pi_1'$ :
 \DisplayProof
 \]
 La preuve~$\pi_3'$ s'obtient à partir de $\pi_3$ par affaiblissement
-à droite avec~$!A(t)$. Après régularisation appropriée des constantes
-propres, cet affaiblissement ajoute seulement $!A(t)$ à droite
-dans les séquents de~$\pi_3$ ; il ne change donc pas l'ordre
-des inférences quantifiées.
-
+à droite avec~$!A(t)$. Cet affaiblissement consiste simplement à ajouter $!A(t)$ à droite
+dans chaque séquent de~$\pi_3$ ; il ne change donc l'ordre d'aucune
+inférence quantifiée.
 L'ordre des autres inférences quantifiées est le même dans~$\pi'$ que dans~$\pi$.
 Celui de l'inférence \RightR{\lexists} permutée avec
 \RightR{\land} diminue de~$1$.
@@ -258,7 +249,7 @@ de~\LeftR{\lor}.
 
 \begin{proof}[Preuve du théorème de Herbrand]
 Supposons que $\pi$ se termine par
-$\Sequent \lexists[x][!A(x)]$, avec une matrice sans quantificateurs.
+$\Sequent \lexists[x][!A(x)]$.
 Par le \olref{thm:midsequent}, nous pouvons transformer $\pi$
 en une !!{proof}~$\pi'$ possédant un séquent médian~$S$,
 nécessairement de la forme
@@ -269,8 +260,7 @@ $\lexists[x][!A(x)]$ ne peut être principale dans une inférence au-dessus de~$
 Elle n'est pas atomique et ne peut donc être principale dans un axiome.
 Puisque $\lexists[x][!A(x)]$ ne peut être une sous-formule propre de
 $!A(t_1)$ (rappelons que $!A(x)$ est sans quantificateurs),
-et elle ne peut être active au-dessus de~$S$.
-
+elle ne peut pas non plus être active au-dessus de~$S$.
 La suppression des occurrences de $\lexists[x][!A(x)]$ dans la
 sous-!!{proof} se terminant en~$S$ donne donc une preuve correcte
 de $\Sequent !A(t_1), \dots, !A(t_n)$.

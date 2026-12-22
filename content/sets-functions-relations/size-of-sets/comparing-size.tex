@@ -17,9 +17,9 @@ petit qu'un autre ensemble. Pour définir « être plus petit ou
 équipotent », nous demanderons une !!{injection} du premier ensemble
 dans le second, au lieu d'une !!{bijection} entre les deux. S'il existe
 une telle fonction, la taille du premier ensemble est inférieure ou
-égale à celle du second. Intuitivement, une !!{injection} garantit
-que l'image contient au moins autant d'éléments que le domaine,
-puisque deux éléments distincts du domaine ne peuvent pas avoir
+égale à celle du second. Intuitivement, une !!{injection} d'un ensemble dans un autre garantit
+que l'image contient au moins autant d'!!{element}s que le domaine,
+puisque deux !!{element}s distincts du domaine ne peuvent pas avoir
 la même image.
 \end{explain}
 
@@ -29,9 +29,9 @@ de}~$B$, et on écrit $\cardle{A}{B}$, si et seulement s'il existe
 une !!{injection} $f \colon A \to B$.
 \end{defn}
 
-Cette relation est réflexive et transitive, mais elle n'est pas
-symétrique ; on laisse la vérification en exercice. On peut aussi
-définir une relation exprimant qu'un ensemble est strictement plus
+Il est clair que cette relation est réflexive et transitive, mais qu'elle n'est pas
+symétrique (on laisse la vérification en exercice). On peut aussi
+définir une relation exprimant qu'un ensemble est (strictement) plus
 petit qu'un autre.
 
 \begin{defn}
@@ -119,40 +119,40 @@ Ainsi, $\cardle{A}{\Pow{A}}$.
 \end{proof}
 
 \begin{explain}
-\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{Comparons la démonstration
+\oliflabeldef{sfr:siz:nen:thm:nonenum-pownat}{Il est instructif de comparer la démonstration
   du \olref{thm:cantor} à celle du
   \olref[nen]{thm:nonenum-pownat}. Nous y avons montré que, pour
   toute liste $Z_1$, $Z_2$, \dots{} de parties de~$\PosInt$,
-  on peut construire un ensemble d'entiers~$\overline{Z}$ qui
-  ne figure pas dans la liste. En effet, pour chaque
+  on peut construire un ensemble d'entiers~$\overline{Z}$ dont on est assuré qu'il
+  ne figure pas dans la liste. On en est assuré car, pour chaque
   $n \in \PosInt$, on a $n \in Z_n$ si et seulement si
   $n \notin \overline{Z}$. Il existe donc toujours un entier
   qui appartient à l'un des ensembles $Z_n$ et $\overline{Z}$,
   mais pas à l'autre. Nous reprenons ici la même idée : les
-  indices~$n$ sont désormais des éléments de~$A$, au lieu
-  d'être des éléments de~$\PosInt$. L'ensemble $\overline{A}$
+  indices~$n$ sont désormais des !!{element}s de~$A$, au lieu
+  d'être des !!{element}s de~$\PosInt$. L'ensemble $\overline{A}$
   est défini de manière à différer de~$g(x)$ pour chaque
   $x \in A$, car $x \in g(x)$ si et seulement si
   $x \notin \overline{A}$. Là encore, il y a toujours !!a{element} de~$A$
   qui est !!a{element} de l'un des ensembles $g(x)$ et
-  $\overline{A}$, mais pas à l'autre. De même que
-  $\overline{Z}$ ne peut pas figurer dans la liste $Z_1$, $Z_2$,
+  $\overline{A}$, mais pas de l'autre. Et de même que
+  $\overline{Z}$ ne peut donc pas figurer dans la liste $Z_1$, $Z_2$,
   \dots, $\overline{A}$ ne peut pas appartenir à l'image de~$g$.}{}
 
-\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{Comparons la
+\oliflabeldef{sfr:siz:nen-alt:thm:nonenum-pownat}{Il est instructif de comparer la
   démonstration du \olref{thm:cantor} à celle du
   \olref[nen-alt]{thm:nonenum-pownat}. Nous y avons montré que,
   pour toute liste $N_0$, $N_1$, $N_2$, \dots{} de parties
-  de~$\Nat$, on peut construire un ensemble d'entiers~$D$ qui
-  ne figure pas dans la liste. En effet, pour chaque $n \in \Nat$,
+  de~$\Nat$, on peut construire un ensemble d'entiers~$D$ dont on est assuré qu'il
+  ne figure pas dans la liste. On en est assuré car, pour chaque $n \in \Nat$,
   on a $n \in N_n$ si et seulement si $n \notin D$. Nous
   reprenons ici la même idée : les indices~$n$ sont désormais
-  des éléments de~$A$ au lieu d'être des éléments de~$\Nat$.
+  des !!{element}s de~$A$ au lieu d'être des !!{element}s de~$\Nat$.
   L'ensemble $D$ est défini de manière à différer de~$g(x)$
   pour chaque $x \in A$, car $x \in g(x)$ si et seulement si
   $x \notin D$.}{}
 
-On peut aussi rapprocher cette démonstration de celle du paradoxe
+Cette démonstration mérite aussi d'être comparée à celle du paradoxe
 de Russell, \olref[sfr][set][rus]{thm:russells-paradox}. Le
 théorème de Cantor a en effet inspiré à Russell son propre paradoxe.
 \end{explain}

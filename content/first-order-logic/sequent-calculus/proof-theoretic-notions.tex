@@ -23,9 +23,9 @@ cohérence pour la déduction naturelle.
 Nous avons défini plusieurs notions sémantiques importantes : validité,
 conséquence logique et satisfaisabilité. Définissons maintenant les
 \emph{notions de théorie de la démonstration} correspondantes.
-Elles font appel à la !!{derivability} ou à la !!{nonderivability}
-de certains séquents. Les notions sémantiques reposent sur la satisfaction
-des !!{sentence}s dans les !!{structure}s. Leur coïncidence constitue une
+Elles ne font pas appel à la satisfaction d'!!{sentence}s dans des
+!!{structure}s, mais à la !!{derivability} ou à la !!{nonderivability}
+de certains séquents. La coïncidence de ces notions constitue une
 découverte importante : c'est le contenu des \emph{théorèmes de
 correction et de complétude}.
 \end{explain}
@@ -74,7 +74,7 @@ est une suite d'!!{sentence}s de~$\Gamma_0$. Nous laisserons implicites les cont
 et affaiblissements nécessaires.
 
 \begin{defn}[Cohérence]
-Un ensemble d'énoncés~$\Gamma$ est \emph{incohérent} s'il existe
+Un ensemble d'énoncés~$\Gamma$ est \emph{incohérent} si et seulement s'il existe
 une partie finie $\Gamma_0 \subseteq \Gamma$ telle que $\Log{LK}$
 !!{derive}s $\Gamma_0 \Sequent \quad$. S'il n'est pas incohérent,
 c'est-à-dire si, pour toute partie finie $\Gamma_0 \subseteq \Gamma$,
@@ -134,7 +134,7 @@ Comme $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$,
 on obtient $\Gamma \cup \Delta \Proves !B$.
 \end{proof}
 
-En particulier, si $\Gamma \Proves !A$ et $!A \Proves !B$, alors
+Remarquons qu'en particulier, si $\Gamma \Proves !A$ et $!A \Proves !B$, alors
 $\Gamma \Proves !B$. Il en résulte aussi que si
 $!A_1, \dots, !A_n \Proves !B$ et $\Gamma \Proves !A_i$
 pour chaque~$i$, alors $\Gamma \Proves !B$.

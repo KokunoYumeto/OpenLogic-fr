@@ -17,25 +17,25 @@ $\Log L$ les notions sémantiques usuelles.
 
 \begin{defn}
 \begin{enumerate}
-\item Une formule~$!A$ est
+\item !!^a{formula}~$!A$ est
   \emph{satisfaisable} s'il existe
   une valuation~$\pAssign{v}$ telle
   que $\pSat{v}{!A}$; elle est
   \emph{insatisfaisable} si, pour aucune
   valuation~$\pAssign{v}$, $\pSat{v}{!A}$;
-\item Une formule~$!A$ est une
+\item !!^a{formula}~$!A$ est une
   \emph{tautologie} si
   $\pSat{v}{!A}$ pour toute
-  valuation~$v$.
+  !!{valuation}~$v$.
 \item Si~$\Gamma$ est un ensemble
-  de formules, $\Gamma\Entails !A$
+  de !!{formula}s, $\Gamma\Entails !A$
   (« $\Gamma$ entraîne~$!A$ »)
-  si et seulement si $\pSat{v}{!A}$ pour toute valuation
+  si et seulement si $\pSat{v}{!A}$ pour toute !!{valuation}
   $\pAssign{v}$ pour laquelle
   $\pSat{v}{\Gamma}$.
-\item Si $\Gamma$ est un ensemble de formules,
+\item Si $\Gamma$ est un ensemble de !!{formula}s,
   $\Gamma$ est \emph{satisfaisable} s'il existe
-  une valuation~$\pAssign{v}$ telle
+  !!a{valuation}~$\pAssign{v}$ telle
   que $\pSat{v}{\Gamma}$; sinon,
   $\Gamma$ est \emph{insatisfaisable}.
 \end{enumerate}
@@ -53,12 +53,12 @@ notions vérifient certains faits :
   tout sous-ensemble fini de~$\Gamma$
   l'est aussi;
 \item\ollabel{def:monotonicity}%
-  \emph{Monotonie} : si
+  Monotonie : si
   $\Gamma\subseteq\Delta$ et
   $\Gamma\Entails !A$, alors
   $\Delta\Entails !A$;
 \item\ollabel{def:Cut}%
-  \emph{Transitivité} : si
+  Transitivité : si
   $\Gamma\Entails !A$ et
   $\Delta\cup\{!A\}\Entails !B$,
   alors $\Gamma\cup\Delta\Entails !B$.

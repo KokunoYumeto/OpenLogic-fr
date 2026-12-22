@@ -8,16 +8,17 @@ aux règles de l'inférence valide. Sous sa forme symbolique ou formelle,
 elle énonce ces règles dans des langages formels, comme ceux de la
 logique propositionnelle et de la logique du premier ordre. La
 métalogique étudie les propriétés de ces langages et des règles
-d'inférence correcte qui en font usage. Comment donner un sens précis
-aux expressions de ces langages formels ? Comment justifier les règles
-de l'inférence valide ? Quelles sont les propriétés, notamment les
-propriétés de calcul, des divers systèmes de !!{derivation} ?
+d'inférence correcte qui en font usage. Elle étudie des questions telles
+que : comment donner un sens précis aux expressions de ces langages
+formels, comment justifier les règles de l'inférence valide, quelles sont
+les propriétés des divers systèmes de !!{derivation}, y compris leurs
+propriétés calculatoires.
 Ces questions sont importantes et intéressantes en elles-mêmes, car
 les langages et les systèmes de !!{derivation} étudiés trouvent des
 applications dans de nombreux domaines, en particulier en mathématiques,
-en philosophie, en informatique et en linguistique. Elles nous montrent
-aussi comment étudier les systèmes formels en général. Les langages
-logiques dont il sera question ici sont loin d'être les seuls qui
+en philosophie, en informatique et en linguistique, mais ils servent aussi
+d'exemples de la manière d'étudier les systèmes formels en général. Les
+langages logiques dont il sera question ici ne sont pas les seuls qui
 suscitent de l'intérêt. Linguistes et philosophes, par exemple,
 s'intéressent à des langages bien plus complexes que ceux de la logique
 propositionnelle et de la logique du premier ordre. Les informaticiens,
@@ -33,8 +34,8 @@ pas besoin, en dehors de ce cours, de connaître tous les résultats
 que nous étudierons. En revanche, ils auront besoin des méthodes qui
 nous serviront à les établir et ils les utiliseront. Le théorème de
 Löwenheim--Skolem, par exemple, intervient rarement en informatique,
-mais les méthodes de sa démonstration y sont courantes. D'autre part,
-nombre de nos résultats éclairent certains débats, par exemple en
+mais les méthodes qui nous servent à le démontrer y apparaissent. D'autre part,
+nombre de nos résultats sont pertinents pour certains débats, par exemple en
 philosophie des sciences et en métaphysique. Les étudiants en
 philosophie n'auront peut-être pas à démontrer ces résultats en dehors
 de ce cours, mais ils devront en comprendre la teneur. Or, pour
@@ -58,7 +59,7 @@ recherche formelle, en mathématiques bien sûr, mais aussi en informatique
 et dans certains domaines plus techniques de la philosophie. Pour
 énoncer et démontrer des résultats sur la sémantique et la théorie de la
 démonstration en logique, ainsi que sur les fondements de la
-calculabilité, il est indispensable de disposer d'un vocabulaire
+calculabilité, il est certainement indispensable de disposer d'un vocabulaire
 approprié. Nous parlerons par exemple d'ensembles d'expressions, de
 relations de conséquence et de démontrabilité, d'interprétations de
 symboles de prédicat (qui s'avéreront être des relations), de fonctions
@@ -67,22 +68,22 @@ constructions qui les font intervenir. Il sera commode de disposer de
 notations abrégées et de réfléchir aux propriétés générales des
 ensembles, des relations et des fonctions. Si vous n'avez pas
 l'habitude de raisonner en mathématiques et de rédiger des
-démonstrations, considérez cette première partie comme un terrain
-d'entraînement. Nous donnerons toutes les définitions de base et nous
-nous en servirons pour construire des démonstrations de plus en plus
-complexes. Comprendre ces démonstrations, savoir les trouver et les
-rédiger vous-même, voilà qui est peut-être plus important encore que de
-comprendre les résultats, surtout dans la première partie. Si le
-raisonnement mathématique est nouveau pour vous, il importe de prendre
-le temps de réfléchir aux exemples et aux exercices.
+démonstrations, considérez la première partie, consacrée à la théorie des
+ensembles, comme un terrain d'entraînement : toutes les définitions de base
+y seront données et nous nous en servirons pour construire des
+démonstrations de plus en plus complexes. Notez que comprendre ces
+démonstrations (et savoir les trouver et les rédiger vous-même) est
+peut-être plus important que de comprendre les résultats, surtout dans la
+première partie. Si le raisonnement mathématique est nouveau pour vous, il
+importe que vous réfléchissiez aux exemples et aux exercices.
 
 Nous établirons néanmoins dans la première partie un résultat majeur.
 Ce résultat, le théorème de Cantor, repose sur l'un des exemples
-d'analyse conceptuelle les plus saisissants de toute l'histoire des
+d'analyse conceptuelle les plus saisissants que l'on puisse trouver dans les
 sciences, l'analyse de l'infini par Cantor. Pendant des siècles,
 l'infini a dérouté les mathématiciens autant que les philosophes.
 Jusqu'à Cantor, personne ne savait vraiment comment le concevoir.
-Beaucoup estimaient même que c'était une erreur de s'y intéresser et
+Beaucoup estimaient même que c'était une erreur ne serait-ce que d'y réfléchir et
 tenaient la notion même de collection infinie pour incohérente. Cantor
 a fait de l'infini un objet sur lequel nous pouvons travailler de façon
 cohérente. Il a élaboré toute une théorie des collections infinies
@@ -92,7 +93,7 @@ nombres «~transfinis~» est à la fois belle et complexe. Sans nous y
 aventurer bien loin, nous pourrons montrer qu'il y a plusieurs degrés
 d'infini, et plus précisément qu'il existe des infinis «~dénombrables~»
 et des infinis «~non dénombrables~». Ce résultat a d'importantes
-applications. C'est aussi le genre de résultat que tout mathématicien,
+applications. C'est aussi vraiment le genre de résultat que tout mathématicien,
 tout informaticien et tout philosophe qui se respecte devrait connaître.
 
 Dans la \olref[fol][][]{part}, nous passerons à la logique du premier
@@ -113,7 +114,7 @@ originale, telle que Gerhard Gentzen l'a définie dans les années 1930.
 systèmes. Les termes «~!!{derivation}s~» et «~!!{derivability}~»
 renverront alors au système choisi.) La notion sémantique de conséquence
 et la notion syntaxique de !!{derivability} nous offrent deux façons
-entièrement différentes de préciser l'idée qu'un énoncé découle de
+entièrement différentes de préciser l'idée qu'un énoncé puisse découler de
 certains autres. Les théorèmes de correction et de complétude relient
 ces deux caractérisations. Nous démontrerons en particulier le théorème
 de complétude de Gödel. Il affirme que tout énoncé qui est conséquence
@@ -125,7 +126,7 @@ structure qui les rend tous vrais.
 Cette seconde formulation du théorème de complétude est peut-être la
 plus surprenante. À l'époque où Gödel l'a démontré, en 1929, le
 mathématicien allemand David Hilbert soutenait, selon une thèse restée
-célèbre, que la cohérence, c'est-à-dire l'absence de contradiction,
+célèbre, que la cohérence (c'est-à-dire l'absence de contradiction)
 était la seule condition requise pour l'existence mathématique.
 Autrement dit, dès lors qu'un mathématicien pouvait décrire de façon
 cohérente une structure ou une classe de structures, il devait être
@@ -145,11 +146,11 @@ calculabilité. Ici encore, le lien est historique. David Hilbert avait
 posé comme problème fondamental de la logique la recherche d'une
 méthode mécanique permettant de décider, pour un énoncé logique donné,
 s'il admet une démonstration. Une telle méthode existe bien sûr pour
-la logique propositionnelle. Il suffit d'examiner toutes les lignes de
-la table de vérité. Puisqu'elles sont en nombre fini, la méthode finit
-par fournir la bonne réponse. On ne peut procéder aussi directement
+la logique propositionnelle : il suffit de vérifier toutes les tables de
+vérité et, puisqu'elles sont en nombre fini, la méthode finit par fournir
+une réponse correcte. On ne peut procéder aussi directement
 en logique du premier ordre, car les structures possibles sont en
-nombre infini et peuvent elles-mêmes être infinies. Pendant des années,
+nombre infini (et peuvent elles-mêmes être infinies). Pendant des années,
 les logiciens ont cherché des méthodes plus ingénieuses. Alonzo Church
 et Alan Turing ont finalement établi qu'il n'en existe aucune.
 Pour y parvenir, il a d'abord fallu définir avec précision ce qu'est
@@ -167,27 +168,27 @@ pour l'informatique autant d'importance que l'analyse de l'infini par
 Cantor en a pour les mathématiques. Notre dernière grande entreprise
 sera de démontrer deux théorèmes d'impossibilité. Nous montrerons que
 les machines de Turing ne peuvent résoudre ce qu'on appelle le
-«~problème de l'arrêt~», puis qu'elles ne peuvent pas non plus résoudre
-le «~problème de la décision~» de Hilbert pour la logique.
+«~problème de l'arrêt~», et enfin qu'elles ne peuvent pas non plus
+résoudre le «~problème de la décision~» de Hilbert (pour la logique).
 
 Ce livre est mathématique en ce sens que nous discutons des définitions
 mathématiques et démontrons nos résultats par des moyens mathématiques.
-Cela ne suppose pas de vastes connaissances préalables. Aucun passage
+Mais il n'est pas mathématique en ce sens qu'il exigerait de vastes connaissances mathématiques préalables. Aucun passage
 n'exige de connaissances en algèbre, en trigonométrie ou en calcul
 différentiel et intégral. Nous avons même fait un effort particulier
 pour ne supposer aucune familiarité avec la pratique des mathématiques.
 L'un des objectifs du livre est précisément de \emph{développer} les
 capacités de raisonnement et de démonstration nécessaires pour
 comprendre et prouver nos résultats. Si l'organisation du texte
-respecte les conventions mathématiques, c'est pour une bonne raison.
+respecte les conventions mathématiques, c'est pour une raison précise.
 Ces conventions se sont développées parce que la clarté et la précision
 revêtent une importance toute particulière. Il est notamment essentiel
 de savoir si une affirmation est la conclusion d'un raisonnement,
 si elle est avancée à l'appui d'une autre ou si elle sert à introduire
-du vocabulaire. Conformément à l'usage mathématique, nous appelons donc
-«~définitions~» les passages qui introduisent des termes ou des symboles
-et «~théorèmes~», «~propositions~», «~lemmes~» ou «~corollaires~» ceux
-qui énoncent un résultat. Au-delà de ces conventions, nous emploierons
+un vocabulaire nouveau. Conformément à l'usage mathématique, nous appelons donc
+«~définitions~» les passages qui introduisent de nouveaux termes ou de
+nouveaux symboles et «~théorèmes~», «~propositions~», «~lemmes~» ou
+«~corollaires~» ceux qui consignent un résultat ou une constatation. Au-delà de ces conventions, nous emploierons
 les méthodes de démonstration logique qui vous sont peut-être déjà
 familières depuis un premier cours de logique. Nous ferons aussi
 largement appel à la méthode de démonstration par \emph{induction}.
@@ -199,8 +200,8 @@ d'une durée d'un semestre. À l'Université de Calgary, je la traite en
 douze semaines dans mon cours de logique~II, sans toutefois tout
 développer aussi en détail que dans ce livre. Par exemple, je ne traite
 généralement que de la déduction naturelle et je laisse de côté
-les démonstrations détaillées de la complétude pour la logique avec
-identité. Les étudiants ont suivi le cours de logique~I, qui s'appuie
+les démonstrations détaillées de la complétude pour l'égalité. Les
+étudiants ont suivi le cours de logique~I, qui s'appuie
 généralement sur
 \emph{\href{https://forallx.openlogicproject.org}{forall x: Calgary}}.
 Les règles de déduction naturelle y sont les mêmes, mais elles sont

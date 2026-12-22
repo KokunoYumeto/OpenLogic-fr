@@ -45,9 +45,9 @@ contient un nombre non standard, $\Struct{M}$ est non standard.
 Supposons au contraire que $\Struct{M}$ soit
 standard et contienne un nombre non standard~$x$.
 Soit $g\colon\Nat\to\Domain{M}$ un isomorphisme.
-Par récurrence sur~$n$,
-$g(\Value{\num{n}}{N})=\Value{\num{n}}{M}$ :
-$g$ envoie donc les nombres standards de~$\Struct{N}$
+Il est facile de voir (par récurrence sur~$n$) que
+$g(\Value{\num{n}}{N})=\Value{\num{n}}{M}$. Autrement dit,
+$g$ envoie les nombres standards de~$\Struct{N}$
 sur les nombres standards de~$\Struct{M}$. Si
 $\Struct{M}$ contient un nombre non standard, $g$
 ne peut pas être !!{surjective}, contrairement à
@@ -74,17 +74,17 @@ telles que
 \item $\Sat/{M_3}{!Q_1}$, $\Sat{M_3}{!Q_2}$,
   $\Sat{M_3}{!Q_3}$.
 \end{enumerate}
-Il suffit de préciser, pour chacune, les valeurs
+Évidemment, il suffit de préciser, pour chacune, les valeurs
 de $\Assign{\Obj{0}}{M_i}$ et
 de~$\Assign{\prime}{M_i}$.
 \end{prob}
 
 \begin{explain}
-Il est facile de décrire une !!{structure} non standard
-pour $\Lang{L_A}$ : prenons $\Int$ comme domaine et
+Il est assez facile de décrire des !!{structure}s non standards
+pour $\Lang{L_A}$. Par exemple, prenons la !!{structure} de !!{domain}~$\Int$ et
 interprétons tous les symboles non logiques de la façon
-habituelle. Aucun entier négatif n'est la valeur
-de~$\num{n}$ pour aucun~$n$; cette !!{structure} est donc
+habituelle. Puisque les nombres négatifs ne sont la valeur
+de~$\num{n}$ pour aucun~$n$, cette !!{structure} est
 non standard. Elle n'est bien sûr pas un \emph{modèle}
 de l'arithmétique au sens où elle rendrait vrais les
 mêmes !!{sentence}s que~$\Struct{N}$.
@@ -105,7 +105,7 @@ La théorie $\Th{TA}$ possède un modèle non standard
 
 \begin{proof}
 Ajoutons au !!{language}~$\Lang{L_A}$ une nouvelle
-!!{constant}~$c$ et considérons
+!!{constant}~$c$ et considérons l'ensemble d'!!{sentence}s
 \[
   \Gamma=\Th{TA}\cup
   \{\eq/[c][\num{0}],\eq/[c][\num{1}],

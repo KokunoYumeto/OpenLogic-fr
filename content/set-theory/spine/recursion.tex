@@ -11,14 +11,14 @@
 
 Il nous faut d'abord confirmer que la \olref[valpha]{defValphas} est une
 définition valable. Plus généralement, nous devons démontrer que
-toute tentative de définition par récursion transfinie aboutit. Tel
+toute tentative de définition par récursion (transfinie) aboutit. Tel
 est le but de cette section.
 
 \emph{Attention : ce qui suit est délicat.} L'idée générale est
 néanmoins assez simple : la récurrence transfinie et le remplacement
 garantissent la légitimité de plusieurs formes de récursion
-transfinie.\footnote{Rappelons que les formules et les termes peuvent
-contenir des paramètres, sauf indication contraire explicite.}
+transfinie.\footnote{Rappel : les formules et les termes peuvent
+contenir des paramètres (sauf indication contraire explicite).}
 
 \begin{defn}
 Soient $\tau(x)$ un terme, $f$ une fonction et $\alpha$ un ordinal.
@@ -41,8 +41,8 @@ respectivement jusqu'à $\gamma$ et jusqu'à $\delta$. Une récurrence
 transfinie sur leurs arguments montre que
 $g(\beta) = h(\beta)$ pour tout
 $\beta \in \dom{g} \cap \dom{h} = \gamma \cap \delta =
-\min(\gamma, \delta)$. Ainsi, les approximations sont uniques
-lorsqu'elles existent et coïncident sur leur domaine commun.
+\min(\gamma, \delta)$. Ainsi, nos approximations sont uniques
+(si elles existent) et coïncident sur toutes leurs valeurs.
 
 Pour établir l'existence, appliquons maintenant la récurrence
 transfinie simple (\olref[ordinals][opps]{simpletransrecursion}) aux
@@ -58,8 +58,8 @@ $\ordsucc{\gamma}$.
 Si $\gamma$ est un ordinal limite et si $g_\delta$ est une
 approximation jusqu'à $\delta$ pour tout $\delta < \gamma$, posons
 $g = \bigcup_{\delta \in \gamma} g_\delta$. C'est une fonction,
-puisque les divers $g_\delta$ coïncident partout où leurs domaines se
-recoupent. Si $\delta \in \gamma$, alors
+puisque nos divers $g_\delta$ coïncident sur toutes leurs valeurs.
+Si $\delta \in \gamma$, alors
 $g(\delta) = g_{\ordsucc{\delta}}(\delta) =
 \tau(\funrestrictionto{g_{\ordsucc{\delta}}}{\delta}) =
 \tau(\funrestrictionto{g}{\delta})$.

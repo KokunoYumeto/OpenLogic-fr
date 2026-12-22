@@ -23,10 +23,11 @@ Commençons par inscrire l'hypothèse correspondante en haut du
     just = \TAss]
 \end{oltableau}
 
-Il n'y a qu'une hypothèse. Pour décomposer cette !!{signed formula},
-on choisit la règle propositionnelle indiquée par le signe et par
-l'!!{main operator} de l'!!{sentence}. Ici, on applique
-$\TRule{\False}{\lif}$.
+Il n'y a qu'une hypothèse, donc une seule !!{signed formula} à laquelle
+nous pouvons appliquer une règle. (Pour toute !!{signed formula}, il y a
+toujours au plus une règle applicable : celle qui correspond au signe
+et à l'!!{main operator} de l'!!{sentence}.) Ici, cela signifie que
+nous devons appliquer $\TRule{\False}{\lif}$.
 %
 \begin{oltableau}
   [\sFmla{\False}{(\formula{A} \land \formula{B}) \lif \formula{A}},
@@ -37,13 +38,15 @@ $\TRule{\False}{\lif}$.
     ]
   ]
 \end{oltableau}
-Nous plaçons une coche à côté d'une !!{signed formula} dès que
-sa règle de décomposition propositionnelle a été appliquée sur
-toutes les branches ouvertes qui la contiennent. Nous pouvons
-alors poursuivre la construction sans la décomposer à nouveau.
-Il n'y a ici qu'une branche. Une application suffit donc.
-Les coches servent à suivre la construction du !!{tableau}.
-Sa syntaxe est indépendante de ces marques.
+Pour garder trace des !!{signed formula}s auxquelles nous avons appliqué
+la règle correspondante, nous plaçons une coche à côté de l'énoncé.
+Mais ne cochons \emph{que} si la règle a été appliquée sur toutes les
+branches ouvertes. Une fois que la règle correspondant à !!a{signed formula}
+a été appliquée sur chaque branche ouverte, nous n'aurons plus à y
+revenir pour l'appliquer de nouveau. Il n'y a ici qu'une branche, de
+sorte que la règle ne doit être appliquée qu'une fois. (Notons que les
+coches ne sont qu'une commodité pour construire les !!{tableau}x et ne
+font pas officiellement partie de leur syntaxe.)
 %
 %
 
@@ -114,7 +117,8 @@ aux deux branches ainsi créées. On obtient :
   ]
 \end{oltableau}
 Nous n'avons pas encore appliqué $\TRule{\False}{\lif}$ à la ligne~$3$ ;
-faisons-le maintenant sur les deux branches. Rappelons que nous ne
+faisons-le maintenant. Pour gagner du temps, nous l'appliquons sur les
+deux branches. Rappelons que nous ne
 cochons !!a{signed formula} qu'après avoir appliqué la règle
 correspondante sur toutes les branches ouvertes. Il est donc utile
 d'appliquer une règle à l'extrémité de chaque branche contenant la
@@ -172,10 +176,10 @@ obtient alors~$\sFmla{\False}{!A}$, ce qui ferme la branche gauche :
 \end{ex}
 
 \begin{ex}
-On peut construire des !!{tableau}s pour toute liste finie non
-vide de !!{signed formula}s. Il faut parfois appliquer plusieurs
-règles de ramification, de sorte qu'un !!{tableau} peut avoir
-un nombre quelconque de branches. Considérons par exemple
+On peut construire des !!{tableau}x ayant pour hypothèses un nombre
+quelconque de !!{signed formula}s. Souvent, il faut aussi appliquer
+plus d'une règle de ramification ; et, en général, !!a{tableau} peut
+avoir un nombre quelconque de branches. Considérons par exemple
 !!a{tableau} pour
 $\{\sFmla{\True}{!A \lor (!B \land !C)}, \sFmla{\False}{(!A \lor !B) \land (!A
   \lor !C)}\}$. Commençons par appliquer $\TRule{\True}{\lor}$ à la
@@ -248,8 +252,8 @@ qui contiennent $!A \lor !B$ :
     ]
   ]
 \end{oltableau}
-La branche située tout à gauche est fermée. Sur les deux branches
-où figure $!A \lor !C$, appliquons $\TRule{\False}{\lor}$ :
+La branche située tout à gauche est maintenant fermée. Appliquons
+maintenant $\TRule{\False}{\lor}$ à $!A \lor !C$ :
 \begin{oltableau}
   [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
     just=\TAss, checked
@@ -296,7 +300,7 @@ où figure $!A \lor !C$, appliquons $\TRule{\False}{\lor}$ :
     ]
   ]
 \end{oltableau}
-Pour plus de clarté, nous avons placé plus bas le résultat de la seconde
+Notons que, pour plus de clarté, nous avons placé plus bas le résultat de la seconde
 application de $\TRule{\False}{\lor}$. Ce déplacement n'était pas
 nécessaire ici, puisque les justifications auraient été identiques.
 

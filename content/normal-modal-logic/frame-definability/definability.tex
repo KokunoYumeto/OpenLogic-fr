@@ -9,9 +9,9 @@
 \olsection{Définissabilité des classes de cadres}
 
 Bien que les réciproques du \olref[acc]{thm:soundschemas}
-échouent pour les modèles, elles valent pour les cadres :
-pour chacune des propriétés considérées dans le
-\olref[acc]{thm:soundschemas}, si la !!{formula} correspondante
+échouent, elles valent si l'on remplace « modèle » par « cadre » :
+pour les propriétés considérées dans le
+\olref[acc]{thm:soundschemas}, il \emph{est} vrai que si une !!{formula}
 est valide dans un \emph{cadre}, alors la relation d'accessibilité
 de ce cadre possède la propriété en question. Les !!{formula}s
 considérées \emph{définissent} donc les classes de cadres qui
@@ -112,12 +112,11 @@ indiquée à gauche.
   \end{enumerate}
 \end{proof}
 
-La preuve pour \Ax{D} diffère des autres cas : elle n'utilise
-aucune propriété de l'attribution~$V$. Nous avons en effet montré
-que, si $\mSat{M}{\Ax{D}}$, alors la relation
-du modèle~$\mModel{M}$ est sérielle. \Ax{D} caractérise donc
-également les \emph{modèles} sériels, et pas seulement les cadres
-sériels.
+On remarquera une différence entre la preuve pour \Ax{D} et les autres
+cas : il n'y est fait aucune mention de la valuation~$V$. Nous avons en effet montré
+que, si $\mSat{M}{\Ax{D}}$, alors $\mModel{M}$ est sériel.
+\Ax{D} définit donc la classe des \emph{modèles} sériels, et pas seulement
+des cadres.
 
 \begin{cor}\ollabel{prop:D-serial}
   Tout modèle dans lequel \Ax{D} est vraie est sériel.
@@ -148,7 +147,7 @@ Montrez que, si une !!{formula} indiquée à droite dans la
 cadre~$\mModel{F}$, alors $\mModel{F}$ possède la propriété
 correspondante indiquée à gauche. Pour cela, considérez un
 cadre qui ne possède \emph{pas} cette propriété et
-choisissez une attribution~$V$ telle que la !!{formula}
+définissez un~$V$ convenable tel que la !!{formula}
 correspondante soit fausse en un monde.
 \end{prob}
 
@@ -172,7 +171,7 @@ Les relations logiques entre propriétés de $R$ se reflètent
 généralement dans les relations entre les !!{formula}s qui
 les définissent. Par exemple, toute relation réflexive est
 sérielle : si \Ax{T} est valide dans un cadre, \Ax{D} y est
-donc valide aussi. (Il ne s'agit \emph{pas} ici d'une relation
+donc valide aussi. (Notons qu'il ne s'agit \emph{pas} ici d'une relation
 de conséquence logique entre ces formules : il peut arriver que
 $\mSat{M}{\Ax{T}}[w]$ sans que
 $\mSat{M}{\Ax{D}}[w]$.) Voici quelques

@@ -13,49 +13,50 @@
 Une \emph{logique abstraite} est une paire
 $\tuple{L,\models_L}$, où~$L$ associe
 à chaque !!{language}~$\Lang{L}$ un
-ensemble $L(\Lang{L})$ d'énoncés,
+ensemble $L(\Lang{L})$ d'!!{sentence}s,
 et où~$\models_L$ est une relation
-de satisfaction entre les
-!!{structure}s de~$\Lang{L}$ et les
-éléments de~$L(\Lang{L})$.
+entre les !!{structure}s pour le
+!!{language}~$\Lang{L}$ et les
+!!{element}s de~$L(\Lang{L})$.
 En particulier, $\tuple{F,\models}$
 désigne la logique ordinaire du premier
 ordre, c'est-à-dire que $F$ est la fonction
 qui associe au !!{language}~$\Lang{L}$
 l'ensemble des !!{sentence}s du premier ordre
 construits à partir des constantes de~$\Lang{L}$, et
-$\models$ est leur relation habituelle
-de satisfaction.
+$\models$ est la relation de satisfaction
+de la logique du premier ordre.
 \end{defn}
 
-Nous conservons la notion de
-!!{structure} d'un !!{language} du
-premier ordre. En revanche, nous
-n'imposons ni que les énoncés de
-$L(\Lang{L})$ soient construits
-de la manière habituelle à partir
-des symboles de~$\Lang{L}$, ni
-que la relation $\models_L$ soit définie
-récursivement comme au premier ordre.
-Cette définition générale admet,
-par exemple, le cas où les !!{sentence}s de
+Remarquons que nous employons toujours
+la même notion de !!{structure} pour un
+!!{language} donné qu'en logique du premier
+ordre, mais nous ne présupposons ni que
+les !!{sentence}s soient construits à partir
+des symboles de base de~$\Lang{L}$ de la
+manière habituelle, ni que la relation
+$\models_L$ soit définie récursivement de
+la même manière qu'en logique du premier ordre.
+Ainsi, par exemple, la définition, étant tout
+à fait générale, vise à couvrir le cas où les !!{sentence}s de
 $\tuple{L,\models_L}$ contiennent des
 conjonctions ou disjonctions infinies, des
 quantificateurs autres que~$\lexists$
 et~$\lforall$ (comme « il existe
 une infinité de~$x$ tels que… »),
-ou encore des préfixes infinis de
-quantificateurs. Pour distinguer
-ces énoncés des formules ordinaires,
-nous utilisons les !!{variable}s $!E$, $!F$,~\dots
-pour les désigner, et nous réservons
-$!A$, $!B$,~\dots aux !!{formula}s du
-premier ordre.
+ou peut-être des préfixes infinis de
+quantificateurs. Pour souligner que les
+« !!{sentence}s » de $L(\Lang{L})$ ne sont pas
+nécessairement des !!{sentence}s ordinaires de la logique
+du premier ordre, nous utilisons dans ce chapitre
+les !!{variable}s $!E$, $!F$,~\dots pour les
+désigner, et nous réservons $!A$, $!B$,~\dots
+aux !!{formula}s ordinaires du premier ordre.
 
 \begin{defn}
 Notons $\Mod(L){!E}$ la classe
 $\Setabs{\Struct{M}}{\Struct{M}\models_L !E}$.
-Lorsque le langage doit être précisé,
+Lorsque le !!{language} doit être précisé,
 écrivons $\Mod[L](L){!E}$.
 Deux !!{structure}s $\Struct{M}$ et
 $\Struct{N}$ de~$\Lang{L}$ sont
@@ -63,7 +64,7 @@ $\Struct{N}$ de~$\Lang{L}$ sont
 dans} $\tuple{L,\models_L}$,
 ce que l'on note
 $\Struct{M}\elemequiv[L]\Struct{N}$,
-si les mêmes énoncés de
+si les mêmes !!{sentence}s de
 $L(\Lang{L})$ sont vrais dans
 l'une et dans l'autre.
 \end{defn}
@@ -88,11 +89,11 @@ les propriétés suivantes :
   $\Struct{N}$ ont le même réduit à
   $\Lang{L'}$, alors $\Struct{M} \models_L !E$
   si et seulement si $\Struct{N} \models_L !E$.
-\item (\emph{Invariance par
-  isomorphisme}) Si
+\item (\emph{Propriété
+  d'isomorphisme}) Si
   $\Struct{M}\models_L !E$ et
   $\Struct{M}\simeq\Struct{N}$,
-  alors $\Struct{N}\models_L !E$.
+  alors aussi $\Struct{N}\models_L !E$.
 \item (\emph{Propriété de renommage})
   La relation $\models_L$ est préservée par
   renommage : si le !!{language} $\Lang{L}'$
@@ -160,8 +161,8 @@ que l'on note
 $\tuple{L_1,\models_{L_1}}
 \leq\tuple{L_2,\models_{L_2}}$,
 si, pour tout !!{language}~$\Lang{L}$
-et tout $!E\in L_1(\Lang{L})$,
-il existe $!F\in L_2(\Lang{L})$
+et tout !!{sentence} $!E\in L_1(\Lang{L})$,
+il existe !!a{sentence} $!F\in L_2(\Lang{L})$
 tel que
 $\Mod[L](L_1){!E}=
 \Mod[L](L_2){!F}$.
@@ -173,14 +174,13 @@ et $\tuple{L_2, \models_{L_2}} \leq \tuple{L_1, \models_{L_1}}$.
 \end{defn}
 
 \begin{rem}
-La logique du premier ordre
-$\tuple{F,\models}$ est normale.
-Les propriétés ci-dessus sont
-pour l'essentiel immédiates dans
-ce cas. La dépendance finie tient
-au fait que la vérité d'un énoncé
-ne dépend que de l'interprétation
-de ses symboles. La relativisation d'un !!{sentence}
+La logique du premier ordre, c'est-à-dire
+la logique abstraite $\tuple{F,\models}$, est normale.
+En fait, les propriétés ci-dessus sont
+pour l'essentiel immédiates pour la
+logique du premier ordre. Remarquons seulement
+que la propriété d'expansion se ramène
+à l'extensionnalité, et que la relativisation d'un !!{sentence}
 $!E$ à $\Atom{R}{x, c_1, \dots, c_n}$
 s'obtient en remplaçant chaque
 !!{subformula} $\lforall[x][!F]$ par
@@ -190,10 +190,10 @@ est normale, alors
 $\tuple{F, \models} \leq \tuple{L, \models_{L}}$,
 comme on peut le montrer par récurrence sur
 les !!{formula}s du premier ordre.
-On peut donc, à équivalence
-sémantique près, représenter
-tout énoncé du premier ordre
-dans chaque logique normale.
+Par conséquent, sans perte de
+généralité, nous pouvons supposer
+que tout !!{sentence} du premier ordre
+appartient à toute logique normale.
 \end{rem}
 
 \end{document}

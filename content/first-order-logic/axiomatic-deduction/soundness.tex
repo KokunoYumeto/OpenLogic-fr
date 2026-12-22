@@ -15,8 +15,8 @@
 \begin{explain}
 Un système de !!{derivation}, tel que la déduction axiomatique, est
 \emph{correct} s'il ne permet pas de !!{derive} des résultats qui ne
-valent pas réellement. La correction constitue ainsi une garantie de
-fiabilité pour les systèmes de !!{derivation}. Selon la propriété de
+valent pas réellement. La correction constitue ainsi une sorte de propriété de sûreté garantie
+pour les systèmes de !!{derivation}. Selon la propriété de
 théorie de la démonstration considérée, nous voulons notamment savoir
 que :
 \begin{enumerate}
@@ -26,7 +26,7 @@ que :
 \item si un ensemble de !!{formula}s~$\Gamma$ est incohérent, il est
   insatisfaisable.
 \end{enumerate}
-Ces propriétés sont essentielles pour un système de !!{derivation}.
+Ce sont des propriétés importantes d'un système de !!{derivation}.
 Si l'une d'elles était en défaut, le système serait défectueux : il
 permettrait de !!{derive} trop de résultats. Il est donc primordial
 d'établir la correction d'un système de !!{derivation}.
@@ -50,8 +50,8 @@ Si $!A$ est un axiome, alors
   la \olref[syn][ext]{prop:ext-formulas},
   $\Sat{M}{\Subst{!A}{t}{x}}[s]$. Cela montre que
   $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$.}
-  {Pour chaque axiome, sa table de vérité vérifie qu'il s'agit d'une
-  tautologie.}
+  {Dressez la table de vérité de chaque axiome pour vérifier que ce
+  sont des tautologies.}
 \end{proof}
 
 \begin{thm}[Correction]

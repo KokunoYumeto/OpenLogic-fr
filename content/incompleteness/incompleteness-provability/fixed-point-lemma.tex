@@ -21,26 +21,28 @@ la phrase du menteur, nous voudrions que $!A$ soit
 selon lequel $\Gn{!A}$ est le numéro de Gödel d'un
 !!{sentence} faux. Pour saisir l'idée de la preuve,
 comparons-la à la paraphrase informelle de~$!A$
-donnée par Quine : « donne une phrase fausse quand on
-le fait précéder de sa propre citation » donne une
+donnée par Quine : « “donne une phrase fausse quand on
+le fait précéder de sa propre citation” donne une
 phrase fausse quand on le fait précéder de sa propre
-citation. On peut appeler \emph{diagonalisation}
+citation ». On peut appeler \emph{diagonalisation}
 l'opération qui consiste à placer devant une
 expression sa propre citation pour former un
 !!{sentence}, et appeler le résultat sa diagonalisée.
 Ainsi, la diagonalisée de « donne une phrase fausse
 quand on le fait précéder de sa propre citation »
-est précisément la phrase de Quine. Remarquons que
-celle-ci n'est pas la diagonalisée de « donne une
+est « “donne une phrase fausse quand on le fait précéder
+de sa propre citation” donne une phrase fausse quand on le
+fait précéder de sa propre citation ». Remarquons maintenant que
+la phrase du menteur de Quine n'est pas la diagonalisée de « donne une
 phrase fausse », mais de « donne une phrase fausse
 quand on le fait précéder de sa propre citation ».
-La propriété que l'on diagonalise fait donc
-elle-même intervenir la diagonalisation.
+La propriété que l'on diagonalise pour obtenir la phrase du menteur fait donc
+elle-même intervenir la diagonalisation !{}
 
 Dans le langage de l'arithmétique, nous formons
 la citation d'une !!{formula} à une variable libre
 en calculant son numéro de Gödel, puis en substituant
-à la variable libre le numéral de ce nombre. La
+à la variable libre le numéral standard de ce nombre. La
 diagonalisée de~$!E(x)$ est $!E(\num{n})$, où
 $n=\Gn{!E(x)}$. Désormais, abrégeons
 $\num{\Gn{!E(x)}}$ en $\gn{!E(x)}$. Si $!B(x)$
@@ -57,7 +59,7 @@ $!B(\Obj{diag}(x))$. La phrase du menteur de Quine
 serait alors sa diagonalisée, à savoir
 $!E(\gn{!E(x)})$, ou encore
 $!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))$.
-La construction fonctionnerait pour toute autre
+Bien entendu, la même construction fonctionnerait pour toute autre
 propriété~$!B(x)$. Pour le théorème d'incomplétude,
 nous choisirons $!B(x)$ pour exprimer « $x$ n'est
 pas !!{derivable} dans~$\Th{T}$ ». Alors $!E(x)$
@@ -66,7 +68,7 @@ exprimera « donne un !!{sentence} non
 le numéro de Gödel de sa diagonalisée ».
 
 Pour formaliser ce raisonnement dans~$\Th{T}$,
-il faut représenter la fonction~$\fn{diag}$.
+il faut trouver un moyen de formaliser~$\fn{diag}$.
 La fonction $\fn{diag}(n)$ est calculable, et même récursive primitive :
 si $n$ est le numéro de Gödel d'une !!{formula}~$!E(x)$, alors
 $\fn{diag}(n)$ renvoie le numéro de Gödel de~$!E(\gn{!E(x)})$.
@@ -82,11 +84,11 @@ Observons que
 \Gn{!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))} \\
 & = \Gn{!A}.
 \end{align*}
-Si $\Th{T}$ peut démontrer
+Si $\Th{T}$ peut !!{derive}
 \[
 \Obj{diag}(\gn{!B(\Obj{diag}(x))})=\gn{!A},
 \]
-elle peut aussi démontrer
+elle peut !!{derive}
 $!B(\Obj{diag}(\gn{!B(\Obj{diag}(x))}))
 \liff !B(\gn{!A})$. Or, par définition, le membre
 de gauche est~$!A$.
@@ -94,13 +96,13 @@ de gauche est~$!A$.
 Bien entendu, $\Obj{diag}$ n'est généralement pas
 un symbole de fonction du langage de~$\Th{T}$,
 et certainement pas de celui de~$\Th{Q}$.
-Mais $\fn{diag}$ étant calculable, une
-!!{formula}~$!D_{\fn{diag}}(x,y)$ la représente
-dans~$\Th{Q}$. Au lieu d'écrire
+Mais $\fn{diag}$ étant calculable, elle est
+\emph{représentable} dans~$\Th{Q}$ par une
+!!{formula}~$!D_{\fn{diag}}(x,y)$. Au lieu d'écrire
 $!B(\Obj{diag}(x))$, nous pouvons donc écrire
 $\lexists[y][(!D_{\fn{diag}}(x,y)\land !B(y))]$.
 Le reste de la preuve esquissée fonctionne alors,
-et fonctionne déjà dans~$\Th{Q}$.
+et en fait fonctionne déjà dans~$\Th{Q}$.
 \end{explain}
 
 \begin{lem}
@@ -118,7 +120,7 @@ $!E(\gn{!E(x)})$.
 
 Puisque $!D_{\fn{diag}}$ représente $\fn{diag}$ et
 que $\fn{diag}(\Gn{!E(x)})=\Gn{!A}$, $\Th{Q}$
-peut démontrer
+peut !!{derive}
 \begin{align}
   & !D_{\fn{diag}}(\gn{!E(x)},\gn{!A})
     \ollabel{repdiag1} \\
@@ -127,7 +129,7 @@ peut démontrer
 \end{align}
 Montrons que $\Th{Q}\Proves !A\liff !B(\gn{!A})$.
 Nous raisonnerons informellement, en n'utilisant que
-la logique et les faits démontrables dans~$\Th{Q}$.
+la logique et les faits !!{derivable}s dans~$\Th{Q}$.
 
 Supposons d'abord~$!A$, soit $!E(\gn{!E(x)})$.
 Par définition de~$!E(x)$, $!E(\gn{!E(x)})$ est simplement
@@ -139,8 +141,8 @@ Prenons un tel~$y$. Puisque $!D_{\fn{diag}}(\gn{!E(x)},y)$,
 l'\olref{repdiag2} donne $y=\gn{!A}$.
 De $!B(y)$, nous déduisons donc $!B(\gn{!A})$.
 
-Supposons maintenant $!B(\gn{!A})$. La première
-formule ci-dessus (\olref{repdiag1}) donne
+Supposons maintenant $!B(\gn{!A})$. D'après
+l'\olref{repdiag1}, nous avons
 \begin{align*}
 & !D_{\fn{diag}}(\gn{!E(x)},\gn{!A})
   \land !B(\gn{!A}).
@@ -148,16 +150,16 @@ formule ci-dessus (\olref{repdiag1}) donne
 & \lexists[y][(!D_{\fn{diag}}(\gn{!E(x)},y)
   \land !B(y))].
 \end{align*}
-Mais c'est $!E(\gn{!E(x)})$, c'est-à-dire~$!A$.
+Mais c'est précisément $!E(\gn{!E(x)})$, c'est-à-dire~$!A$.
 \end{proof}
 
 \begin{digress}
 Comparez cette preuve à celle du lemme du point
-fixe en théorie de la calculabilité. Ici, nous
-définissons un \emph{énoncé} à partir de lui-même,
-alors que, là, nous définissions une \emph{fonction}
-à partir d'elle-même. Hormis cette différence,
-l'idée est la même.
+fixe en théorie de la calculabilité. La différence est qu'ici nous
+voulons définir un \emph{énoncé} à partir de lui-même,
+alors que là nous voulions définir une \emph{fonction}
+à partir d'elle-même; cette différence mise à part,
+c'est vraiment la même idée.
 \end{digress}
 
 \begin{prob}

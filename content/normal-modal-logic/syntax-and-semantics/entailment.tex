@@ -12,9 +12,9 @@
   La notion de vérité en un monde permet de définir une relation
   de conséquence logique entre !!{formula}s. Une !!{formula}~$!B$
   entraîne~$!A$ si et seulement si, chaque fois que $!B$ est vraie,
-  $!A$ l'est aussi. « Chaque fois » signifie ici : quel que soit
-  le modèle considéré et quel que soit le monde considéré dans ce
-  modèle.
+  $!A$ l'est aussi. « Chaque fois » signifie ici à la fois « quel que soit
+  le modèle considéré » et « quel que soit le monde considéré dans ce
+  modèle ».
 \end{explain}
 
 \begin{defn}
@@ -30,9 +30,9 @@
 \begin{ex}
   Pour montrer qu'une !!{formula} en entraîne une autre, il faut
   raisonner sur tous les modèles à partir de la définition de
-  $\mSat{M}{}[w]$. Montrons par exemple que
-  $p \lif \Diamond p \Entails \Box\lnot p \lif \lnot p$.
-  Soient un modèle $\mModel{M} = \tuple{W, R,
+  $\mSat{M}{}[w]$. Par exemple, pour montrer que
+  $p \lif \Diamond p \Entails \Box\lnot p \lif \lnot p$, nous pourrions raisonner ainsi :
+  soient un modèle $\mModel{M} = \tuple{W, R,
     V}$ et un monde $w \in W$, et supposons
   $\mSat{M}{p \lif \Diamond p}[w]$. Il faut établir
   $\mSat{M}{\Box\lnot p \lif \lnot p}[w]$. Supposons le contraire.

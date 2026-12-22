@@ -12,10 +12,10 @@
 \begin{explain}
 Nous savons maintenant qu'au moins un ensemble,
 $K_0$, est effectivement énumérable sans être
-calculable. Il en existe d'autres. La méthode des
-réductions permet de montrer que d'autres ensembles
-ont ces propriétés, sans reprendre chaque fois
-les définitions de départ.
+calculable. Il devrait être clair qu'il en existe
+d'autres. La méthode des réductions fournit un moyen
+puissant de montrer que d'autres ensembles ont ces
+propriétés, sans reprendre chaque fois les définitions de départ.
 
 De façon générale, une « réduction » de l'ensemble
 $A$ à l'ensemble~$B$ transforme une réponse à la
@@ -47,7 +47,7 @@ soit $K_0 = \Setabs{\tuple{x,e}}{x \in W_e}$.
 De toute preuve de la non-calculabilité de~$K$,
 on déduit facilement celle de~$K_0$ : si $K_0$
 était calculable, on pourrait décider si
-!!a{element}~$x$ appartient à~$K$ en demandant
+!!a{element}~$x$ appartient à~$K$ simplement en demandant
 si la paire $\tuple{x,x}$ appartient à~$K_0$.
 La fonction~$f$ qui envoie $x$ sur
 $\tuple{x, x}$ est un exemple de \emph{réduction}
@@ -57,7 +57,7 @@ de $K$ à~$K_0$.
 \begin{defn}
 Soient $A$ et~$B$ des ensembles d'entiers naturels.
 Une fonction calculable $f\colon\Nat\to\Nat$ est une
-\emph{réduction many-one} de $A$ à~$B$ si, pour tout
+\emph{réduction many-one} de $A$ à~$B$ si et seulement si, pour tout
 entier naturel~$x$,
 \[
 x \in A \quad \text{si et seulement si} \quad f(x) \in B.
@@ -72,7 +72,7 @@ $A\equiv_m B$.
 
 Si la fonction~$f$ de cette définition est en outre
 injective, on parle de \emph{réduction injective}
-(ou « one-one ») de $A$ à~$B$. La plupart des
+de $A$ à~$B$. La plupart des
 réductions données ci-dessous possèdent cette
 propriété plus forte, que nous n'utiliserons pas.
 

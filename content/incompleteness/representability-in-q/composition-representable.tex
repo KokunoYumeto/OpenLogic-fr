@@ -21,11 +21,11 @@ Il faut trouver une !!{formula}~$!A_h$ qui représente~$h$.
 Commençons par le cas simple où toutes les fonctions sont à $1$ place :
 $h(x)=f(g(x))$. Si $!A_f(y,z)$ représente~$f$ et si $!A_g(x,y)$
 représente~$g$, nous cherchons une !!{formula}~$!A_h(x,z)$
-représentant~$h$. Or $h(x)=z$ si et seulement s'il existe un~$y$
+représentant~$h$. Notons que $h(x)=z$ si et seulement s'il existe un~$y$
 tel que $z=f(y)$ et $y=g(x)$. (Si $h(x)=z$, alors $g(x)$ est un tel~$y$;
 si un tel $y$ existe, alors puisque $y=g(x)$ et $z=f(y)$, on a
-$z=f(g(x))$.) La !!{formula}
-$\lexists[y][(!A_g(x,y)\land !A_f(y,z))]$ est donc une candidate
+$z=f(g(x))$.) Cela suggère que la !!{formula}
+$\lexists[y][(!A_g(x,y)\land !A_f(y,z))]$ est une bonne candidate
 naturelle pour~$!A_h(x,z)$. Il reste à vérifier que $\Th{Q}$
 démontre les !!{formula}s requises.
 
@@ -62,7 +62,7 @@ Alors
   \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])]
   \intertext{puisque $!A_g$ représente~$g$, et}
   \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])]
-  \intertext{puisque $!A_f$ représente~$f$. Les règles logiques donnent alors}
+  \intertext{puisque $!A_f$ représente~$f$. Un peu de logique suffit pour montrer qu'on a aussi}
   \Th{Q} & \Proves \lforall[z][(\lexists[y][(!A_g(\num{n}, y) \land
       !A_f(y, z))] \lif \eq[z][\num{m}])].
 \end{align*}

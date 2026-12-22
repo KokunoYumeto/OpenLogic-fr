@@ -12,14 +12,14 @@
 
 Les coupures de \Log{N1i} sont des segments qui se
 terminent par la prémisse majeure d'une règle
-d'élimination. Une étape de la démonstration de
-normalisation consiste à raccourcir les coupures
-maximales, afin de diminuer la longueur de coupure
+d'!!{elimination}. L'un des cas de la démonstration de
+normalisation consiste à réduire la longueur des coupures
+maximales, et avec elle la longueur de coupure
 de la !!{proof}. Une coupure de longueur~$>1$
-peut se terminer de différentes façons :
-sa dernière occurrence~$!A$ provient de (\Elim{\lor}
-ou \Elim{\lexists}), puis sert de prémisse
-majeure à une autre élimination.
+peut se terminer de nombreuses façons, selon que
+la dernière occurrence de !!{formula}~$!A$ de la coupure est la conclusion de (\Elim{\lor}
+ou de \Elim{\lexists}), et selon l'inférence
+d'!!{elimination} dont elle est la prémisse majeure.
 
 Par exemple, si les deux règles sont \Elim{\lor}
 et \Elim{\land}, on a $!A \ident !B \lor !C$,
@@ -46,10 +46,10 @@ l'occurrence inférieure de~$!B \land !C$.
 L'avant-dernière occurrence~$!A_{n-1}$ est une
 des prémisses mineures de cette règle.
 
-Pour raccourcir la coupure, nous pouvons
-\emph{permuter} les deux éliminations :
-nous remplaçons la sous-preuve~$\delta_1$
-de~$\delta$ par
+Pour réduire la longueur de cette coupure, nous pouvons échanger l'ordre
+(« permuter ») des inférences \Elim{\lor} et \Elim{\land}.
+Autrement dit, nous remplaçons la sous-preuve~$\delta_1$
+de~$\delta$ par ce qui suit :
 \[
 \AxiomC{}
 \RightLabel{$\delta_2$}
@@ -71,8 +71,8 @@ de~$\delta$ par
 Les coupures qui se terminaient à la prémisse
 de \Elim{\land} au-dessous de \Elim{\lor}
 se terminent désormais à la prémisse d'une
-des deux projections situées au-dessus de
-ses prémisses mineures, c'est-à-dire que la longueur de chacune
+des inférences \Elim{\land} situées au-dessus des
+prémisses mineures de \Elim{\lor}, c'est-à-dire que la longueur de chacune
 a diminué de~$1$.
 
 De plus, toute coupure entièrement contenue dans $\delta_2$,
@@ -93,13 +93,13 @@ La longueur de coupure d'une !!{proof} peut-elle diminuer de plus de~$2$ par
 une seule permutation de ce type ? Le \emph{rang} de coupure peut-il diminuer ?
 \end{prob}
 
-Déplacer une élimination au-dessus d'une
-application de \Elim{\lor} ou de
+Le processus qui consiste à déplacer une règle d'!!{elimination} au-dessus d'une
+règle \Elim{\lor} ou
 \Elim{\lexists} est appelé une
 \emph{conversion par permutation}.
-Quelques schémas figurent dans la
+Les schémas de quelques-unes des paires de règles figurent dans la
 \olref{tab:permutation-conversions}.
-Les autres sont laissés en exercice.
+(Les autres sont laissés en exercice.)
 
 % \begin{table}
 % \begin{multline*}
@@ -334,8 +334,8 @@ elle respecte les conditions sur les
 constantes propres.
 \end{prob}
 
-Il faut également vérifier qu'une permutation
-respecte les conditions de fraîcheur.
+Nous devons nous assurer qu'en appliquant une conversion par permutation,
+nous ne violons pas une condition de constante propre.
 Considérons
 \[
 \AxiomC{}

@@ -19,18 +19,18 @@ dans~$\delta$, on peut écrire $\delta \Proves \Gamma
 naturelle au moyen de séquents. Chaque séquent indique
 alors les hypothèses ouvertes dont dépend la formule
 à droite : ce sont les hypothèses ouvertes de la
-sous-!!{proof} qui se termine par ce séquent. Cette
-présentation, appelée déduction naturelle avec séquents,
-donne les systèmes \Log{N2c} et~\Log{N2i}.
+sous-!!{proof} qui se termine par ce séquent. C'est la
+déduction naturelle avec séquents, ou déduction naturelle « dans le style
+des séquents », et nous appelons les systèmes obtenus \Log{N2c} et~\Log{N2i}.
 
 Pour rapprocher les présentations \Log{N1} et \Log{N2},
 prenons pour ensembles~$\Gamma$ à gauche des ensembles de
-!!{formula}s étiquetées~$x:!B$. Les règles de \Log{N1}
-n'agissent que sur les !!{formula}s prémisses, c'est-à-dire
-les !!{formula}s finales des sous-!!{proof}s immédiates.
-De même, les formules principales et actives de \Log{N2}
-se trouvent dans le conséquent. À gauche, le \emph{contexte}
-réunit les hypothèses étiquetées encore ouvertes.
+!!{formula}s étiquetées~$x:!B$. Comme les règles de \Log{N1}
+n'agissent que sur les !!{formula}s des prémisses, c'est-à-dire
+les !!{formula}s finales des sous-!!{proof}s immédiates,
+les règles de \Log{N2} n'agissent que sur le conséquent du séquent.
+Nous pouvons donc appeler simplement contexte les formules étiquetées
+à gauche des séquents.
 
 Dans les !!{proof}s de \Log{N2}, les séquents initiaux
 remplacent les hypothèses ; ce sont des axiomes de la forme
@@ -66,7 +66,7 @@ Alors $\Gamma = \{x:!A\}$, et $\Gamma \Sequent !A$ est
 un axiome de \Log{N2c} ou~\Log{N2i}.
 
 Si $n>0$, distinguons les cas selon la dernière inférence
-de~$\delta$. Nous en traitons un ; les autres sont laissés
+de~$\delta$. Nous n'en traitons qu'un ; les autres sont laissés
 en exercice.
 
 Supposons que la dernière inférence soit $\Intro{\lif}$.
@@ -118,9 +118,8 @@ Les cas où $\delta$ se termine par une autre règle sont analogues.
 Si $\delta$ est une !!{proof} de $\Gamma \Sequent !A$
 dans \Log{N2c} (respectivement \Log{N2i}), il existe une
 !!{proof}~$\delta'$ dans \Log{N1c} (respectivement \Log{N1i})
-de !!{formula} finale~$!A$, dont les hypothèses ouvertes
-sont exactement les $!B^x$ correspondant aux
-$x:!B \in \Gamma$.
+de !!{formula} finale~$!A$ et d'hypothèses ouvertes $!B^x$
+pour tout $x:!B \in \Gamma$.
 \end{prop}
 
 \begin{proof}

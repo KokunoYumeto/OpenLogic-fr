@@ -17,8 +17,8 @@ c'est un !!{sentence}~$!G$ tel que
 \Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})
 \liff !G.
 \]
-Il n'est pas démontrable, car si $\Th{T}\Proves !G$,
-(a) par la condition de dérivabilité~(1),
+Il n'est pas !!{derivable}, car si $\Th{T}\Proves !G$,
+(a) par la condition de !!{derivability}~(1),
 $\Th{T}\Proves\OProv[\Th{T}](\gn{!G})$, et
 (b) $\Th{T}\Proves !G$ joint à
 $\Th{T}\Proves\lnot\OProv[\Th{T}](\gn{!G})\liff !G$ donne
@@ -31,13 +31,13 @@ $\OProv[\Th{T}](y)$, c'est-à-dire d'un
 \Th{T}\Proves\OProv[\Th{T}](\gn{!H})
 \liff !H.
 \]
-S'il était démontrable, la condition~(1) donnerait
+S'il était !!{derivable}, la condition~(1) donnerait
 $\Th{T}\Proves\OProv[\Th{T}](\gn{!H})$,
 mais la même conclusion suit si l'on applique le modus ponens à
 l'équivalence ci-dessus. Nous n'obtenons donc pas que $\Th{T}$ est
 incohérente, du moins pas par le même argument que pour
 l'!!{sentence} de Gödel. Cela ne prouve évidemment
-pas que $\Th{T}$ \emph{démontre}~$!H$.
+pas que $\Th{T}$ \emph{!!{derive}s}~$!H$.
 
 Pour avancer, généralisons quelque peu la question.
 Le sens de gauche à droite de l'équivalence du
@@ -46,17 +46,17 @@ $\OProv[\Th{T}](\gn{!H})\lif !H$,
 est une instance d'un schéma général appelé
 \emph{principe de réflexion} :
 $\OProv[\Th{T}](\gn{!A})\lif !A$.
-Ce nom évoque la capacité de~$\Th{T}$ à
-« réfléchir » sur ce qu'elle peut démontrer.
+Il porte ce nom parce qu'il exprime, en un sens, que $\Th{T}$ peut
+« réfléchir » sur ce qu'elle peut !!{derive}.
 En substance, le principe dit : « Si $\Th{T}$
-peut démontrer~$!A$, alors $!A$ est vrai », pour
-tout~$!A$. Toutes ses instances ne sont vraies
-que pour une théorie correcte, ce qui laisse penser
-qu'une théorie ne les démontre pas toutes en
-général. Quelles instances une théorie suffisamment
-forte et satisfaisant les conditions de dérivabilité
-peut-elle donc démontrer? Assurément celles où
-$!A$ est lui-même démontrable. Le résultat suivant
+peut !!{derive}~$!A$, alors $!A$ est vrai », pour
+tout~$!A$. Cela n'est vrai, bien entendu, que pour
+les théories correctes, ce qui laisse penser
+qu'en général une théorie ne !!{derive}s pas toutes ses
+instances. Quelles instances une théorie suffisamment
+forte et satisfaisant les conditions de !!{derivability}
+peut-elle donc !!{derive}? Assurément celles où
+$!A$ est lui-même !!{derivable}. Le résultat suivant
 montre qu'il n'y en a pas d'autres.
 
 \begin{thm}\ollabel{thm:lob}
@@ -64,8 +64,8 @@ Soit $\Th{T}$ une théorie !!{axiomatizable}
 étendant~$\Th{Q}$, et supposons que la
 !!{formula}~$\OProv[\Th{T}](y)$ satisfasse les
 conditions P1--P3 de la \olref[prc]{sec}. Si $\Th{T}$
-démontre $\OProv[\Th{T}](\gn{!A})\lif !A$,
-alors en fait $\Th{T}$ démontre $!A$.
+!!{derive}s $\OProv[\Th{T}](\gn{!A})\lif !A$,
+alors en fait $\Th{T}$ !!{derive}s $!A$.
 \end{thm}
 
 Autrement dit, si $\Th{T}\Proves/ !A$, alors
@@ -105,12 +105,12 @@ précédente.
 \end{explain}
 
 \begin{proof}[Preuve du \olref{thm:lob}]
-Supposons que $!A$ soit un !!{sentence} tel que $\Th{T}$ démontre
+Supposons que $!A$ soit un !!{sentence} tel que $\Th{T}$ !!{derive}s
 $\OProv[\Th{T}](\gn{!A})\lif !A$.
 Soit $!B(y)$ la !!{formula}~$\OProv[\Th{T}](y)\lif !A$, et utilisons
 le lemme du point fixe pour obtenir un !!{sentence}~$!D$
-tel que $\Th{T}$ démontre $!D\liff !B(\gn{!D})$.
-Chacune des lignes suivantes est démontrable
+tel que $\Th{T}$ !!{derive}s $!D\liff !B(\gn{!D})$.
+Alors chacune des lignes suivantes est !!{derivable}
 dans~$\Th{T}$ :
 \begin{align}
   & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
@@ -118,18 +118,18 @@ dans~$\Th{T}$ :
   & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
   & \qquad\text{par l'\olref{L-1}}\notag\\
   & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
-  & \qquad\text{par l'\olref{L-2} et P1}\notag \\
+  & \qquad\text{par l'\olref{L-2} et la condition P1}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
   \ollabel{L-4}\\
-  &\qquad \text{par l'\olref{L-3} et P2}\notag \\
+  &\qquad \text{par l'\olref{L-3} et la condition P2}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
-  &\qquad \text{par l'\olref{L-4} et P2}\notag\\
+  &\qquad \text{par l'\olref{L-4} et de nouveau P2}\notag\\
   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
-  & \qquad\text{par P3}\notag\\
+  & \qquad\text{par la condition de !!{derivability} P3}\notag\\
   & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7}\\
   &\qquad\text{par l'\olref{L-5} et l'\olref{L-6}}\notag\\
   & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
-  &\qquad\text{par hypothèse}\notag\\
+  &\qquad\text{par hypothèse du théorème}\notag\\
   & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
   &\qquad\text{par l'\olref{L-7} et l'\olref{L-8}}\notag\\
   & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
@@ -137,14 +137,14 @@ dans~$\Th{T}$ :
   & !D \ollabel{L-11}\\
   & \qquad\text{par l'\olref{L-9} et l'\olref{L-10}}\notag \\
   & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
-  & \qquad\text{par l'\olref{L-11} et P1}\notag \\
+  & \qquad\text{par l'\olref{L-11} et la condition~P1}\notag \\
   & !A \qquad\qquad\text{par l'\olref{L-9} et l'\olref{L-12}}\notag
 \end{align}
 \end{proof}
 
 Le théorème de Löb donne une courte preuve du
-second théorème d'incomplétude pour les théories
-dont le prédicat de dérivabilité satisfait P1--P3 :
+second théorème d'incomplétude (pour les théories
+ayant un prédicat de !!{derivability} qui satisfait les conditions P1--P3) :
 si $\Th{T}\Proves
 \OProv[\Th{T}](\gn{\lfalse})\lif\lfalse$,
 alors $\Th{T}\Proves\lfalse$.
@@ -152,7 +152,7 @@ Si $\Th{T}$ est cohérente, $\Th{T} \Proves/ \lfalse$.
 Ainsi, $\Th{T} \Proves/ \OProv[\Th{T}](\gn{\lfalse})\lif\lfalse$,
 c'est-à-dire $\Th{T} \Proves/ \OCon[\Th{T}]$.
 Le même théorème montre que le point fixe~$!H$
-de $\OProv[\Th{T}](x)$ est démontrable. En effet,
+de $\OProv[\Th{T}](x)$ est !!{derivable}. En effet,
 \begin{align*}
   \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
   \intertext{et donc, en particulier,}
@@ -163,7 +163,7 @@ Par le théorème de Löb, $\Th{T}\Proves !H$.
 \begin{prob}
 Soit $\Th{T}$ une théorie axiomatisée par un
 ensemble calculable et soit $\OProv[\Th{T}]$
-un prédicat de dérivabilité pour~$\Th{T}$.
+un prédicat de !!{derivability} pour~$\Th{T}$.
 Considérez les quatre énoncés suivants :
 \begin{enumerate}
 \item Si $T \Proves !A$, alors

@@ -13,9 +13,9 @@
 \begin{editorial}
   Cette section démontre la non-dénombrabilité de $\Bin^\omega$
   et de $\Pow{\Nat}$ à partir des définitions de la
-  \olref[enm-alt]{sec}. Pour énumérer un ensemble infini, on
-  demande donc une bijection avec~$\Nat$, au lieu d'une
-  surjection de $\PosInt$ sur cet ensemble.
+  \olref[enm-alt]{sec}, c'est-à-dire en demandant une
+  bijection avec~$\Nat$ au lieu d'une
+  surjection de $\PosInt$.
 \end{editorial}
 
 \begin{explain}
@@ -27,26 +27,26 @@ L'ensemble $\Nat$ des entiers naturels est infini et manifestement
 Cela peut surprendre. Après tout, dire que $A$ est
 !!{nonenumerable} signifie qu'il n'existe \emph{aucune}
 !!{bijection} $f\colon \Nat \to A$ ; autrement dit, aucune
-fonction qui associe les éléments, en nombre infini, de~$\Nat$ à~$A$
-n'épuise tous les éléments de~$A$. Ainsi, si $A$ est !!{nonenumerable},
-il y a « davantage » d'éléments de~$A$ que d'entiers naturels.
+fonction qui associe les !!{element}s, en nombre infini, de~$\Nat$ à~$A$
+n'épuise tout~$A$. Ainsi, si $A$ est !!{nonenumerable},
+il y a « davantage » d'!!{element}s de~$A$ que d'entiers naturels.
 
 Pour prouver qu'un ensemble est !!{nonenumerable}, il faut
 montrer qu'aucune !!{bijection} appropriée ne peut exister. La meilleure
-méthode consiste à montrer que toute tentative d'énumération d'éléments
-de~$A$ omet nécessairement au moins un élément : cela montre qu'aucune
+méthode consiste à montrer que toute tentative d'énumération d'!!{element}s
+de~$A$ omet nécessairement au moins un !!{element} : cela montre qu'aucune
 fonction $f\colon \Nat \to A$ n'est !!{surjective}.
-Une stratégie générale est la \emph{méthode diagonale} de Cantor.
-Étant donnée une liste d'éléments de $A$, par exemple $x_1$, $x_2$,
-\dots, on construit un autre élément de~$A$ qui, par sa construction
+Et une stratégie générale pour l'établir est la \emph{méthode diagonale} de Cantor.
+Étant donnée une liste d'!!{element}s de $A$, par exemple $x_1$, $x_2$,
+\dots, on construit un autre !!{element} de~$A$ qui, par sa construction
 même, ne peut pas figurer dans cette liste.
 
 Un exemple permettra de mieux comprendre l'argument. Prenons
 l'ensemble~$\Bin^\omega$ de toutes les suites infinies de $0$ et
-de $1$. Le symbole $\Bin$ évoque le mot « binaire » ; on peut
-simplement y voir l'ensemble à deux éléments $\{0,1\}$.
+de $1$. (Le symbole $\Bin$ évoque le mot « binaire » ; on peut
+simplement y voir l'ensemble à deux éléments $\{0,1\}$.)
 \oliflabeldef{sth:card-arithmetic:opps:sec}{\footnote{Plus
-précisément, $\Bin^\omega$ est l'ensemble de toutes les suites
+exactement, nous devrions stipuler que $\Bin^\omega$ est l'ensemble de toutes les suites
 de $0$ et de $1$ indexées par $\omega$, c'est-à-dire l'ensemble
 $\funfromto{\omega}{\{0,1\}}$. Le sens de cette notation sera
 précisé à la \olref[sth][card-arithmetic][opps]{sec}.
@@ -84,8 +84,8 @@ occupe la ligne d'indice $n$ et la colonne d'indice $m$.
 Construisons une suite infinie $d$ de $0$ et de $1$ qui ne figure
 pas dans cette liste. Pour cela, précisons chacun de ses termes,
 c'est-à-dire $d(n)$ pour tout $n \in \Nat$. Intuitivement, on
-parcourt la diagonale du tableau, d'où le nom de « méthode
-diagonale », puis on remplace chaque $1$ par un $0$ et chaque $1$
+parcourt la diagonale du tableau (d'où le nom de « méthode
+diagonale »), puis on remplace chaque $1$ par un $0$ et chaque $1$
 par un~$0$. Plus formellement, $d(n)$ vaut $0$ ou $1$ selon que le
 $n$-ième terme de la diagonale, $s_n(n)$, vaut $1$ ou $0$ :
 \[
@@ -102,7 +102,7 @@ $n$. Ainsi, $d \neq s_n$ pour tout $n\in \Nat$, et $d$ ne
 peut pas figurer dans la liste $s_0$, $s_1$, $s_2$, \dots
 
 Nous avons montré, pour une énumération quelconque d'une partie de
-$\Bin^\omega$, qu'elle omet un élément de~$\Bin^\omega$.
+$\Bin^\omega$, qu'elle omet un !!{element} de~$\Bin^\omega$.
 Il n'existe donc aucune énumération de l'ensemble $\Bin^\omega$,
 c'est-à-dire que $\Bin^\omega$ est !!{nonenumerable}.
 \end{proof}
@@ -110,7 +110,7 @@ c'est-à-dire que $\Bin^\omega$ est !!{nonenumerable}.
 \begin{explain}
 Cette méthode de preuve s'appelle « diagonalisation », car elle
 utilise la diagonale du tableau pour définir~$d$. Une diagonalisation
-ne nécessite toutefois pas toujours un tableau. On peut montrer
+ne nécessite toutefois pas toujours un tableau. En effet, on peut montrer
 qu'un ensemble est !!{nonenumerable} par une idée semblable,
 même sans tableau ni diagonale représentée. Le résultat suivant
 en donne un exemple.
@@ -137,9 +137,9 @@ $n\notin N_n$, donc $D \neq N_n$ pour tout $n \in \Nat$.
 
 \begin{explain}
 La preuve précédente ne mentionne pas de diagonale. On peut
-néanmoins en faire apparaître une en représentant les ensembles
-$N_0$, $N_1$, \dots{} dans un tableau, où l'on écrit $N_n$ sur la ligne d'indice $n$
-on inscrit $m$ dans la colonne d'indice $m$ si et seulement si
+néanmoins considérer qu'elle en fait intervenir une si on se la représente ainsi : imaginons les ensembles
+$N_0$, $N_1$, \dots{} écrits dans un tableau, où l'on écrit $N_n$ sur la ligne d'indice $n$
+en inscrivant $m$ dans la colonne d'indice $m$ si et seulement si
 $m \in N_n$. Par exemple, si les quatre premiers ensembles sont
 $\{0,1,2,\dots\}$, $\{1, 3, 5, \dots\}$, $\{0,1,4\}$ et
 $\{2,3,4,\dots\}$, le tableau commence ainsi :

@@ -24,8 +24,8 @@
   $\Value{t}{M(\Gamma^*)}=t$. Attribuons aux !!{predicate}s des
   extensions telles qu'un !!{sentence} atomique soit vrai dans
   $\Struct{M(\Gamma^*)}$ si et seulement s'il appartient à
-  $\Gamma^*$. Ainsi, les !!{sentence}s atomiques de~$\Gamma^*$
-  seront vrais dans $\Struct{M(\Gamma^*)}$. Les autres le seront grâce à la
+  $\Gamma^*$. Cela rend évidemment vrais tous les !!{sentence}s atomiques de~$\Gamma^*$
+  dans $\Struct{M(\Gamma^*)}$. Les autres le seront grâce à la
   cohérence, à la complétude et à la saturation de~$\Gamma^*$.}{Nous
   pouvons maintenant définir !!a{valuation} qui rend vraies toutes
   les !!{formula}s~$!A\in\Gamma$. Appliquons d'abord le lemme de
@@ -107,13 +107,13 @@ L'égalité vaut donc pour tout terme clos~$t$.
   \iftag{prvAll}{Une !!{structure}~$\Struct{M}$ peut rendre vraies
     toutes les instances~$!A(t)$ d'un !!{sentence} universel
     $\lforall[x][!A(x)]$ sans rendre vrai~$\lforall[x][!A(x)]$.}{}
-  En général, tout !!{element} du !!{domain}~$\Domain{M}$ n'est pas
+  Cela tient au fait qu'en général, tout !!{element} du !!{domain}~$\Domain{M}$ n'est pas
   nécessairement la valeur d'un terme clos ($\Struct{M}$ peut ne pas
   être couverte). C'est pourquoi la relation de
   satisfaction est définie à l'aide d'assignations aux variables.
-  Dans le modèle des termes~$\Struct{M(\Gamma^*)}$, cependant, chaque
-  !!{element} est désigné par un terme clos. Le résultat suivant
-  précise cette propriété.
+  Pour notre modèle des termes~$\Struct{M(\Gamma^*)}$, cependant, ce ne
+  serait pas nécessaire, car il est couvert. C'est le contenu du
+  résultat suivant.
 \end{explain}
 
 \begin{prop}

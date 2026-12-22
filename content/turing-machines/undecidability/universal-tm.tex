@@ -17,8 +17,8 @@ avons également observé que l'ensemble de ces descriptions est
 une application !!{surjective} de~$\Nat$ sur cet ensemble de
 descriptions. Une telle application !!{surjective} peut, par
 exemple, se construire par la méthode en zigzag de Cantor. Elle
-énumère ainsi toutes les descriptions
-de machines de Turing. Si nous fixons une telle énumération, nous pouvons parler de la
+nous donne ainsi un moyen d'énumérer toutes les (descriptions
+de) machines de Turing. Si nous fixons une telle énumération, nous pouvons parler de la
 $1$\textsuperscript{re}, de la $2$\textsuperscript{e}, \dots, de la $e$-ième machine de Turing. Ces
 nombres sont appelés des \emph{indices}. 
 
@@ -38,9 +38,9 @@ machines de Turing de telle manière que l'on puisse calculer effectivement la d
 d'une machine~$M$ à partir de sa description.
 D'après la thèse de Church--Turing, il existe donc une machine
 de Turing qui retrouve la description de la machine de Turing d'indice~$e$
-et l'écrit en sortie sur son ruban. Cette sortie consiste en une
-suite de blocs de symboles~$\TMstroke$, chacun représentant un
-entier positif de la description de~$M_e$.
+et l'écrit en sortie sur son ruban. Cette description serait une
+suite de blocs de symboles~$\TMstroke$ (représentant les
+entiers positifs de la suite qui décrit~$M_e$).
 
 Il devient alors naturel de demander quelles fonctions des indices
 de machines de Turing sont elles-mêmes calculables par de telles
@@ -74,47 +74,47 @@ Produire effectivement~$U$ est pratiquement impossible, car c'est une
 machine extrêmement compliquée. Mais nous pouvons en décrire le
 fonctionnement dans ses grandes lignes, puis invoquer la thèse de
 Church--Turing. Au départ, le ruban de~$U$ porte un bloc de
-$e$ symboles~$\TMstroke$ suivi d'un bloc de $n$ symboles~$\TMstroke$. Elle décode d'abord l'indice~$e$
+$e$ symboles~$\TMstroke$ suivi d'un bloc de $n$ symboles~$\TMstroke$. Elle « décode » d'abord l'indice~$e$
 à droite de l'entrée~$n$.
-Elle obtient une liste d'entiers, c'est-à-dire des blocs de
-symboles~$\TMstroke$ séparés par des~$\TMblank$, qui code
-les instructions de~$M_e$. À droite de la description de~$M_e$,
-$U$ inscrit ensuite le numéro de l'état initial de~$M_e$
-et le nombre~$1$. Ces entiers
-sont, eux aussi, représentés en unaire par des blocs de
-symboles~$\TMstroke$. Puis elle copie l'entrée (bloc de $n$~$\TMstroke$)
-plus à droite, en remplaçant chaque~$\TMstroke$ par un bloc
-de trois symboles~$\TMstroke$ : le code du symbole~$\TMstroke$ est~$3$,
-alors que ceux de~$\TMendtape$ et de~$\TMblank$ sont
-respectivement~$1$ et~$2$. À gauche de cette suite de blocs,
-séparés sur le ruban de~$U$ par des~$\TMblank$, elle inscrit
-un seul~$\TMstroke$, code du marqueur~$\TMendtape$.
+Elle obtient une liste d'entiers (c'est-à-dire des blocs de
+symboles~$\TMstroke$ séparés par des~$\TMblank$) qui décrit
+les instructions de la machine~$M_e$. $U$ inscrit ensuite le numéro de l'état initial de~$M_e$
+et le nombre~$1$ sur le ruban, à droite de la description de~$M_e$. (Là encore, ces entiers
+sont représentés en unaire, par des blocs de
+symboles~$\TMstroke$.) Puis elle copie l'entrée (bloc de $n$~$\TMstroke$)
+vers la droite --- mais en remplaçant chaque~$\TMstroke$ par un bloc
+de trois symboles~$\TMstroke$ (rappelons que le numéro du symbole~$\TMstroke$ est~$3$,
+$1$ étant celui de~$\TMendtape$ et $2$
+celui de~$\TMblank$). À l'extrémité gauche de cette suite de blocs
+(séparés sur le ruban de~$U$ par des symboles~$\TMblank$), elle inscrit
+un seul~$\TMstroke$, le code de~$\TMendtape$.
 
 Le ruban de~$U$ contient alors l'indice~$e$, le nombre~$n$,
-le numéro de l'état initial
-(« état courant »), le nombre~$1$ (« position courante de la
-tête ») et le contenu initial de son « ruban ». Ce dernier
-est une suite de blocs de symboles~$\TMstroke$, séparés par
-des~$\TMblank$, dont les longueurs codent les symboles de~$M_e$. 
+le numéro de code de l'état initial
+(l'« état courant »), le numéro de la position initiale de la tête,~$1$ (la « position courante de la
+tête »), et le contenu initial du « ruban » (une suite de blocs
+de symboles~$\TMstroke$ représentant les numéros de code des symboles
+de~$M_e$ --- les « symboles » --- séparés par
+des~$\TMblank$).
 
 Elle simule alors ce que ferait~$M_e$ lancée sur l'entrée~$n$, par les opérations
 suivantes :
 \begin{enumerate}
-\item relever le nombre~$k$ de la « position courante de la tête »,
-  égal à~$1$ au départ;
+\item relever le nombre~$k$ de la « position courante de la tête »
+  (au départ, c'est~$1$);
 \item atteindre le $k$-ième bloc du « ruban » et lire le « symbole » qui s'y trouve;
 \item\ollabel{find-inst}%
   chercher l'instruction correspondant à l'« état » et au
   « symbole » courants;
 \item revenir au $k$-ième bloc du « ruban » et remplacer le
   « symbole » par le code de celui que~$M_e$ écrirait;
-\item remplacer le numéro de l'« état courant » par celui du
-  nouvel état;
+\item déplacer la tête jusqu'à l'endroit où elle enregistre l'« état » courant et
+  y remplacer le numéro par celui du nouvel état;
 \item se rendre à l'endroit où elle enregistre la « position sur le ruban »
   et effacer un~$\TMstroke$ ou ajouter un~$\TMstroke$ (selon que l'instruction
   prescrit de se déplacer vers la gauche ou vers la droite, respectivement);
-\item recommencer.\footnote{Nous passons ici sur quelques
-  difficultés. Par exemple, lorsque~$U$ augmente le compteur de
+\item recommencer.\footnote{Nous passons ici sur quelques difficultés
+  subtiles. Par exemple, lorsque~$U$ augmente le compteur de
   la « position courante de la tête », elle peut manquer de place
   et devoir décaler tout le « ruban » vers la droite.}
 \end{enumerate}
@@ -134,7 +134,6 @@ Si $U$ rencontre autre chose qu'un bloc de trois~$\TMstroke$ sur le « ruban »,
 elle s'arrête immédiatement. Puisque le ruban de~$U$ ne contient alors pas
 un seul bloc de~$\TMstroke$, sa sortie n'est pas un entier naturel,
 c'est-à-dire que $f(e,n)$ est non définie dans ce cas.
-
 \end{proof}
 
 \end{document}

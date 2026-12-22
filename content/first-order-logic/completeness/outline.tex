@@ -21,7 +21,7 @@ $\Gamma\Entails !A$, alors $\Gamma\Proves !A$ », il n'est pas
 $\Gamma\Proves !A$, il faut trouver !!a{derivation}, et l'hypothèse
 $\Gamma\Entails !A$ ne semble pas nous y aider. Certains systèmes
 permettent de construire directement une telle !!{derivation}, mais
-nous suivrons une autre voie. Reformulons la complétude : « si
+nous suivrons une voie légèrement différente. Le changement de point de vue requis est le suivant : la complétude peut aussi se formuler ainsi : « si
 $\Gamma$ est cohérent, alors il est satisfaisable ». Peut-être
 pourrons-nous utiliser les informations contenues dans~$\Gamma$ et
 sa cohérence pour construire
@@ -39,7 +39,7 @@ $\Atom{P}{a_1,\dots,a_n}$, où les $a_i$ sont des !!{constant}s.}{}
 Il suffit de définir
 \iftag{FOL}{%
   !!a{domain}~$\Domain{M}$ et une interprétation de~$P$ telle que
-  $\Sat{M}{\Atom{P}{a_1,\ldots,a_n}}$. Prenons
+  $\Sat{M}{\Atom{P}{a_1,\ldots,a_n}}$. Ce n'est pas bien difficile : prenons
   $\Domain{M}=\Nat$ et $\Assign{\Obj c_i}{M}=i$. Pour chaque
   $\Atom{P}{a_1,\ldots,a_n}\in\Gamma$, mettons le tuple
   $\tuple{k_1,\dots,k_n}$ dans $\Assign{P}{M}$, où $k_i$ est
@@ -121,14 +121,14 @@ $\Sat{M}{\eq[t][t']}$ si et seulement si
 $\Value{t}{M}=\Value{t'}{M}$. Si la valeur d'un terme~$t$ est
 le terme~$t$ lui-même, la !!{structure} ne rendra vrai aucun
 !!{sentence} de la forme $\eq[t][t']$ à moins que $t$ et $t'$ ne
-soient un seul et même terme. Cela pose problème : presque toute
+soient un seul et même terme. Et, bien sûr, cela pose problème : presque toute
 théorie intéressante dans un langage comportant des !!{function}s a
 des théorèmes de la forme $\eq[t][t']$ où $t$ et $t'$ ne sont pas le
 même terme ; par exemple, en arithmétique, $\eq[(\Obj 0+\Obj 0)][\Obj 0]$.
 Nous modifions donc le domaine de~$\Struct M$ : au lieu d'utiliser des
 termes comme objets dans~$\Domain{M}$, nous utilisons des ensembles de
 termes, chacun contenant tous les termes que les énoncés de~$\Gamma$
-exigent qu'ils aient la même valeur. Si $\Gamma$ est une théorie
+obligent à être égaux. Si $\Gamma$ est une théorie
 arithmétique, l'une de ces classes contiendra par exemple
 $\Obj 0$, $(\Obj 0+\Obj 0)$, $(\Obj 0\times\Obj 0)$, etc. Elle
 sera l'interprétation de~$\Obj 0$ et la valeur de chacun de ses
@@ -141,8 +141,8 @@ ensembles cohérents et !!{complete}s. En particulier, nous montrerons
 qu'un tel ensemble contient $!A\land !B$ si et seulement s'il
 contient à la fois $!A$ et $!B$, qu'il contient $!A\lor !B$ si et
 seulement s'il contient au moins l'une des deux, etc.
-(\olref[ccs]{prop:ccs}).\iftag{FOL}{ Nous définirons ensuite les
-ensembles saturés. Un tel ensemble contient des implications
+(\olref[ccs]{prop:ccs}).\iftag{FOL}{ Nous définirons et étudierons ensuite les
+ensembles d'!!{sentence}s « saturés ». Un tel ensemble contient des implications
 qui relient les !!{sentence}s quantifiés à leurs instances
 (\olref[hen]{defn:henkin-exp}). Nous montrerons que tout ensemble
 cohérent~$\Gamma$ s'étend en un ensemble cohérent et saturé~$\Gamma'$
@@ -152,7 +152,7 @@ il contient
 \iftag{prvEx}{$\lexists[x][!A(x)]$ si et seulement s'il contient
 $!A(t)$ pour un terme clos~$t$}{}\iftag{defEx,defAll}{}{ et
 }\iftag{prvAll}{$\lforall[x][!A(x)]$ si et seulement s'il contient
-$!A(t)$ pour tout terme clos~$t$}{}.
+$!A(t)$ pour tout terme clos~$t$}{}
 (\olref[hen]{prop:saturated-instances}).}{}
 Nous partirons alors de l'ensemble cohérent
 $\iftag{FOL}{\Gamma'}{\Gamma}$,\iftag{FOL}{ déjà saturé,}{} pour

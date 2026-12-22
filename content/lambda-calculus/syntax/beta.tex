@@ -49,7 +49,7 @@ en $Q$ si $P \bred Q$.
 Quand le contexte est clair, nous écrirons
 $\redone$ pour $\bredone$, et $\red$
 pour $\bred$. De manière informelle,
-$M \bred N$ signifie que $M$ peut être
+$M \bred N$ si et seulement si $M$ peut être
 transformé en $N$ par zéro ou plusieurs
 contractions~$\beta$.
 
@@ -100,13 +100,13 @@ Considérons quelques exemples.
 \redone (\lambd[x][zx]) v
 \]
   résulte de la contraction intérieure.
-  Dans ce cas, les deux termes obtenus se
+  Remarquons cependant que, dans ce cas, les deux termes obtenus se
   réduisent ensuite au même terme, $zv$.
 \end{enumerate}
 
 Le résultat commun du dernier exemple n'est
 pas dû au hasard : il illustre une propriété
-profonde du lambda-calcul, dite
+profonde et importante du lambda-calcul, dite
 \emph{propriété de Church--Rosser}.
 
 \begin{digress}
@@ -117,10 +117,10 @@ est la \emph{stratégie naturelle}. Elle
 contracte toujours le rédex le plus à gauche,
 la position d'un rédex étant celle de son
 premier symbole dans le terme. Elle possède
-la propriété suivante : si une stratégie
-quelconque conduit un terme à une forme
-normale, la stratégie naturelle y conduit
-également. Dans la suite, nous l'adopterons
+la propriété utile suivante : un terme peut être
+réduit à une forme normale par une stratégie
+quelconque si et seulement s'il peut l'être par
+la stratégie naturelle. Dans la suite, nous l'adopterons
 sauf indication contraire.
 \end{digress}
 
@@ -147,7 +147,7 @@ les trois suivantes la rendent compatible;
 la dernière y inclut la contraction~$\beta$.
 
 De manière informelle, deux termes sont
-$\beta$-équivalents si l'on peut passer de
+$\beta$-équivalents si et seulement si l'on peut passer de
 l'un à l'autre par zéro ou plusieurs
 contractions~$\beta$, ou «~d'inverses~» de la contraction~$\beta$.
 L'inverse de la contraction~$\beta$ est défini de sorte que $M$ se

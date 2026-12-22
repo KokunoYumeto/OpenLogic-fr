@@ -27,7 +27,7 @@ Supposons $\Gamma$ !!{decidable}. Nous allons montrer que si
 $\Gamma$ !!{represents} toute relation !!{decidable}, elle est
 incohérente.
 
-Les propriétés décidables (relations unaires) sont représentées
+Les propriétés !!{decidable}s (relations unaires) sont représentées
 par des !!{formula}s à une variable libre. Soit
 $!A_0(x)$, $!A_1(x)$, \dots, une énumération calculable de toutes
 ces !!{formula}s. Considérons maintenant l'ensemble $D\subseteq\Nat$ :
@@ -35,7 +35,7 @@ ces !!{formula}s. Considérons maintenant l'ensemble $D\subseteq\Nat$ :
 D = \Setabs{n}{\Gamma \Proves \lnot !A_n(\num{n})}
 \]
 $D$ est !!{decidable} : pour savoir si $n\in D$, nous calculons
-d'abord $!A_n(x)$, puis $\lnot !A_n(\num{n})$. La substitution du
+d'abord $!A_n(x)$, puis $\lnot !A_n(\num{n})$. Évidemment, la substitution du
 terme $\num{n}$ à chaque occurrence libre de~$x$ dans $!A_n(x)$,
 puis l'ajout de $\lnot$ devant $!A(\num{n})$, sont des opérations
 mécaniques. Par hypothèse, $\Gamma$ est !!{decidable} : nous pouvons
@@ -43,9 +43,9 @@ donc déterminer si $\lnot !A(\num{n})\in\Gamma$. Si oui,
 $n\in D$; sinon, $n\notin D$. Ainsi, $D$ est !!{decidable}.
 
 Puisque $\Gamma$ !!{represents} toutes les propriétés !!{decidable}s,
-elle !!{represents}~$D$. Toute !!{formula} qui représente~$D$
+elle !!{represents}~$D$. Toute !!{formula} qui !!{represents}~$D$
 dans~$\Gamma$ figure parmi $!A_0(x)$, $!A_1(x)$, \dots.
-Choisissons donc $d$ tel que $!A_d(x)$ représente~$D$ dans~$\Gamma$.
+Choisissons donc $d$ tel que $!A_d(x)$ !!{represents}~$D$ dans~$\Gamma$.
 Si $d\notin D$, puisque $!A_d(x)$ !!{represents}~$D$, nous avons
 $\Gamma\Proves\lnot !A_d(\num{d})$. Or cela signifie que $d$ satisfait
 la condition de définition de~$D$, et donc $d\in D$. Cela contredit
@@ -53,12 +53,12 @@ $d\notin D$. Ainsi, par démonstration indirecte, $d\in D$.
 
 Puisque $d\in D$, la définition de~$D$ donne
 $\Gamma\Proves\lnot !A_d(\num{d})$. D'autre part, comme
-$!A_d(x)$ représente~$D$ dans~$\Gamma$, nous avons
+$!A_d(x)$ !!{represents}~$D$ dans~$\Gamma$, nous avons
 $\Gamma\Proves !A_d(\num{d})$. Ainsi, $\Gamma$ est incohérente.
 \end{proof}
 
 \begin{explain}
-Ce théorème montre qu'aucune théorie cohérente représentant toutes
+Ce théorème montre qu'aucune théorie cohérente qui !!{represents} toutes
 les relations !!{decidable}s ne peut être !!{decidable}. Nous
 montrerons que $\Th{Q}$ !!{represents} effectivement toutes ces
 relations ; cela signifie que toutes les théories qui contiennent
@@ -69,7 +69,7 @@ sont vraies dans le modèle standard, elles sont toutes cohérentes.)
 Nous pouvons aussi en déduire une forme faible du premier théorème
 d'incomplétude. Toute théorie !!{axiomatizable} et complète est
 !!{decidable}. Une théorie cohérente qui est !!{axiomatizable} et
-représente toutes les propriétés !!{decidable}s ne peut donc pas être
+!!{represents} toutes les propriétés !!{decidable}s ne peut donc pas être
 complète.
 \end{explain}
 
@@ -81,13 +81,13 @@ Si $\Gamma$ est !!{axiomatizable} et complète, elle est
 \begin{proof}
 Toute théorie incohérente est !!{decidable}, puisqu'elle contient
 tous les !!{sentence}s : à la question « $!A\in\Gamma$ ? », on
-répond toujours « oui ».
+répond toujours « oui », c'est-à-dire qu'elle peut être tranchée.
 
 Supposons donc $\Gamma$ cohérente, !!{axiomatizable} et complète.
 Comme $\Gamma$ est !!{axiomatizable}, l'ensemble de ses théorèmes est
 !!{computably enumerable}. En effet, une procédure calculable peut
 énumérer toutes les !!{derivation}s correctes à partir des axiomes
-de~$\Gamma$. De chacune, on peut calculer l'!!{sentence} dérivé;
+de~$\Gamma$. De chacune, on peut calculer l'!!{sentence} qu'elle !!{derive}s;
 on obtient ainsi une énumération calculable des théorèmes de~$\Gamma$.
 Un !!{sentence} est un théorème de~$\Gamma$ si et seulement si
 $\lnot !A$ n'est pas un théorème, puisque $\Gamma$ est cohérente et
@@ -101,7 +101,7 @@ $\Gamma$ est complète. La procédure donne donc toujours une réponse.
 
 \begin{cor}
 \ollabel{cor:incompleteness}
-Si $\Gamma$ est cohérente, !!{axiomatizable} et représente toute
+Si $\Gamma$ est cohérente, !!{axiomatizable} et !!{represents} toute
 propriété !!{decidable}, elle n'est pas complète.
 \end{cor}
 
@@ -118,17 +118,17 @@ Montrez que $\Th{TA}=\Setabs{!A}{\Sat{N}{!A}}$ n'est pas
 toutes les propriétés décidables.
 \end{prob}
 
-Une fois établi que $\Th{Q}$ représente toutes les propriétés
-!!{decidable}s, le corollaire montrera que $\Th{Q}$ est incomplète.
+Une fois établi que, par exemple, $\Th{Q}$ !!{represents} toutes les propriétés
+!!{decidable}s, le corollaire montrera que $\Th{Q}$ doit être incomplète.
 Cependant, sa preuve ne donne aucun exemple d'!!{sentence}
 indépendant : elle montre seulement qu'il en existe. Pour en construire
 un, il nous faut arithmétiser la syntaxe et suivre l'idée originale
-de la preuve de Gödel. Et bien sûr, il nous reste à démontrer que
-$\Th{Q}$ représente
+de la preuve de Gödel. Et bien sûr, il nous reste à démontrer la première
+affirmation, à savoir que $\Th{Q}$ !!{represents}
 effectivement toutes les propriétés !!{decidable}s.
 
-Toute théorie mathématiquement \emph{intéressante} n'est cependant pas
-nécessairement incomplète ou indécidable. Nombre de théories assez
+Il faut noter que les théories \emph{intéressantes} ne sont pas toutes
+incomplètes ou indécidables. Nombre de théories assez
 riches pour décrire des faits mathématiques intéressants ne satisfont
 pas les hypothèses du résultat de Gödel. Par exemple, la théorie
 $\Th{Pres}=\Setabs{!A\in\Lang{L_{A^+}}}{\Sat{N}{!A}}$, constituée

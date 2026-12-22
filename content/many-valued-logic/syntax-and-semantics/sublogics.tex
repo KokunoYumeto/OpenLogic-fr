@@ -12,11 +12,11 @@
   sous-logiques de~$\LogCL$}
 
 Les logiques plurivalentes usuelles
-sont définies par des matrices dont
+sont toutes définies par des matrices dont
 les fonctions de vérité coïncident
 avec les fonctions classiques lorsque
 leurs arguments appartiennent à
-$\{\True,\False\}$. En particulier,
+$\{\True,\False\}$. Plus précisément, dans ces logiques,
 si $x\in\{\True,\False\}$, alors
 $\tf{\lnot}[\Log L](x)
 =\tf{\lnot}[\LogCL](x)$.
@@ -41,16 +41,15 @@ fonctions de vérité vérifient :
   si $x = \True$ ou $x = \False$;
 \item\ollabel{prop:land}
   $\tf{\land}[\Log L](x,y)
-   =\tf{\land}[\LogCL](x,y)$;
+   =\tf{\land}[\LogCL](x,y)$,
 \item\ollabel{prop:lor}
   $\tf{\lor}[\Log L](x,y)
-   =\tf{\lor}[\LogCL](x,y)$;
+   =\tf{\lor}[\LogCL](x,y)$,
 \item\ollabel{prop:lif}
   $\tf{\lif}[\Log L](x,y)
    =\tf{\lif}[\LogCL](x,y)$,
+  si $x, y \in \{\True, \False\}$.
 \end{enumerate}
-les trois dernières égalités valant
-pour tous $x,y\in\{\True,\False\}$.
 Alors, pour toute valuation $\pAssign v$ dans~$V$ telle que $\pAssign v(p) \in \{\True,\False\}$, $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$.
 \end{prop}
 
@@ -102,13 +101,13 @@ une tautologie classique.
 Raisonnons par contraposition.
 Supposons
 $\Gamma\Entails/[\LogCL] !B$.
-Il existe alors une valuation
+Il existe alors une !!{valuation}
 $\pAssign v\colon \PVar \to \{\True, \False\}$ telle que
 $\pValue v[\LogCL](!A) = \True$
 pour tout $!A \in \Gamma$ et
 $\pValue v[\LogCL](!B) = \False$.
 Puisque $\True,\False\in V$, la
-valuation~$\pAssign v$ est aussi une valuation
+!!{valuation}~$\pAssign v$ est aussi !!a{valuation}
 de~$\Log L$. Par la
 \olref{prop:mvl-cl}, $\pValue v[\Log L](!A) = \True$
 pour tout $!A \in \Gamma$ et

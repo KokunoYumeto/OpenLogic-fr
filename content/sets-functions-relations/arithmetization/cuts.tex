@@ -9,11 +9,11 @@
 \olfileid[fr]{sfr}{arith}{cuts}
 \olsection{De \texorpdfstring{$\Rat$}{ℚ} à \texorpdfstring{$\Real$}{ℝ}}
 
-La propriété de la borne supérieure exprime, pour l'essentiel, la manière
-dont un point $\alpha$ partage la droite réelle sans laisser de lacune :
-les points dont $\alpha$ est la borne supérieure et ceux dont $\alpha$ est
-la borne inférieure. Pour \emph{construire} les nombres
-réels à partir des rationnels, Dedekind a proposé de prendre pour réels
+Pour l'essentiel, la propriété de la borne supérieure montre que tout point $\alpha$
+de la droite réelle partage parfaitement cette droite en deux moitiés :
+celle dont $\alpha$ est la plus petite borne supérieure, et celle dont $\alpha$ est
+la plus grande borne inférieure. Pour \emph{construire} les nombres
+réels à partir des rationnels, Dedekind a proposé de considérer simplement les réels comme
 les \emph{coupures} qui partagent les rationnels. Nous identifions ainsi
 $\sqrt{2}$ à la \emph{coupure} qui sépare les rationnels
 $< \sqrt{2}$ des rationnels $> \sqrt{2}$.
@@ -64,11 +64,11 @@ $\lambda = \bigcup S$.
 %\Setabs{p \in \Rat}{(\exists \alpha \in S)p \in \alpha}$$
 Montrons d'abord que $\lambda$ est une coupure :
 \begin{enumerate}
-\item Puisque $S$ est non vide, il y a dans $S$ au moins une coupure, elle-même
-non vide, d'où $\emptyset \neq \lambda$.
+\item Puisque $S$ est non vide, il y a dans $S$ au moins une coupure, d'où
+$\emptyset \neq \lambda$.
 Puisque $S$ est un ensemble de coupures, $\lambda \subseteq \Rat$.
-Comme $S$ admet une coupure majorante, un rationnel $p \in \Rat$
-extérieur à cette coupure n'appartient à aucune coupure $\alpha \in S$.
+Comme $S$ admet un majorant, un certain $p \in \Rat$
+est absent de toute coupure $\alpha \in S$.
 Ainsi $p\notin \lambda$, donc $\lambda \subsetneq \Rat$.
 \item Supposons que $p < q \in \lambda$. Il existe alors $\alpha \in S$
 tel que $q \in \alpha$. Comme $\alpha$ est une coupure, $p \in \alpha$,
@@ -80,7 +80,7 @@ $q \in \alpha$ tel que $p < q$. Nous avons donc aussi $q \in \lambda$.
 L'affirmation est démontrée. De plus,
 $(\forall \alpha \in S)\alpha \subseteq \bigcup S = \lambda$ :
 $\lambda$ est donc un majorant de $S$. Supposons maintenant que
-$\beta \in \mathbb{R}$ soit un autre majorant, c'est-à-dire que
+$\beta \in \mathbb{R}$ soit aussi un majorant, c'est-à-dire que
 $(\forall \alpha \in S)\alpha \subseteq \beta$. Pour tout $p \in \Rat$,
 si $p \in \lambda$, il existe $\alpha \in S$ tel que $p \in \alpha$,
 et donc $p \in \beta$. Nous en déduisons $\lambda \subseteq \beta$.
@@ -89,9 +89,9 @@ Ainsi, $\lambda$ est le \emph{plus petit} majorant de $S$.
 
 Nous avons donc construit des objets qui satisfont la propriété de la
 borne supérieure. Nous pouvons exprimer ce résultat en disant que nos
-coupures ne présentent aucune «~lacune~» : former de nouvelles
-«~coupures~» de réels, plutôt que de rationnels, ne fournirait pas
-de nouveaux objets mathématiquement intéressants.
+coupures ne présentent aucune «~lacune~». (Ainsi, former de nouvelles
+«~coupures~» de réels, plutôt que de rationnels, ne fournirait
+aucun nouvel objet intéressant.)
 
 Définissons maintenant les opérations sur les réels. Commençons par
 plonger les rationnels dans les réels en posant

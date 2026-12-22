@@ -20,7 +20,7 @@ $t_1$, \dots,~$t_k$ sont des termes ordinaires (du premier ordre),
 $\Atom{R}{t_1,\dots,t_k}$ est !!a{formula} atomique. Pour le reste,
 les !!{formula}s sont définies comme en logique du premier ordre, en
 ajoutant les clauses de quantification du second ordre. Notons que
-l'!!{identity} ne s'applique primitivement qu'aux termes du premier
+l'!!{identity} ne s'applique qu'aux termes du premier
 ordre : si $R$ et $S$ sont des !!{variable}s de relation de même
 arité~$k$, nous pouvons définir $\eq[R][S]$ comme abréviation de
 \[
@@ -30,7 +30,7 @@ arité~$k$, nous pouvons définir $\eq[R][S]$ comme abréviation de
 
 Les règles de la logique du second ordre étendent simplement celles
 des quantificateurs aux nouvelles variables. Il faut toutefois
-préciser comment celles-ci interagissent avec les !!{predicate}s
+être un peu prudent pour expliquer comment celles-ci interagissent avec les !!{predicate}s
 de~$\Lang{L}$ et, plus généralement, avec les !!{formula}s
 de~$\Lang{L}$. Au
 minimum, les variables de relation comptent comme termes, de sorte
@@ -64,14 +64,14 @@ axiome de la forme
 \]
 pour chaque !!{formula}~$!A$ du langage du second ordre dans laquelle
 $R$ n'est pas libre. (Exercice : montrer que, si l'on autorise $R$ à
-figurer librement dans~$!A$, ce schéma devient contradictoire !)
+figurer dans~$!A$, ce schéma devient contradictoire !)
 
 Lorsque les logiciens parlent des « axiomes de la logique du second
 ordre », ils entendent généralement l'extension minimale de la
 logique du premier ordre par les règles des quantificateurs du second
 ordre, à laquelle s'ajoute le schéma de compréhension. Il est
 toutefois souvent intéressant d'étudier des sous-systèmes plus
-faibles. Par exemple, dans toute sa généralité, le schéma de
+faibles de ces axiomes et règles. Par exemple, notons que, dans toute sa généralité, le schéma de
 compréhension est \emph{imprédicatif} : il permet d'affirmer
 l'existence d'une relation $\Atom{R}{x_1, \dots, x_k}$
 « définie » par !!a{formula} comportant des quantificateurs du
@@ -154,7 +154,7 @@ leur comportement :
 \item $\lforall[x][\lforall[y][(x \times y') = ((x \times y) + x)]]$
 \item $\lforall[x][\lforall[y][(x < y \liff \lexists[z][y = (x + z')])]]$
 \end{enumerate}
-Ces axiomes, avec celui de récurrence ci-dessus, donnent une
+On montre sans difficulté que ces axiomes, avec celui de récurrence ci-dessus, donnent une
 description catégorique de la !!{structure}~$\Struct{N}$, le
 modèle standard de l'arithmétique, pourvu que l'on emploie la
 sémantique pleine du second ordre. Soit !!a{structure}~$\Struct{M}$
@@ -216,7 +216,7 @@ complet contenant les rationnels.
 La logique du second ordre est donc beaucoup plus expressive que
 celle du premier ordre. C'est son avantage; voici son revers. Nous
 avons déjà signalé qu'aucun système de !!{derivation} effectif
-n'est complet pour la sémantique pleine du second ordre. Bon nombre
+n'est complet pour la sémantique pleine du second ordre. Pour le meilleur ou pour le pire, bon nombre
 des propriétés de la logique du premier ordre lui font également
 défaut, notamment la compacité et les théorèmes de
 Löwenheim--Skolem.

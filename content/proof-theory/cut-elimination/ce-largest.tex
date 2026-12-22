@@ -25,9 +25,9 @@ La preuve du \olref[seq][inv]{lem:G3c-invert} montre que, lorsque
 \Log{G3c} !!{prove}s la conclusion d'une règle logique autre que
 \RightR{\lexists} ou \LeftR{\lforall}, il !!{prove}s aussi
 chacune de ses prémisses sans augmenter la !!{height} de la preuve.
-Nous allons étendre ce résultat à $\Log{G3c}+\CutCS$.
+Nous pouvons faire mieux et montrer que cela vaut aussi pour $\Log{G3c}+\CutCS$.
 
-Comme précédemment, le \emph{rang} d'une inférence \CutCS est
+Comme précédemment, nous prenons pour \emph{rang de coupure} d'une inférence \CutCS
 la profondeur de sa !!{formula} de coupure.
 
 \begin{lem}\ollabel{lem:inv-G3c-cut}
@@ -58,11 +58,10 @@ dernière inférence~$R$, puis appliqué cette même règle $R$ aux
 résultats. Les conditions (a) et~(b) valent pour les
 sous-!!{proof}s immédiates de la nouvelle preuve, donc (a) et~(b)
 valent pour toute la preuve.
-
-Il reste le cas où la dernière inférence est \CutCS.
-Traitons à nouveau un exemple : soit $\pi$ une !!{proof}
+Il reste à vérifier le cas où la dernière inférence est \CutCS.
+Ici encore, nous ne le faisons que pour un exemple : soit $\pi$ une !!{proof}
 de la conclusion $!B\land!C,\Gamma\Sequent\Delta$
-de \LeftR{\land}, qui se termine par
+de \LeftR{\land}, qui se termine par \CutCS :
 \[
 \AxiomC{}
 \RightLabel{$\pi_1$}
@@ -92,27 +91,24 @@ On les réunit par \CutCS pour obtenir~$\pi'$ :
 \BinaryInf$!B, !C, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
-Les conditions (a) et~(b) sont satisfaites : la hauteur ne croît
-pas, et l'on ajoute aux coupures des deux prémisses la même
-coupure finale que dans la preuve initiale.
+Clairement, (a) et~(b) sont satisfaites.
 \end{proof}
 
-Ce raisonnement ne fonctionnerait pas directement avec \Cut
-à la place de \CutCS : le séquent final contiendrait deux copies
-de $!B,!C,\Gamma$ à gauche et deux copies de $\Delta$ à droite.
+Notons que ce raisonnement ne fonctionnerait pas si nous utilisions \Cut
+à la place de \CutCS : la conclusion de la dernière !!{proof} contiendrait alors deux copies
+de $!B,!C,\Gamma$ dans l'antécédent et deux copies de $\Delta$ dans le conséquent.
 Il faudrait utiliser l'admissibilité de la contraction; or la
 preuve de la \olref[seq][inv]{prop:G3c-cont-adm} fait appel au lemme
-d'inversion. Pour établir l'inversion de cette façon, l'argument
-serait donc circulaire.
+d'inversion. Nous raisonnerions donc en cercle.
 
 Le \zcref{pt:cut:inv:lem:inv-G3c-cut} permet de donner une autre preuve
 de l'élimination des coupures. Nous ne supprimons plus successivement
 les inférences \CutCS les plus hautes de l'arbre, mais celles
-de rang maximal. Partant d'une !!{proof}~$\pi$ dans
+de rang maximal. Autrement dit, partant d'une !!{proof}~$\pi$ dans
 $\Log{G3c}+\CutCS$, nous supprimons une coupure, où qu'elle
 se trouve, en la remplaçant éventuellement par des coupures
 de rang inférieur. Nous répétons cette opération jusqu'à
-ce qu'il ne reste plus de coupure. La seule condition locale
+ce qu'il ne reste plus de coupure. La seule condition
 est qu'aucune coupure de rang égal ou supérieur ne se trouve
 au-dessus de celle que nous traitons.
 
@@ -162,8 +158,8 @@ Si $\pheight{\pi_2}>0$, la preuve se termine par une règle~$R$.
 Une prémisse de cette règle est de la forme
 $!A,\Gamma',\Pi\Sequent\Delta',\Lambda$,
 où $\Pi$ et $\Lambda$ sont les !!{formula}s actives de~$R$.
-L'affaiblissement \olref[seq][adm]{prop:weak-G3c-adm},
-appliqué à~$\pi_1$ et $\pi_2$, donne des !!{proof}s de
+La \olref[seq][adm]{prop:weak-G3c-adm},
+appliquée à~$\pi_1$ et $\pi_2$, donne des !!{proof}s de
 $\Gamma,\Gamma',\Pi\Sequent\Delta,\Delta',\Lambda,!A$ et
 $!A,\Gamma,\Gamma',\Pi\Sequent\Delta,\Delta',\Lambda$,
 auxquelles l'hypothèse de récurrence s'applique. Cela fournit, pour
@@ -176,9 +172,9 @@ sans coupure recherchée de $\Gamma\Sequent\Delta$.
 
 Si $!A$ n'est pas atomique,
 nous distinguons les cas suivant l'!!{main operator} de~$!A$.
-Dans chaque cas,
-\olref{lem:inv-G3c-cut} fournit les !!{proof}s de leurs prémisses
-avec $!A$ comme formule principale.
+Dans chaque cas, nous appliquons le
+\olref{lem:inv-G3c-cut} pour obtenir des !!{proof}s des prémisses des règles gauche et droite
+ayant $!A$ comme formule principale.
 Nous procédons ensuite comme dans le cas~E de la preuve
 du \olref[top]{lem:cut-adm-G3c}.
 \begin{enumerate}
@@ -212,8 +208,8 @@ du \olref[top]{lem:cut-adm-G3c}.
   par le \olref{lem:inv-G3c-cut}, fournit une !!{proof} $\pi_2'$
   de $!B,\Gamma\Sequent\Delta$ et une !!{proof} $\pi_2''$
   de $!C,\Gamma\Sequent\Delta$.
-  L'affaiblissement \olref[seq][adm]{prop:weak-G3c-adm}
-  appliqué à $\pi_2''$ donne aussi une !!{proof}~$\pi_2'''$
+  La \olref[seq][adm]{prop:weak-G3c-adm},
+  appliquée à $\pi_2''$, donne aussi une !!{proof}~$\pi_2'''$
   de $!C,\Gamma\Sequent\Delta,!B$.
   La !!{proof}~$\pi'$ est
   \[
@@ -244,8 +240,8 @@ du \olref[top]{lem:cut-adm-G3c}.
   par le \olref{lem:inv-G3c-cut}, fournit une !!{proof} $\pi_2'$
   de $\Gamma\Sequent\Delta,!B$ et une !!{proof} $\pi_2''$
   de $!C,\Gamma\Sequent\Delta$.
-  L'affaiblissement \olref[seq][adm]{prop:weak-G3c-adm},
-  appliqué à $\pi_2''$, donne une !!{proof}~$\pi_2'''$
+  La \olref[seq][adm]{prop:weak-G3c-adm},
+  appliquée à $\pi_2''$, donne aussi une !!{proof}~$\pi_2'''$
   de $!C,!B,\Gamma\Sequent\Delta$.
   La !!{proof}~$\pi'$ est
   \[
@@ -274,8 +270,8 @@ du \olref[top]{lem:cut-adm-G3c}.
   Examinons maintenant la !!{proof}~$\pi_2$, dont le séquent
   final est $\lforall[x][!B(x)],\Gamma\Sequent\Delta$.
   En remontant l'arbre à partir du séquent final de~$\pi_2$, marquons
-  chaque occurrence de $\lforall[x][!B(x)]$ à gauche qui conduit
-  à l'occurrence de $\lforall[x][!B(x)]$ dans le séquent final de~$\pi_2$,
+  chaque occurrence de $\lforall[x][!B(x)]$ à gauche d'un séquent qui « conduit
+  à » l'occurrence de $\lforall[x][!B(x)]$ dans le séquent final de~$\pi_2$,
   c'est-à-dire :
   (a)~marquons $\lforall[x][!B(x)]$ dans le séquent final de~$\pi_2$;
   (b)~si $\lforall[x][!B(x)]$ figure dans le contexte de la conclusion
@@ -288,7 +284,7 @@ du \olref[top]{lem:cut-adm-G3c}.
 
   Considérons toutes ces occurrences marquées de
   $\lforall[x][!B(x)]$. Aucune n'est active dans une règle autre
-  que \LeftR{\lforall}. Supprimons toutes les occurrences marquées de
+  que \LeftR{\lforall} (seules des !!{formula}s actives de \LeftR{\lforall} sont marquées). Supprimons toutes les occurrences marquées de
   $\lforall[x][!B(x)]$ dans~$\pi_2$.
   Si le résultat est une !!{proof} correcte, les occurrences marquées de
   $\lforall[x][!B(x)]$ n'ont jamais été actives ; elles provenaient
@@ -299,7 +295,7 @@ du \olref[top]{lem:cut-adm-G3c}.
   Sinon, ce que nous obtenons n'est pas une preuve correcte, car nous
   avons supprimé des !!{formula}s $\lforall[x][!B(x)]$ qui étaient actives
   dans certaines inférences \LeftR{\lforall}.
-  Ces inférences sont devenues des passages incorrects
+  Nous les avons transformées en « inférences »
   de la forme
   \[
   \AxiomC{}
@@ -309,7 +305,7 @@ du \olref[top]{lem:cut-adm-G3c}.
   \UnaryInf$\Pi \fCenter \Lambda$
   \DisplayProof
   \]
-  Remplaçons chaque passage incorrect le plus haut par
+  Remplaçons chaque « inférence » de ce type la plus haute par
   \[
   \AxiomC{}
   \RightLabel{$\Subst{\pi_1'}{t}{c}[\Pi \Sequent \Lambda]$}
@@ -323,8 +319,8 @@ du \olref[top]{lem:cut-adm-G3c}.
   \]
   et ajoutons $\Gamma$ à gauche et $\Delta$ à droite de
   chaque séquent situé au-dessous.
-  Répétons l'opération jusqu'à ce que toutes les anciennes
-  inférences \LeftR{\lforall} dont la prémisse contient
+  Répétons l'opération jusqu'à ce que toutes les
+  « inférences » \LeftR{\lforall} dont la prémisse contient
   une occurrence marquée de $!B(t)$ soient remplacées
   par une coupure \CutCS sur~$!B(t)$.
   La !!{proof} obtenue est correcte, et son séquent final
@@ -366,17 +362,16 @@ de rang $<\depth{!B\land!C}$.
 % \olref{lem:inv-G3c-cut}.
 % \end{prob}
 
-Le \olref{lem:max-cut-red-G3c} montre qu'une inférence \CutCS
-de rang maximal peut être remplacée par des inférences \CutCS
-de rang inférieur, pourvu qu'aucune coupure de même rang
-ne se trouve au-dessus d'elle. En appliquant successivement
-ce lemme aux sous-!!{proof}s qui se terminent par une coupure
-de rang maximal la plus haute, on peut éliminer toutes
-les inférences \CutCS d'une !!{proof}.
+Le \olref{lem:max-cut-red-G3c} établit que nous pouvons remplacer une inférence \CutCS
+de rang le plus élevé dans une !!{proof} par des inférences \CutCS
+de rang inférieur. Nous pouvons à nouveau utiliser ce lemme pour montrer que nous pouvons
+éliminer un nombre quelconque d'inférences \CutCS d'une !!{proof} en l'appliquant
+successivement aux sous-!!{proof}s les plus hautes qui se terminent par une
+\CutCS maximale.
 
 \begin{thm}\ollabel{thm:cut-elim-G3c-largest}
 Toute !!{proof} $\pi$ dans $\Log{G3c}+\CutCS$ peut être
-transformée en une preuve dans~\Log{G3c} du même séquent final.
+transformée en une preuve dans~\Log{G3c}.
 \end{thm}
 
 \begin{proof}

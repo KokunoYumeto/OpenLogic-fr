@@ -9,14 +9,14 @@
 \olfileid[fr]{mod}{mar}{stm}
 \olsection{Modèles standards de l'arithmétique}
 
-Le !!{language} de l'arithmétique~$\Lang{L_A}$ est destiné
+Le !!{language} de l'arithmétique~$\Lang{L_A}$ est évidemment destiné
 à parler des nombres, plus précisément des entiers naturels.
-Le modèle standard~$\Struct{N}$ joue donc un rôle particulier :
-c'est celui que nous voulons décrire. En logique, cependant,
-les propriétés structurelles nous intéressent souvent davantage
-que les objets qui composent le domaine. Deux !!{structure}s
-isomorphes partagent ces propriétés. Nous appellerons donc
-également « standard » toute !!{structure} isomorphe à~$\Struct{N}$.
+« Le » modèle standard~$\Struct{N}$ joue donc un rôle particulier :
+c'est le modèle dont nous voulons parler. Mais en logique,
+nous ne nous intéressons souvent qu'aux propriétés structurelles,
+et deux !!{structure}s isomorphes quelconques les
+partagent. Nous pouvons donc être un peu plus libéraux, et appeler
+« standard » toute !!{structure} isomorphe à~$\Struct{N}$.
 
 \begin{defn}
 Une !!{structure} pour $\Lang{L_A}$ est \emph{standard}
@@ -49,8 +49,8 @@ tel que $g(n) = x$, puisque $g$ est !!{surjective}.
 Si une !!{structure}~$\Struct{M}$ pour $\Lang{L_A}$ est standard, les numéraux
 standards $\num{0}$, $\num{1}$, $\num{2}$, \dots,
 c'est-à-dire les termes $\Obj{0}$, $\Obj{0}'$,
-$\Obj{0}''$, etc., nomment tous les !!{element}s du
-domaine. Cela ne signifie pas que ces !!{element}s
+$\Obj{0}''$, etc., nomment tous les !!{element}s de son
+!!{domain}. Bien sûr, cela ne signifie pas que ces !!{element}s
 de $\Domain{M}$ \emph{soient} des entiers naturels : les numéraux permettent
 simplement de les désigner comme ils désignent les éléments
 de~$\Domain{N}$.
@@ -130,14 +130,14 @@ Nous devons aussi vérifier que $g$ est un isomorphisme.
 \end{proof}
 
 \begin{explain}
-La fonction $g$ est la manière naturelle d'envoyer
-$\Nat$ dans le domaine d'une !!{structure}~$\Struct{M}$
+La fonction $g$ est la manière la plus évidente de définir une application de
+$\Nat$ dans le domaine de toute autre !!{structure}~$\Struct{M}$
 pour $\Lang{L_A}$, puisque chaque telle $\Struct{M}$ possède
 des !!{element}s nommés par $\num{0}$, $\num{1}$,
-$\num{2}$, etc. Si $\Struct{M}$ rend vraies au moins
+$\num{2}$, etc. Il n'est donc pas surprenant que, si $\Struct{M}$ rend vraies au moins
 quelques assertions fondamentales sur les $\num{n}$ de la
 même manière que~$\Struct{N}$, et si $g$ est aussi bijective,
-alors $g$ deviendra un isomorphisme. En fait, si $\Domain{M}$
+$g$ devienne un isomorphisme. En fait, si $\Domain{M}$
 ne contient aucun !!{element} autre que ce que les $\num{n}$
 nomment, c'est le seul.
 \end{explain}

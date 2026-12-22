@@ -48,11 +48,10 @@ l'on « introduit ».
 
 La notation $\Discharge{!A}{x}$ s'interprète comme suit.
 Dans !!a{proof}, l'inférence \Intro{\lif} s'applique à une
-prémisse~$!B$. La sous-!!{proof} qui se termine par~$!B$ comporte
+!!{formula}~$!B$ prise comme prémisse. La sous-!!{proof} qui se termine par~$!B$ comporte
 des !!{formula}s initiales, appelées \emph{hypothèses}.
 !!^a{proof} de~$!B$ à partir d'une ou de plusieurs hypothèses
-de la forme~$!A$ établit que $!A$ entraîne~$!B$, sous les
-autres hypothèses éventuellement encore ouvertes.
+de la forme~$!A$ établit que $!A$ entraîne~$!B$.
 L'application de \Intro{\lif} donne alors~$!A \lif !B$.
 Cette conclusion ne dépend plus de l'hypothèse~$!A$. Pour
 l'indiquer, les hypothèses de la forme~$!A$ dans la !!{proof}
@@ -61,12 +60,11 @@ ou \emph{fermées}.
 La règle précise quelles hypothèses peuvent être déchargées.
 Pour \Intro{\lif}, avec conclusion $!A \lif !B$, ce sont les
 hypothèses de la forme~$!A$, c'est-à-dire celles qui coïncident
-avec l'antécédent de l'implication. L'étiquette de
-décharge~$x$ permet d'indiquer quelles occurrences sont
-déchargées par quelle inférence. Une règle qui décharge des
-hypothèses n'est pas tenue de décharger \emph{toutes} les
-occurrences de la forme requise ; elle peut même n'en
-décharger aucune. Par exemple, la !!{proof} suivante est
+avec l'antécédent de l'implication. Il est parfois important d'indiquer
+quelles hypothèses sont déchargées par quelle règle, et l'étiquette de
+décharge~$x$ permet de le faire. Fait important, les règles qui déchargent des
+hypothèses ne sont pas \emph{tenues} de décharger \emph{toutes} les
+hypothèses de la forme requise, ni même d'en décharger une seule. Par exemple, la !!{proof} suivante est
 correcte, bien que la première inférence \Intro{\lif} ne
 décharge aucune hypothèse :
 \[
@@ -77,8 +75,8 @@ décharge aucune hypothèse :
 \UnaryInfC{$!A \lif (!B \lif !A)$}
 \DisplayProof
 \]
-Lorsqu'une règle ne décharge aucune hypothèse, on peut omettre
-l'étiquette de décharge, comme dans cette première inférence.
+Lorsqu'une règle ne décharge aucune hypothèse, on omet simplement
+l'étiquette de décharge (comme nous l'avons fait ici).
 
 Dans la !!{proof}
 \[
@@ -131,23 +129,21 @@ de la forme~$!A(c)$ : à chaque inférence correspond une
 !!{constant}~$c$, et les hypothèses déchargées sont de la
 forme $\Subst{!A}{c}{x}$. Elles doivent toutes employer la
 même constante~$c$. Celle-ci est appelée \emph{constante
-propre}, ou \emph{eigenvariable}, de l'inférence
+propre} de l'inférence
 \Elim{\lexists}. L'inférence n'est correcte que si $c$
-est absente de toute hypothèse ouverte autre que les
-occurrences désignées de~$!A(c)$ qui sont déchargées,
-ainsi que de~$!B$ et de~$!A$. C'est la \emph{condition de
+n'apparaît dans aucune hypothèse ouverte autre que les~$!A(c)$
+déchargées, n'apparaît pas dans~$!B$ et n'apparaît pas dans~$!A$. C'est la \emph{condition de
 la constante propre}.
 
 Les !!{proof}s de \Log{N1c} et de~\Log{N1i} sont des arbres
 finis de séquents, construits inductivement à partir des
 axiomes au moyen des règles d'inférence. Chaque feuille
 est une hypothèse, éventuellement munie d'une étiquette de
-décharge. Toute autre !!{formula} s'obtient par une règle du
-système à partir des !!{formula}s immédiatement au-dessus.
-Une occurrence d'hypothèse est dite \emph{ouverte} à une
-inférence si aucune inférence située sur la branche qui
-relie cette occurrence à l'inférence considérée ne l'a
-déchargée.
+décharge, et toute autre !!{formula} s'obtient par l'une des règles d'inférence du
+système à partir des !!{formula}s immédiatement au-dessus d'elle.
+Si une occurrence d'une !!{formula} comme hypothèse dans l'arbre
+au-dessus d'une inférence n'a pas été déchargée par une inférence
+au-dessus de celle-ci, elle est dite \emph{ouverte} (à cette inférence).
 
 \begin{defn}\ollabel{defn:proof}
 Les \emph{!!{proof}s} de \Log{N1c} et de~\Log{N1i} sont
@@ -270,8 +266,8 @@ Les deux !!{proof}s ont cette occurrence de $!A\land !B$
 pour hypothèse ouverte. On a
 $\pheight{\delta_1} = \pheight{\delta_2} = 1$.
 
-La règle \Intro{\land} permet, à partir de deux prémisses
-$!B$ et $!A$, de conclure~$!B \land !A$. L'arbre suivant
+La règle \Intro{\land} exige deux prémisses de la forme
+$!B$ et $!A$ pour justifier une conclusion de la forme~$!B \land !A$. L'arbre suivant
 est donc !!a{proof}~$\delta_4$ :
 \[
 \AxiomC{$!A \land !B^x$}

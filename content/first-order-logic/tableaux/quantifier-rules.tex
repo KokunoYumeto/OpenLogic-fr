@@ -67,13 +67,13 @@ comme suit :
   \RightLabel{\TRule{\False}{\lexists}}
   \UnaryInfC{\sFmla{\False}{\Subst{!A}{t}{x}}}
 \end{prooftree}
-Le terme $t$ peut déjà figurer dans~$!A$ ; par exemple, $!A$ peut
+Notons que $t$ peut déjà figurer dans~$!A$ ; par exemple, $!A$ peut
 être~$\Atom{\Obj P}{t,x}$. Inférer
 $\sFmla{\False}{\Atom{\Obj P}{t,t}}$ de
 $\sFmla{\False}{\lexists[x][\Atom{\Obj P}{t,x}]}$ constitue donc
 une application correcte de~\TRule{\False}{\lexists}. En revanche,
 les conditions sur l'eigenvariable dans \TRule{\False}{\lforall}
-et~\TRule{\True}{\lexists} imposent notamment que la
+et~\TRule{\True}{\lexists} imposent que la
 !!{constant}~$a$ ne figure pas dans~$!A$. On ne peut donc pas inférer
 correctement $\sFmla{\False}{\Atom{\Obj P}{a,a}}$ de
 $\sFmla{\False}{\lforall[x][\Atom{\Obj P}{a,x}]}$ au moyen

@@ -17,7 +17,7 @@
   Dans~$\Log{K}$, cette méthode constitue une \emph{procédure de
     décision}. Supposons en effet $\Entails/ !A$. La preuve de la
   \olref[cpl]{prop:complete-tableau} indique comment construire un
-  !!{tableau} complet, et cette construction se termine toujours.
+  !!{tableau} complet. Cette méthode se termine en fait toujours.
   Les règles propositionnelles de~$\Log{K}$ n'ajoutent que des
   !!{formula}s préfixées de complexité moindre : pour une formule
   signée $\sFmla{S}{!A}[\sigma]$ donnée, il suffit donc d'appliquer
@@ -33,16 +33,16 @@
   \iftag{notprvBox,notprvDiamond}{peut}{peuvent} devoir s'appliquer
   plusieurs fois, mais une seule fois par préfixe utilisé. Comme il
   n'y a qu'un nombre fini de nouveaux préfixes, la construction
-  aboutit en un nombre fini d'étapes à un arbre fermé ou à une
-  branche ouverte complète.
+  aboutit en un nombre fini d'étapes à une branche fermée ou à une
+  branche complète.
 
   Dès qu'une branche ouverte complète est obtenue, la preuve du
   \olref[cpl]{thm:tableau-completeness} donne un modèle explicite qui
-  satisfait l'ensemble initial des !!{formula}s préfixées. Si
-  $\Gamma \Entails !A$, il existe un !!{tableau} fermé, donc
-  $\Gamma \Proves !A$. Si nous obtenons plutôt un !!{tableau} complet
-  en essayant de construire un !!{tableau} fermé, nous savons que
-  $\Gamma \Entails/ !A$ et pouvons construire un contre-modèle.
+  satisfait l'ensemble initial des !!{formula}s préfixées. Ainsi, non seulement,
+  si $\Gamma \Entails !A$, il existe un !!{tableau} fermé et
+  $\Gamma \Proves !A$, mais, si nous cherchons le !!{tableau} fermé de la bonne manière
+  et aboutissons à un !!{tableau} « complet », nous saurons non seulement que
+  $\Gamma \Entails/ !A$, mais nous pourrons effectivement construire un contre-modèle.
 \end{explain}
 
 \iftag{prvBox}{
@@ -72,11 +72,11 @@
       ]
     ]
   \end{oltableau}
-  Le !!{tableau} n'est pas encore terminé. Examinons la seule ligne
+  Le !!{tableau} n'est bien sûr pas encore terminé. Examinons la seule ligne
   non cochée : la !!{formula} préfixée
   $\sFmla{\True}{\Box(p \lor q)}[1]$ à la ligne~$2$. La construction
   du tableau fermé impose d'appliquer $\TRule{\True}{\Box}$ à chaque
-  préfixe successeur déjà utilisé sur cette branche, donc à $1.1$
+  préfixe utilisé sur la branche, c'est-à-dire à la fois à $1.1$
   et à $1.2$ :
   \begin{oltableau}
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
@@ -203,12 +203,12 @@
       ]
     ]
   \end{oltableau}
-  Le !!{tableau} n'est pas encore terminé. Examinons la seule ligne
+  Le !!{tableau} n'est bien sûr pas encore terminé. Examinons la seule ligne
   non cochée : la !!{formula} préfixée
   $\sFmla{\True}{\Diamond(p \land q)}[1]$ à la ligne~$3$. La
   construction du tableau fermé impose d'appliquer
-  $\TRule{\True}{\Diamond}$ à chaque préfixe successeur déjà utilisé
-  sur cette branche, donc à $1.1$ et à $1.2$ :
+  $\TRule{\True}{\Diamond}$ à chaque préfixe utilisé
+  sur la branche, c'est-à-dire à la fois à $1.1$ et à $1.2$ :
   \begin{oltableau}
     [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
       just = \TAss, checked

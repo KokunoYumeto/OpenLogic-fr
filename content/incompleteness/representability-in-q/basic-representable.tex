@@ -16,8 +16,8 @@ $!A_f(x_0,\dots,x_{k-1},y)$ qui la représente.
 
 Nous pourrons représenter la fonction nulle, le successeur,
 l'addition, la multiplication, la fonction caractéristique de
-l'égalité et les projections. Chaque !!{formula} représentante
-est facile à trouver : par exemple, la fonction nulle est
+l'égalité et les projections. Dans chaque cas, la fonction représentante
+appropriée est tout à fait immédiate : par exemple, la fonction nulle est
 représentée par $y=\Obj 0$, le successeur par $x_0'=y$ et
 l'addition par $(x_0+x_1)=y$. Le travail consiste à montrer que
 $\Th{Q}$ démontre les !!{sentence}s requis. Ainsi, pour dire que
@@ -95,7 +95,7 @@ se traite comme ci-dessus. Dans l'autre cas,
 supposons $n+1\neq k+1$. Alors $n\neq k$ et, par hypothèse de
 récurrence pour~$n$, $\Th{Q}\Proves\eq/[\num n][\num k]$. Un axiome
 affirme $\lforall[x][\lforall[y][\eq[x'][y']\lif\eq[x][y]]]$.
-En instanciant les quantificateurs, nous obtenons
+Au moyen d'un axiome de quantification, nous obtenons
 $\eq[\num n'][\num k']\lif\eq[\num n][\num k]$. La logique
 propositionnelle permet d'en déduire dans~$\Th{Q}$
 $\eq/[\num n][\num k]\lif\eq/[\num n'][\num k']$.
@@ -104,11 +104,11 @@ ce qui est le résultat voulu puisque $\num k'$ est~$\num m$.
 \end{proof}
 
 \begin{explain}
-Le lemme n'affirme au fond qu'une chose : $\Th{Q}$ démontre que
+Notons que le lemme ne dit pas grand-chose : il dit en substance que $\Th{Q}$ peut démontrer que
 deux numéraux distincts désignent des objets distincts. Par
 exemple, $\Th{Q}$ démontre $0''\neq0'''$. Mais établir ce fait
-en général demande un peu de soin. Remarquons surtout que la
-récurrence employée dans la preuve est une récurrence
+en général demande un peu de soin. Notons aussi que, bien que
+nous utilisions la récurrence, il s'agit d'une récurrence
 \emph{extérieure} à~$\Th{Q}$.
 \end{explain}
 
@@ -122,7 +122,7 @@ donc aussi
 $(\eq/[\num{n}][\num{m}]\land\Obj 0=\Obj 0)$. Ainsi,
 $\Th{Q}\Proves !A_=(\num{n},\num{m},\num{0})$.
 
-Pour la seconde condition de représentabilité, distinguons
+Pour la seconde partie, distinguons
 également deux cas. Si $n=m$, nous devons montrer que
 $\Th{Q}\Proves\lforall[y][(!A_=(\num{n},\num{m},y)
 \lif\eq[y][\num{1}])]$. Informellement, supposons
@@ -132,8 +132,8 @@ $!A_=(\num{n},\num{m},y)$, c'est-à-dire
 (\eq/[\num{n}][\num{n}] \land \eq[y][\num{0}])
 \]
 Le premier membre de la disjonction implique
-$\eq[y][\num{1}]$ par la logique seule; le second contredit
-$\eq[\num{n}][\num{n}]$, que la logique de l'égalité permet
+$\eq[y][\num{1}]$ par la logique; le second contredit
+$\eq[\num{n}][\num{n}]$, que la logique permet
 de démontrer.
 
 Supposons maintenant $n\neq m$. La formule
@@ -173,7 +173,7 @@ $\num{n+m}'$. D'après l'axiome~$!Q_5$,
 $\Th{Q}\Proves\eq[(\num{n}+\num{m}')][(\num{n}+\num{m})']$.
 L'hypothèse de récurrence donne
 $\Th{Q}\Proves\eq[(\num{n}+\num{m})][\num{n+m}]$.
-La substitution des égaux permet donc de conclure
+Donc
 $\Th{Q}\Proves\eq[(\num{n}+\num{m}')][\num{n+m}']$.
 \end{proof}
 

@@ -19,9 +19,10 @@ h_1(\vec x, 0) & = f_1(\vec x) \\
 h_0(\vec x, y+1) & = g_0(\vec x, y, h_0(\vec x, y), h_1(\vec x, y)) \\
 h_1(\vec x, y+1) & = g_1(\vec x, y, h_0(\vec x, y), h_1(\vec x, y))
 \end{align*}
-C'est une \emph{récurrence mutuelle}. On peut également
-définir $h(\vec x,y+1)$ à partir de \emph{toutes} les valeurs
-$h(\vec x, 0)$, \dots,~$h(\vec x, y)$, par exemple :
+C'est un exemple de \emph{récurrence simultanée}. Une autre
+manière utile de définir des fonctions consiste à donner la valeur
+de $h(\vec x,y+1)$ à partir de \emph{toutes} les valeurs
+$h(\vec x, 0)$, \dots,~$h(\vec x, y)$, comme dans la définition suivante :
 \begin{align*}
 h(\vec x, 0) & = f(\vec x) \\
 h(\vec x, y+1) & = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y)}).
@@ -31,9 +32,9 @@ Le schéma suivant exprime la même idée de manière plus concise :
 h(\vec x, y) = g(\vec x, y, \tuple{h(\vec x, 0), \dots, h(\vec x, y-1)})
 \]
 Lorsque $y$ vaut~$0$, le dernier argument de~$g$ est, par
-convention, la suite vide. Dans les deux formulations, pour
-calculer la valeur suivante, la fonction~$h$ peut utiliser toute la suite
-des valeurs déjà obtenues. On parle de \emph{récurrence
+convention, la suite vide. Dans les deux formulations, l'idée est
+que, pour calculer l'« étape successeur », la fonction~$h$ peut
+utiliser toute la suite des valeurs calculées jusque-là. On parle de \emph{récurrence
 sur la suite des valeurs}. Elle permet notamment de
 justifier des définitions de la forme
 \begin{align*}
@@ -55,13 +56,13 @@ en \emph{n'importe quel} rang antérieur donné par~$k$.
 
 Réfléchissez à la manière de retrouver ces fonctions au
 moyen de la récurrence primitive ordinaire. Une dernière
-variante autorise aussi la modification des
-\emph{paramètres} au cours du calcul :
+version de la récurrence primitive est plus souple en ce qu'elle
+permet de modifier les \emph{paramètres} (valeurs annexes) en cours de route :
 \begin{align*}
 h(\vec x, 0) & = f(\vec x) \\
 h(\vec x, y+1) & = g(\vec x, y, h(k(\vec x), y))
 \end{align*}
-Cette variante se ramène elle aussi à la récurrence primitive ordinaire. La construction demande
-un peu de soin : pour vous guider, déroulez le calcul à la main.
+Cette variante se ramène elle aussi à la récurrence primitive ordinaire. (C'est
+délicat. Comme indication, essayez de dérouler le calcul à la main.)
 
 \end{document}

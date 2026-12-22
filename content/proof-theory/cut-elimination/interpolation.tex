@@ -13,11 +13,11 @@
 Le théorème d'interpolation, dû à William Craig, affirme que, si
 $!A \Entails !B$, il existe !!a{sentence}~$!C$, appelé
 \emph{interpolant}, tel que $!A \Entails !C$ et $!C \Entails !B$.
-De plus, on peut choisir l'interpolant~$!C$ de sorte que toutes les
+Fait important, on peut choisir l'interpolant~$!C$ de sorte que toutes les
 !!{constant}s et tous les !!{predicate}s qui apparaissent dans~$!C$ figurent à la fois
-dans~$!A$ et dans~$!B$. Nous supposons qu'aucun !!{function} n'intervient.
-Sans cette restriction sur le vocabulaire, $!A$ et $!B$ seraient
-eux-mêmes des interpolants.
+dans~$!A$ et dans~$!B$. (Nous supposons qu'aucun !!{function} n'intervient.)
+Sans cette restriction, $!A$ et $!B$ pourraient trivialement
+servir d'interpolants.
 
 Le théorème d'interpolation est valable en logique classique du premier
 ordre. On l'a qualifié de « dernière propriété importante de la logique
@@ -32,14 +32,14 @@ implicitement une notion, elle peut également la définir explicitement.
 Comme beaucoup de résultats de logique mathématique, le théorème
 d'interpolation se démontre aussi bien par les méthodes de la théorie
 des modèles que par celles de la théorie de la démonstration. Ces
-dernières offrent un avantage : elles établissent l'existence d'un
-interpolant et fournissent un algorithme qui le calcule à partir d'une
+dernières offrent un avantage : elles n'établissent pas seulement l'existence d'un
+interpolant, mais fournissent aussi un algorithme qui le calcule à partir d'une
 !!{proof} de $!A \Entails !B$, par exemple d'une !!{proof} dans
 \Log{G3c} de $!A \Sequent !B$.
 
 Notons $\Lang L(!A)$ l'ensemble des !!{constant}s et des !!{predicate}s
 de~$!A$, et posons $\Lang L(\Gamma) = \bigcup \Setabs{\Lang L(!A)}{!A \in
-\Gamma}$. Dans toute cette section, les !!{formula}s ne contiennent
+\Gamma}$. Dans toute cette section, nous supposons que les !!{formula}s considérées ne contiennent
 aucun !!{function}.
 
 \begin{thm}[Théorème d'interpolation de Craig]\ollabel{thm:interpolation}
@@ -52,11 +52,11 @@ $\Log{G3c} \Proves !C \Sequent !B$.
 \end{thm}
 
 Pour exploiter la structure des !!{proof}s de~\Log{G3c}, nous allons
-démontrer une généralisation du théorème d'interpolation. Partageons
-l'antécédent et le conséquent de chaque séquent en deux parties.
+démontrer une généralisation du théorème d'interpolation. Pour cela, imaginons
+l'antécédent et le conséquent des séquents partagés chacun en deux parties.
 La notation $\maeh{\Gamma_1}{\Gamma_2} \Sequent
 \maeh{\Delta_1}{\Delta_2}$ indique que $\Gamma_1$ et $\Delta_1$
-constituent la première partie, et $\Gamma_2$ et $\Delta_2$ la seconde.
+appartiennent à la première partie, et $\Gamma_2$ et $\Delta_2$ à la seconde.
 Le théorème d'interpolation découlera immédiatement du lemme suivant.
 
 \begin{lem}[Lemme de Maehara]\ollabel{lem:maehara}
@@ -105,13 +105,14 @@ $\lfalse \in \Gamma_1$ ou $\lfalse \in \Gamma_2$ sont laissés en exercice.
 
 Si $n>0$, $\pi$ se termine par une inférence logique. Nous distinguons
 les cas selon la règle appliquée et la partie à laquelle appartient
-la formule principale. L'hypothèse de récurrence s'applique à toutes
+la formule principale. Dans chaque cas, nous pouvons utiliser l'hypothèse de récurrence,
+selon laquelle le lemme vaut pour toutes
 les !!{proof}s~$\pi_1$ telles que $\pheight{\pi_1} < n$, quelle que
-soit la partition en deux parties du séquent final de~$\pi_1$.
-Examinons quelques cas.
+soit la façon dont le séquent final de~$\pi_1$ est partagé en deux parties.
+Examinons quelques cas particuliers.
 \begin{enumerate}
 \item $\pi$ se termine par $\RightR{\lnot}$, de formule principale
-$\lnot !A$. Selon que $\lnot !A$ appartient à la première ou à la
+$\lnot !A$. Nous avons deux cas : selon que $\lnot !A$ appartient à la première ou à la
 seconde partie, $\pi$ se termine par
 \[
     \AxiomC{}
@@ -134,7 +135,7 @@ ou par
       \maeh{\Delta_1}{\Delta_2, \lnot !A}$
     \DisplayProof
     \]
-Lorsque la formule principale~$\lnot !A$ appartient à la première
+Notons que, lorsque la formule principale~$\lnot !A$ appartient à la première
 partie, nous avons placé la formule active~$!A$ dans cette même partie
 de la prémisse. Nous sommes libres de faire ce choix. L'hypothèse
 de récurrence s'appliquerait aussi en plaçant la formule active dans
@@ -151,9 +152,9 @@ de~$\pi_1$, c'est-à-dire une !!{formula}~$!C_1$ telle que
     \Gamma_1 & \Sequent \Delta_1, \lnot !A, !C &&\text{et} &
     !C, \Gamma_2 & \Sequent \Delta_2
     \end{align*}
-Il suffit de prendre $!C \ident !C_1$. L'hypothèse de récurrence
-donne déjà le séquent de droite ; celui de gauche se déduit de la
-prémisse correspondante par $\RightR{\lnot}$. Nous savons aussi que
+Clairement, nous pouvons simplement prendre $!C \ident !C_1$ : l'hypothèse de récurrence
+nous a déjà dit que le séquent de droite est !!{provable}, et celui de gauche se déduit du
+séquent obtenu par l'hypothèse de récurrence, par~$\RightR{\lnot}$. L'hypothèse de récurrence nous dit aussi que
 $\Lang L(!C_1) \subseteq \Lang L(!A, \Gamma_1,
 \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$. Comme
 $\Lang L(\lnot !A) = \Lang L(!A)$ et
@@ -161,10 +162,10 @@ $\Lang L(!C) = \Lang L(!C_1)$, nous avons
 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lnot !A) \cap
 \Lang L(\Gamma_2, \Delta_2)$.
 
-Dans le second cas, $\lnot !A$ appartient à la seconde partie.
-Nous plaçons également la formule active de la prémisse dans cette
-partie. L'hypothèse de récurrence donne des preuves des séquents
-suivants :
+Dans le second cas, la situation est légèrement différente, en ce que
+$\lnot !A$ appartient à la seconde partie. Nous plaçons également la formule
+active de la prémisse dans la seconde partie et appliquons l'hypothèse de
+récurrence ; ainsi,
 \begin{align*}
     \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{et} &
     !C_1, !A, \Gamma_2 & \Sequent \Delta_2
@@ -177,7 +178,6 @@ interpolant ; nous prenons donc de nouveau $!C \ident !C_1$.
 Comme précédemment,
 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1) \cap
 \Lang L(\Gamma_2, \Delta_2, \lnot !A)$.
-
 \item $\pi$ se termine par $\RightR{\lif}$, de formule principale
 $!A \lif !B$. Nous avons encore deux cas, selon que $!A \lif !B$
 appartient à la première ou à la seconde partie. La !!{proof}~$\pi$
@@ -213,7 +213,6 @@ Dans le premier cas, l'hypothèse de récurrence donne des preuves de
     \end{align*}
 Ainsi, $!C_1$ est aussi un interpolant du séquent final de~$\pi$,
 et nous pouvons encore prendre $!C \ident !C_1$.
-
 Le second cas se traite de la même façon.
 
 \item $\pi$ se termine par $\LeftR{\lif}$, de formule principale
@@ -310,11 +309,12 @@ cette fois de prémisses à~\LeftR{\lif} :
     \BinaryInf$!A \lif !B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
     \DisplayProof
     \]
-Nous voulons de nouveau réunir $!C_1$ et $!C_2$ en une seule formule,
-mais cette fois dans l'antécédent, puisque nous traitons la seconde
-partie. La règle $\LeftR{\land}$ convient ; nous choisissons
-$!C \ident (!C_1 \land !C_2)$ comme interpolant. Les séquents restants
-(1) et (3) permettent de démontrer le séquent requis pour l'autre
+Nous voulons de nouveau transformer ceci en un séquent qui contient une seule
+!!{formula} construite à partir de $!C_1$ et $!C_2$, mais cette fois il nous la faut
+dans l'antécédent (puisque nous traitons maintenant la seconde partie).
+Appliquer $\LeftR{\land}$ fait l'affaire ; nous devons prendre
+$!C \ident (!C_1 \land !C_2)$ comme interpolant. Heureusement, les séquents restants
+(1) et (3) permettent de démontrer le séquent correspondant pour l'autre
 partie :
 \[
     \AxiomC{}
@@ -397,28 +397,26 @@ $\Gamma_1 \Sequent \Delta_1, \lexists[x][!A(x)], !C_1$.
 Ainsi, $!C_1$ serait encore un interpolant si
 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
 \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$.
-L'hypothèse de récurrence donne toutefois
+Ici, l'hypothèse de récurrence donne
 $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
 \lexists[x][!A(x)], !A(t)) \cap \Lang L(\Gamma_2, \Delta_2)$.
-
-Rappelons qu'il n'y a aucun !!{function}. Le terme~$t$ est donc
+Rappelons maintenant que nous avons supposé qu'il n'y a aucun !!{function}. Le terme~$t$ est donc
 nécessairement une !!{constant}, soit $t \ident b$.
 Si $b \notin \Lang L(!C_1)$ ou si
 $b \in \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)]) \cap
-\Lang L(\Gamma_2, \Delta_2)$, nous pouvons choisir $!C_1$ comme
+\Lang L(\Gamma_2, \Delta_2)$, il n'y a pas lieu de s'inquiéter : nous pouvons choisir $!C_1$ comme
 interpolant. Mais supposons que $b \in \Lang L(!C_1)$ et
 $b \notin \Lang L(\Gamma_1, \Delta_1,
 \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$.
-Remplaçons toutes les occurrences de~$b$ dans~$!C_1$ par une
+Tout d'abord, en remplaçant toutes les occurrences de~$b$ dans~$!C_1$ par une
 !!{variable}~$y$, nous pouvons écrire
 $!C_1 \ident \Subst{!C_1'}{b}{y}$, où $!C_1'$ ne contient pas~$b$.
-Nous avons soit
+De plus, nous avons soit
 $b \notin \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$,
 soit $b \notin \Lang L(\Gamma_2, \Delta_2)$.
 Dans ces deux cas, nous pouvons prendre respectivement
 $!C \ident \lforall[y][!C_1'(y)]$ et
 $!C \ident \lexists[y][!C_1'(y)]$.
-
 Dans le premier cas, nous avons
 \[
     \AxiomC{}
@@ -431,8 +429,7 @@ Dans le premier cas, nous avons
       \Delta_1, \lexists[x][!A(x)], \lforall[y][!C_1'(y)]$
     \DisplayProof
     \]
-et, par l'hypothèse de récurrence et l'affaiblissement à gauche
-par~$\lforall[y][!C_1'(y)]$,
+et
 \[
     \AxiomC{}
     \Deduce$!C_1'(b), \lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
@@ -440,6 +437,9 @@ par~$\lforall[y][!C_1'(y)]$,
     \UnaryInf$\lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
     \DisplayProof
     \]
+Les !!{proof}s des séquents du haut proviennent de l'hypothèse de récurrence
+(dans la seconde, nous appliquons l'admissibilité de l'affaiblissement par
+$\lforall[y][!C_1'(y)]$ dans l'antécédent).
 La condition de constante propre de \RightR{\lforall} dans la
 première preuve est satisfaite parce que
 $b \notin \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$
@@ -470,7 +470,7 @@ et
 La condition de constante propre de \LeftR{\lexists} dans la
 seconde preuve est satisfaite parce que
 $b \notin \Lang L(\Gamma_2, \Delta_2)$
-et parce que $!C_1'$ ne contient pas~$b$.
+et parce que $!C_1'$ a été défini de façon à ne pas contenir~$b$.
 \end{enumerate}
 Les autres cas sont analogues ; nous les laissons en exercice.
 \end{proof}
@@ -507,18 +507,18 @@ $\Proves !A \Sequent !C$ et $\Proves !C \Sequent !B$.
 Soit $\Gamma$ une théorie, c'est-à-dire un ensemble d'!!{sentence}s,
 dans un !!{language}~$\Lang L$ contenant un !!{predicate}~$R$
 d'arité $n$. Nous disons que $\Gamma$ \emph{définit implicitement}~$R$
-si
+si et seulement si
 \begin{align*}
 \Gamma, \Gamma'
 & \Entails \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff
 R'(x_1, \dots, x_n))]],
-\intertext{où $\Gamma'$ s'obtient à partir de $\Gamma$ en remplaçant toutes les occurrences de~$R$ par~$R' \notin \Lang L$. Nous disons que $\Gamma$ \emph{définit explicitement}~$R$ s'il existe une !!{formula}~$!A(x_1, \dots, x_n)$ de ce langage, dont les variables libres sont parmi celles indiquées et qui ne contient pas~$R$, telle que}
+\intertext{où $\Gamma'$ s'obtient à partir de $\Gamma$ en remplaçant toutes les occurrences de~$R$ par~$R' \notin \Lang L$. Nous disons que $\Gamma$ \emph{définit explicitement}~$R$ si et seulement s'il existe une !!{formula}~$!A(x_1, \dots, x_n)$ ne contenant pas~$R$ telle que}
 \Gamma &\Entails
 \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
 \dots, x_n))]].
 \end{align*}
 Si $\Gamma$ définit explicitement $R$, elle définit évidemment
-implicitement~$R$. La réciproque est moins immédiate, mais elle est vraie :
+implicitement~$R$. La réciproque n'est pas évidente, mais elle est néanmoins vraie :
 
 \begin{lem}[Théorème de définissabilité de Beth]
 Si $\Gamma$ définit implicitement~$R$, elle le définit aussi explicitement.
@@ -551,9 +551,9 @@ Appliquons \RightR{\lif} et \RightR{\lforall} pour obtenir une preuve de
 Ainsi, $!A(x_1, \dots, x_n)$ définit explicitement $R$ dans~$\Gamma$.
 \end{proof}
 
-Un troisième résultat, équivalent à l'interpolation et démontrable
-lui aussi à partir du lemme de Maehara, est le suivant.
-Si deux théories cohérentes~$\Gamma_1$ et $\Gamma_2$ contiennent une
+Un troisième résultat, équivalent à l'interpolation (et, comme elle, démontrable
+à l'aide du lemme de Maehara), est le théorème suivant :
+si deux théories cohérentes~$\Gamma_1$ et $\Gamma_2$ contiennent une
 théorie complète $\Gamma$ dans le langage~$\Lang L(\Gamma) \subseteq \Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$,
 alors $\Gamma_1 \cup \Gamma_2$ est cohérente.
 
@@ -565,7 +565,6 @@ Il s'ensuit que, pour un !!{sentence}~$!A$ du langage
 $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$,
 nous ne pouvons avoir à la fois $\Gamma_1 \Entails !A$ et
 $\Gamma_2 \Entails \lnot !A$.
-
 En effet, supposons qu'un tel~$!A$ existe. Si
 $\Gamma_1 \Entails !A$, alors $\Gamma \Entails !A$ :
 sinon, par complétude de~$\Gamma$, nous aurions
@@ -579,8 +578,8 @@ serait incohérente.
 L'absence d'un !!{sentence}~$!A$ du !!{language} commun
 $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$ tel que
 $\Gamma_1 \Entails !A$ et $\Gamma_2 \Entails \lnot !A$
-suffit à la preuve suivante, que nous donnons au moyen du
-lemme de Maehara.
+est tout ce qu'il faut pour la preuve, que nous donnons ici, par la théorie
+de la démonstration, au moyen du lemme de Maehara.
 
 \begin{thm}[Théorème de cohérence conjointe de Robinson]
 Supposons que $\Gamma_1$ et $\Gamma_2$ soient des théories
@@ -601,13 +600,12 @@ $\Proves \Gamma_1 \Sequent !A$ et
 $\Proves !A, \Gamma_2 \Sequent \quad$.
 Du second séquent, nous déduisons
 $\Proves \Gamma_2 \Sequent \lnot !A$.
-Or nous avons supposé qu'aucun énoncé de ce genre n'existe.
+Or nous avons supposé qu'aucun !!{sentence} de ce genre n'existe.
 \end{proof}
 
-Les contextes des preuves sont finis : dans les arguments précédents,
-les théories $\Gamma$, $\Gamma_1$ et $\Gamma_2$ y désignent les
-sous-ensembles finis effectivement employés. La compacité permet
-d'étendre les résultats aux théories infinies.
+Nous avons tacitement supposé ci-dessus que les théories $\Gamma$, $\Gamma_1$
+et $\Gamma_2$ sont finies. Par compacité, les résultats valent aussi pour
+les théories infinies.
 
 
 

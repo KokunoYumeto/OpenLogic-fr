@@ -18,9 +18,9 @@ que nous autorisons en général. On pourrait imposer d'autres
 restrictions à leur comportement. Par exemple, nous n'avons
 pas interdit à une machine d'effacer le marqueur de début du
 ruban dans la case~$0$, ni de tenter de déplacer sa tête vers
-la gauche depuis la case~$0$. Notre définition prévoit que
-la tête reste alors dans la case~$0$; dans d'autres définitions,
-la machine s'arrête. On souhaite parfois aussi pouvoir supposer
+la gauche depuis la case~$0$. (Notre définition prévoit que
+la tête reste simplement dans la case~$0$ dans ce cas; dans d'autres définitions,
+la machine s'arrête.) On souhaite parfois aussi pouvoir supposer
 que, si une machine s'arrête, sa tête lit la case~$1$.
 \end{explain}
 
@@ -43,7 +43,6 @@ en une machine de même comportement munie d'un état d'arrêt désigné.
 Il suffit d'ajouter un nouvel état~$h$ et, pour toute paire
 $\tuple{q,\sigma}$ sur laquelle la fonction~$\delta$ initiale n'est
 pas définie, l'instruction $\delta(q,\sigma)=\tuple{h,\sigma,N}$.
-
 Il est vrai, bien que la preuve soit fastidieuse, que toute machine de
 Turing~$M$ peut être transformée en une machine disciplinée~$M'$ qui s'arrête sur les mêmes entrées et
 produit la même sortie.

@@ -14,12 +14,12 @@ universelle~$\fn{Un}(e,x)$ est définie si et
 seulement si le calcul de la fonction de code~$e$
 produit une valeur pour l'entrée~$x$. Il est
 naturel de demander si l'on peut décider
-effectivement quand cela se produit. La réponse
+quand cela se produit. La réponse
 est négative. Dans le modèle des machines de
 Turing, cela signifie que le problème de savoir
 si une machine donnée s'arrête sur une entrée
 donnée est indécidable par calcul. Le théorème
-suivant exprime donc l'« indécidabilité du
+suivant est donc connu sous le nom d'« indécidabilité du
 problème de l'arrêt ». Nous en donnerons deux
 preuves : la première prolonge la discussion
 précédente, la seconde est plus directe.
@@ -40,7 +40,7 @@ Alors $h$ n'est pas calculable.
 \begin{proof}
 Supposons que $h$ soit calculable. Nous allons
 voir que cela permettrait de définir une
-fonction calculable totale universelle.
+fonction calculable universelle.
 Posons
 \[
 \fn{Un'}(e,x) =
@@ -113,11 +113,11 @@ sur l'entrée~$x$, puis adopte le comportement
 opposé. Si $H$ annonce que $M_x$ s'arrête sur l'entrée~$x$,
 $G$ entre dans une boucle infinie; si
 $H$ annonce que $M_x$ ne s'arrête pas sur l'entrée~$x$,
-$G$ s'arrête aussitôt. Que ferait $G$
-sur son propre indice ? Elle s'arrêterait
-si et seulement si elle ne s'arrêtait
-pas : contradiction. Une telle machine~$H$
-n'existe donc pas.
+$G$ s'arrête aussitôt. $G$ s'arrête-t-elle
+sur son propre indice ? L'argument ci-dessus montre
+qu'elle s'arrête si et seulement si elle ne s'arrête
+pas : contradiction. Notre supposition qu'une telle
+machine~$H$ existe doit donc être fausse.
 \end{explain}
 \end{tagblock}
 

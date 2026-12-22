@@ -11,8 +11,8 @@
 \olsection{Déduction naturelle en séquents}
 
 Nous écrivons $\Gamma \Sequent !A$ lorsqu'il existe
-une dérivation en déduction naturelle ayant $\Gamma$ comme
-hypothèses non déchargées et $!A$ comme conclusion ; ou
+!!a{derivation} en déduction naturelle ayant $\Gamma$ comme
+hypothèses !!{undischarged}s et $!A$ comme conclusion ; ou
 $\Sequent !A$ lorsque $\Gamma$ est vide.
 
 La notation $\Gamma, !A_1, \dots, !A_n$ désigne
@@ -20,10 +20,10 @@ $\Gamma \cup \{!A_1, \dots, !A_n\}$ ;
 $\Gamma, \Delta$ désigne $\Gamma \cup \Delta$.
 
 Observons que lorsque nous avons $\Gamma \Sequent !A \land !A$,
-ce qui signifie que nous avons une dérivation ayant $\Gamma$ comme
-hypothèses non déchargées et $!A \land !A$ comme formule finale,
-alors en appliquant $\Elim{\land}$ en bas, nous pouvons obtenir une
-dérivation ayant les mêmes hypothèses non déchargées et $!A$ comme
+ce qui signifie que nous avons !!a{derivation} ayant $\Gamma$ comme
+hypothèses !!{undischarged}s et $!A \land !A$ comme !!{formula} finale,
+alors en appliquant $\Elim{\land}$ en bas, nous pouvons obtenir
+!!a{derivation} ayant les mêmes hypothèses !!{undischarged}s et $!A$ comme
 conclusion. Autrement dit, si $\Gamma \Sequent !A \land !B$, alors
 $\Gamma \Sequent !A$.
 \begin{prooftree}
@@ -39,12 +39,12 @@ L'étiquette $\Elim{\land}$ rappelle la règle correspondante
 de la déduction naturelle.
 
 De même, supposons que nous ayons $\Gamma, !A \Sequent !B$,
-ce qui signifie que nous avons une dérivation ayant $\Gamma, !A$
-comme hypothèses non déchargées et $!B$ comme formule finale.
-Si nous appliquons la règle $\Intro{\lif}$, nous obtenons une
-dérivation ayant $\Gamma$ comme hypothèses non déchargées et
-$!A \lif !B$, c'est-à-dire $\Gamma \Sequent !A \lif !B$.
-Cette notation rend explicite la décharge des hypothèses :
+ce qui signifie que nous avons !!a{derivation} ayant $\Gamma, !A$
+comme hypothèses !!{undischarged}s et $!B$ comme !!{formula} finale.
+Si nous appliquons la règle $\Intro{\lif}$, nous obtenons
+!!a{derivation} ayant $\Gamma$ comme hypothèses !!{undischarged}s et
+$!A \lif !B$ comme !!{formula} finale, c'est-à-dire $\Gamma \Sequent !A \lif !B$.
+Remarquons que cela a rendu plus explicite la décharge des hypothèses.
 \begin{prooftree}
   \Axiom $\Gamma, !A \fCenter !B$
   \RightLabel{$\Intro{\lif}$}
@@ -100,18 +100,18 @@ Les autres règles donnent de même les schémas suivants :
   \DisplayProof
 \end{gather*}
 
-Une hypothèse constitue à elle seule une dérivation de
-$!A$ à partir de~$!A$ ; on a toujours $!A \Sequent !A$ :
+Toute hypothèse constitue à elle seule !!a{derivation} de
+$!A$ à partir de~$!A$, c'est-à-dire que l'on a toujours $!A \Sequent !A$.
 \begin{prooftree}
   \AxiomC{$ $}
   \UnaryInfC{$!A \fCenter !A$}
 \end{prooftree}
 
-Ces règles définissent un calcul qui décrit l'existence
-de dérivations en déduction naturelle.
-On peut aussi les lire comme une autre notation pour
-ces dérivations : chaque étape indique la formule dérivée
-et les hypothèses non déchargées à partir desquelles elle a été dérivée.
+Prises ensemble, ces règles peuvent être considérées comme un calcul portant sur
+les !!{derivation}s en déduction naturelle qui existent. On peut aussi les considérer
+comme une variante notationnelle de la déduction naturelle, dans laquelle chaque étape
+enregistre non seulement la !!{formula} dérivée, mais aussi les hypothèses
+!!{undischarged}s à partir desquelles elle a été dérivée.
 
 \begin{prooftree}
   \Axiom$!A \fCenter !A$

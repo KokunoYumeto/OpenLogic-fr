@@ -10,7 +10,7 @@
 
 \olsection{Sémantique de la logique des annonces publiques}
 
-Les modèles relationnels sont les mêmes qu'en logique épistémique.
+Les modèles relationnels des logiques des annonces publiques sont les mêmes qu'en logique épistémique.
 En revanche, la sémantique de l'opérateur d'annonce publique est nouvelle.
 
 \begin{defn}\ollabel{defn:mmodels}
@@ -39,27 +39,27 @@ En revanche, la sémantique de l'opérateur d'annonce publique est nouvelle.
     \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ si et seulement si
     $\mSat{M}{!B}[w]$ entraîne $\mSat{M \mid !B}{!C}[w]$}
 
-  où la restriction $\mModel M \mid !B = \tuple{W', R', V'}$ est
-  définie comme suit :
+  où $\mModel M \mid !B = \tuple{W', R', V'}$ est
+  défini comme suit :
   \begin{enumerate}
     \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$. Les mondes de
       $\mModel M \mid !B$ sont donc les mondes de~$\mModel M$ où $!B$
       est vraie.
     \item $R'_a = R_a \cap (W' \times W')$. La relation d'accessibilité
-      de chaque agent est restreinte aux mondes conservés dans~$W'$.
-    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$. Les valuations
-      propositionnelles restent inchangées aux mondes conservés :
-      cette mise à jour informationnelle ne modifie pas la valeur de
-      vérité des variables propositionnelles en ces mondes.
+      de chaque agent est simplement restreinte aux mondes conservés dans~$W'$.
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$. De même, les
+      valuations propositionnelles aux mondes restent inchangées, ce qui
+      traduit l'idée que les événements informationnels ne modifient pas
+      la valeur de vérité des variables propositionnelles.
   \end{enumerate}
   \end{enumerate}
 \end{defn}
 
 La particularité de la logique des annonces publiques est donc que
-la vérité d'!!a{formula} en un monde de~$\mModel M$ peut parfois
-nécessiter une évaluation dans un autre modèle que~$\mModel M$.
+la vérité d'!!a{formula} en~$\mModel M$ ne peut parfois être décidée
+qu'en se référant à un modèle autre que~$\mModel M$ lui-même.
 
-La sémantique traite l'opérateur d'annonce comme un opérateur de
+Remarquons aussi que notre sémantique traite l'opérateur d'annonce comme un opérateur de
 type~$\Box$. Ainsi, si !!a{formula}~$!A$ ne peut être annoncée
 de manière véridique en un monde, $[!A]!B$ y est vraie par vacuité,
 comme toutes les !!{formula}s en $\Box$ le sont dans un monde
@@ -96,9 +96,9 @@ sans successeur.
 On peut voir une annonce publique d'!!a{formula} comme une
 réduction du modèle aux mondes où la !!{formula} était vraie.
 La \olref{fig:announcement-example} montre l'effet de l'annonce
-publique de~$p$. Dans cet exemple, l'agent~$b$ apprend que~$p$
-à la suite de l'annonce, tandis que l'agent~$a$ ne l'apprend pas à
-cette occasion, puisque $a$ savait déjà que~$p$ était vraie.
+publique de~$p$. Ce qui est remarquable dans ce modèle, c'est que
+l'agent~$b$ apprend que~$p$ à la suite de l'annonce, tandis que
+l'agent~$a$ ne l'apprend pas (puisque $a$ savait déjà que~$p$ était vraie).
 
 Plus formellement, on a $\mSat{M}{\lnot \Knows_b p}[w_1]$, mais
 $\mSat{M

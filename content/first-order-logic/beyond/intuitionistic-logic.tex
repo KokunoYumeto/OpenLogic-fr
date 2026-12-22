@@ -13,7 +13,7 @@
 À la différence des logiques du second ordre et d'ordre supérieur,
 la logique intuitionniste du premier ordre restreint la version
 classique pour représenter un raisonnement davantage « constructif ».
-Quelques exemples permettront d'en éclairer les motivations.
+Les exemples suivants peuvent servir à illustrer certaines des motivations sous-jacentes.
 
 Supposons que quelqu'un vienne un jour vous annoncer qu'il a
 déterminé un nombre naturel~$x$ tel que, si $x$ est premier,
@@ -28,9 +28,9 @@ Quelle est donc cette valeur miraculeuse de~$x$ ? Voici sa
 description : $x$ est le nombre naturel égal à $7$ si l'hypothèse de
 Riemann est vraie, et à $9$ sinon.
 
-Vous réclamez alors votre argent. Du point de vue classique, cette
+Furieux, vous exigez d'être remboursé. Du point de vue classique, cette
 description détermine effectivement une unique valeur de~$x$; mais
-vous attendiez une valeur de~$x$ donnée \emph{explicitement}.
+ce que vous voulez vraiment, c'est une valeur de~$x$ donnée \emph{explicitement}.
 
 Prenons un autre exemple, peut-être moins artificiel. Il est
 possible d'élever un nombre irrationnel à une puissance rationnelle
@@ -57,7 +57,7 @@ $\sqrt{2}^{\sqrt{2}}$ et $b$ égal à~$\sqrt 2$.
 \end{proof}
 
 Est-ce une démonstration valable ? La plupart des mathématiciens
-estiment que oui. Il reste pourtant quelque chose d'insatisfaisant :
+estiment que oui. Mais, là encore, il y a ici quelque chose d'un peu insatisfaisant :
 nous avons prouvé l'existence d'un couple de réels possédant une
 certaine propriété sans pouvoir dire \emph{quel} couple la possède.
 On peut démontrer le même résultat en exhibant le couple $a$, $b$
@@ -93,9 +93,9 @@ logique intuitionniste en tant que logique formellement définie;
 nombre de logiciens mathématiciens y trouvent, pour diverses raisons,
 un intérêt.
 
-Une interprétation constructive informelle des connecteurs
-intuitionnistes est généralement appelée \emph{interprétation BHK},
-d'après Brouwer, Heyting et Kolmogorov. Elle se présente ainsi :
+Il existe une interprétation constructive informelle des connecteurs
+intuitionnistes, généralement appelée interprétation BHK (d'après
+Brouwer, Heyting et Kolmogorov). Elle se présente ainsi :
 une preuve de $!A \land !B$ consiste en une preuve de $!A$
 associée à une preuve de $!B$; une preuve de $!A \lor !B$ consiste
 en une preuve de $!A$ ou de $!B$, avec l'indication explicite du
@@ -106,8 +106,8 @@ chaque valeur de~$x$, une preuve de $!A(x)$; et une preuve de
 $\lexists[x][!A(x)]$ comprend une valeur de~$x$ et une preuve
 qu'elle satisfait~$!A$. On peut exprimer cette interprétation
 en termes informatiques sous le nom de « correspondance de
-Curry--Howard », ou de paradigme « formules comme types » :
-on envisage !!a{formula} comme la spécification d'un type de données,
+Curry--Howard » ou de « paradigme des !!{formula}s comme types » :
+on envisage !!a{formula} comme la spécification d'un certain type de données,
 et ses preuves comme des objets calculatoires de ce type, qui
 permettent de reconnaître sa vérité.
 
@@ -123,8 +123,8 @@ sont équivalents :
 \item $\lnot \lnot !A \lif !A$
 \end{enumerate}
 \end{thm}
-Déduire les instances de l'un de ces schémas à partir de toutes les instances de l'un des
-deux autres constitue un bon exercice de logique intuitionniste.
+Obtenir des instances de l'un de ces schémas à partir de l'un ou l'autre
+des deux autres constitue un bon exercice de logique intuitionniste.
 
 Les premiers systèmes déductifs de logique propositionnelle
 intuitionniste, proposés pour formaliser l'intuitionnisme de Brouwer,
@@ -137,8 +137,8 @@ le sont.
 
 La \emph{traduction par double négation} établit un lien important
 entre les logiques classique et intuitionniste. On la définit par
-induction comme suit; $!A^N$ est la traduction « intuitionniste »
-de la !!{formula} classique~$!A$ :
+induction comme suit (on peut voir $!A^N$ comme la traduction
+« intuitionniste » de la !!{formula} classique~$!A$) :
 \begin{align*}
 !A^N & \ident \lnot\lnot !A \quad \text{si $!A$ est une !!{formula} atomique} \\
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
@@ -168,8 +168,8 @@ démontré, c'est $!A^N$. » Le premier répond : « Cela me va ! »
 énoncés sont équivalents. Mais l'intuitionniste insiste sur leur
 différence.
 
-La traduction ci-dessus ne concerne que la logique pure; elle ne
-résout pas la question des axiomes \emph{non logiques} à retenir
+Notons que la traduction ci-dessus ne concerne que la logique pure; elle
+n'aborde pas la question des axiomes \emph{non logiques} à retenir
 pour les mathématiques classiques et intuitionnistes, ni celle
 du rapport entre ces axiomes. Une légère extension du théorème
 précédent apporte cependant une information utile :
@@ -186,22 +186,22 @@ partir de leurs traductions par double négation.
 Pour montrer qu'un énoncé ou !!a{formula} propositionnelle est
 valide intuitionnistement, il suffit de donner une preuve. Mais
 comment montrer qu'il ne l'est pas ? Il nous faut pour cela une
-sémantique correcte et, de préférence, complète. La sémantique
-due à Kripke répond à ce besoin.
+sémantique correcte et, de préférence, complète. Une sémantique
+due à Kripke y répond parfaitement.
 
 On peut reprendre la démarche suivie pour la logique classique :
 définir la sémantique, puis démontrer la correction et la complétude.
 Une différence mérite toutefois d'être signalée. Pour la logique
-classique, la sémantique paraissait, en un sens, « évidente »,
-comme si elle était contenue dans le sens des connecteurs. La
+classique, la sémantique était la sémantique « évidente », en un sens
+implicite dans la signification des connecteurs. La
 sémantique de Kripke peut recevoir une motivation intuitive, sans
 produire pour autant la même impression d'inévitabilité. En outre,
 la notion de !!{structure} classique est mathématiquement naturelle :
 on peut considérer les !!{structure}s comme un outil pour étudier
 la logique classique du premier ordre, ou cette logique comme un
 outil pour étudier les !!{structure}s mathématiques. Les
-!!{structure}s de Kripke, en revanche, semblent n'être que des
-constructions logiques, sans intérêt mathématique indépendant.
+!!{structure}s de Kripke, en revanche, ne peuvent être vues que comme
+des constructions logiques; elles ne semblent pas avoir d'intérêt mathématique indépendant.
 
 Pour un langage propositionnel, !!a{structure} de Kripke
 $\mModel M = \tuple{W, R, V}$ comprend un ensemble~$W$, un ordre

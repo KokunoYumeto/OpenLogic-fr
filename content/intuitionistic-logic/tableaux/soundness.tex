@@ -20,7 +20,7 @@
   !A$. Il est plus simple de prouver la contraposée : s'il existe un
   modèle~$\mModel{M}$ et un monde~$w$ tels que
   $\mSat{M}{!B_i}[w]$ pour tout $i=1$, \dots,~$n$, mais
-  $\mSat/{M}{!A}[w]$, aucun !!{tableau} issu de ces hypothèses ne
+  $\mSat/{M}{!A}[w]$, aucun !!{tableau} ne
   peut être fermé. Ce contre-modèle montre que les hypothèses
   initiales du !!{tableau} sont satisfaisables. La stratégie
   consiste à montrer que, si toutes les !!{formula}s préfixées d'une
@@ -63,7 +63,7 @@ $\sigma.{*}$ désigne $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$,
   $\mModel{M}$ satisfait $\Gamma$ relativement à~$f$, et écrivons
   $\mSat{M}{\Gamma}[f]$, si $\mModel{M}$ satisfait chacune des
   !!{formula}s préfixées de~$\Gamma$ relativement à~$f$.
-  L'ensemble~$\Gamma$ est \emph{satisfaisable} s'il existe un
+  L'ensemble~$\Gamma$ est \emph{satisfaisable} si et seulement s'il existe un
   modèle~$\mModel{M}$ et une interprétation~$f$ de $P(\Gamma)$ tels
   que $\mSat{M}{\Gamma}[f]$.
 \end{defn}
@@ -103,11 +103,11 @@ si l'ensemble des !!{signed formula}s qu'elle porte l'est ;
 satisfaisable.
 
 Montrons que l'application d'une règle d'inférence à un !!{tableau}
-satisfaisable produit encore un !!{tableau} satisfaisable. Cela
+satisfaisable produit toujours un !!{tableau} satisfaisable. Cela
 établira le théorème : tout !!{tableau} fermé résulte de règles
 appliquées au !!{tableau} constitué des hypothèses de~$\Gamma$. Si
 $\Gamma$ était satisfaisable, tout !!{tableau} ainsi obtenu le
-serait également. Or un !!{tableau} fermé n'est pas satisfaisable,
+serait également. Or un !!{tableau} fermé n'est clairement pas satisfaisable,
 car toutes ses branches sont fermées et donc non satisfaisables.
 
 Supposons un !!{tableau} satisfaisable, c'est-à-dire !!a{tableau}
@@ -116,15 +116,15 @@ L'application d'une règle ajoute des !!{signed formula}s à une
 branche ou partage celle-ci en deux. Si le !!{tableau} possède une
 branche satisfaisable que la règle ne touche pas, celle-ci reste
 satisfaisable dans le nouveau
-!!{tableau}. Il suffit donc d'examiner l'application d'une règle à
+!!{tableau}, si bien que celui-ci est satisfaisable. Il suffit donc d'examiner l'application d'une règle à
 une branche satisfaisable.
 
 Soit $\Gamma$ l'ensemble des !!{signed formula}s de cette branche,
 et soit $\sFmla{S}{!A}[\sigma] \in \Gamma$ la !!{signed formula} à
-laquelle la règle est appliquée. Sans partage, il faut montrer que
-$\Gamma$ augmenté des conclusions reste satisfaisable. Avec
-partage, il suffit de montrer qu'au moins l'une des deux nouvelles
-branches est satisfaisable.
+laquelle la règle est appliquée. Si la règle ne partage pas la branche, il faut
+montrer que la branche prolongée, c'est-à-dire $\Gamma$ augmenté des conclusions de la
+règle, reste satisfaisable. Si la règle partage la branche, il faut montrer
+qu'au moins l'une des deux nouvelles branches est satisfaisable.
 \begin{enumerate}
 \item Appliquons $\TRule{\True}{\lnot}$ à
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. Alors la branche
@@ -176,7 +176,6 @@ branches est satisfaisable.
   $\mSat{M}{\Gamma}[f']$. Ainsi, $\mModel{M}, f'$ satisfait
   $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$.
 \end{enumerate}
-
 Examinons maintenant les inférences possibles à deux prémisses.
 \begin{enumerate}
 \item Appliquons $\TRule{\False}{\land}$ à

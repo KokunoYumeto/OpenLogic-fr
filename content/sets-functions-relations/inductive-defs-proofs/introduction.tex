@@ -18,11 +18,11 @@ mathématiques ou logiques se prêtent à ce type de démonstration.
 
 En général, une preuve par récurrence établit un énoncé universel :
 elle montre que tous les objets d'une certaine sorte possèdent une
-propriété donnée. Elle est particulièrement utile lorsque la
-démonstration directe d'un énoncé universel serait trop compliquée.
-Elle s'applique aux objets engendrés à partir d'objets de base par des
-règles de construction : chaque objet doit pouvoir s'obtenir en un
-nombre fini d'étapes de construction. Précisons cette idée.
+propriété donnée. En particulier, elle est souvent utile lorsqu'une méthode de
+démonstration par « introduction de l'universel » serait trop compliquée.
+La récurrence ne fonctionne que sur des objets mathématiques construits de
+manière particulière : si chaque élément de l'ensemble est soit de base, soit
+construit à partir d'éléments de base, alors nous pouvons y appliquer la récurrence. Plus précisément :
 \end{explain}
 
 \begin{defn}
@@ -53,8 +53,8 @@ $x$ est pair.
 
 La récurrence s'applique aux entiers naturels parce que chacun d'eux
 s'obtient à partir de~0 par un nombre fini d'applications de la
-fonction successeur. On procède de façon analogue pour tout ensemble
-engendré à partir d'objets de base par des opérations de construction.
+fonction successeur. C'est là une caractéristique de tout ensemble
+sur lequel on peut faire une récurrence.
 \end{explain}
 
 \begin{defn}[Récurrence sur $\Nat$]
@@ -76,9 +76,9 @@ Il faut en déduire $P(k+1)$, à savoir
 \[ 0 + 1 + \ldots + k + (k+1) = \frac{(k+1)(k+2)}{2}. \]
 En utilisant l'hypothèse que $P(k)$, on obtient
 \begin{align*}
-0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Assumption} \\
+0 + 1 + \ldots + k &= \frac{k(k+1)}{2} \tag{Hypothèse} \\
 0 + 1 + \ldots + k + (k+1) &= \frac{k(k+1)}{2} + (k+1)
-\tag{Add $k+1$ to both sides} \\
+\tag{Ajouter $k+1$ aux deux membres} \\
 &= \frac{k(k+1) + 2(k+1)}{2} \\
 &= \frac{2k + k + 2k +2}{2} \\
 &= \frac{(k+1)(k+2)}{2}.

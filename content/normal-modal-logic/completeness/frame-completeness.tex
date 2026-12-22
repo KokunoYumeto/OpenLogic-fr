@@ -15,10 +15,10 @@ modaux dès que l'on montre que le modèle canonique de la logique
 considérée possède la propriété de cadre correspondante.
 
 \begin{thm}\ollabel{thm:completeframeprops}
-  Considérons la \olref{tab:correspondencetable}. Si une logique modale
-  normale et cohérente $\Sigma$ contient l'un des schémas de !!{formula}s
-  figurant dans la colonne de gauche, alors le modèle canonique de~$\Sigma$
-  possède la propriété correspondante indiquée dans la colonne de droite.
+  Si une logique modale normale $\Sigma$ contient l'une des !!{formula}s de
+  la colonne de gauche de la \olref{tab:correspondencetable}, alors le modèle
+  canonique de~$\Sigma$ possède la propriété correspondante de la colonne
+  de droite.
 \end{thm}
 
 \begin{table}[htp]
@@ -61,7 +61,7 @@ considérée possède la propriété de cadre correspondante.
   puisque $\Sigma$ contient \Ax{D}, on obtient aussi
   $\Delta \Proves[\Sigma] \Diamond\lfalse$. Mais la logique~$\Sigma$ est normale,
   donc $\Sigma \Proves \lnot\Diamond \lfalse$
-  (\olref[prf][nor]{prop:notDiamondBot}) ; ainsi $\Delta
+  (\olref[prf][nor]{prop:notDiamondBot}) ; d'où aussi $\Delta
   \Proves[\Sigma] \lnot\Diamond \lfalse$, ce qui contredit la cohérence
   de~$\Delta$.
 
@@ -129,7 +129,7 @@ aussi celle des modèles réflexifs, symétriques et transitifs.
 \end{thm}
 
 \begin{prop}
-  Soit $\Sigma$ une logique modale normale et cohérente. Alors :
+  Soit $\Sigma$ une logique modale normale. Alors :
   \begin{enumerate}
   \item\ollabel{prop:anotherfive-a}%
     Si $\Sigma$ contient le schéma $\Diamond!A \lif \Box
@@ -185,11 +185,9 @@ aussi celle des modèles réflexifs, symétriques et transitifs.
       \olref[mod]{lem:box-iff-diamond})}{}.
 
     Supposons, pour obtenir une contradiction, que $\Gamma$ ne soit pas
-    cohérent. La partie des prémisses issue des formules encadrées est
-    déjà cohérente, car elle est incluse dans le second monde ; la
-    seconde famille de prémisses est donc non vide. Il existe alors des
+    cohérent. Il existe alors des
     !!{formula}s $\Box!A_1$, \dots,
-    $\Box!A_n \in \Delta_1$ et $!B_1$, \dots,~$!B_m \in \Delta_2$ tels
+    $\Box!A_n \in \Delta_1$ et $!B_1$, \dots,~$!B_m \in \Delta_2$ telles
     que \[!A_1, \dots,
     !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
     \lfalse.\] Puisque $\Diamond (!B_1 \land \dots \land !B_m) \to
@@ -229,14 +227,11 @@ aussi celle des modèles réflexifs, symétriques et transitifs.
       &\qquad \text{puisque }
       R^\Sigma \Delta_1\Delta_2.
     \end{align*}
-    Or toutes les formules de la seconde famille appartiennent au
-    second monde ; leur conjonction y appartient donc aussi par clôture
-    déductive. Cela contredit la dernière ligne.
   \end{enumerate}
 \end{proof}
 
 Ces exemples pourraient laisser croire que tout système modal~$\Sigma$
 est \emph{complet}, au sens où il démontre toute formule valide dans
-tous les cadres où tous les théorèmes de $\Sigma$ sont valides. Il existe pourtant
-de nombreux systèmes qui ne sont pas complets en ce sens.
+tous les cadres où tous les théorèmes de $\Sigma$ sont valides. Malheureusement,
+il existe de nombreux systèmes qui ne sont pas complets en ce sens.
 \end{document}

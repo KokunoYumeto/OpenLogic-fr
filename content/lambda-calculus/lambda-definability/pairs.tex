@@ -25,9 +25,9 @@ forment :
 \[
   \fn{Pair} \ident \lambd[mn][\lambd[f][fmn]].
 \]
-
-Pour retrouver les composantes d'un couple,
-utilisons deux fonctions de projection :
+Étant donné un couple, nous voulons aussi retrouver ses composantes.
+Il nous faut pour cela deux fonctions d'accès, qui reçoivent un couple
+en argument et renvoient sa première ou sa seconde composante :
 \begin{align*}
   \fn{Fst} & \ident
     \lambd[p][p(\lambd[mn][m])]\\
@@ -36,9 +36,8 @@ utilisons deux fonctions de projection :
 \end{align*}
 
 \begin{prob}
-Expliquer pourquoi $\fn{Fst}$ et
-$\fn{Snd}$ renvoient respectivement
-la première et la seconde composante.
+Expliquer pourquoi les fonctions d'accès $\fn{Fst}$ et
+$\fn{Snd}$ fonctionnent.
 \end{prob}
 
 Les couples permettent maintenant de lambda-définir

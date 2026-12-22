@@ -18,11 +18,11 @@ $\phi$, et eux seuls, \emph{alors} il n'y en a qu'un.
 Autrement dit, une fois~$\phi$ fixé, l'ensemble
 $\Setabs{x}{\phi(x)}$ est unique, \emph{s'il existe}.
 
-Cette condition est essentielle !{} Toutes les propriétés ne
+Mais cette condition est importante !{} Point crucial : toutes les propriétés ne
 permettent pas de définir un ensemble par \emph{compréhension} :
 certaines ne définissent \emph{aucun} ensemble.
 Si toute propriété définissait un ensemble, nous aboutirions
-à des contradictions. Le paradoxe de Russell en est l'exemple
+à des contradictions flagrantes. Le paradoxe de Russell en est l'exemple
 le plus célèbre.
 
 Les ensembles peuvent être des !!{element}s d'autres ensembles :
@@ -30,8 +30,8 @@ par exemple, l'ensemble des parties d'un ensemble~$A$ est
 constitué d'ensembles. Il est donc légitime de se demander
 si un ensemble est !!a{element} d'un autre.
 Un ensemble peut-il être membre de lui-même ?
-Rien dans l'idée intuitive d'ensemble ne semble l'exclure.
-Si \emph{tous} les ensembles forment une collection d'objets,
+Rien dans l'idée d'ensemble ne semble l'exclure.
+Par exemple, si \emph{tous} les ensembles forment une collection d'objets,
 on pourrait penser les rassembler en un seul ensemble :
 l'ensemble de tous les ensembles. Étant lui-même un ensemble,
 il serait !!a{element} de l'ensemble de tous les ensembles.
@@ -44,7 +44,7 @@ qui ne s'appartiennent pas à eux-mêmes. L'ensemble
 \[
 R = \Setabs{x}{x \notin x}
 \]
-existe-t-il ? On peut démontrer que non.
+existe-t-il ? Il s'avère que l'on peut démontrer que non.
 
 \begin{thm}[Paradoxe de Russell]\ollabel{thm:russells-paradox}
 	Il n'existe pas d'ensemble $R = \Setabs{x}{x \notin x}$.
@@ -85,12 +85,12 @@ Comment construire une théorie des ensembles qui évite
 le paradoxe de Russell, c'est-à-dire qui n'affirme pas,
 de façon \emph{contradictoire}, l'existence de
 $R = \Setabs{x}{x \notin x}$ ?
-Il faut poser des axiomes qui précisent exactement
-dans quelles conditions les ensembles existent,
-et dans quelles conditions ils n'existent pas.
+Eh bien, il nous faudrait poser des axiomes qui donnent des conditions très précises
+pour dire quand les ensembles existent
+(et quand ils n'existent pas).
 
 La théorie des ensembles esquissée dans ce chapitre
-ne le fait pas : elle est \emph{naïve}.
+ne le fait pas : elle est \emph{véritablement naïve}.
 Elle dit seulement que les ensembles satisfont le principe
 d'extensionnalité et qu'à partir d'ensembles donnés, on peut
 former leur réunion, leur intersection, etc.

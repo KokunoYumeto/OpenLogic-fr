@@ -27,9 +27,9 @@ est l'ensemble des parties de~$X$, il faudrait formaliser
 que les !!{element}s de~$P$ sont tous et seulement les
 sous-ensembles de~$X$, soit quelque chose comme
 $\lforall[Y][(P(Y)\liff Y\subseteq X)]$.
-Mais $P(Y)$ n'est pas une !!{formula} du second
-ordre : une !!{variable} de relation unaire
-comme~$P$ ne prend que des termes pour arguments.
+Le problème réside dans $P(Y)$ : ce n'est pas une !!{formula} de la logique
+du second ordre, puisque seuls des termes peuvent être arguments
+des !!{variable}s de relation unaires comme~$P$.
 
 Nous pouvons toutefois \emph{simuler} une
 quantification sur des ensembles d'ensembles
@@ -81,11 +81,12 @@ de~$s(Y)$ codent par~$s(R)$ exactement les sous-ensembles de~$s(X)$.
 \end{prop}
 
 \begin{explain}
-Ce codage permet d'exprimer des assertions sur
-les ensembles de parties en quantifiant sur
-leurs codes. Le théorème de Cantor, par exemple,
-dit qu'aucune fonction !!{injective} ne peut
-aller du domaine d'une relation qui code l'ensemble des
+Grâce à cette astuce, nous pouvons exprimer des assertions sur
+l'ensemble des parties en quantifiant sur
+les codes des sous-ensembles plutôt que sur les sous-ensembles
+eux-mêmes. Le théorème de Cantor, par exemple, peut maintenant
+s'exprimer en disant qu'aucune fonction !!{injective} ne va
+du domaine d'une relation quelconque qui code l'ensemble des
 parties de~$X$ vers~$X$ lui-même.
 \end{explain}
 
@@ -102,10 +103,10 @@ est valide.
 
 \begin{explain}
 L'ensemble des parties d'un ensemble
-!!{denumerable} est !!{nonenumerable} et
-plus grand que tout ensemble de cardinal~$\aleph_0$.
+!!{denumerable} est !!{nonenumerable}, et son cardinal
+est donc plus grand que celui de tout ensemble !!{denumerable} (qui est~$\aleph_0$).
 La taille de $\Pow{\Nat}$ est appelée la
-\emph{puissance du continu}, car c'est aussi
+« puissance du continu », car c'est aussi
 la taille de la droite réelle~$\Real$.
 Si le !!{domain} est assez grand pour coder
 l'ensemble des parties d'un ensemble !!{denumerable},
@@ -131,7 +132,7 @@ exprime que $\cardeq{s(Y)}{\Real}$.
 
 \begin{proof}
 $\fn{Pow}(Y,R,X)$ dit que $s(Y)$ code
-par~$s(R)$ tous les sous-ensembles de~$s(X)$,
+par~$s(R)$ l'ensemble des parties de~$s(X)$,
 dont $\fn{Aleph}_0(X)$ dit qu'il est
 dénombrable. L'ensemble $s(Y)$ a donc
 au moins la taille du continu, bien qu'il
@@ -151,7 +152,7 @@ $\cardeq{\Domain{M}}{\Real}$ si et seulement si
 \end{prop}
 
 \begin{explain}
-L'\emph{hypothèse du continu} affirme que la
+L'hypothèse du continu affirme que la
 taille du continu est le premier cardinal
 !!{nonenumerable} : autrement dit, que
 $\Pow{\Nat}$ est de cardinal~$\aleph_1$.
@@ -166,14 +167,14 @@ L'hypothèse du continu est vraie si et seulement si
 est valide.
 \end{prop}
 
-La validité de $\lnot\fn{CH}$ n'équivaut pas
-à la fausseté de l'hypothèse du continu.
+Notons qu'il n'est pas vrai que $\lnot\fn{CH}$ soit valide
+si et seulement si l'hypothèse du continu est fausse.
 Dans un !!{domain} !!{enumerable}, aucun
 sous-ensemble n'a la taille de~$\aleph_1$
-ni celle du continu; $\fn{CH}$ y est donc
-toujours vrai. On peut cependant construire
-un autre !!{sentence} dont la validité
-équivaut à la négation de l'hypothèse.
+ni celle du continu ; $\fn{CH}$ y est donc
+toujours vrai. On peut cependant donner
+un autre !!{sentence} qui est valide si et seulement si
+l'hypothèse du continu est fausse :
 
 \begin{prop}
 L'hypothèse du continu est fausse si et seulement si

@@ -80,9 +80,9 @@ nous écrivons $\varAssign{s'}{s}{x}$.
 \end{defn}
 
 \begin{explain}
-Une variante en~$x$ de l'assignation~$s$ n'attribue pas
-\emph{nécessairement} une valeur différente à~$x$. Toute assignation
-est donc une variante en~$x$ d'elle-même.
+Notons qu'une variante en~$x$ de l'assignation~$s$ n'attribue pas
+\emph{nécessairement} une valeur différente à~$x$. En fait, toute
+assignation est une variante en~$x$ d'elle-même.
 \end{explain}
 
 \begin{defn}
@@ -223,7 +223,7 @@ $\tuple{1, 3} \notin \Assign{R}{M}$.
 
 Pour déterminer si une !!{formula} non atomique~$!A$ est satisfaite,
 on applique la clause de la définition inductive correspondant à son
-opérateur principal (connecteur ou quantificateur). Par exemple, le connecteur principal de
+connecteur principal. Par exemple, le connecteur principal de
 $R(a, a) \lif (R(b, x) \lor R(x, b))$ est~$\lif$, d'où
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s]
@@ -231,8 +231,8 @@ $R(a, a) \lif (R(b, x) \lor R(x, b))$ est~$\lif$, d'où
   & \qquad
   \Sat/{M}{R(a,a)}[s] \text{ ou } \Sat{M}{R(b, x) \lor R(x, b)}[s]
   \intertext{Comme $\Sat{M}{R(a,a)}[s]$ (car $\tuple{1,1} \in
-    \Assign{R}{M}$), nous devons encore déterminer si
-    $\Sat{M}{R(b, x) \lor R(x, b)}[s]$ :}
+    \Assign{R}{M}$), nous ne pouvons pas encore conclure et devons d'abord
+    déterminer si $\Sat{M}{R(b, x) \lor R(x, b)}[s]$ :}
   & \Sat{M}{R(b, x) \lor R(x, b)}[s]
     \text{ si et seulement si }\\
   & \qquad \Sat{M}{R(b,x)}[s] \text{ ou } \Sat{M}{R(x, b)}[s]
@@ -253,7 +253,7 @@ une variante en~$x$ de~$s$ :
 Par exemple, $s_2(x) = 2$ et $s_2(y) = s(y) = 1$ pour toute
 variable~$y$ autre que~$x$. Comme $\Domain{M} = \{1, 2, 3, 4\}$,
 ce sont toutes les variantes en~$x$ de~$s$ pour~$\Struct{M}$.
-En particulier, $s_1 = s$ : $s$ est toujours une variante en~$x$
+Notons en particulier que $s_1 = s$ : $s$ est toujours une variante en~$x$
 d'elle-même.
 
 \iftag{prvEx}{Pour déterminer si la !!{formula} existentielle

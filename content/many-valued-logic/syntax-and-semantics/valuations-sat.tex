@@ -8,20 +8,20 @@
 
 \olfileid[fr]{mvl}{syn}{val}
 
-\olsection{Valuations et satisfaction}
+\olsection{\usetoken{P}{valuation} et satisfaction}
 
-\begin{defn}[Valuations]
+\begin{defn}[!!^{valuation}s]
 Soit~$V$ un ensemble de valeurs de
-vérité. Une \emph{valuation} du
+vérité. Une \emph{!!{valuation}} du
 langage~$\Lang{L}$ dans~$V$ est
 une fonction~$\pAssign{v}$ qui
-attribue à chaque variable
-propositionnelle une valeur de~$V$ :
+attribue !!a{element} de~$V$ aux
+!!{propositional variable}s du langage, c'est-à-dire
 $\pAssign{v}\colon\PVar\to V$.
 \end{defn}
 
 \begin{defn}\ollabel{defn:pValue}
-Étant donnée une valuation
+Étant donnée !!a{valuation}
 $\pAssign{v}$ dans l'ensemble~$V$
 des valeurs de vérité d'une logique
 plurivalente~$\Log L$, définissons
@@ -47,8 +47,8 @@ $\pValue{v}\colon\Frm[L]\to V$ :
 
 \begin{defn}[Satisfaction]
 \ollabel{defn:satisfaction}
-La formule~$!A$ est \emph{satisfaite}
-par la valuation~$\pAssign{v}$,
+La !!{formula}~$!A$ est \emph{satisfaite}
+par !!a{valuation}~$\pAssign{v}$,
 $\pSat{v}{!A}[\Log L]$, si et
 seulement si
 $\pValue{v}(!A)[\Log L]\in V^+$,
@@ -58,7 +58,7 @@ de vérité désignées de~$\Log L$.
 La notation $\pSat/{v}{!A}[\Log L]$
 signifie que $\pSat{v}{!A}[\Log L]$
 ne vaut pas. Si~$\Gamma$ est un
-ensemble de formules, alors
+ensemble de !!{formula}s, alors
 $\pSat{v}{\Gamma}[\Log L]$ si et
 seulement si $\pSat{v}{!A}[\Log L]$
 pour toute formule~$!A\in\Gamma$.

@@ -23,7 +23,7 @@ Une règle~$R$,
 est \emph{inversible} dans un calcul si, dès que
 $\Proves S$, alors $\Proves[h_i] S_i$ pour
 $i = 1$, \dots,~$n$.
-Elle est \emph{inversible sans augmentation de hauteur}
+Elle est \emph{inversible sans augmentation de !!{height}}
 (ou \emph{hp-inversible}) dans un calcul si, dès que
 $\Proves_n S$, alors $\Proves[n] S_i$
 pour $i = 1$, \dots,~$n$.
@@ -32,7 +32,7 @@ pour $i = 1$, \dots,~$n$.
 \begin{lem}\ollabel{lem:G3c-invert}
 Les règles de~\Log{G3c} pour $\lnot$, $\land$,
 $\lor$ et $\lif$ sont inversibles sans augmentation
-de hauteur. Plus précisément :
+de !!{height}. Plus précisément :
 \begin{enumerate}
   \item \RightR{\lnot} : si
   $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta, \lnot !A$,
@@ -69,9 +69,9 @@ Nous devons montrer que, pour toute règle~$R$ de~\Log{G3c},
 s'il existe une preuve~$\pi$ de la conclusion~$S$ de~$R$, alors
 il existe aussi des preuves~$\pi_i$ des prémisses $S_i$ de~$R$, avec
 $\pheight{\pi_i} \le \pheight{\pi}$.
-Considérons \LeftR{\land}. Supposons donnée une
-preuve~$\pi$ de $!A \land !B, \Gamma \Sequent \Delta$.
-Il faut construire une preuve $\pi'$ de
+Considérons la règle \LeftR{\land} : supposons qu'il existe
+une preuve~$\pi$ dont le séquent final est de la forme $!A \land !B, \Gamma \Sequent \Delta$.
+Nous devons montrer qu'il existe une preuve $\pi'$ de
 $!A, !B, \Gamma \Sequent \Delta$ telle que
 $\pheight{\pi'} \le \pheight{\pi}$.
 On raisonne par récurrence sur $n = \pheight{\pi}$.
@@ -85,34 +85,34 @@ Si $!A \land !B, \Gamma \Sequent \Delta$ est un axiome,
 alors une certaine formule atomique $!C$ doit appartenir à la fois
 à $\Gamma$ et à~$\Delta$. Mais alors $!A, !B, \Gamma \Sequent \Delta$
 est aussi un axiome, et nous avons trouvé notre preuve~$\pi'$
-(qui est aussi de hauteur~$0$).
+(qui est aussi de !!{height}~$0$).
 
 Si $n>0$, la preuve se termine par une inférence.
 Nous devons prouver l'assertion pour~$n$, mais nous pouvons supposer
 qu'elle vaut pour toute preuve
 de hauteur~$<n$, quels que soient ses contextes :
 pour $k<n$ et tous $\Pi$ et $\Lambda$,
-une preuve de hauteur~$k$ de
+une preuve de !!{height}~$k$ de
 $!A \land !B, \Pi \Sequent \Lambda$ donne une
-preuve de hauteur~$\le k$ de
+preuve de !!{height}~$\le k$ de
 $!A, !B, \Pi \Sequent \Lambda$.
 
-Si l'occurrence choisie de $!A \land !B$ est
-principale dans la dernière inférence, celle-ci
-est \LeftR{\land}. Sa sous-preuve immédiate~$\pi_1$
-se termine par $!A, !B, \Gamma \Sequent \Delta$,
-et $\pheight{\pi_1} < \pheight{\pi}$ donne le résultat.
+Nous avons deux cas : ou bien $!A \land !B$ à gauche est principale, ou bien
+elle ne l'est pas. Si elle est principale, la dernière inférence
+est \LeftR{\land} et la sous-preuve immédiate~$\pi_1$
+se termine par $!A, !B, \Gamma \Sequent \Delta$. Le résultat
+vaut dans ce cas puisque $\pheight{\pi_1} < \pheight{\pi}$.
 
-Si $!A \land !B$ n'est pas principale, une autre formule l'est et
-$!A \land !B$ appartient au contexte.
-On applique l'hypothèse aux sous-preuves immédiates
+Si $!A \land !B$ n'est pas principale, une autre !!{formula} l'est et
+$!A \land !B$ appartient au contexte de la dernière inférence.
+L'hypothèse de récurrence s'applique alors aux sous-preuves immédiates
 de la dernière règle~$R$, ce qui donne une preuve~$\pi_1'$
-ou deux preuves~$\pi_1'$ et~$\pi_2'$ de hauteur au plus celle(s)
+ou deux preuves~$\pi_1'$ et~$\pi_2'$ de !!{height} au plus égale à celle(s)
 des sous-preuves immédiates de~$\pi$. Les séquents finaux de
 $\pi_1'$ et $\pi_2'$ contiennent $!A, !B$ dans le contexte à gauche
 à la place de $!A \land !B$. On applique la règle~$R$ pour
 obtenir la preuve~$\pi'$.
-Par exemple, si $\pi$ se termine par~\LeftR{\lif},
+Par exemple, supposons que $\pi$ se termine par~\LeftR{\lif} :
 \[
 \AxiomC{}
 \RightLabel{$\pi_1$}
@@ -124,9 +124,9 @@ Par exemple, si $\pi$ se termine par~\LeftR{\lif},
 \BinaryInf$!A \land !B, \Gamma', !C \lif !D \fCenter \Delta$
 \DisplayProof
 \]
-la principale est $!C \lif !D$, et le contexte
-gauche est $!A \land !B, \Gamma'$,
-avec $\Gamma = \Gamma', !C \lif !D$.
+Ici, $!C \lif !D$ à gauche est principale, et le contexte
+à gauche est $!A \land !B, \Gamma'$
+(c'est-à-dire $\Gamma = \Gamma', !C \lif !D$).
 L'hypothèse de récurrence donne des preuves $\pi_1'$ et $\pi_2'$
 de $!A \land !B, \Gamma' \Sequent \Delta, !C$
 et de $!A \land !B, \Gamma', !D \Sequent \Delta$, respectivement.
@@ -161,7 +161,7 @@ Démontrer le \olref{lem:G3c-invert} pour \RightR{\lif}.
 
 \begin{lem}\ollabel{lem:invert-quant}
 Les règles \RightR{\lforall} et \LeftR{\lexists}
-sont inversibles sans augmentation de hauteur
+sont inversibles sans augmentation de !!{height}
 au sens suivant :
 \begin{enumerate}
   \item si
@@ -186,13 +186,13 @@ $\lforall[x][!A(x)]$ ou de $\lexists[x][!A(x)]$.
   De plus, la condition sur la constante propre nous donne que $a$ n'apparaît
   pas dans $\Gamma$, $\Delta$ ou $\lforall[x][!A(x)]$. Puisque nous pouvons
   supposer que $\pi_1$ est régulière, $\Subst{\pi_1}{c}{a}$ est une preuve
-  de même hauteur de $\Gamma \Sequent \Delta, !A(c)$ d'après le
+  de même !!{height} de $\Gamma \Sequent \Delta, !A(c)$ d'après le
   \olref[qua]{lem:subst-regular}.
 
   Dans le second cas, $\lforall[x][!A(x)]$ n'est pas principale dans la
   dernière inférence ; une autre formule l'est. Nous examinons encore un cas
   à titre d'exemple. Supposons que la dernière inférence soit~\RightR{\land}.
-  Une formule dans $\Delta$ est de la forme~$!B \land !C$ et est principale.
+  Une !!{formula} de $\Delta$ est de la forme~$!B \land !C$ et est principale.
   La preuve~$\pi$ se termine par
   \[
 \AxiomC{}
@@ -205,7 +205,7 @@ $\lforall[x][!A(x)]$ ou de $\lexists[x][!A(x)]$.
 \BinaryInf$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B \land !C$
 \DisplayProof
 \]
-où $\Delta = \Delta', !B \land !C$. Soit $c$ une constante qui n'apparaît
+où $\Delta = \Delta', !B \land !C$. Soit $c$ !!a{constant} qui n'apparaît
 pas dans $\Delta$ ; alors clairement elle n'apparaît pas non plus dans
 $\Delta', !B$ ni dans $\Delta', !C$. L'hypothèse de récurrence s'applique
 donc à $\pi_1$ et~$\pi_2$ ; nous avons des preuves~$\pi_1'$ et $\pi_2'$
@@ -226,15 +226,15 @@ $\Gamma \Sequent \Delta, !A(c)$ est :
 avec $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'})+1 \le \pheight{\pi}$.
 \end{proof}
 
-\Olref{lem:G3c-invert} intervient dans la preuve
-du théorème d'élimination des coupures.
-Il permet aussi d'obtenir le résultat suivant.
+\Olref{lem:G3c-invert} joue un rôle important dans la preuve
+du théorème d'élimination des coupures. Mais il peut aussi servir
+à montrer le résultat suivant :
 
 \begin{prop}\ollabel{prop:G3c-cont-adm}
 Les règles de contraction \LeftR{\Contraction}
 et \RightR{\Contraction} de~\Log{G1c}
 sont admissibles dans~\Log{G3c} sans augmentation
-de hauteur.
+de !!{height}.
 \end{prop}
 
 \begin{proof}
@@ -243,7 +243,7 @@ et \LeftR{\Contraction}.
 Soit $\pi$ une preuve de
 $\Gamma \Sequent \Delta, !A, !A$ ou de
 $!A, !A, \Gamma \Sequent \Delta$ dans~\Log{G3c}.
-Il faut une preuve~$\pi'$ dans \Log{G3c} de
+Nous devons montrer qu'il existe aussi une \Log{G3c}-!!{proof}~$\pi'$ de
 $\Gamma \Sequent \Delta, !A$ ou, respectivement,
 de $!A, \Gamma \Sequent \Delta$, avec
 $\pheight{\pi'} \le \pheight{\pi}$.
@@ -263,14 +263,14 @@ on peut obtenir une preuve~$\pi'$ comme dans la preuve du
 \olref{lem:G3c-invert} en appliquant l'hypothèse de récurrence
 aux sous-preuves immédiates de~$\pi$ et en appliquant la même
 règle~$R$ à la (ou aux) preuve(s) obtenue(s).
-L'hypothèse porte sur toute preuve de hauteur~$k<n$
+L'hypothèse porte sur toute preuve de !!{height}~$k<n$
 de $\Pi \Sequent \Lambda, !D, !D$
 ou de $!D, !D, \Pi \Sequent \Lambda$.
-Elle donne une preuve de hauteur~$\le k$ de
+Elle donne une preuve de !!{height}~$\le k$ de
 $\Pi \Sequent \Lambda, !D$ ou, respectivement,
 de $!D, \Pi \Sequent \Lambda$.
-Les contextes et la formule contractée peuvent donc
-différer de $\Gamma$, de $\Delta$ et de~$!A$.
+(Notons que l'hypothèse de récurrence s'applique si
+les contextes ou la !!{formula} contractée diffèrent de $\Gamma$, de $\Delta$ ou de~$!A$ !)
 
 Par exemple, si $R$ est $\RightR{\land}$
 et que $\pi$ se termine par
@@ -304,10 +304,10 @@ La preuve~$\pi'$ est
 \DisplayProof
 \]
 
-Si une occurrence de $!A$ est principale,
+Si $!A$ est principale dans la dernière inférence,
 on applique le lemme d'inversion
-\olref{lem:G3c-invert} aux sous-preuves immédiates de~$\pi$,
-puis l'hypothèse de récurrence et enfin la règle~$R$.
+(\olref{lem:G3c-invert}) aux sous-preuves immédiates de~$\pi$,
+puis l'hypothèse de récurrence, et enfin de nouveau la règle~$R$.
 Supposons, par exemple, que $\pi$ prouve
 $\Gamma \Sequent \Delta, !A, !A$,
 avec $!A \ident (!B \land !C)$ principale
@@ -326,13 +326,13 @@ dans la dernière inférence. Alors $\pi$ a la forme suivante :
 Le \olref{lem:G3c-invert} appliqué à $\pi_1$
 donne une preuve~$\pi_1'$ de
 $\Gamma \Sequent \Delta, !B, !B$.
-Il donne aussi une preuve de
+(Il donne aussi une preuve de
 $\Gamma \Sequent \Delta, !C, !B$,
-dont nous n'avons pas besoin.
+mais nous n'en avons pas besoin.)
 Appliqué à~$\pi_2$, le
 \olref{lem:G3c-invert} fournit une preuve~$\pi_2'$
 de $\Gamma \Sequent \Delta, !C, !C$.
-L'inversion de \RightR{\land} n'augmente pas la hauteur :
+L'inversion de \RightR{\land} n'augmente pas la !!{height} :
 $\pheight{\pi_1'} \le \pheight{\pi_1} < \pheight{\pi}$
 et $\pheight{\pi_2'} \le \pheight{\pi_2} < \pheight{\pi}$.
 L'hypothèse s'applique donc à $\pi_1'$ et $\pi_2'$.
@@ -355,8 +355,8 @@ La preuve~$\pi'$ est alors
 \]
 avec $\pheight{\pi'} \le \pheight{\pi}$.
 
-Les cas quantifiés où la formule contractée
-est principale demandent une attention particulière.
+Nous devons prendre un soin particulier pour les règles des quantificateurs dans les cas
+où la !!{formula} est principale.
 Supposons $!A \ident \lforall[x][!B(x)]$
 principale à droite. La preuve $\pi$ se termine par
 \[
@@ -368,14 +368,14 @@ principale à droite. La preuve $\pi$ se termine par
 \DisplayProof
 \]
 Par le \olref{lem:invert-quant}, il existe une preuve~$\pi_1'$
-de hauteur $\le \pheight{\pi_1}$ de
+de !!{height} $\le \pheight{\pi_1}$ de
 $\Gamma \fCenter \Delta, !B(c), !B(a)$
 pour toute constante~$c$ absente de
 $\Gamma \fCenter \Delta, \lforall[x][!B(x)], !B(a)$.
 Nous pouvons supposer que $\pi_1'$ est régulière ; ainsi,
 par le \olref[qua]{lem:subst-regular}, la preuve $\Subst{\pi_1'}{a}{c}$
 est une preuve de $\Gamma \fCenter \Delta, !B(a), !B(a)$, également
-de hauteur $\le \pheight{\pi_1}$. L'hypothèse de récurrence s'applique
+de !!{height} $\le \pheight{\pi_1}$. L'hypothèse de récurrence s'applique
 maintenant et nous donne une preuve~$\pi_1''$ de
 $\Gamma \fCenter \Delta, !B(a)$. Appliquons la règle \RightR{\lforall}
 pour obtenir~$\pi'$ :

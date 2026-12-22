@@ -38,8 +38,8 @@ G\"odel $\Gn{\pi}$ est défini comme suit :
     \tuple{0, \Gn{\Gamma \Sequent \Delta}}.
   \]
 \item Si $\pi$ se termine par une inférence à une ou deux prémisses,
-  de conclusion $\Gamma \Sequent \Delta$, et si $\pi_1$ (et $\pi_2$ dans le cas
-  de deux prémisses) désignent les sous-dérivations immédiates aboutissant aux prémisses respectives
+  de conclusion $\Gamma \Sequent \Delta$, et si $\pi_1$ et $\pi_2$ sont
+  les sous-preuves immédiates aboutissant aux prémisses
   de cette dernière inférence, alors $\Gn{\pi}$ vaut respectivement
   \begin{align*}
     & \tuple{1, \Gn{\pi_1}, \Gn{\Gamma \Sequent \Delta}, k} \text{ ou}\\
@@ -76,7 +76,7 @@ G\"odel $\Gn{\pi}$ est défini comme suit :
     \RightLabel{\RightR{\lif}}
     \UnaryInf$\fCenter (!A \land !B) \lif !A$
   \end{prooftree}
-  Le numéro de G\"odel de la dérivation réduite au séquent initial
+  Le numéro de G\"odel du séquent initial
   est $p_0 = \tuple{0, \Gn{!A \Sequent !A}}$. Le numéro de G\"odel
   de la !!{derivation} dont la conclusion résulte de
   $\LeftR{\land}$ est
@@ -155,7 +155,7 @@ primitive sur les numéros de G\"odel de $\pi$ et de~$!A$.
     \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
   \end{prooftree}
   La dernière inférence de la !!{derivation}~$\pi$ est donc une
-  application correcte de $\RightR{\land}$ s'il existe des suites
+  application correcte de $\RightR{\land}$ si et seulement s'il existe des suites
   d'!!{sentence}s $\Gamma$ et $\Delta$ et deux !!{sentence}s $!A$
   et~$!B$ tels que le séquent final de $\pi_1$ soit
   $\Gamma \Sequent \Delta, !A$, celui de $\pi_2$ soit
@@ -185,7 +185,7 @@ sous-dérivations immédiates et que sa dernière règle est
 $\RightR\land$, codée par~$10$.
 
 La dernière inférence de~$\pi$ est une application correcte de
-$\RightR\lexists$ s'il existe des suites $\Gamma$ et $\Delta$,
+$\RightR\lexists$ si et seulement s'il existe des suites $\Gamma$ et $\Delta$,
 !!a{formula}~$!A$, une variable~$x$ et un terme~$t$, tels que
 le séquent final de $\pi$ soit
 $\Gamma \Sequent \Delta, \lexists[x][!A]$ et celui de $\pi_1$
@@ -231,13 +231,13 @@ le cas où $p$ code uniquement un séquent initial.
   Pour la dernière, il faudra aussi montrer qu'on peut vérifier de
   façon récursive primitive si la dernière inférence de la
   !!{derivation} de numéro de G\"odel~$p$ satisfait la condition sur
-  la variable propre : la constante propre~$a$ de
+  l'eigenvariable : l'eigenvariable~$a$ de
   $\RightR{\lforall}$ ne doit pas apparaître dans le séquent final.
 \end{prob}
 
 \begin{prop}
   \ollabel{prop:deriv}
-  La relation $\fn{Deriv}(p)$, vraie si et seulement si $p$ est le
+  La relation $\fn{Deriv}(p)$, vraie si $p$ est le
   numéro de G\"odel d'!!a{derivation} correcte~$\pi$, est
   récursive primitive.
 \end{prop}
@@ -270,7 +270,7 @@ dans $\Log{LK}$ dont le séquent final est
 $\Gamma_0 \Sequent !A$, est récursive primitive.
 
 D'après la proposition précédente, la propriété $\fn{Deriv}(x)$,
-qui dit que $x$ est le code d'!!a{derivation} correcte~$\pi$ dans
+vraie si et seulement si $x$ est le code d'!!a{derivation} correcte~$\pi$ dans
 $\Log{LK}$, est récursive primitive. Si $x$ est un tel code,
 $\fn{EndSequent}(x)$ code le séquent final de~$\pi$; ainsi,
 $(\fn{EndSequent}(x))_0$ code son côté gauche et

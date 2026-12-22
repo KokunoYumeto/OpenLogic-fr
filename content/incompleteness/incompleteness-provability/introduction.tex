@@ -15,11 +15,11 @@ une structure mathématique, par exemple les entiers
 naturels, est insuffisant s'il ne permet pas de
 démontrer tous les énoncés vrais sur cette structure.
 Cet objectif, joint à son intérêt ultérieur pour les
-systèmes formels de déduction, suggère qu'il voulait
-garantir que les systèmes employés pour raisonner
-sur les entiers naturels soient non seulement
-cohérents, mais aussi \emph{complets} : tout énoncé
-de leur langage, ou sa négation, doit être
+systèmes formels de déduction, suggère qu'il pensait
+que nous devrions garantir que, par exemple, le système formel
+que nous employons pour raisonner sur les entiers naturels soit
+non seulement cohérent, mais aussi \emph{complet} : tout énoncé
+de son langage, ou sa négation, doit être
 !!{derivable}. Le premier théorème d'incomplétude
 de Gödel montre qu'il n'existe aucun système
 d'axiomes de l'arithmétique à la fois complet,
@@ -41,31 +41,31 @@ aucune théorie suffisamment forte de l'arithmétique ne peut démontrer
 sa propre cohérence. Nous devrons entendre « suffisamment forte » comme
 incluant un peu plus que~$\Th{Q}$.
 
-L'idée de la démonstration originale de Gödel se
+L'idée de la démonstration originale du théorème d'incomplétude par Gödel se
 retrouve dans le paradoxe d'Épiménide. Crétois
 lui-même, Épiménide affirmait que tous les Crétois
-sont des menteurs; la forme plus directe du paradoxe
-est « cette phrase est fausse ». En remplaçant la
-vérité par la !!{derivability}, Gödel a construit
-un !!{sentence} qui affirme indirectement qu'il
+sont des menteurs; une forme plus directe du paradoxe
+est « cette phrase est fausse ». Essentiellement, en remplaçant la
+vérité par la !!{derivability}, Gödel a pu formaliser
+un !!{sentence} qui affirme de façon détournée qu'il
 n'est pas lui-même !!{derivable}. Si cet
 !!{sentence} était !!{derivable}, la théorie serait
 incohérente. Gödel a également montré que, dans le
 système d'axiomes qu'il considérait, la négation de
 cet !!{sentence} n'était pas !!{derivable}.
-Pour cette seconde partie, il devait supposer que
-la théorie~$\Th{T}$ était « $\omega$-cohérente ».
+(Pour cette seconde partie, Gödel devait supposer que
+la théorie~$\Th{T}$ était ce qu'on appelle « $\omega$-cohérente ».
 La $\omega$-cohérence est liée à la cohérence, mais c'est une propriété plus forte que la simple
-cohérence.\footnote{Toute théorie $\omega$-cohérente
+cohérence.\footnote{Autrement dit, toute théorie $\omega$-cohérente
 est cohérente, mais la réciproque est fausse.}
 Quelques années après Gödel, Rosser a montré que
-la seule cohérence de~$\Th{T}$ suffisait.
+la seule cohérence de~$\Th{T}$ suffisait.)
 
-La première difficulté consiste à construire un
+La première difficulté consiste à comprendre comment on peut construire un
 !!{sentence} qui se rapporte à lui-même. Pour
 toute !!{formula}~$!A$ du langage de~$\Th{Q}$,
 notons $\gn{!A}$ le numéral correspondant au
-nombre~$\Gn{!A}$. Distinguons les niveaux : $!A$
+nombre~$\Gn{!A}$. Réfléchissons à ce que cela signifie : $!A$
 est une !!{formula} du langage de~$\Th{Q}$,
 $\Gn{!A}$ est un entier naturel, et $\gn{!A}$
 est un \emph{terme} du langage de~$\Th{Q}$.
@@ -98,8 +98,8 @@ de sa propre citation » donne une phrase fausse quand
 on le fait précéder de sa propre citation.
 \end{quote}
 Cette phrase n'est pas directement autoréférentielle.
-Elle énonce une propriété du groupe de mots cité,
-comme les phrases suivantes :
+Elle se contente d'énoncer une propriété des objets syntaxiques entre
+guillemets et, ce faisant, elle est du même ordre que des phrases comme
 \begin{enumerate}
 \item « Robert » est un joli prénom.
 \item « J'ai couru. » est une phrase courte.
@@ -108,7 +108,7 @@ comme les phrases suivantes :
 Mais que se passe-t-il si l'on place, devant le
 groupe de mots « donne une phrase fausse quand on
 le fait précéder de sa propre citation », sa
-propre citation? On obtient la phrase initiale.
-Elle affirme donc qu'elle est fausse.
+propre citation? On obtient alors la phrase initiale !{}
+En bref, la phrase affirme qu'elle est fausse.
 
 \end{document}

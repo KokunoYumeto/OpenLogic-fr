@@ -68,15 +68,14 @@ $\cardeq{\alpha \times \alpha}{\beta \times \beta}$.
 \end{prop}
 
 \begin{proof}
-Toute bijection
-$f \colon \alpha \to \beta$ induit la bijection
+Il suffit que
+$f \colon \alpha \to \beta$ induise
 $\tuple{\gamma_1, \gamma_2} \mapsto
 \tuple{f(\gamma_1), f(\gamma_2)}$.
 \end{proof}
 \noindent
 Nous pouvons désormais utiliser tout cela pour
 démontrer un lemme essentiel :
-
 \begin{lem}\ollabel{alphatimesalpha}
 $\cardeq{\alpha}{\alpha \times \alpha}$,
 pour tout ordinal infini $\alpha$.
@@ -122,13 +121,10 @@ Si $\gamma$ est infini, on obtient :
 	\olref[ord-arithmetic][using-addition]{ordinfinitycharacter}
 	et \olref{simplecardproduct}}\\
 	&\approx \gamma
-	\text{, par l'hypothèse de minimalité}\\
+	\text{, par l'hypothèse de récurrence}\\
 	& \prec \alpha
 	\text{, puisque $\alpha$ est un cardinal}
 \end{align*}
-
-
-
 Donc $\ordtype{\alpha\times \alpha, \canonord}
 \leq \alpha$, et par conséquent
 $\cardle{\alpha \times \alpha}{\alpha}$.
@@ -152,7 +148,7 @@ dont l'un au moins est infini, alors
 \end{thm}
 
 \begin{proof}
-Par commutativité, quitte à échanger les deux cardinaux, supposons que
+Sans perte de généralité, supposons que
 $\cardfont{a}=\max(\cardfont{a},\cardfont{b})$.
 Alors $\cardfont{a}$ est infini et
 $1\leq\cardfont{b}\leq\cardfont{a}$. La \olref[opps]{cardopsmonotone}
@@ -185,7 +181,7 @@ $\card{\bigcup_{\beta \in \cardfont{a}} X_\beta}
 Pour chaque $\beta \in \cardfont{a}$,
 fixons !!a{injection}
 $f_\beta \colon X_\beta \to \cardfont{a}$.\footnote{
-Comment fixer toutes ces injections ?
+Comment ces injections sont-elles «~fixées~» ?
 Voir la \olref[sth][choice][countablechoice]{sec}.}
 Définissons !!a{injection}
 $g \colon \bigcup_{\beta \in \cardfont{a}} X_\beta

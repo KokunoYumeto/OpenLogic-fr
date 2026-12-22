@@ -15,7 +15,7 @@
 \begin{explain}
 Les systèmes de déduction naturelle visent à reproduire au plus près
 le raisonnement informel des démonstrations mathématiques, d'où leur
-caractère « naturel ». Les preuves en déduction naturelle commencent
+caractère quelque peu « naturel ». Les preuves en déduction naturelle commencent
 par des hypothèses, auxquelles on applique ensuite des règles
 d'inférence. Les règles \Intro{\lnot}, \Intro{\lif},
 \iftag{FOL}{\Elim{\lor} et \Elim{\lexists}}{et \Elim{\lor}}
@@ -39,13 +39,15 @@ sont les \emph{prémisses}, et l'!!{sentence} situé en dessous est la
 d'élimination pour chaque !!{operator}. Elles introduisent un
 !!{operator} dans la conclusion ou retirent un !!{operator} d'une
 prémisse de la règle. Certaines règles permettent
-de \emph{!!{discharge}} une hypothèse d'un type donné. On donne alors
-la même étiquette à l'hypothèse, notée «~$\Discharge{!A}{n}$~», et à l'inférence.
+de \emph{!!{discharge}} une hypothèse d'un type donné. Pour indiquer
+quelle hypothèse est !!{discharged} par quelle inférence, on attribue
+aussi une étiquette à l'hypothèse et à l'inférence, ce que l'on
+indique en écrivant l'hypothèse sous la forme «~$\Discharge{!A}{n}$~».
 
 % N'inclure cette phrase que si l'un des symboles land, lor, lif ou lnot est défini.
 
 \iftag{defNot,defAnd,defOr,defIf}%
-    {On considère habituellement des règles pour tous les !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$ et $\lfalse$, même si certains d'entre eux sont définis à partir des autres.}{}
+    {On considère habituellement des règles pour tous les !!{operator}s $\land$, $\lor$, $\lif$, $\lnot$ et $\lfalse$, même si certains d'entre eux sont définis.}{}
 
 
 %

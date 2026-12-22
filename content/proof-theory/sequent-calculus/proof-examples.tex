@@ -10,14 +10,13 @@
 
 \olsection{Exemples de preuves}
 
-Pour construire une preuve, il est souvent commode de partir
-du séquent final et de remonter vers les axiomes.
-On choisit dans le séquent une formule principale,
-on écrit au-dessus de lui les prémisses d'une règle
-dont il est la conclusion, puis on recommence.
-Supposons, par exemple, que l'on veuille prouver
+Pour donner des !!{proof}s de séquents, il est généralement commode de remonter
+à partir du séquent final en choisissant dans celui-ci !!a{formula} comme
+!!{formula} active et en écrivant les prémisses de la règle correspondante
+au-dessus du séquent, puis de répéter le procédé jusqu'à aboutir
+à des axiomes. Supposons, par exemple, que nous voulions prouver le séquent
 \[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
-La formule $!C \lif (!D \lif !E)$ est de la forme
+Considérons $!C \lif (!D \lif !E)$ : elle est de la forme
 $!A \lif !B$ et figure à droite du séquent.
 En comparant le séquent au schéma de la règle
 $\RightR{\lif}$ de \Log{G1c},
@@ -25,7 +24,7 @@ $\RightR{\lif}$ de \Log{G1c},
 \RightLabel{\RightR{\lif}}
 \UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
 \DisplayProof\]
-on prend $\Gamma = \{!C \lif (!D \lif !E)\}$,
+on voit qu'il faut prendre $\Gamma = \{!C \lif (!D \lif !E)\}$,
 $\Delta = \emptyset$, $!A \ident !C$
 et $!B \ident !D \lif !E$.
 La dernière inférence d'une preuve pourrait donc être
@@ -33,7 +32,7 @@ La dernière inférence d'une preuve pourrait donc être
 \RightLabel{\RightR{\lif}}
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
-En recommençant avec $!D \lif !E$ comme formule principale,
+En recommençant avec $!D \lif !E$ comme !!{formula} active,
 on obtient
 \[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
 \RightLabel{\RightR{\lif}}
@@ -58,7 +57,7 @@ ce qui donne
 \RightLabel{\RightR{\lif}}
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof\]
-En prenant $!C \land !D$ comme formule principale
+En prenant la !!{formula} $!C \land !D$ comme principale
 dans le séquent supérieur gauche et en appliquant
 la règle $\RightR{\land}$, on obtient
 \[
@@ -75,15 +74,15 @@ la règle $\RightR{\land}$, on obtient
 \UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
 \DisplayProof
 \]
-Toutes les règles employées jusqu'ici sont communes
-à \Log{G1c} et à~\Log{G3c}. Les séquents supérieurs
-du fragment ainsi construit ont chacun une formule
-commune à leurs deux membres. Ils ne sont toutefois
-pas nécessairement des axiomes.
+Jusqu'ici, tout va bien. Notons que tout ce que nous avons fait fonctionne aussi
+dans \Log{G3c}, puisque les règles que nous avons employées jusqu'ici sont les
+mêmes dans \Log{G1c} et dans~\Log{G3c}. Nous sommes arrivés à un fragment de
+!!{proof} dont tous les séquents supérieurs contiennent la même !!{formula} à gauche
+et à droite. Mais ce ne sont pas encore tout à fait des axiomes.
 
 Dans \Log{G1c}, il faut les prouver à partir d'axiomes
-de la forme $!A \Sequent !A$. Les règles
-d'affaiblissement le permettent. Par exemple,
+de la forme $!A \Sequent !A$. Cela se fait facilement à l'aide des règles
+d'affaiblissement ; par exemple,
 le séquent supérieur gauche $!D, !C \Sequent !E, !C$
 se prouve ainsi :
 \[
@@ -122,19 +121,17 @@ La preuve complète dans \Log{G1c} est donc
 \DisplayProof
 \]
 Sa structure, et en particulier sa hauteur, ne dépend
-pas des formules $!C$, $!D$ et~$!E$ choisies.
-On peut remplacer ces symboles par des formules
+pas des !!{formula}s $!C$, $!D$ et~$!E$ choisies.
+On peut remplacer ces symboles par des !!{formula}s
 quelconques et obtenir encore une preuve
 de~\Log{G1c}. Cette preuve est \emph{schématique}.
 
 Dans \Log{G3c}, les axiomes sont les séquents de la forme
 $!A, \Gamma \Sequent \Delta, !A$ où $!A$ doit être atomique.
-Le séquent $!D, !C \Sequent !E, !C$ ressemble donc
-à un tel axiome, avec $\Gamma = \{!D\}$ et
-$\Delta = \{!E\}$ ; il en est certainement
-un si $!C$ est atomique. Le fragment construit
-plus haut est une preuve complète de \Log{G3c}
-si $!C$, $!D$ et $!E$ sont atomiques.
+Ainsi, bien que $!D, !C \Sequent !E, !C$ ressemble à un axiome de \Log{G3c}
+($\Gamma = \{!D\}$ ; $\Delta = \{!E\}$), ce n'est \emph{vraiment} un axiome que si
+$!C$ est effectivement atomique. Notre fragment de !!{proof} n'est une !!{proof}
+complète dans \Log{G3c} que si $!C$, $!D$ et $!E$ sont des !!{formula}s atomiques.
 
 Bien que nous n'ayons pas, à proprement parler, montré que
 \[\Log{G1c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
@@ -146,7 +143,7 @@ atomique. On le montre par récurrence sur
 la profondeur~$\depth{!A}$ de~$!A$.
 
 \begin{defn}\ollabel{defn:depth}
-La \emph{profondeur}~$\depth{!A}$ d'une formule
+La \emph{profondeur}~$\depth{!A}$ d'!!a{formula}
 se définit comme suit :
 \begin{enumerate}
   \item Si $!A$ est atomique, $\depth{!A} = 0$.
@@ -161,8 +158,8 @@ se définit comme suit :
 
 On montre facilement que $\depth{A(x)} = \depth{A(t)}$
 pour tout terme~$t$. Le fait important pour nous est que,
-dans toute règle, la profondeur de la formule principale est
-toujours supérieure à celle des formules actives.
+dans toute règle, la profondeur de la !!{formula} principale est
+toujours supérieure à celle des !!{formula}s actives.
 Par exemple :
 \begin{align*}
 \depth{P(x)} = \depth{P(a)} & = 0,\\
@@ -184,7 +181,7 @@ sont atomiques.
   et $!A \Sequent !A$ constitue déjà une preuve
   de~\Log{G1c} de la forme voulue.
   Si $\depth{!A} > 0$, la formule $!A$ est construite
-  à partir de formules de profondeur moindre :
+  à partir de !!{formula}s de profondeur moindre :
   par exemple $!A \ident \lnot !B$,
   $!A \ident (!B \land !C)$ ou
   $!A \ident \lforall[x][A(x)]$.
@@ -244,7 +241,7 @@ sont atomiques.
   \]
 
   Supposons maintenant $!A \ident \lforall[x][B(x)]$.
-  Choisissons une constante~$c$ qui n'apparaît pas
+  Choisissons !!a{constant}~$c$ qui n'apparaît pas
   dans $\lforall[x][B(x)]$. Puisque
   $\depth{B(c)} = \depth{!B(x)} < \depth{!A}$,
   l'hypothèse de récurrence fournit une preuve~$\pi_1$,
@@ -273,7 +270,7 @@ sont atomiques.
   $!A \ident \lexists[x][B(x)]$.
 \end{prob}
 
-Dans le cas $!A \ident \lnot !B$, on aurait aussi
+Pour nos besoins, dans le cas $!A \ident \lnot !B$, on aurait aussi
 pu employer la preuve
 \[
 \AxiomC{}
@@ -288,12 +285,12 @@ pu employer la preuve
 Cependant, il existe des calculs des séquents dans lesquels cela
 n'aurait pas fonctionné. Le calcul des séquents intuitionniste \Log{G1i}
 est semblable à \Log{G1c}, sauf qu'il restreint tous les séquents à au
-plus une formule du côté droit d'un séquent. Si $\Delta = \emptyset$,
+plus une !!{formula} du côté droit d'un séquent. Si $\Delta = \emptyset$,
 alors la première preuve serait aussi une preuve dans~\Log{G1i}, mais la
 seconde ne le serait pas, car un séquent contient à la fois $!B$ et~$\lnot !B$
 à droite.
 
-Même dans \Log{G1c}, on ne peut pas intervertir
+Notons que, même dans \Log{G1c}, nous n'aurions pas pu intervertir
 les règles du cas $!A \ident \lforall[x][!B(x)]$.
 L'arbre suivant \emph{n'est pas} une preuve :
 \[
@@ -310,21 +307,20 @@ puisque la condition sur la constante propre
 de~$\RightR{\lforall}$ est violée.
 
 \begin{prop}\ollabel{prop:G3c-axioms}
-Tout séquent de la forme
-$!A, \Gamma \Sequent \Delta, !A$ est prouvable
-dans~\Log{G3c}, même si $!A$ n'est pas atomique.
+Tout séquent de la forme $!A, \Gamma
+\Sequent \Delta, !A$ (avec $!A$ \emph{non} nécessairement atomique) est
+prouvable dans~\Log{G3c}.
 \end{prop}
 
 \begin{proof}
-La preuve ressemble à celle de la \olref{prop:G1c-axioms},
-mais il faut formuler l'hypothèse de récurrence
-pour tous les contextes. Le cas
-$n = \depth{!A} = 0$ est immédiat :
+La preuve est très semblable à celle de la \olref{prop:G1c-axioms},
+mais nous devons être prudents avec l'hypothèse de récurrence. Le cas
+$n = \depth{!A} = 0$ est de nouveau facile :
 si $n=0$, $!A$ est atomique, et
 $!A, \Gamma \Sequent \Delta, !A$
 est un axiome de~\Log{G3c}.
 
-Supposons $n>0$. L'hypothèse de récurrence est la
+Supposons maintenant $n>0$. Nous distinguons de nouveau des cas. L'hypothèse de récurrence est la
 suivante : pour toute formule $!D$ telle que
 $\depth{!D} < n$ et tous contextes $\Pi$ et
 $\Lambda$, on a
@@ -356,7 +352,7 @@ $!B \land !C, \Gamma \Sequent \Delta, !B \land !C$ :
 \]
 
 Si $!A \ident \lforall[x][!B(x)]$, on choisit
-une constante qui n'apparaît ni dans
+!!a{constant} qui n'apparaît ni dans
 $\lforall[x][!B(x)]$, ni dans $\Gamma$,
 ni dans~$\Delta$.
 L'hypothèse de récurrence, avec $!D = !B(c)$,

@@ -11,12 +11,12 @@
 
 Dans ce chapitre, nous introduisons la
 propriété de Church--Rosser et quelques-unes
-de ses conséquences.
+quelques propriétés courantes de cette propriété.
 
 \begin{defn}[Propriété de Church--Rosser, CR]
 Une relation $\xredone$ sur les termes
 vérifie la \emph{propriété de Church--Rosser}
-si, chaque fois que $M \xredone P$ et
+si et seulement si, chaque fois que $M \xredone P$ et
 $M \xredone Q$, il existe un terme~$N$ tel
 que $P \xredone N$ et $Q \xredone N$.
 \end{defn}
@@ -25,10 +25,10 @@ On peut voir le lambda-calcul comme un modèle
 de calcul dans lequel les termes en forme
 normale sont des « valeurs » et une relation
 de réduction fournit les « règles de calcul ».
-La propriété de Church--Rosser assure que
-deux calculs issus du même terme peuvent
-encore se rejoindre. S'ils atteignent une
-forme normale, celle-ci est donc unique.
+La propriété de Church--Rosser affirme que,
+lorsqu'il y a plus d'une façon de poursuivre
+un calcul, l'expression n'a pourtant qu'une
+seule valeur.
 
 Prenons un exemple d'algèbre élémentaire :
 on peut calculer $4 \times (1+2) + 3$ de
@@ -40,11 +40,11 @@ $4 \times 1+4 \times 2+3$. Les deux
 expressions se réduisent ensuite à~$12+3$.
 
 Si $\xredone$ est la réduction~$\beta$,
-la propriété de Church--Rosser entraîne
+nous voyons facilement que la propriété de Church--Rosser entraîne
 qu'un terme qui possède une forme normale
 n'en possède qu'une. En effet, supposons
 que $M$ se réduise à deux formes normales
-$P$ et~$Q$. Il existe alors un terme~$N$
+$P$ et~$Q$. Par la propriété de Church--Rosser, il existe un terme~$N$
 auquel $P$ et $Q$ se réduisent tous deux.
 Puisque $P$ et $Q$ sont en forme normale,
 la réduction de $P$ et $Q$ vers $N$ ne peut être que la
@@ -55,8 +55,8 @@ Si l'on considère le lambda-calcul comme un
 modèle de calcul, la forme normale représente
 le « résultat final » d'un calcul qui part
 du terme. Le corollaire précédent dit qu'il
-y a au plus un tel résultat, comme le calcul
-de $4 \times (1+2)+3$ donne~$15$.
+y a au plus un tel résultat, de même que le calcul
+de $4 \times (1+2)+3$ n'a qu'un seul résultat, à savoir~$15$.
 
 \begin{thm}\ollabel{thm:str}
 Si une relation $\xredone$ vérifie la

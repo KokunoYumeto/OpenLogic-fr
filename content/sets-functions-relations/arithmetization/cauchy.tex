@@ -15,9 +15,9 @@ de Dedekind. Nous allons présenter ici une autre construction. Elle
 s'appuie sur la définition, due à Cauchy, de ce que nous appelons
 aujourd'hui une suite de Cauchy. Son emploi pour \emph{construire} les
 réels est toutefois dû à d'autres auteurs du dix-neuvième siècle,
-notamment Weierstrass, Heine, M\'{e}ray et Cantor. Pour un exposé
+notamment Weierstrass, Heine, M\'{e}ray et Cantor. (Pour un bel exposé
 historique, voir \citeauthor{OConnorRobertson:RN-fr}
-\citeyear{OConnorRobertson:RN-fr}.
+\citeyear{OConnorRobertson:RN-fr}.)
 
 Avant d'aborder le dix-neuvième siècle, arrêtons-nous sur Simon Stevin
 (1548--1620). Pour résumer, Stevin a compris que l'on pouvait envisager
@@ -73,9 +73,9 @@ f(n)=\begin{cases}
 \end{cases}
 \]
 La difficulté est que la suite $0,1,0,1,0,1,0,\ldots$ ne semble
-« se rapprocher » d'aucun réel. Pour retenir des suites qui se rapprochent
-effectivement d'un réel, il faut donc une condition correspondant à
-l'existence d'une \emph{limite}.
+« se rapprocher » d'aucun réel. Ainsi, pour nous assurer de considérer des suites qui se rapprochent
+effectivement d'un réel, il nous faut restreindre notre attention aux suites qui ont une
+\emph{limite}.
 
 Nous avons déjà rencontré la notion de limite dans la
 \olref[his][set][limits]{sec}. Nous ne pouvons pourtant pas reprendre
@@ -91,13 +91,13 @@ seulement si, pour tout $\epsilon\in\Rat$ strictement positif,
 $(\exists\ell\in\Nat)(\forall m,n>\ell)|f(m)-f(n)|<\epsilon$.
 \end{defn}
 
-L'idée reste celle d'une précision prescrite : pour un degré de
-précision mesuré par $\epsilon$, on trouve un rang $\ell$ au-delà
-duquel les termes sont suffisamment proches les uns des autres.
-Notre suite $1$, $1.4$, $1.414$, $1.4142$, $1.41421$\ldots
-illustre cette idée : pour approcher $\sqrt{2}$ avec une erreur
-inférieure à $\nicefrac{1}{10^{n}}$, il suffit de considérer les termes
-situés après celui de rang $n$.
+L'idée générale de limite est la même qu'auparavant : si l'on veut un
+certain degré de précision (mesuré par $\epsilon$), il existe une
+«~région~» où chercher (toute entrée supérieure à~$\ell$). Et il est facile
+de voir que notre suite $1$, $1.4$, $1.414$, $1.4142$, $1.41421$\ldots
+a une limite : si l'on veut approcher $\sqrt{2}$ avec une erreur
+inférieure à $\nicefrac{1}{10^{n}}$, il suffit de regarder n'importe quel terme
+situé après le $n$-ième.
 
 %
 %
@@ -105,14 +105,14 @@ situés après celui de rang $n$.
 
 On pourrait alors être tenté de dire qu'un réel \emph{est} simplement
 une suite de Cauchy. Ce serait toutefois trop naïf, comme dans les
-constructions de $\Int$ et de $\Rat$ : plusieurs suites de Cauchy
-distinctes peuvent représenter le même réel. Pour le voir, prenons une
-suite de Cauchy $f$ et définissons $g$ exactement comme $f$, sauf que
-$g(0)\neq f(0)$. Les deux suites coïncident après le premier terme.
-Le critère de la \olref{def:CauchySequence} est donc satisfait par l'une
-comme par l'autre, et nous voudrons, au terme de la construction, leur
-attribuer la même limite. Elles doivent ainsi « définir » le même réel
-et être identifiées en tant que représentations de ce réel.
+constructions de $\Int$ et de $\Rat$ : pour un réel donné, plusieurs suites de Cauchy
+distinctes indiquent ce réel. Voici une manière simple de le voir. Étant donné une
+suite de Cauchy $f$, définissons $g$ comme étant exactement la même fonction que $f$, sauf que
+$g(0)\neq f(0)$. Puisque les deux suites coïncident partout après le premier nombre,
+nous voudrons (en définitive) dire qu'elles ont la même
+limite, au sens employé dans la \olref{def:CauchySequence},
+et qu'elles doivent donc être considérées comme « définissant » le même réel.
+Nous devrions donc réellement considérer ces suites de Cauchy comme le même nombre réel.
 
 Il nous faut donc, une nouvelle fois, définir une relation d'équivalence
 sur les suites de Cauchy et identifier les réels à des classes
@@ -129,7 +129,7 @@ $(f-g)(n)=f(n)-g(n)$. Définissons alors :
 f \Realequiv g \text{ si et seulement si $(f-g)$ tend vers $0$}.
 \]
 Il faut vérifier que $\Realequiv$ est une relation d'équivalence ;
-c'est bien le cas. On peut alors définir les réels comme les classes,
+c'est bien le cas. Nous pouvons alors, si nous le souhaitons, définir les réels comme les classes,
 pour $\Realequiv$, de toutes les suites de Cauchy $\Nat \to \Rat$.
 
 %
@@ -167,8 +167,8 @@ $\equivrep{f}{}\neq0_\Real$ et
 $(\exists\ell\in\Nat)(\forall n>\ell)0<f(n)$.
 On pose $\equivrep{f}{}<\equivrep{g}{}$ si et seulement si
 $\equivrep{(g-f)}{}$ est strictement positive. Il faut vérifier que
-cette définition ne dépend pas du choix de la fonction représentante
-dans chaque classe d'équivalence.
+cette définition est correcte (c'est-à-dire qu'elle ne dépend pas du choix de la fonction
+«~représentante~» dans la classe d'équivalence).
 %\begin{align*}
 %\equivrep{f}{}\leq\equivrep{g}{}\text{ ssi }&\equivrep{f}{}=\equivrep{g}{}\text{ ou }\\
 %&( \exists \ell\in\Nat)(\forall n\in\Nat)(\ell<n\lif f(n)\leq g(n))

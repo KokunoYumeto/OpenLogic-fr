@@ -13,22 +13,23 @@
 Tout modèle non standard de~$\Th{TA}$ est également
 un modèle de~$\Th{PA}$. Nous savons que des modèles
 non standards de~$\Th{TA}$ et donc de~$\Th{PA}$
-existent et qu'ils contiennent des
-« nombres » non standards, situés au-delà de
-tous les nombres standards. Comment ces éléments
-sont-ils ordonnés, et combien y en a-t-il ?
-La théorie plus faible~$\Th{Q}$ admet des modèles
-avec un seul nombre non standard; ces !!{structure}s
-simples ne sont cependant des modèles ni
+existent. Nous savons aussi que de tels modèles non standards
+contiennent des « nombres » non standards, c'est-à-dire des
+!!{element}s du domaine qui sont « au-delà » de tous les
+« nombres » standards. Mais comment sont-ils ordonnés ?
+Combien y en a-t-il ? Nous avons vu que les modèles
+de la théorie plus faible~$\Th{Q}$ peuvent ne contenir
+qu'un seul nombre non standard. Mais ces !!{structure}s
+simples ne sont des modèles ni
 de~$\Th{PA}$ ni de~$\Th{TA}$.
 
-Pour comprendre les modèles de~$\Th{PA}$ et
-de~$\Th{TA}$, examinons les faits !!{derivable}s
+La clé pour comprendre la structure des modèles de~$\Th{PA}$
+ou de~$\Th{TA}$ est de voir quels faits sont !!{derivable}s
 dans ces théories. Par exemple, $\Th{PA}$ démontre
 déjà $\lforall[x][\eq/[x][x']]$ ainsi que
-$\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$.
-Ces énoncés excluent les !!{structure}s simples
-où ils sont faux) comme modèles de~$\Th{PA}$.
+$\lforall[x][\lforall[y][\eq[(x+y)][(y+x)]]]$, ce qui
+exclut les !!{structure}s simples (dans lesquelles ces !!{sentence}s
+sont faux) comme modèles de~$\Th{PA}$.
 
 Soit $\Struct{M}$ un modèle de~$\Th{PA}$.
 Chaque fois que $\Th{PA}\Proves !A$, on a
@@ -48,7 +49,7 @@ la fonction $\nssucc$ doit être !!{injective}.
 
 \begin{prop}
 Dans $\Struct{M}$, la relation $\nsless$ est
-un ordre linéaire strict :
+un ordre linéaire strict, c'est-à-dire qu'elle satisfait :
 \begin{enumerate}
 \item aucun $x\in\Domain{M}$ ne satisfait
   $x\nsless x$;
@@ -60,7 +61,7 @@ un ordre linéaire strict :
 \end{prop}
 
 \begin{proof}
-La théorie $\Th{PA}$ démontre respectivement :
+$\Th{PA}$ démontre :
 \begin{enumerate}
 \item $\lforall[x][\lnot x<x]$;
 \item $\lforall[x][\lforall[y][\lforall[z][
@@ -73,13 +74,13 @@ La théorie $\Th{PA}$ démontre respectivement :
 \begin{prop}
 \ollabel{prop:M-discrete}
 Dans l'ordre $\nsless$, $\nszero$ est le plus
-petit élément de~$\Domain{M}$. Pour tout~$x$,
+petit !!{element} de~$\Domain{M}$. Pour tout~$x$,
 $x\nsless x^\nssucc$, et $x^\nssucc$ est
 le $\nsless$-plus petit !!{element} ayant cette
 propriété. Pour tout~$x$, il existe un
 unique $y$ tel que $y^\nssucc=x$.
-On appelle $y$ le \emph{prédécesseur} de~$x$
-dans~$\Struct{M}$ et on le note~$^\nssucc x$.
+(On appelle $y$ le « prédécesseur » de~$x$
+dans~$\Struct{M}$ et on le note~$^\nssucc x$.)
 \end{prop}
 
 \begin{proof}
@@ -103,8 +104,8 @@ précèdent, selon~$\nsless$, tous ses
 
 \begin{proof}
 Écrivons $n$ pour
-$\Value{\num{n}}{M}$, élément standard
-de~$\Struct{M}$. La théorie $\Th{Q}$ démontre,
+$\Value{\num{n}}{M}$, un !!{element} standard
+de~$\Struct{M}$. Déjà $\Th{Q}$ démontre,
 pour chaque $n\in\Nat$,
 $\lforall[x][(x<\num{n}'\lif
 (\eq[x][\num{0}]\lor\eq[x][\num{1}]
@@ -121,7 +122,7 @@ un ordre linéaire, nous devons avoir $n \nsless x$.
 
 \begin{prop}
 Chaque !!{element} non standard~$x$ de
-$\Domain{M}$ appartient à la suite
+$\Domain{M}$ est un élément du sous-ensemble
 \[
 \dots ^{\nssucc\nssucc\nssucc}x
 \nsless ^{\nssucc\nssucc}x
@@ -132,9 +133,9 @@ $\Domain{M}$ appartient à la suite
 \nsless x^{\nssucc\nssucc\nssucc}
 \nsless\dots
 \]
-L'ensemble ainsi obtenu est le
-\emph{bloc de~$x$}, noté~$[x]$.
-Il n'a ni plus petit ni plus grand élément.
+Nous appelons ce sous-ensemble le
+\emph{bloc de~$x$} et le notons~$[x]$.
+Il n'a ni plus petit ni plus grand !!{element}.
 Il est constitué exactement des
 $y\in\Domain{M}$ pour lesquels il existe
 un entier standard~$n$ tel que
@@ -200,20 +201,19 @@ $y \nsless x$.
 \end{proof}
 
 \begin{explain}
-Les blocs distincts héritent ainsi
-de l'ordre~$\nsless$ : on écrit
+Cela signifie que les blocs eux-mêmes peuvent
+être ordonnés d'une manière qui respecte~$\nsless$ :
 $[x]\nsless[y]$ si et seulement si
-$x\nsless y$; cela revient à
-demander $u\nsless v$ pour tous
+$x\nsless y$, ou, de manière équivalente, si
+$u\nsless v$ pour tous
 $u\in[x]$ et $v\in[y]$.
-Notons $[0]$ l'ensemble des valeurs
-des numéraux standards. C'est le premier
-bloc; il ne rencontre aucun bloc
-non standard. Deux blocs non standards
+Clairement, le bloc standard $[0]$ est le plus
+petit bloc. Il ne rencontre aucun bloc
+non standard, et deux blocs non standards
 distincts ne se rencontrent pas non plus.
-Un nombre fini de successeurs ou de
-prédécesseurs ne permet jamais de passer
-d'un bloc à un autre.
+Plus précisément, on ne peut pas « atteindre » un
+autre bloc en prenant des successeurs ou des
+prédécesseurs de façon répétée.
 \end{explain}
 
 \begin{prop}
@@ -324,5 +324,4 @@ multiplication sur $\Domain{M_1}$ et $\Domain{M_2}$.
 Vaught selon lequel le nombre de modèles dénombrables
 d'une théorie complète ne peut être égal à~2.)
 \end{explain}
-
 \end{document}

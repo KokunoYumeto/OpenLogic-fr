@@ -24,9 +24,9 @@ vaut~$1$ si $n=0$, et sinon~$n$ fois
 la factorielle de~$n-1$. Bien sûr, nous ne pouvons
 pas définir ainsi le terme $\fn{Fac}$, puisque
 $\fn{Fac}$ figure lui-même dans son propre
-second membre. Une définition par
-abréviation ordinaire n'emploie, elle,
-que des termes définis auparavant.
+second membre. De telles définitions récursives,
+qui font appel à l'autoréférence, ne font pas
+partie du lambda-calcul.
 Définir un terme, par exemple, par
 \[
   \fn{Mult} \ident
@@ -51,7 +51,7 @@ elle-même, nous obtenons :
     (\fn{Pred}\, n)))]) (\fn{Pred}\, n)))
 \end{align*}
 Le membre droit contient encore
-$\fn{Fac}$. Répéter la substitution
+$\fn{Fac}$. Clairement, répéter la substitution
 allonge toujours l'expression sans
 jamais produire de lambda-terme pur.
 Cette manière de définir la factorielle,
@@ -80,7 +80,7 @@ $\fn{Fac}'$.
 Le lambda-calcul contient des termes
 qui produisent un point fixe à partir
 d'un terme donné. Ils permettent de
-transformer $\fn{Fac}'$ en une véritable
+transformer un terme comme $\fn{Fac}'$ en la
 définition de la factorielle.
 
 \begin{defn}
@@ -97,7 +97,7 @@ est le terme
 \begin{thm}
 $Y$ a la propriété que $Yg\red g(Yg)$
 pour tout terme~$g$. Par conséquent,
-$Yg$ est un point fixe de~$g$.
+$Yg$ est toujours un point fixe de~$g$.
 \end{thm}
 
 \begin{proof}
@@ -112,8 +112,8 @@ Puisque $g(Yg)$ et $Yg$ se réduisent tous deux à $g(Yg)$,
 $g(Yg) \equal[\beta] Yg$, donc $Yg$ est un point fixe de~$g$.
 \end{proof}
 
-L'occurrence de~$Yg$ peut toujours
-être développée à nouveau :
+Bien sûr, puisque $Yg$ est un rédex, la réduction
+peut se poursuivre indéfiniment :
 \begin{align*}
   Yg &\red g(Yg)\\
      &\red g(g(Yg))\\

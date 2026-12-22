@@ -96,15 +96,15 @@ dans~$!A$.
 \end{defn}
 
 \begin{explain}
-La substitution peut être sans effet : si $x$ n'apparaît pas du tout
+Notons que la substitution peut être sans effet : si $x$ n'apparaît pas du tout
 dans~$!A$, alors $\Subst{!A}{t}{x}$ vaut simplement~$!A$.
 
 La condition selon laquelle $t$ doit être !!{free for}~$x$ dans~$!A$
-exclut notamment le cas suivant. Si
+est nécessaire pour exclure des cas comme le suivant. Si
 $!A \ident \lexists[y][x < y]$ et $t \ident y$, alors
-$\Subst{!A}{t}{x}$ donnerait $\lexists[y][y < y]$. La variable~$y$,
-initialement libre, serait « capturée » par le quantificateur
-$\lexists[y]$, ce qui est indésirable. Nous aimerions, par exemple,
+$\Subst{!A}{t}{x}$ donnerait $\lexists[y][y < y]$. Dans ce cas, la
+variable libre~$y$ est « capturée » par le quantificateur
+$\lexists[y]$ lors de la substitution, ce qui est indésirable. Nous aimerions, par exemple,
 que si $\lforall[x][!B]$ est vraie, il en soit de même de
 $\Subst{!B}{t}{x}$. Or, considérons
 $\lforall[x][\lexists[y][x < y]]$, où $!B$ est

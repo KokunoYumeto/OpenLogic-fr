@@ -23,19 +23,20 @@ on ne saurait espérer calculer les valeurs.
 
 Ne pas imaginer comment calculer une telle fonction est
 cependant bien différent de démontrer qu'elle n'est pas
-calculable. Même une fonction qui paraît d'une complexité
+calculable. En fait, même une fonction qui paraît d'une complexité
 insurmontable peut être calculable au sens abstrait.
 Supposons, par exemple, que l'univers ait une durée finie
 et finisse, dans un avenir extrêmement lointain, par se
-contracter en un point. Il n'y aurait alors qu'un nombre
-fini, quoique prodigieux, d'intervalles d'une seconde après
+contracter en un point, comme le prédisent certaines théories cosmologiques.
+Il n'y aurait alors qu'un nombre
+fini (quoique prodigieux) d'intervalles d'une seconde après
 l'instant initial pour lesquels $f(n)$ serait définie.
-Or toute fonction définie sur un ensemble fini d'entrées
-est calculable : en principe, ses valeurs pourraient figurer
-dans une immense table ou être codées dans le diagramme
+Or toute fonction définie pour un nombre fini d'entrées
+est calculable : nous pourrions dresser la liste de ses valeurs
+dans une immense table ou la coder dans le diagramme
 de transition d'une très grande machine de Turing.
 
-Nous nous intéressons souvent aux fonctions dont les
+Nous nous intéressons souvent aux cas particuliers de fonctions dont les
 valeurs répondent à des questions par oui ou par non.
 Par exemple, à la question « $n$ est-il un nombre premier ? »
 correspond la fonction
@@ -54,18 +55,19 @@ ne sont pas effectivement calculables ou que certains
 problèmes ne sont pas effectivement décidables, il est
 indispensable de fixer un modèle précis de calcul, puis
 d'établir que ce modèle ne calcule pas ces fonctions ou
-ne décide pas ces problèmes. Nous pouvons ainsi montrer
+ne décide pas ces problèmes. Nous pouvons, par exemple, montrer
 que les machines de Turing ne calculent pas toutes les
-fonctions et ne décident pas tous les problèmes. La thèse
-de Church--Turing permet ensuite de conclure qu'aucune
-procédure effective ne peut combler cette limite.
+fonctions et ne décident pas tous les problèmes. Nous pouvons
+ensuite invoquer la thèse de Church--Turing pour conclure que non
+seulement les machines de Turing ne sont pas assez puissantes pour
+calculer toutes les fonctions, mais qu'aucune procédure effective ne le peut.
 
-L'argument décisif repose sur la possibilité d'attribuer
+La clé pour démontrer de tels résultats négatifs est le fait que nous pouvons attribuer
 des nombres aux machines de Turing elles-mêmes. Le moyen
-le plus simple est de les énumérer : fixons une façon
-d'écrire les machines et leurs programmes, puis dressons-en
-une liste systématique. Dès que cette énumération est
-établie, un argument de cardinalité montre qu'il existe
+le plus simple est de les énumérer, par exemple en fixant une façon
+d'écrire les machines et leurs programmes, puis en en dressant
+une liste systématique. Dès que l'on voit que c'est possible,
+de simples considérations de cardinalité montrent qu'il existe
 des fonctions non calculables par machine de Turing.
 En effet, l'ensemble des fonctions de $\Nat$ vers~$\Nat$
 --- et même celui des fonctions de $\Nat$ vers
@@ -75,22 +77,22 @@ calculent, est seulement !!{denumerable}.
 
 Nous pouvons aussi définir des fonctions et des problèmes
 \emph{particuliers} dont nous démontrons respectivement
-la non-calculabilité et l'indécidabilité. Le
-\emph{problème de l'arrêt} en est un exemple. Une machine
-de Turing possède une description finie : la liste de
-ses instructions. Cette description, autrement dit son
-programme, peut elle-même servir d'entrée à une autre
-machine de Turing. On peut donc poser à une machine
-des questions sur d'autres machines. L'une d'elles
-est : « La machine décrite finit-elle par s'arrêter
-sur l'entrée~$n$ ? » Une machine capable de répondre
-serait bien pratique, comme un dispositif de contrôle
-détectant les boucles infinies. Mais Turing a démontré
-qu'aucune machine de Turing ne peut décider cette question.
-Il n'existe pas de machine unique qui, recevant la
-description d'une machine~$M$ et un nombre~$n$,
+la non-calculabilité et l'indécidabilité. L'un de ces problèmes
+est ce qu'on appelle le \emph{problème de l'arrêt}. Les machines
+de Turing peuvent être décrites de façon finie par la liste de
+leurs instructions. Une telle description d'une machine de Turing, autrement dit son
+programme, peut bien sûr servir d'entrée à une autre
+machine de Turing. Nous pouvons donc considérer des machines de Turing
+qui décident des questions sur d'autres machines de Turing. Une question
+particulièrement intéressante est la suivante : « La machine de Turing donnée finit-elle par s'arrêter
+lorsqu'elle démarre sur l'entrée~$n$ ? » Il serait commode qu'une machine de Turing
+puisse décider cette question : voyons-la comme une machine de Turing de contrôle
+de qualité, qui garantit que les machines de Turing ne se perdent pas dans des boucles infinies
+et autres. Le fait intéressant, démontré par Turing, est qu'une telle machine de Turing ne peut pas
+exister. Il ne peut pas exister de machine de Turing unique qui, démarrant sur une entrée formée de la
+description d'une machine de Turing~$M$ et d'un nombre~$n$,
 s'arrête toujours avec la sortie~$1$ ou~$0$ selon
-que~$M$ s'arrête ou non sur l'entrée~$n$.
+que~$M$ se serait arrêtée ou non en démarrant sur l'entrée~$n$.
 
 Une fois certains problèmes particuliers reconnus
 indécidables, nous pouvons nous en servir pour en
@@ -101,8 +103,8 @@ Aucune machine de Turing ne peut, pour toute
 s'arrêter à coup sûr avec la sortie~$1$ ou~$0$
 selon que~$!A$ est valide ou non. Historiquement,
 la recherche d'une procédure effective pour répondre
-à cette question s'appelait simplement le
-« problème de la décision »; nous disons donc que
+à cette question s'appelait simplement « le »
+problème de la décision; nous disons donc que
 ce problème est insoluble. Turing et Church ont
 démontré ce résultat indépendamment, à peu près
 à la même époque. On l'appelle aussi le

@@ -10,12 +10,12 @@
 
 \olsection{Règles admissibles et dérivables}
 
-De nombreux résultats de théorie de la démonstration portent
-sur la possibilité de se passer d'une règle, ou utilisent
-un tel résultat. Le théorème d'élimination des coupures
-en est l'exemple le plus connu : tout séquent prouvable
-dans un calcul muni de~\Cut{} peut aussi être prouvé
-sans~\Cut. Cette propriété a un nom.
+De nombreux résultats de la théorie de la démonstration portent sur --- ou utilisent ---
+des résultats établissant si tout ce qui peut être prouvé à l'aide d'une règle donnée
+peut aussi être prouvé sans cette règle. Le théorème d'élimination des coupures
+en est l'exemple le plus connu. Il montre que tout séquent qui peut être prouvé
+à l'aide des règles d'un calcul des séquents avec~\Cut{} peut aussi être prouvé
+sans~\Cut. Comme ce genre de propriété est très important, il porte un nom.
 
 \begin{defn}
 Une règle~$R$ est \emph{admissible} dans un calcul
@@ -27,7 +27,7 @@ augmenté de~$R$ est déjà prouvable sans~$R$.
 La règle $\LeftR{\land}$ a des formes différentes
 dans \Log{G1c} et \Log{G3c}. Dans \Log{G1c},
 ses deux versions ont dans la prémisse soit
-le premier conjoint $!A$ de la formule principale
+le premier conjoint $!A$ de la !!{formula} principale
 $!A \land !B$, soit le second conjoint~$!B$ :
 \[
 \Axiom$ !A, \Gamma \fCenter \Delta$
@@ -40,19 +40,18 @@ $!A \land !B$, soit le second conjoint~$!B$ :
 \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
-Dans \Log{G3c}, il n'y a qu'une seule règle :
+En revanche, \Log{G3c} n'a qu'une seule règle :
 \[
 \Axiom$ !A, !B, \Gamma \fCenter \Delta$
 \RightLabel{$\LeftR{\land}_3$}
 \UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
 \DisplayProof
 \]
-La règle $\LeftR{\land}_3$ de \Log{G3c} est-elle
-admissible dans \Log{G1c} ? Oui : toute inférence
-par $\LeftR{\land}_3$ peut être remplacée par
-une suite d'inférences de~\Log{G1c}. Outre
-$\LeftR{\land}_1$ et $\LeftR{\land}_2$, on
-emploie la règle structurelle~$\LeftR{\Contraction}$ :
+Nous pourrions maintenant nous demander : « La règle $\LeftR{\land}_3$ de \Log{G3c}
+est-elle admissible dans \Log{G1c} ? » Elle l'est : nous pouvons simuler directement
+toute inférence par $\LeftR{\land}_3$ en n'utilisant que les règles de~\Log{G1c}.
+Outre $\LeftR{\land}_1$ et $\LeftR{\land}_2$, nous aurons aussi besoin de la règle
+structurelle~$\LeftR{\Contraction}$ :
 \[
 \Axiom$!A, !B, \Gamma \fCenter \Delta$
 \RightLabel{$\LeftR{\land}_1$}
@@ -65,12 +64,10 @@ emploie la règle structurelle~$\LeftR{\Contraction}$ :
 \]
 \end{ex}
 
-Remplacer chaque application d'une règle par des
-inférences des autres règles est une façon de
-prouver son admissibilité. Ce n'est pas la seule :
-certaines règles admissibles ne peuvent pas
-être remplacées de cette manière. Celles qui
-le peuvent sont dites \emph{dérivables}.
+Simuler les inférences par une règle au moyen d'autres règles est une façon de
+montrer qu'une règle est admissible. Mais ce n'est pas la seule, et certaines
+règles sont admissibles sans pouvoir être ainsi simulées. Celles qui
+peuvent l'être sont dites \emph{dérivables}.
 
 \begin{defn}
 Une règle~$R$,
@@ -83,19 +80,18 @@ Une règle~$R$,
 \DisplayProof
 \]
 est \emph{dérivable} dans un système s'il existe
-un schéma de preuve du séquent~$S$ utilisant
+une !!{proof} schématique du séquent~$S$ utilisant
 les axiomes et les règles du système, ainsi
 que des séquents initiaux supplémentaires
 de la forme $S_1$, \dots,~$S_n$.
 \end{defn}
 
-La preuve de l'\olref{ex:land-deriv} montre que
-$\LeftR{\land}_3$ est dérivable dans~\Log{G1c}.
-Elle donne un schéma de preuve de la conclusion de $\LeftR{\land}_3$
-à partir des prémisses de $\LeftR{\land}_3$,
-prises comme séquents initiaux, par les seules
-règles de \Log{G1c}. Aucun axiome de \Log{G1c}
-n'y est employé.
+La !!{proof} donnée dans l'\olref{ex:land-deriv} montre que
+$\LeftR{\land}_3$ est une règle dérivable dans~\Log{G1c}, puisque cette !!{proof}
+est une !!{proof} schématique de la conclusion de $\LeftR{\land}_3$
+à partir des prémisses de $\LeftR{\land}_3$ prises comme séquents initiaux,
+n'utilisant que des règles de \Log{G1c}. (Elle n'a utilisé aucun
+des axiomes de \Log{G1c}.)
 
 \begin{prop}\ollabel{prop:lor-G3-adm}
 Les règles $\LeftR{\land}$ et $\RightR{\lor}$
@@ -114,7 +110,7 @@ Montrer que la règle $\RightR{\lor}$ de
 \end{prob}
 
 \begin{prob}
-Supposons que $\liff$ soit un opérateur défini :
+Supposons que $\liff$ soit un !!{operator} défini :
 $!A \liff !B$ abrège $(!A \lif !B) \land (!B \lif !A)$.
 Montrer que les règles
 \begin{enumerate}
@@ -141,12 +137,12 @@ La règle $\RightR{\Weakening}$ de \Log{G1c},
 \UnaryInf$ \Gamma \fCenter \Delta, !A$
 \DisplayProof
 \]
-est admissible dans~\Log{G3c}.
-Supposons donnée une preuve~$\pi$ de la prémisse
-$\Gamma \Sequent \Delta$ dans~\Log{G3c}. On ajoute la formule~$!A$
+est admissible dans~\Log{G3c}. L'idée de la preuve est simple : supposons
+qu'il existe !!a{proof}~$\pi$ de la prémisse
+$\Gamma \Sequent \Delta$ dans~\Log{G3c}. On ajoute la !!{formula}~$!A$
 au conséquent de chaque séquent de~$\pi$. Les axiomes restent
 des axiomes et les inférences correctes restent des inférences
-correctes. La formule finale de la nouvelle preuve est
+correctes. La !!{formula} finale de la nouvelle !!{proof} est
 $\Gamma \Sequent \Delta, !A$.
 
 La règle $\RightR{\Weakening}$ n'est pourtant
@@ -161,30 +157,28 @@ la transformer en une preuve de~$\Sequent !A$ en supprimant
 $\Gamma$ et~$\Delta$. Les séquents initiaux supplémentaires
 $\Gamma \Sequent \Delta$ deviendraient alors
 le séquent vide~$\quad \Sequent \quad$.
-Comme le séquent vide ne contient aucune formule alors que
-toutes les règles de~\Log{G3c} exigent au moins une formule
+Comme le séquent vide ne contient aucune !!{formula} alors que
+toutes les règles de~\Log{G3c} exigent au moins une !!{formula}
 active dans leurs prémisses, le séquent vide ne peut être
 prémisse d'aucune inférence de cette preuve schématique.
-Par conséquent, la preuve ne peut être schématique que si elle
-effectivement utiliser le séquent supplémentaire
-$\Gamma \Sequent \Delta$.
-Il donnerait une preuve de
-$\Gamma \Sequent \Delta, !A$ par les seuls
-axiomes et règles de~\Log{G3c}, pour toute
-valeur de ces paramètres. C'est impossible :
-par correction, \Log{G3c} ne prouve que
-des séquents valides. Pour $\Gamma = \Delta = \emptyset$
-et $!A \ident \lfalse$, il devrait notamment
-prouver $\quad \Sequent \lfalse$.
+Par conséquent, la !!{proof} ne peut être schématique que si elle n'utilise
+pas effectivement le séquent supplémentaire $\Gamma \Sequent \Delta$ comme séquent
+initial. Autrement dit, ce serait une dérivation schématique de
+$\Gamma \Sequent \Delta, !A$ n'utilisant que les axiomes et les règles
+de~\Log{G3c}, et nous aurions montré que tout séquent de cette forme
+a !!a{proof} dans~\Log{G3c}. Mais c'est impossible, puisque \Log{G3c}
+est correct et ne peut donc !!{prove} que des séquents vrais dans
+toute !!{structure}. En prenant $\Gamma = \Delta = \emptyset$ et
+$!A \ident \lfalse$, \Log{G3c} devrait !!{prove}, par exemple,
+le séquent $\quad \Sequent \lfalse$, ce qu'il ne fait pas.
 \end{ex}
 
-On peut donner une preuve par récurrence
-de l'admissibilité de l'affaiblissement.
-L'argument précédent établit même davantage :
-l'ajout de $!A$ à tous les conséquents
-de~$\pi$ conserve la structure de l'arbre,
-et donc sa hauteur. Cette propriété mérite
-une définition.
+Donnons une jolie preuve par récurrence du résultat selon lequel l'affaiblissement
+est une règle admissible dans~\Log{G3c}. En fait, un résultat légèrement plus fort
+est vrai, comme le montre l'argument intuitif : en ajoutant $!A$ au côté droit
+de chaque séquent de~$\pi$, nous ne changeons pas la structure de la
+!!{proof} ; en particulier, nous n'en augmentons pas la !!{height}. Comme
+c'est important, cela mérite sa propre définition.
 
 \begin{defn}
 Une règle~$R$,
@@ -196,44 +190,38 @@ Une règle~$R$,
 \TrinaryInfC{$S$}
 \DisplayProof
 \]
-est \emph{admissible sans augmentation de hauteur},
-ou \emph{hp-admissible}, si $\Proves[h_i] S_i$
+est \emph{admissible sans augmentation de !!{height}} (ou
+\emph{hp-admissible}) dans un système si, chaque fois que $\Proves[h_i] S_i$
 pour $i = 1$, \dots,~$n$, alors $\Proves_m S$
 où $m = \max(h_1, \dots, h_n)$.
 \end{defn}
 
-Il suffit donc que, pour des preuves~$\pi_i$
-des prémisses~$S_i$ de hauteurs
-$h_i = \pheight{\pi_i}$, on puisse construire
-une preuve~$\pi$ de la conclusion dont la
-hauteur~$\pheight{\pi}$ ne dépasse pas
-le maximum des~$h_i$.
-Pour une seule prémisse~$S_1$, la condition
-est $\pheight{\pi} \le \pheight{\pi_1}$.
-Pour $\RightR{\Weakening}$ et $\LeftR{\Weakening}$,
-la construction donne même
-$\pheight{\pi} = \pheight{\pi_1}$,
-mais cette égalité n'est pas exigée
-par la définition générale.
+Notons qu'il suffit, pour qu'une règle soit admissible sans augmentation de !!{height},
+que, chaque fois que les prémisses~$S_i$ ont des !!{proof}s~$\pi_i$
+de !!{height}~$h_i = \pheight{\pi_i}$, il existe !!a{proof}~$\pi$ de
+la conclusion de !!{height}~$\pheight{\pi}$ non supérieure au
+maximum des~$h_i$. En particulier, s'il n'y a qu'une seule
+prémisse~$S_1$, il suffit que $\pheight{\pi} \le \pheight{\pi_1}$.
+Dans le cas de $\RightR{\Weakening}$ et de $\LeftR{\Weakening}$, nous avons
+en fait $\pheight{\pi} = \pheight{\pi_1}$, mais ce n'est pas
+nécessaire.
 
 \begin{prop}\ollabel{prop:weak-G3c-adm}
 Les règles $\RightR{\Weakening}$ et $\LeftR{\Weakening}$
 de \Log{G1c} sont admissibles sans augmentation
-de hauteur dans~\Log{G3c}.
+de !!{height} dans~\Log{G3c}.
 \end{prop}
 
 \begin{proof}
-Supposons $\Log{G3c} \Proves \Gamma \Sequent \Delta$
-avec une preuve~$\pi$ de hauteur~$\pheight{\pi} = n$,
-alors il existe une preuve~$\pi'$ dans \Log{G3c} de
+Nous devons montrer que si $\Log{G3c} \Proves \Gamma \Sequent \Delta$
+avec une !!{proof}~$\pi$ de !!{height}~$\pheight{\pi} = n$,
+alors il existe une \Log{G3c}-!!{proof}~$\pi'$ de
 $\Gamma \Sequent \Delta, !A$ avec $\pheight{\pi'} = n$.
-On le démontre par récurrence sur~$n$.
-
+Nous le démontrons par récurrence sur~$n$.
 Si $n=0$, $\pi$ est simplement l'axiome
 $\Gamma \Sequent \Delta$ (c'est-à-dire qu'une formule
 atomique~$!C$ figure à la fois dans $\Gamma$ et~$\Delta$),
 et il en est de même de $\Gamma \Sequent \Delta, !A$.
-
 Si $n = \pheight{\pi} >0$, la preuve~$\pi$ possède une
 dernière inférence. On distingue les cas selon la règle
 utilisée. Nous donnons un seul exemple : supposons que la dernière inférence soit
@@ -278,14 +266,12 @@ $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1
 = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1 = \pheight{\pi}$.
 \end{proof}
 
-La \olref{prop:weak-G3c-adm}
-sera souvent utilisée. On note
-$\pi[\Pi \Sequent \Lambda]$ le résultat
-de l'application répétée de l'affaiblissement
-admissible à une preuve~$\pi$ de
-$\Gamma \Sequent \Delta$ : on ajoute
-à gauche les formules de~$\Pi$, et à droite
-celles de~$\Lambda$. On obtient ainsi une
-preuve de $\Gamma, \Pi \Sequent \Delta, \Lambda$.
+La \olref{prop:weak-G3c-adm} est extrêmement utile. Nous introduisons une
+notation pour son application répétée : si $\pi$ est !!a{proof}
+de~$\Gamma \Sequent \Delta$, alors $\pi[\Pi \Sequent \Lambda]$ est le
+résultat de l'application de l'admissibilité de l'affaiblissement à gauche avec toutes les
+!!{formula}s de~$\Pi$ et de l'admissibilité de l'affaiblissement à droite avec
+toutes les !!{formula}s de~$\Lambda$. C'est !!a{proof} de
+$\Gamma, \Pi \Sequent \Delta, \Lambda$.
 
 \end{document}

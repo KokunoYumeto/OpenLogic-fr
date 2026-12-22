@@ -1,9 +1,9 @@
-Une machine de Turing est déterminée par son ensemble d'instructions.
-Il s'agit d'un ensemble fini de quintuplets. Pour chaque couple formé
-de l'état courant et du symbole lu auquel s'applique une instruction,
-celle-ci précise le nouvel état, le symbole écrit et le mouvement de
-la tête. On peut énumérer les ensembles finis de quintuplets et donc
-associer un nombre à chaque ensemble d'instructions d'une machine de
+Une machine de Turing est déterminée par son ensemble d'instructions,
+qui est un ensemble fini de quintuplets (pour chaque état et chaque
+symbole lu, on précise le nouvel état, le symbole écrit et le mouvement
+de la tête). Les ensembles finis de quintuplets sont !!{enumerable}s, si
+bien qu'il existe un moyen d'associer un nombre à chaque ensemble
+d'instructions d'une machine de
 Turing. Une fois fixé un tel procédé, le nombre associé à l'ensemble
 d'instructions d'une machine est son \emph{indice}. On peut ainsi
 «~parler des~» machines de Turing indirectement, en parlant de leurs
@@ -23,12 +23,12 @@ Le problème de l'arrêt n'est qu'un exemple parmi les nombreux
 problèmes de la forme «~Peut-on accomplir $X$ à l'aide de machines
 de Turing ?~» Une autre question centrale en logique est le
 \frterme{decision problem}{problème de la décision pour la logique
-du premier ordre}. Existe-t-il une machine de Turing qui décide si
-un énoncé donné est valide ? Cette célèbre question a elle aussi
+du premier ordre}. Existe-t-il une machine de Turing qui puisse décider si
+un énoncé donné est valide ou non ? Cette célèbre question a elle aussi
 reçu une réponse négative. On établit l'insolubilité du problème
 de la décision par réduction. À chaque machine de Turing $M$ et à
-chaque entrée $w$, on peut associer effectivement un énoncé du premier
-ordre $!T(M,w)\lif !E(M,w)$ qui est valide si et seulement si $M$
+chaque entrée $w$, on peut associer un énoncé du premier
+ordre $T(M,w)\lif E(M,w)$ qui est valide si et seulement si $M$
 s'arrête sur l'entrée $w$. Si l'on pouvait résoudre le problème de
 la décision, on pourrait donc s'en servir pour résoudre le problème
 de l'arrêt.

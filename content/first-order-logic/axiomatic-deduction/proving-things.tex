@@ -16,7 +16,7 @@
 Supposons que nous voulions démontrer
 $(\lnot !D \lor !E) \lif (!D \lif !E)$. Cette formule n'est
 manifestement une instance d'aucun de nos axiomes; il faut donc la
-!!{derive} au moyen de la règle~\MP. La seule règle nécessaire ici est le modus
+!!{derive} au moyen de la règle~\MP. Notre seule règle est le modus
 ponens : à partir de $!A$ et de $!A \lif !B$, il permet de justifier
 $!B$. Une stratégie consiste à employer l'\olref[prp]{ax:lor3} en
 prenant $!A$ pour $\lnot !D$, $!B$ pour $!E$ et $!C$ pour
@@ -63,9 +63,9 @@ l'\olref[prp]{ax:lif2}, c'est-à-dire
 (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C)).
 \]
 Deux applications de~\MP{} pourraient nous conduire au dernier
-conditionnel emboîté. Nous cherchons donc une instance de
-l'\olref[prp]{ax:lif2} dans laquelle $!A \lif !C$ soit la formule visée
-$!D \lif !D$. Ainsi, $!A$ et $!C$ doivent tous deux être~$!D$.
+conditionnel emboîté. Là encore, cela signifie que nous voulons une instance de
+l'\olref[prp]{ax:lif2} dans laquelle $!A \lif !C$ soit $!D \lif !D$, la
+!!{formula} visée. Alors, bien entendu, $!A$ et $!C$ sont tous deux~$!D$.
 Comment choisir~$!B$ de sorte que $!A \lif (!B \lif !C)$ et
 $!A \lif !B$, c'est-à-dire ici $!D \lif (!B \lif !D)$ et
 $!D \lif !B$, soient eux aussi !!{derivable}s? La première de ces
@@ -114,13 +114,13 @@ $\Gamma \Proves !B \lif !C$. Il existe alors une !!{derivation} de
 $!A \lif !B$ à partir de~$\Gamma$, ainsi qu'une !!{derivation} de
 $!B \lif !C$ à partir de~$\Gamma$. Réunissons-les en une seule
 !!{derivation} en les concaténant, puis ajoutons les lignes~3 à~7 de
-la !!{derivation} de l'exemple précédent. La suite ainsi obtenue est
-une !!{derivation} de $!A \lif !C$ à partir de~$\Gamma$, puisque cette
-formule en est la dernière ligne. Renvoyons, aux étapes~4 et~7 de
-l'exemple, aux dernières lignes des !!{derivation}s de $!B \lif !C$
-et de $!A \lif !B$, respectivement. Tous les autres renvois suivent
-la renumérotation des deux !!{derivation}s initiales et des lignes
-ajoutées.
+la !!{derivation} de l'exemple précédent. C'est une !!{derivation}
+de $!A \lif !C$ (qui est la dernière ligne de la nouvelle !!{derivation})
+à partir de~$\Gamma$. Notons que les justifications des lignes~4 et~7
+restent valables si le renvoi à la ligne~1 est remplacé par un renvoi
+à la dernière ligne de la !!{derivation} de $!A \lif !B$, et le renvoi
+à la ligne~2 par un renvoi à la dernière ligne de la !!{derivation}
+de $!B \lif !C$.
 \end{proof}
 
 \begin{prob}

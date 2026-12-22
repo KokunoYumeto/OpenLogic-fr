@@ -173,7 +173,6 @@ dans~$\Th{Q}$, car il n'existe pas de $x<\num 0$ d'après le
 \olref[inc][req][min]{lem:less-zero}. De même, nous pouvons prendre
 la conjonction vide comme étant simplement $\ltrue$, qui est aussi
 démontrable dans~$\Th{Q}$.
-
 Supposons donc que $\Value{t}{N}=k+1$ pour un certain entier naturel~$k$.
 D'après le \olref{lem:q-proves-clterm-id}, nous pouvons supposer que nous
 travaillons avec une !!{formula} de la forme $\bforall{x<\num{k+1}}{!A(x)}$.
@@ -237,7 +236,6 @@ sorte que $\lnot !A$ et $\lnot !B$ sont vrais dans $\Struct{N}$. Alors
 $\Th{Q} \Proves \lnot !A$ et $\Th{Q} \Proves \lnot !B$ par hypothèse de
 récurrence. Par conséquent, $\Th{Q} \Proves \lnot(!A \lor !B)$ par
 logique.
-
 \item Supposons que $\bforall{x<t}{!A(x)}$ soit vrai dans~$\Struct{N}$,
 où $t$ est un terme clos et $k=\Value{t}{N}$. Par l'hypothèse de
 récurrence et la logique, si $!A(\num n)$ est vrai dans~$\Struct{N}$
@@ -245,22 +243,18 @@ pour tout $n < \Value{t}{N}$, alors
 $\Th{Q} \Proves !A(\num 0) \land \dots \land !A(\num{k-1})$. Par le
 \olref{lem:bounded-quant-equiv}, il s'ensuit que
 $\Th{Q} \Proves \bforall{x<t}{!A(x)}$.
-
 \item Le cas du quantificateur existentiel borné, où nous avons un
 !!{sentence} de la forme $\bexists{x < t}{!A(x)}$, est analogue à celui
 du quantificateur universel borné.
-
 \item Supposons que $\lnot \bforall{x<t}{!A(x)}$ soit vrai
 dans~$\Struct{N}$, où $t$ est un terme clos. Cet !!{sentence} est
 équivalent à l'!!{sentence} $\bexists{x<t}{\lnot !A(x)}$, l'équivalence
 étant dérivable dans~$\Th{Q}$, si bien que nous pouvons appliquer le
 raisonnement des quantificateurs existentiels bornés.
-
 \item De même, supposons que $\lnot \bexists{x<t}!A(x)$ soit vrai dans
 $\Struct{N}$, où $t$ est un terme clos. Cet !!{sentence} est équivalent
 dans $\Th{Q}$ à $\bforall{x<t}{\lnot!A(x)}$, et nous pouvons donc
 appliquer le raisonnement des quantificateurs universels bornés.
-
 \item Enfin, supposons que $\lnot !A$ soit vrai dans $\Struct{N}$. Les
 seuls cas restants sont ceux où $!A$ est atomique et où
 $\lnot !A \ident \lnot\lnot !B$ pour un !!{sentence} $\Delta_0$~$!B$.

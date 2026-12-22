@@ -11,10 +11,10 @@
 \olsection{Le théorème de normalisation}
 
 Une !!{proof} est en \emph{forme normale} si elle
-ne comporte aucun segment de coupure. Avec les
-conversions définies précédemment, cela signifie
-qu'aucune conversion par permutation ou par
-réduction ne lui est applicable.
+ne comporte aucun segment de coupure. Clairement, c'est le
+cas si et seulement si on ne peut lui appliquer
+ni conversion par permutation ni conversion par
+réduction.
 \emph{Normaliser} une preuve consiste à la
 transformer en une preuve normale par ces
 conversions, jusqu'à disparition de toutes les
@@ -29,12 +29,11 @@ en une !!{proof}~$\delta'$ sans coupure.
 \end{thm}
 
 \begin{proof}
-Nous raisonnons par récurrence lexicographique
-sur le rang de coupure et la longueur de
+Par récurrence sur le rang de coupure et la longueur de
 coupure de~$\delta$. L'hypothèse de récurrence
-porte sur toutes les preuves de rang plus
-petit, ou de même rang et de longueur de
-coupure plus petite.
+est que toute !!{proof} qui a soit un rang de coupure plus
+petit, soit le même rang de coupure mais une longueur de
+coupure plus petite, se normalise.
 
 Si la longueur de coupure est~$0$, il n'y a aucune coupure,
 $\delta$ est déjà normale. Supposons donc que le rang de

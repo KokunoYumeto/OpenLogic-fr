@@ -13,7 +13,7 @@
   où $W$ est un ensemble non vide de mondes et $R$ une relation
   binaire sur~$W$. Un modèle $\mModel{M}$ est \emph{fondé sur}
   le cadre $\mModel{F} = \tuple{W,R}$ si et seulement si
-  $\mModel{M} = \tuple{W, R, V}$ pour une certaine attribution~$V$.
+  $\mModel{M} = \tuple{W, R, V}$ pour une certaine valuation~$V$.
 \end{defn}
 
 \begin{defn}
@@ -29,19 +29,14 @@
   cadre~$\mModel{F} \in \mClass{F}$.
 \end{defn}
 
-La vérité d'un schéma dans un modèle porte sur la valuation
-de ce modèle. Sa validité dans un cadre porte sur toutes
-les valuations sur ce cadre. Cette quantification permet d'établir
-les correspondances entre schémas et propriétés de la relation
-d'accessibilité~$R$. Ainsi, le schéma \Ax{T} est valide dans un
-cadre si et seulement si le cadre est réflexif. Il est donc vrai
-dans tous les modèles réflexifs, et il peut aussi être vrai dans
-un modèle non réflexif. Prenons deux mondes dont chacun a pour
-seul successeur l'autre, et donnons à chaque variable
-propositionnelle la même valeur dans les deux mondes. Par
-induction sur les formules, toute formule a la même valeur dans
-les deux mondes, puisque leurs successeurs s'échangent.
-Ainsi, toute instance de \Ax{T} est vraie dans ce modèle.
+Les cadres sont intéressants parce que la correspondance entre les
+schémas et les propriétés de la relation d'accessibilité~$R$ se situe
+au niveau des cadres, \emph{et non des modèles}. Par exemple, bien que
+\Ax{T} soit vrai dans tous les modèles réflexifs, tout modèle dans
+lequel \Ax{T} est vrai n'est pas réflexif. Cependant, il \emph{est} vrai
+que non seulement \Ax{T} est \emph{valide} dans tous les \emph{cadres}
+réflexifs, mais aussi que tout cadre dans lequel \Ax{T} est valide
+est réflexif.
 
 \begin{rem}
 La validité dans une classe de cadres est un cas particulier
@@ -50,7 +45,7 @@ $\mClass{F} \Entails !A$ si et seulement si
 $\mClass{C} \Entails !A$, où $\mClass{C}$ est la classe
 de tous les modèles fondés sur un cadre de~$\mClass{F}$.
 
-Si une !!{formula} ou un schéma est valide, c'est-à-dire
+Évidemment, si une !!{formula} ou un schéma est valide, c'est-à-dire
 valide relativement à la classe de \emph{tous} les modèles,
 il est aussi valide relativement à toute classe~$\mClass{F}$
 de cadres.

@@ -13,17 +13,17 @@
 \begin{explain}
   Pour montrer que la méthode des !!{tableau}s est complète, nous
   devons établir que, s'il n'existe aucun !!{tableau} fermé démontrant
-  $\Gamma \Proves !A$, alors $\Gamma \Entails/ !A$ : il existe un
-  contre-modèle. L'absence de !!{tableau} fermé signifie que toute
-  tentative de construction laisse au moins une branche ouverte.
-  L'idée est d'adopter une procédure \emph{systématique et exhaustive}
-  d'application des règles. Si un !!{tableau} fermé existe, cette
-  procédure finit aussi par fermer toutes ses branches. Si elle ne
-  ferme pas toutes les branches,
-  une branche ouverte complète fournit les données nécessaires à un
-  contre-modèle. Les mondes de ce modèle seront tous les préfixes de
-  cette branche, et !!a{propositional variable}~$p$ sera vraie au monde
-  $\sigma$ si et seulement si $\sFmla{\True}{p}[\sigma]$ y figure.
+  $\Gamma \Proves !A$, alors $\Gamma \Entails/ !A$, c'est-à-dire qu'il existe un
+  contre-modèle. Mais « il n'existe aucun !!{tableau} fermé » signifie que toute
+  manière dont nous pourrions essayer d'en construire un échoue nécessairement à le fermer.
+  L'astuce consiste à voir que, si toutes ces manières échouent à fermer, alors une manière
+  particulière, \emph{systématique et exhaustive}, échoue aussi à fermer. Et cette manière
+  systématique et exhaustive fermerait si un !!{tableau} fermé existait. Ce
+  seul tableau contiendra, parmi ses branches ouvertes,
+  toutes les informations nécessaires pour définir un contre-modèle. Le contre-modèle
+  donné par une branche ouverte de ce tableau aura pour mondes tous les préfixes utilisés sur
+  cette branche, et !!a{propositional variable}~$p$ sera vraie en
+  $\sigma$ si et seulement si $\sFmla{\True}{p}[\sigma]$ figure sur la branche.
 \end{explain}
 
 \begin{defn}

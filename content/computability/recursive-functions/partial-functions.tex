@@ -11,7 +11,8 @@
 
 Pour motiver la définition des fonctions récursives, remarquons que
 notre preuve de l'existence de fonctions calculables mais non
-récursives primitives établit bien davantage. Elle n'utilisait
+récursives primitives établit bien davantage. L'argument était
+simple : il n'utilisait
 que la possibilité d'énumérer des fonctions
 $f_0,f_1,\dots$ de manière que $f_x(y)$ soit calculable en
 fonction de $x$ et de~$y$. Le raisonnement s'applique donc à
@@ -22,12 +23,12 @@ mais aucune description explicite d'une collection de fonctions calculables ne p
 être exhaustive.
 
 Pour en sortir, il faut admettre les fonctions \emph{partielles}.
-Nous verrons qu'il est possible d'énumérer les fonctions
+Nous verrons qu'il \emph{est} possible d'énumérer les fonctions
 partielles calculables.\iftag{TMs}{ En fait, nous le savons
 presque déjà, puisque les machines de Turing peuvent être
-énumérées systématiquement.}{} Nous reviendrons à l'argument
-diagonal pour comprendre pourquoi il ne s'applique plus de
-la même façon lorsque des fonctions partielles sont admises.
+énumérées systématiquement.}{} Nous reviendrons plus tard à
+l'argument diagonal et examinerons pourquoi il n'aboutit pas
+lorsque des fonctions partielles sont admises.
 
 Que faut-il ajouter aux fonctions récursives primitives pour
 obtenir toutes les fonctions récursives partielles ? Il faut
@@ -63,8 +64,8 @@ définitions de la composition et de la récurrence primitive
 restent celles données plus haut, avec « $\simeq$ » à la
 place de « $=$ ».
 
-L'opération que nous ajoutons est la \emph{recherche non bornée},
-ou \emph{minimisation non bornée}. Pour toute fonction partielle
+L'opération que nous ajoutons est la \emph{recherche non bornée}.
+Pour toute fonction partielle
 $f(x,\vec z)$ à valeurs dans les entiers naturels, définissons
 $\mu x \; f(x,\vec z)$ comme
 \begin{quote}
@@ -108,8 +109,8 @@ est close par composition, récurrence primitive et recherche
 non bornée.
 \end{defn}
 
-Certaines fonctions récursives partielles sont \emph{totales},
-c'est-à-dire définies pour tous leurs arguments.
+Bien sûr, certaines fonctions récursives partielles se trouveront
+être totales, c'est-à-dire définies pour tous leurs arguments.
 
 \begin{defn}
 \ollabel{defn:recursive-fn}

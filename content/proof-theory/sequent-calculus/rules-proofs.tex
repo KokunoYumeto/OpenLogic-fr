@@ -27,16 +27,13 @@ qui permettent de prouver des séquents contenant $!A \land !B$
 \BinaryInf$ \Gamma \fCenter \Delta, !A \land !B $
 \DisplayProof
 \]
-Les séquents au-dessus du trait sont les \emph{prémisses},
-et celui au-dessous est la \emph{conclusion}.
-Les occurrences de formules dans $\Gamma$ et $\Delta$
-constituent le \emph{contexte} de chaque règle.
-Ce sont les \emph{formules latérales}.
-Dans ces schémas, l'occurrence qui s'ajoute au contexte
-dans la conclusion est celle de la \emph{formule principale}.
-Les occurrences qui s'ajoutent au contexte dans les prémisses
-sont celles des \emph{formules actives},
-ou \emph{auxiliaires}.
+Les séquents au-dessus du trait sont appelés les \emph{prémisses},
+et le séquent au-dessous du trait la \emph{conclusion}.
+Les !!{formula}s de $\Gamma$ et de $\Delta$ dans chaque règle sont appelées le
+\emph{contexte} ou les \emph{!!{formula}s latérales}. La !!{formula} de la conclusion
+qui ne fait pas partie du contexte est appelée la !!{formula} \emph{principale},
+et les !!{formula}s des prémisses qui ne sont pas dans le contexte, les !!{formula}s
+\emph{actives} (ou \emph{auxiliaires}).
 
 Les règles des quantificateurs sont un peu plus complexes.
 Ainsi, les règles de \Log{G1c} pour $\lforall$ sont :
@@ -50,23 +47,23 @@ Ainsi, les règles de \Log{G1c} pour $\lforall$ sont :
 \UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
 \DisplayProof
 \]
-Dans la règle \LeftR{\lforall}, la formule active est~$!A(t)$,
-où $t$ est un terme clos, c'est-à-dire sans variable.
-Une telle inférence est conforme au schéma \LeftR{\lforall}
-s'il existe une formule~$!A$, une variable~$x$
-et un terme clos~$t$ tels que la formule principale
+Dans la règle \LeftR{\lforall}, la !!{formula} active est~$!A(t)$,
+où $t$ est un terme clos, c'est-à-dire un terme sans variable.
+Une telle inférence est correcte --- c'est-à-dire conforme au schéma de règle
+\LeftR{\lforall} --- s'il existe une !!{formula}~$!A$, une variable~$x$
+et un terme clos~$t$ tels que la !!{formula} principale
 de la conclusion soit $\lforall[x][!A]$ et que la
-formule active de la prémisse soit~$\Subst{!A}{t}{x}$.
-La règle \RightR{\lforall} se présente de la même façon,
-mais, au lieu d'un terme quelconque~$t$, elle exige
-dans la prémisse la formule active~$\Subst{!A}{a}{x}$,
-où $a$ est une constante. On appelle cette constante
-la \emph{constante propre}, ou \emph{eigenvariable},
+!!{formula} active de la prémisse soit~$\Subst{!A}{t}{x}$.
+La règle \RightR{\lforall} fonctionne de la même façon,
+sauf qu'au lieu d'un terme quelconque~$t$, la !!{formula} active
+de la prémisse doit être~$\Subst{!A}{a}{x}$,
+où $a$ est !!a{constant}. Cette !!{constant} est appelée
+la \emph{constante propre}
 de l'inférence \RightR{\lforall}.
 L'inférence n'est correcte que si le séquent inférieur ne
 contient pas~$a$, c'est-à-dire si $a$ n'apparaît ni dans
 $\Gamma$, ni dans $\Delta$, ni dans~$!A$.
-C'est la \emph{condition sur la constante propre}.
+C'est ce qu'on appelle la \emph{condition sur la constante propre}.
 
 Un calcul des séquents tel que \Log{G1c} ou \Log{G3c}
 comprend des règles ainsi spécifiées par des schémas,
@@ -129,9 +126,9 @@ $\Proves S$, en précisant éventuellement le calcul
 $\Log{G1c} \Proves !A, !B \Sequent !A \land !B$.
 Tout séquent d'une preuve, sauf les séquents initiaux,
 est la \emph{conclusion} d'une inférence obtenue par
-une règle~$R$. Les \emph{prémisses} de cette inférence
-sont les séquents immédiatement au-dessus
-de sa conclusion.
+une règle~$R$. Le séquent ou les deux séquents qui se trouvent immédiatement
+au-dessus d'un séquent dans !!a{proof} (c'est-à-dire les parents du nœud) sont
+appelés les \emph{prémisses} de l'inférence.
 
 Les preuves utilisées dans la construction inductive
 d'une preuve en sont les \emph{sous-preuves}.
@@ -141,12 +138,12 @@ de cette inférence.
 
 Il faut souvent mesurer la complexité d'une preuve
 par un entier naturel. On pourrait compter ses séquents,
-mais une mesure souvent plus utile est la hauteur d'une preuve :
+mais une mesure souvent plus utile est la !!{height} d'une preuve :
 c'est le nombre maximal de séquents entre le séquent final et un
 séquent initial. Nous pouvons aussi en donner une définition inductive.
 
 \begin{defn}
-La \emph{hauteur}~$\pheight{\pi}$ d'une preuve~$\pi$
+La \emph{!!{height}}~$\pheight{\pi}$ d'une preuve~$\pi$
 est définie inductivement comme suit :
 \begin{enumerate}
   \item Si $\pi$ se réduit à un axiome, $\pheight{\pi} = 0$.
@@ -165,7 +162,7 @@ on écrit $\Proves[n] S$.
 Dans \Log{G3c}, tout séquent de la forme
 $!C, \Gamma \Sequent \Delta, !C$ est un axiome
 si $!C$ est atomique. Supposons que $!D$ et $!E$
-soient des formules atomiques closes.
+soient des !!{sentence}s atomiques.
 Les séquents $!D, !E \Sequent !D$ et
 $!D, !E \Sequent !E$ sont alors des instances
 du schéma $!C, \Gamma \Sequent \Delta, !C$.

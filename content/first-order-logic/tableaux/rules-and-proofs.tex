@@ -16,7 +16,7 @@
 !!a{sentence} peut être vrai ou faux
 dans !!a{structure}. Il se construit
 à partir de !!{signed formula}s, c'est-à-dire d'!!{sentence}s munis
-d'un signe de vérité, $\True$ ou~$\False$, et disposés dans un arbre
+d'un « signe » de vérité, $\True$ ou~$\False$, et disposés dans un arbre
 qui croît vers le bas.
 
 \begin{defn}
@@ -27,21 +27,22 @@ qui croît vers le bas.
   \]
 \end{defn}
 
-Intuitivement, $\sFmla{\True}{!A}$ signifie que $!A$ pourrait
-être vrai et $\sFmla{\False}{!A}$ que $!A$ pourrait être faux
+Intuitivement, on peut lire $\sFmla{\True}{!A}$ comme « $!A$ pourrait
+être vrai » et $\sFmla{\False}{!A}$ comme « $!A$ pourrait être faux »
 (dans une !!{structure}).
 
 Chaque !!{signed formula} de l'arbre est soit une \emph{hypothèse}
 (les hypothèses sont placées tout en haut de l'arbre), soit obtenue
 à partir d'une !!{signed formula} située au-dessus par l'une des règles
 d'inférence.
-Pour chaque !!{main operator} traité par ces règles de
-décomposition, il y a une règle pour le signe~$\True$ et une pour
-le signe~$\False$. Certaines règles ramifient l'arbre. D'autres
-ajoutent des !!{signed formula}s à la branche en cours.
-On peut appliquer une règle à une !!{signed formula} située
-n'importe où sur cette branche entre la racine et le point
-d'application.
+Il y a deux règles pour chaque !!{main operator} possible de la
+!!{formula} précédente : l'une pour le cas où le signe est~$\True$,
+l'autre pour le cas où il est~$\False$. Certaines règles ramifient
+l'arbre, d'autres ajoutent seulement des !!{signed formula}s à la
+branche. Une règle peut être (et doit souvent être) appliquée non à la
+!!{signed formula} immédiatement précédente, mais à n'importe quelle
+!!{signed formula} de la branche, entre la racine et l'endroit où la
+règle est appliquée.
 
 Une branche est \emph{fermée} lorsqu'elle contient à la fois
 $\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$. Un !!{tableau} est fermé
@@ -54,9 +55,9 @@ de rendre vraies toutes les hypothèses de la forme
 $\sFmla{\True}{!A}$ et fausses toutes celles de la forme
 $\sFmla{\False}{!A}$.
 
-Un !!{tableau} fermé \emph{pour $!A$} a pour seule hypothèse
-$\sFmla{\False}{!A}$. Un tel tableau exclut toute possibilité
-que $!A$ soit faux. Ainsi, $!A$ est vrai
-dans toute !!{structure}.
+Un !!{tableau} fermé \emph{pour $!A$} est un !!{tableau} fermé de
+racine~$\sFmla{\False}{!A}$. S'il existe un tel !!{tableau} fermé, toutes
+les possibilités que $!A$ soit faux ont été éliminées ; autrement dit,
+$!A$ doit être vrai dans toute !!{structure}.
 
 \end{document}

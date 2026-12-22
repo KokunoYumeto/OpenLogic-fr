@@ -26,25 +26,25 @@ cette propriété. On les appelle des ensembles
 
 L’existence même d’ensembles \usetoken{p}{nonenumerable} peut
 surprendre. Pour tout ensemble~$A$ qui est !!{enumerable},
-il existe une fonction surjective $f \colon \PosInt \to A$.
+il existe une fonction !!{surjective} $f \colon \PosInt \to A$.
 %
 Si $A$ est !!{nonenumerable}, aucune telle fonction n’existe.
 Autrement dit, aucune fonction qui associe aux !!{element}s,
 en nombre infini, de~$\PosInt$ des éléments de~$A$ ne peut atteindre
-tous les éléments de~$A$. Il y a donc, en ce sens, « plus »
-d’éléments dans~$A$ que d’entiers strictement positifs.
+tous les éléments de~$A$. Il y a donc « plus »
+d’!!{element}s dans~$A$ que l’infinité des entiers strictement positifs.
 
 Comment démontrer qu’un ensemble est !!{nonenumerable} ?
 Il faut montrer qu’aucune fonction surjective de ce type ne peut
 exister. Cela revient à montrer que
 ses éléments ne peuvent pas être énumérés dans une liste infinie
-ayant un premier terme. On peut y parvenir en prouvant que toute
-liste d’éléments de~$A$ en omet au moins un : aucune fonction
-$f\colon \PosInt \to A$ ne peut alors être surjective.
+ayant un premier terme. La meilleure façon d’y parvenir est de montrer que toute
+liste d’!!{element}s de~$A$ en omet nécessairement au moins un, ou qu’aucune fonction
+$f\colon \PosInt \to A$ ne peut être !!{surjective}.
 La \emph{méthode diagonale} de Cantor fournit un tel procédé.
-Étant donnée une liste $x_1$, $x_2$, \dots{} d’éléments de~$A$,
+Étant donnée une liste $x_1$, $x_2$, \dots{} d’!!{element}s de~$A$,
 on construit un autre élément de~$A$ qui, par sa construction
-même, ne figure pas dans cette liste.
+même, ne peut en aucun cas figurer dans cette liste.
 
 Notre premier exemple est l’ensemble~$\Bin^\omega$ de toutes les suites infinies, sans lacune, de $0$ et de $1$.
 
@@ -56,7 +56,7 @@ $\Bin^\omega$ est !!{nonenumerable}.
 \begin{proof}
 Supposons, par l’absurde, que $\Bin^\omega$ soit !!{enumerable}.
 Il existe alors une liste $s_{1}$, $s_{2}$, $s_{3}$, $s_{4}$, \dots{}
-de tous les éléments de~$\Bin^\omega$. Chaque $s_i$ est elle-même
+de tous les !!{element}s de~$\Bin^\omega$. Chaque $s_i$ est elle-même
 une suite infinie de $0$ et de~$1$. Notons $s_i(j)$ le $j$-ième terme
 de la $i$-ième suite de cette liste. La $i$-ième suite~$s_i$ s’écrit donc
 \[
@@ -76,22 +76,22 @@ dans un tableau :
 \end{array}
 \]
 Les numéros à gauche repèrent les suites dans la liste $s_1$, $s_2$,
-\dots ; ceux du haut repèrent les termes de chacune de ces suites.
+\dots ; ceux du haut repèrent les !!{element}s de chacune de ces suites.
 Ainsi, $s_{1}(1)$ désigne le nombre, $0$ ou~$1$, qui est le premier
-terme de la suite~$s_{1}$, et ainsi de suite.
+!!{element} de la suite~$s_{1}$, et ainsi de suite.
 
 Construisons maintenant une suite infinie~$\overline{s}$ de $0$
 et de $1$ qui ne peut pas figurer dans cette liste. La définition de $\overline{s}$
 dépendra de la liste $s_1$, $s_2$, \dots. Toute liste infinie de
-suites infinies de $0$ et de $1$ permet ainsi de construire une
-suite infinie~$\overline{s}$ absente de cette liste.
+suites infinies de $0$ et de $1$ donne lieu à une
+suite infinie~$\overline{s}$ dont on est assuré qu’elle n’apparaît pas dans la liste.
 
-Pour définir $\overline{s}$, il faut préciser tous ses termes,
+Pour définir $\overline{s}$, il faut préciser tous ses !!{element}s,
 c’est-à-dire $\overline{s}(n)$ pour chaque $n \in \PosInt$.
-Parcourons la diagonale du tableau, d’où le nom de « méthode
-diagonale », en remplaçant chaque $1$ par un $0$ et chaque $0$
-par un~$1$. Plus précisément, $\overline{s}(n)$ vaut $0$ ou $1$
-selon que le $n$-ième terme de la diagonale, $s_n(n)$, vaut $1$ ou $0$ :
+Parcourons la diagonale du tableau (d’où le nom de « méthode
+diagonale »), en remplaçant chaque $1$ par un $0$ et chaque $0$
+par un~$1$. Plus abstraitement, $\overline{s}(n)$ vaut $0$ ou $1$
+selon que le $n$-ième !!{element} de la diagonale, $s_n(n)$, vaut $1$ ou $0$ :
 \[
 \overline{s}(n) =
 \begin{cases}
@@ -105,11 +105,11 @@ aussi poser $\overline{s}(n) = 1 - s_n(n)$.
 La suite~$\overline{s}$ est bien une suite infinie de $0$ et de $1$ :
 elle est simplement la suite miroir de la suite de $0$ et de $1$
 qui apparaît sur la diagonale du tableau. Ainsi, $\overline{s}$ appartient
-à~$\Bin^\omega$. Pourtant, elle ne figure pas dans la liste
+à~$\Bin^\omega$. Pourtant, elle ne peut pas figurer dans la liste
 $s_1$, $s_2$, \dots. Voyons pourquoi.
 
 Elle ne peut pas être la première suite~$s_1$, car son premier
-terme est différent de celui de~$s_1$ : quelle que soit la valeur
+!!{element} est différent de celui de~$s_1$ : quelle que soit la valeur
 de $s_1(1)$, on a défini $\overline{s}(1)$ comme la valeur opposée.
 Elle ne peut pas non plus être la deuxième suite, puisque $\overline{s}$
 diffère de $s_2$ au deuxième terme : si $s_2(2)$ vaut $0$,
@@ -126,12 +126,12 @@ mais si $s_k(k) = 1$, alors, de nouveau par la manière dont nous avons défini 
 Dans les deux cas,
 $\overline{s}(k) \neq s_{k}(k)$.
 
-Nous étions partis d’une liste $s_1$, $s_2$, \dots{} d’éléments
+Nous avons commencé par supposer qu’il existe une liste $s_1$, $s_2$, \dots{} d’!!{element}s
 de~$\Bin^\omega$. Nous avons construit à partir de cette liste
 une suite~$\overline{s}$ qui n’y figure pas. Pourtant, dès lors
 que toutes les suites $s_i$ sont des suites de $0$ et de $1$,
 elle est bien une suite de $0$ et de $1$, c’est-à-dire $\overline{s} \in \Bin^\omega$.
-Il ne peut donc exister de liste de \emph{tous} les éléments
+Cela montre en particulier qu’il ne peut exister de liste de \emph{tous} les !!{element}s
 de~$\Bin^\omega$, puisque pour toute telle liste on peut construire
 une suite~$\overline{s}$ qui lui échappe ; l’hypothèse d’une liste
 de toutes les suites de~$\Bin^\omega$ conduit donc à une contradiction.
@@ -141,8 +141,8 @@ de toutes les suites de~$\Bin^\omega$ conduit donc à une contradiction.
 Cette méthode de démonstration s’appelle la « diagonalisation » :
 elle utilise la diagonale du tableau pour définir~$\overline{s}$.
 Une diagonalisation n’exige toutefois pas de tableau. Une idée
-semblable permet de prouver la non-dénombrabilité d’ensembles
-sans faire apparaître de tableau ni de diagonale au sens géométrique.
+semblable permet de montrer que des ensembles ne sont pas !!{enumerable}s,
+même sans tableau ni diagonale effective.
 \end{explain}
 
 \begin{thm}
@@ -181,7 +181,7 @@ $\overline{Z}$ ne figure pas dans la liste $Z_1$, $Z_2$, \dots
 La démonstration précédente ne mentionne aucune diagonale,
 mais on peut en faire apparaître une de la manière suivante.
 Disposons les ensembles $Z_1$, $Z_2$, \dots{} dans un tableau,
-en plaçant chaque élément~$j \in Z_i$ dans la colonne d’indice~$j$.
+en plaçant chaque !!{element}~$j \in Z_i$ dans la colonne d’indice~$j$.
 Si les quatre premiers ensembles de la liste sont
 $\{1,2,3,\dots\}$, $\{2, 4, 6, \dots\}$, $\{1,2,5\}$
 et $\{3,4,5,\dots\}$, le tableau commence ainsi :

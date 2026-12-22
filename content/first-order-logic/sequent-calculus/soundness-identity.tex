@@ -18,8 +18,8 @@ l'égalité est correct.
 \begin{proof}
 Les séquents initiaux de la forme ${} \Sequent \eq[t][t]$ sont
 valides : pour toute !!{structure}~$\Struct M$, on a
-$\Sat{M}{\eq[t][t]}$. Le terme $t$ est supposé clos, c'est-à-dire
-sans variable ; les valuations des variables n'interviennent donc pas.
+$\Sat{M}{\eq[t][t]}$. (Remarquons que nous supposons le terme~$t$
+clos, c'est-à-dire sans variable ; les assignations de variables n'interviennent donc pas.)
 
 Supposons que la dernière inférence d'une !!{derivation} soit la
 règle $=$ dont la prémisse est
@@ -36,7 +36,7 @@ Si $\Sat{M}{\eq[t_1][t_2]}$ et $\Sat{M}{\Gamma}$, on a donc
 soit (a) $\Sat{M}{!C}$ pour un certain $!C \in \Delta$,
 soit (b) $\Sat{M}{!A(t_1)}$.
 Le cas (a) donne le résultat voulu. Dans le cas (b), soit $s$
-une valuation des variables telle que $s(x) = \Value{t_1}{M}$.
+une assignation de variables telle que $s(x) = \Value{t_1}{M}$.
 D'après la \olref[syn][ass]{prop:sentence-sat-true},
 $\Sat{M}{!A(t_1)}[s]$.
 Comme $\varAssign{s}{s}{x}$, la

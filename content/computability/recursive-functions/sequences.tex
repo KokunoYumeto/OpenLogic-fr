@@ -9,9 +9,9 @@
 \olfileid[fr]{cmp}{rec}{seq}
 \olsection{Suites finies}
 
-L'ensemble des fonctions récursives primitives possède de
-remarquables propriétés de clôture. Nous pourrons en obtenir
-d'autres dès que nous disposerons d'un moyen convenable de
+L'ensemble des fonctions récursives primitives est
+remarquablement robuste. Mais nous pourrons faire encore
+davantage dès que nous disposerons d'un moyen convenable de
 manipuler les \emph{suites finies}. Nous coderons une suite
 finie d'entiers naturels par un entier naturel de la manière
 suivante : à
@@ -27,7 +27,7 @@ Les nombres $0$ et~$1$ peuvent tous deux servir de codes à
 la suite vide; pour fixer la notation, $\emptyseq$
 désignera~$0$.
 
-Ce codage repose sur le théorème fondamental de
+Ce codage des suites fonctionne grâce à ce qu'on appelle le théorème fondamental de
 l'arithmétique : tout entier naturel $n \ge 2$ possède une
 unique écriture de la forme
 \[
@@ -149,9 +149,9 @@ $(s)_0$, \dots,~$(s)_{k-1}$.
 
 Nous écrirons $s\concat t$ pour $\fn{concat}(s,t)$.
 
-Pour utiliser la recherche bornée, il nous faut une borne
-sur le code d'une suite en fonction de sa longueur et de
-son plus grand élément. Supposons que $s$ code une suite
+Il nous sera utile de pouvoir borner le code numérique d'une
+suite en fonction de sa longueur et de son plus grand élément.
+Supposons que $s$ code une suite
 de longueur~$k$ dont chaque élément est inférieur ou égal
 à~$x$. Alors $s$ a au plus $k$ facteurs premiers, chacun
 inférieur ou égal à~$p_{k-1}$ et élevé à une puissance

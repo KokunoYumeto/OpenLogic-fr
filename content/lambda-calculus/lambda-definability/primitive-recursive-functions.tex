@@ -7,23 +7,23 @@
 \begin{document}
 
 \olfileid[fr]{lam}{ldf}{prf}
-\olsection{Fonctions récursives primitives lambda-définissables}
+\olsection{Les fonctions récursives primitives sont lambda-définissables}
 
 Rappelons que les fonctions récursives
 primitives s'obtiennent à partir des
-fonctions initiales $\Zero$, $\Succ$ et
+fonctions de base $\Zero$, $\Succ$ et
 $\Proj{n}{i}$ par composition et par
 récurrence primitive.
 
 \begin{lem}
 \ollabel{lem:basic}
-Les fonctions initiales $\Zero$,
+Les fonctions récursives primitives de base $\Zero$,
 $\Succ$ et les projections
 $\Proj{n}{i}$ sont lambda-définissables.
 \end{lem}
 
 \begin{proof}
-Les termes suivants les définissent :
+Elles sont lambda-définies par les termes suivants :
 \begin{align*}
   \fn{Zero} & \ident
     \lambd[a][\lambd[fx][x]]\\
@@ -45,7 +45,7 @@ est lambda-définissable.
 \end{lem}
 
 \begin{proof}
-Un terme qui définit~$h$ est
+$h$ peut être lambda-définie par le terme
 \[
   H \ident
   \lambd[x_0\dots x_{n-1}]
@@ -163,11 +163,10 @@ est lambda-définissable.
 \end{prop}
 
 \begin{proof}
-Les fonctions initiales sont
-lambda-définissables par le
-\olref{lem:basic}. Le
-\olref{lem:comp} et le \olref{lem:prim}
-donnent la fermeture par composition
+D'après le \olref{lem:basic}, toutes les fonctions
+de base sont lambda-définissables, et d'après le
+\olref{lem:comp} et le \olref{lem:prim}, les fonctions
+lambda-définissables sont fermées par composition
 et par récurrence primitive.
 \end{proof}
 

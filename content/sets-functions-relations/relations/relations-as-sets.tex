@@ -12,8 +12,8 @@
 \begin{explain}
 Dans la \olref[sfr][set][imp]{sec}, nous avons présenté quelques
 ensembles importants : $\Nat$, $\Int$, $\Rat$, $\Real$.
-Vous connaissez sans doute déjà certaines relations entre les
-!!{element}s de ces ensembles. Chacun porte, par exemple,
+Vous connaissez sans doute déjà certaines relations intéressantes entre les
+!!{element}s de certains de ces ensembles. Chacun porte, par exemple,
 une \emph{relation d'ordre} usuelle. Il y a aussi la relation
 \emph{être identique à}, que tout objet entretient avec lui-même,
 et avec aucun autre objet. Nous rencontrerons bien d'autres
@@ -23,12 +23,12 @@ peut considérer les relations comme des ensembles particuliers.
 
 Rappelons pour cela deux notions de la \olref[sfr][set][pai]{sec}.
 Tout d'abord, celle de \emph{couple} : étant donnés $a$ et $b$,
-on peut former~$\tuple{a, b}$. Ici, l'ordre des composantes
-\emph{importe}. Si $a \neq b$, alors
+on peut former~$\tuple{a, b}$. Il importe de noter qu'ici l'ordre des composantes
+\emph{compte}. Ainsi, si $a \neq b$, alors
 $\tuple{a, b} \neq \tuple{b, a}$.
-La situation diffère de celle des paires non ordonnées,
-c'est-à-dire des ensembles à $2$ éléments dans ce cas :
-$\{a, b\}=\{b, a\}$.
+(Comparez avec les paires non ordonnées,
+c'est-à-dire les ensembles à $2$ éléments, pour lesquelles
+$\{a, b\}=\{b, a\}$.)
 Ensuite, rappelons le \emph{produit cartésien} : si $A$ et $B$
 sont des ensembles, on peut former~$A \times B$, l'ensemble
 de tous les couples $\tuple{x, y}$ tels que $x \in A$ et $y \in B$.
@@ -51,8 +51,8 @@ On peut ainsi, sans perdre d'information, considérer que
 l'ensemble $R$ \emph{est} la relation $<$ sur $\Nat$.
 
 De même, on peut construire un sous-ensemble de $\Nat^{2}$
-pour toute relation entre entiers naturels.
-Réciproquement, à tout ensemble de couples d'entiers naturels
+pour toute relation entre nombres.
+Réciproquement, à tout ensemble de couples de nombres
 $S \subseteq \Nat^{2}$ correspond une relation :
 celle que $n$ entretient avec $m$ si et seulement si
 $\tuple{n, m} \in S$. Cela justifie la définition suivante.
@@ -88,8 +88,8 @@ formé des couples qui s'y trouvent, c'est-à-dire
   \{\tuple{0,0 }, \tuple{ 1,1 }, \tuple{ 2,2 }, \dots\},
   \]
 est la \emph{relation d'identité sur}~$\Nat$.
-Cette relation étant fréquente, posons, pour tout ensemble $A$,
-$\Id{A}=\Setabs{\tuple{ x,x }}{x \in A}$.
+(Cette relation étant fréquente, posons, pour tout ensemble $A$,
+$\Id{A}=\Setabs{\tuple{ x,x }}{x \in A}$.)
 Le sous-ensemble de tous les couples situés au-dessus
 de la diagonale, c'est-à-dire
 \[
@@ -113,7 +113,7 @@ De même, $H=G \cup I$ est la relation
 \emph{être supérieur ou égal à}.
 Ces relations $L$, $G$, $K$ et $H$ sont des relations
 particulières appelées des \emph{ordres}.
-Les relations $L$ et $G$ ont la propriété qu'aucun entier naturel
+Les relations $L$ et $G$ ont la propriété qu'aucun nombre
 n'entretient $L$ ou $G$ avec lui-même : pour tout $n$,
 ni $Lnn$ ni $Gnn$.
 Les relations qui possèdent cette propriété sont dites

@@ -119,8 +119,8 @@ de $\delta$ et de~$!A$.
     numéro de G\"odel d'une hypothèse de la !!{derivation} de numéro
     de G\"odel~$d$ portant l'étiquette~$n$, est récursive
     primitive. C'est le cas si la !!{derivation} de numéro de
-    G\"odel~$\tuple{0, x, n}$ est une sous-!!{derivation} de
-    celle codée par~$d$. Notre codage des !!{derivation}s est un cas
+    G\"odel~$\tuple{0, x, n}$ est une sous-!!{derivation} de~$d$.
+    Notons que notre codage des !!{derivation}s est un cas
     particulier du codage des arbres introduit dans la
     \olref[cmp][rec][tre]{sec}. La fonction récursive primitive
     $\fn{SubtreeSeq}(d)$ donne donc une suite
@@ -229,8 +229,7 @@ de $\delta$ et de~$!A$.
     (\fn{LastRule}(d) = 16 \land \fn{FollowsBy}_{\Elim\eq}(d)) \lor {}\\
     \bexists{n<d}{\bexists{x<d}{(d = \tuple{0, x, n})}}.
   \end{multline*}
-  La première ligne impose que la !!{formula} finale de la
-  !!{derivation} codée par~$d$ soit
+  La première ligne impose que la !!{formula} finale de~$d$ soit
   un énoncé; la dernière couvre le cas où $d$ ne code qu'une
   hypothèse.
 \end{proof}
@@ -247,7 +246,7 @@ de $\delta$ et de~$!A$.
   Dans le dernier cas, vous devrez également montrer que l'on peut
   vérifier par un test récursif primitif si la dernière inférence de
   la !!{derivation} de numéro de G\"odel~$d$ satisfait la condition
-  sur la variable propre : la variable propre~$a$ de l'inférence
+  sur l'eigenvariable : l'eigenvariable~$a$ de l'inférence
   $\Intro{\lforall}$ ne doit apparaître ni dans la !!{formula}
   finale de~$d$, ni dans une hypothèse ouverte de~$d$. Vous pouvez
   utiliser à cette fin le prédicat récursif primitif
@@ -328,11 +327,11 @@ de $\delta$ et de~$!A$.
 \begin{proof}
   Supposons que l'appartenance $y \in \Gamma$ soit exprimée par le
   prédicat récursif primitif~$R_\Gamma(y)$. Nous devons montrer que
-  $\Prf[\Gamma](x, y)$ est récursive primitive lorsqu'elle est vraie
+  $\Prf[\Gamma](x, y)$, vraie
   si et seulement si $y$ est le numéro de G\"odel d'un énoncé~$!A$
   et $x$ le code d'une !!{derivation} en déduction naturelle dont la
   !!{formula} finale est~$!A$ et dont toutes les hypothèses
-  !!{undischarged}s appartiennent à~$\Gamma$.
+  !!{undischarged}s appartiennent à~$\Gamma$, est récursive primitive.
 
   D'après la \olref{prop:deriv}, la propriété $\fn{Deriv}(x)$, vraie
   si et seulement si $x$ est le numéro de G\"odel d'!!a{derivation}

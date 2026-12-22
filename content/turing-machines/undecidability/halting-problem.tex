@@ -35,17 +35,17 @@ h(e,n) =
 \end{defn}
 
 \begin{defn}[Problème de l'arrêt]
-Le \emph{problème de l'arrêt} consiste à déterminer, pour tous
-$e$ et~$n$, si la machine de Turing~$M_e$ s'arrête sur une entrée
+Le \emph{problème de l'arrêt} consiste à déterminer (pour tous
+$e$ et~$n$) si la machine de Turing~$M_e$ s'arrête sur une entrée
 de~$n$ traits.
 \end{defn}
 
 \begin{explain}
 Nous montrerons que~$h$ n'est pas calculable par machine de Turing
 en prouvant d'abord la non-calculabilité d'une fonction apparentée,
-notée~$s$. La preuve utilise deux faits déjà établis : tout calcul
+notée~$s$. Cette preuve repose sur le fait que tout calcul
 effectuable par une machine de Turing peut l'être par une machine
-disciplinée (\olref[mac][dis]{sec}), et deux machines peuvent
+disciplinée (\olref[mac][dis]{sec}), et sur le fait que deux machines peuvent
 être raccordées pour n'en former qu'une (\olref[mac][cmb]{sec}).
 \end{explain}
 
@@ -69,10 +69,10 @@ Supposons au contraire que la fonction~$s$ soit calculable par machine
 de Turing. Il existerait alors une machine de Turing~$S$ qui calcule~$s$.
 Nous pouvons supposer sans perte de généralité que lorsque~$S$ s'arrête,
 elle le fait en lisant la première case (c'est-à-dire qu'elle est disciplinée).
-Cette machine peut être raccordée à une autre machine~$J$, qui s'arrête si elle
-reçoit l'entrée~$0$, c'est-à-dire si, dans son état initial,
+Cette machine peut être « raccordée » à une autre machine~$J$, qui s'arrête si elle
+reçoit l'entrée~$0$ (c'est-à-dire si, dans son état initial,
 elle lit~$\TMblank$ dans la case située immédiatement à droite
-du marqueur de début, et sinon avance sans fin vers la droite sans jamais
+du marqueur de début), et sinon avance sans fin vers la droite sans jamais
 s'arrêter. $S \concat J$, la machine obtenue en raccordant $S$ à~$J$, est une machine de Turing; elle apparaît donc dans
 l'énumération sous un certain indice~$e$ : c'est~$M_e$.
 Lançons~$M_e$ sur une entrée de~$e$ symboles $\TMstroke$.
@@ -83,9 +83,9 @@ elle ne s'arrête pas.
   $s(e)=1$. Lancée sur~$e$, la machine~$S$ s'arrête donc avec
   un seul~$\TMstroke$ en sortie. La machine~$J$ démarre alors
   avec un~$\TMstroke$ sur le ruban. Dans ce cas, $J$ ne s'arrête pas. Or~$M_e$
-  est précisément $S \concat J$ : elle devrait exécuter~$S$,
-  puis~$J$, et donc avancer indéfiniment vers la droite. Ainsi, $M_e$
-  ne peut donc pas s'arrêter sur une entrée de~$e$ symboles
+  est la machine $S \concat J$ : elle devrait donc faire exactement ce que ferait~$S$
+  suivie de~$J$ (c'est-à-dire, dans ce cas, avancer sans fin vers la droite sans jamais s'arrêter). Ainsi, $M_e$
+  ne peut pas s'arrêter sur une entrée de~$e$ symboles
   $\TMstroke$.
 
 \item Supposons maintenant que~$M_e$ ne s'arrête pas sur une entrée
@@ -108,14 +108,14 @@ pas calculable par machine de Turing.
 \begin{proof}
 Supposons que~$h$ soit calculable par une machine de Turing~$H$.
 Nous pourrions utiliser $H$ pour construire une machine calculant~$s$ : elle ferait
-d'abord une copie de l'entrée, séparée de l'original par un
-symbole~$\TMblank$, reviendrait au début du ruban puis
-exécuterait~$H$. Une machine peut effectuer la copie
-(voir l'\zcref{tur:mac:dis:prob:copier}); si~$H$ existait,
-nous pourrions la raccorder à cette machine copieuse pour
-décider si~$M_e$ s'arrête sur l'entrée~$e$, autrement dit
-pour calculer~$s$. Nous avons démontré que c'est impossible.
-La fonction~$h$ n'est donc pas calculable par machine de Turing.
+d'abord une copie de l'entrée (séparée par un
+symbole~$\TMblank$), reviendrait au début du ruban puis
+exécuterait~$H$. Nous pouvons clairement construire une machine qui effectue la copie
+(voir l'\zcref{tur:mac:dis:prob:copier}) et, si~$H$ existait,
+nous pourrions la « raccorder » à une telle machine copieuse pour
+obtenir une nouvelle machine qui déciderait si~$M_e$ s'arrête sur l'entrée~$e$, autrement dit
+qui calculerait~$s$. Mais nous avons déjà montré qu'une telle machine ne peut pas exister.
+La fonction~$h$ n'est donc pas non plus calculable par machine de Turing.
 \end{proof}
 
 \begin{prob}
@@ -135,11 +135,11 @@ aussi pour les cas où $e=n$.
 \begin{prob}
 Nous avons montré que le problème de l'arrêt est insoluble
 lorsqu'une entrée~$e$ désigne une machine~$M_e$ au moyen d'une
-énumération. Qu'en est-il si l'on donne directement en entrée
+énumération de toutes les machines de Turing. Qu'en est-il si l'on donne directement en entrée
 la description d'une machine de Turing, telle qu'elle a été
 présentée dans la \olref[tur][und][enu]{sec} ? Une machine de Turing
 pourrait-elle décider le problème de l'arrêt en recevant les
-descriptions plutôt que les indices ? Expliquez pourquoi.
+descriptions plutôt que les indices ? Expliquez pourquoi, ou pourquoi pas.
 \end{prob}
 
 \begin{prob}

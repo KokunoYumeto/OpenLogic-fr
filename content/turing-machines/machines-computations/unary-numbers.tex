@@ -14,7 +14,7 @@ Les machines de Turing travaillent sur des suites de symboles
 inscrites sur leur ruban. Selon l'alphabet qu'emploie une machine,
 ces suites peuvent représenter diverses entrées et sorties. Les
 machines qui calculent des fonctions \emph{arithmétiques},
-c'est-à-dire des fonctions de nombres naturels, nous intéressent
+c'est-à-dire des fonctions de nombres naturels, nous intéressent bien sûr
 particulièrement. Une façon simple de représenter ces nombres
 consiste à les coder par des suites d'un seul symbole,~$\TMstroke$.
 Pour $n\in\Nat$, notons $\TMstroke^n$ la suite vide si $n=0$ et,
@@ -77,7 +77,7 @@ s'arrête avec deux fois plus de~$\TMstroke$ sur le ruban :
 la machine doubleuse. Toutefois, sa sortie comporte des~$\TMblank$
 à gauche du bloc doublé de~$\TMstroke$. Contrairement à ce
 qu'on pourrait croire, elle ne calcule donc pas la fonction
-$f(x)=2x$ au sens de la définition précédente. Nous allons
+$f(x)=2x$. Nous allons
 décrire deux façons de remédier à ce problème.
 \end{explain}
 
@@ -138,8 +138,8 @@ première machine doubleuse et à lui ajouter, à la fin, des
 traits tout à gauche du ruban. La machine de la \olref{fig:mover}
 accomplit cette seule dernière tâche : si elle démarre sur un
 ruban comportant un bloc de~$\TMblank$ suivi d'un bloc
-de~$\TMstroke$, la tête étant placée n'importe où dans le bloc
-de~$\TMblank$, elle efface les $\TMstroke$ un à un et les écrit
+de~$\TMstroke$ (la tête étant placée n'importe où dans le bloc
+de~$\TMblank$), elle efface les $\TMstroke$ un à un et les écrit
 au début du ruban. Pour reconnaître qu'elle a terminé, elle
 marque d'abord la fin du bloc de $\TMstroke$ avec un symbole
 $\TMendtape$, qu'elle efface ensuite. Nous avons commencé
@@ -147,9 +147,9 @@ $\TMendtape$, qu'elle efface ensuite. Nous avons commencé
 ceux de la machine doubleuse. Il suffit d'ajouter l'instruction
 $\delta(q_0,\TMblank)=\tuple{q_6,\TMblank,\TMstay}$,
 autrement dit une flèche de~$q_0$ vers~$q_6$ étiquetée
-$\TMtrans{\TMblank}{\TMblank}{\TMstay}$. Une difficulté
-subsiste : la machine ainsi obtenue ne fonctionne pas pour
-l'entrée~$x=0$. Nous en faisons un exercice.
+$\TMtrans{\TMblank}{\TMblank}{\TMstay}$. (Il y a un problème
+subtil : la machine ainsi obtenue ne fonctionne pas pour
+l'entrée~$x=0$. Nous en faisons un exercice.)
 \begin{figure}
   \[
   \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -197,8 +197,8 @@ déplace les traits de la \olref[tur][mac][una]{fig:mover}.
 Que se passe-t-il si cette machine combinée reçoit
 l'entrée~$x=0$, c'est-à-dire un ruban vide ? Comment la
 modifier pour qu'elle s'arrête alors avec la sortie~$2x=0$ ?
-Vous devriez pouvoir le faire en ajoutant un état et
-une transition.
+(Vous devriez pouvoir le faire en ajoutant un état et
+une transition.)
 \end{prob}
 
 \begin{prob}
@@ -235,7 +235,7 @@ $\min(4,4)=4$, par exemple.
 
 \begin{defn}
 Une machine de Turing~$M$ calcule la fonction
-partielle $f\colon\Nat^k\pto\Nat$ si, pour toute
+partielle $f\colon\Nat^k\pto\Nat$ si et seulement si, pour toute
 entrée de la forme
 $\TMstroke^{n_1}\concat\TMblank\concat
 \dots\concat\TMblank\concat\TMstroke^{n_k}$ :

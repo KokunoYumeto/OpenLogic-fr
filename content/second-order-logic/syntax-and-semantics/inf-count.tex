@@ -11,8 +11,8 @@
 \olsection{Décrire les domaines infinis et au plus
   dénombrables}
 
-Un ensemble~$M$ est \emph{infini au sens de
-Dedekind} si et seulement s'il existe une
+Un ensemble~$M$ est infini (au sens de
+Dedekind) si et seulement s'il existe une
 fonction !!{injective}~$f\colon M\to M$ qui
 n'est pas !!{surjective}, c'est-à-dire telle
 que $\ran{f}\neq M$.
@@ -28,18 +28,18 @@ $\ran{f}\neq\Domain{M}$ :
 \to\eq[x][y])]]\land
 \lexists[y][\lforall[x][\eq/[y][f(x)]]].
 \]
-Si $\Struct{M}$ satisfait cet énoncé,
+Si $\Struct{M}$ satisfait cet !!{sentence},
 $\Assign{f}{M}:\Domain{M}\to\Domain{M}$
 est !!{injective}, et donc $\Domain{M}$ doit être infini.
 Si $\Domain{M}$ est infini, une telle fonction
 existe. Nous pouvons alors prendre cette fonction
 pour $\Assign{f}{M}$, et $\Struct{M}$ satisfera
-l'énoncé. Il faut toutefois que notre langage
+l'!!{sentence}. Il faut toutefois que notre langage
 contienne le symbole non logique~$f$ utilisé
 à cette fin. En logique du second ordre, nous
 pouvons simplement affirmer qu'une telle
 fonction \emph{existe}. Le symbole~$f$ n'est
-plus nécessaire; nous obtenons l'énoncé suivant
+plus nécessaire ; nous obtenons l'!!{sentence} suivant
 de la logique pure du second ordre :
 \[
 \fn{Inf}\ident
@@ -51,14 +51,14 @@ $\Sat{M}{\fn{Inf}}$ si et seulement si
 $\Domain{M}$ est infini. Nous pouvons ensuite définir
 $\fn{Fin}\ident\lnot\fn{Inf}$ ;
 $\Sat{M}{\fn{Fin}}$ si et seulement
-si $\Domain{M}$ est fini. Aucun énoncé unique
+si $\Domain{M}$ est fini. Aucun !!{sentence} unique
 de la logique pure du premier ordre ne peut
 exprimer que le !!{domain} est infini,
-quoiqu'un ensemble infini de tels énoncés
-le puisse. Aucun ensemble d'énoncés de la
+quoiqu'un ensemble infini de tels !!{sentence}s
+le puisse. Aucun ensemble d'!!{sentence}s de la
 logique pure du premier ordre n'est satisfait
-exactement dans les !!{structure}s de
-!!{domain} fini.
+dans une !!{structure} si et seulement si son
+!!{domain} est fini.
 
 \begin{prop}
 $\Sat{M}{\fn{Inf}}$ si et seulement si
@@ -83,22 +83,22 @@ s'il existe une énumération de ses !!{element}s
 \[
 m_0,m_1,m_2,\dots
 \]
-sans répétition, éventuellement finie.
+(sans répétitions, mais éventuellement finie).
 Une telle énumération existe si et seulement
 s'il existe un !!{element}~$z\in M$ et une
 fonction $f\colon M\to M$ tels que
 $z$, $f(z)$, $f(f(z))$, \dots, parcourent tous
 les !!{element}s de~$M$.
-Dans un sens, si l'énumération existe,
-prenons $z=m_0$ et $f(m_k)=m_{k+1}$,
-en posant $f(m_k)=m_k$ si $m_k$ est le dernier
-!!{element}. D'autre part, si de tels $z$ et~$f$
+En effet, si l'énumération existe,
+$z=m_0$ et $f(m_k)=m_{k+1}$ (ou
+$f(m_k)=m_k$ si $m_k$ est le dernier !!{element} de l'énumération)
+sont l'!!{element} et la fonction requis. D'autre part, si de tels $z$ et~$f$
 existent, alors $z$, $f(z)$, $f(f(z))$, \dots, est
 une énumération de~$M$, et $M$ est !!{enumerable}.
 Nous pouvons exprimer l'existence de~$z$ et
 de~$f$ en logique du second ordre par un
-énoncé vrai dans une !!{structure} si et
-seulement si son !!{domain} est
+!!{sentence} vrai dans une !!{structure} si et
+seulement si la !!{structure} est
 !!{enumerable} :
 \[
 \fn{Count}\ident
@@ -155,7 +155,7 @@ par hypothèse. De plus, $\Sat{M}{X(z)}[\Subst{s}{M}{X}]$ puisque
 $M \ni m = \Subst{s}{M}{X}(z)$, et aussi
 $\Sat{M}{\lforall[x][(X(x) \lif X(u(x)))]}[\Subst{s}{M}{X}]$ puisque
 chaque fois que $x \in M$ on a aussi $f(x) \in M$. Donc, puisque
-l'antécédent et le conditionnel sont tous deux satisfaits, le
+l'antécédent et l'implication sont tous deux satisfaits, le
 conséquent doit l'être aussi :
 $\Sat{M}{\lforall[x][X(x)]}[\Subst{s}{M}{X}]$. Mais cela signifie que
 $M = \Domain{M}$, et donc $\Domain{M}$ est !!{enumerable}
@@ -163,10 +163,10 @@ puisque $M$ l'est, par définition.
 \end{proof}
 
 \begin{prob}
-L'énoncé $\fn{Inf}\land\fn{Count}$ est vrai
+L'!!{sentence} $\fn{Inf}\land\fn{Count}$ est vrai
 exactement dans les !!{domain}s
 !!{denumerable}s. Modifiez la définition de
-$\fn{Count}$ pour obtenir un autre énoncé
+$\fn{Count}$ pour obtenir un autre !!{sentence}
 qui exprime directement que le !!{domain} est
 !!{denumerable}, puis démontrez-le.
 \end{prob}

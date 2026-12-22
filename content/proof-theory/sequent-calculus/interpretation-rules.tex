@@ -10,48 +10,35 @@
 
 \olsection{Interprétation des règles}
 
-Rappelons l'interprétation d'un séquent :
-$\Gamma \Sequent \Delta$ est vrai dans une
-structure~$\Struct{M}$ si au moins une formule
-$!A \in \Gamma$ est fausse ou si au moins une formule
-$!A \in \Delta$ est vraie.
-Les règles logiques de~\Log{G3c}
-expriment les conditions de vérité de leurs
-formules principales. Considérons \RightR{\lif}.
-Sa principale $!A \lif !B$ est vraie si $!A$
-est fausse ou si~$!B$ est vraie.
-Le séquent $\ \Sequent !A \lif !B$ est donc
-vrai exactement quand $!A \Sequent !B$ est vrai.
-En ajoutant les contextes $\Gamma$ et $\Delta$
-aux antécédents et aux conséquents, on obtient
-la conclusion et la prémisse de \RightR{\lif}.
+Rappelons l'interprétation d'un séquent : un séquent $\Gamma \Sequent
+\Delta$ est vrai dans !!a{structure}~$\Struct{M}$ si au moins une
+$!A \in \Gamma$ est fausse ou si au moins une~$!A \in \Delta$ est vraie. Nous
+pouvons lire les règles logiques de~\Log{G3c} comme codifiant les conditions
+de vérité de leurs !!{formula}s principales. Considérons \RightR{\lif}.
+Sa !!{formula} principale est $!A \lif !B$. Elle est vraie si $!A$
+est fausse ou si~$!B$ est vraie. Le séquent $\ \Sequent !A \lif !B$ est donc
+vrai si et seulement si $!A \Sequent !B$ est vrai. Si nous ajoutons les !!{formula}s
+de contexte $\Gamma$, $\Delta$ aux antécédents et aux conséquents de ces
+séquents, nous obtenons exactement la conclusion et la prémisse de la
+règle \RightR{\lif}. La situation est analogue pour~\LeftR{\lif}. $!A
+\lif !B$ est fausse si $!A$~est vraie et $!B$~est fausse. Ainsi, $!A \lif !B
+\Sequent \ $ est vrai si et seulement si $\ \Sequent !A$ et $!B \Sequent \ $ sont
+tous deux vrais. La conclusion de \LeftR{\lif} est équivalente à la
+conjonction de ses prémisses. Ce schéma garantit que les règles
+de~\Log{G3c} sont correctes (si toutes les prémisses sont vraies, la conclusion
+est vraie). Elles assurent aussi la complétude.
 
-Pour~\LeftR{\lif}, la formule $!A \lif !B$
-est fausse exactement quand $!A$ est vraie
-et $!B$ est fausse.
-Ainsi, $!A \lif !B \Sequent \ $ est vrai
-exactement quand $\ \Sequent !A$ et
-$!B \Sequent \ $ sont tous deux vrais.
-La conclusion de \LeftR{\lif} est équivalente
-à la conjonction de ses prémisses.
-Ce schéma garantit que les règles de~\Log{G3c} sont correctes
-(si toutes les prémisses sont vraies, la conclusion est vraie).
-Elles assurent aussi la complétude.
-
-Les conditions de vérité de tout connecteur
-défini par une fonction de vérité se décrivent de cette façon par
-des séquents. Toute fonction de vérité classique
-se représente par une formule en forme normale
-conjonctive : une conjonction de disjonctions
-de formules atomiques ou de leurs négations.
-Prenons, par exemple, $!A \oplus !B$, vraie
-exactement quand une seule des formules $!A$
-et $!B$ est vraie : le \emph{ou exclusif}.
-Alors $!A \oplus !B$ est vraie exactement quand
-$(!A \lor !B) \land (\lnot !A \lor \lnot !B)$
-est vraie, et fausse exactement quand
-$(\lnot !A \lor !B) \land (!A \lor \lnot !B)$
-est vraie. On peut donc introduire les règles pour $\oplus$ :
+En fait, les conditions de vérité de tout connecteur défini par une fonction
+de vérité peuvent être décrites de cette façon sous la forme d'un ensemble de
+séquents. Cela découle du fait que toute fonction de vérité en logique classique
+peut être décrite par !!a{formula} en forme normale conjonctive : une conjonction
+de disjonctions de !!{formula}s atomiques et de négations de !!{formula}s atomiques.
+Prenons, par exemple, $!A \oplus !B$ vraie si et seulement si exactement l'une de
+$!A$ et de $!B$ est vraie, c'est-à-dire le « ou exclusif ». Alors $!A \oplus !B$
+est vraie si et seulement si $(!A \lor !B) \land (\lnot !A \lor \lnot !B)$
+l'est, et elle est fausse si $(\lnot !A \lor !B) \land (!A \lor \lnot !B)$
+est vraie. Nous pourrions donc introduire des règles du calcul des séquents
+pour $\oplus$ :
 \begin{align*}
 &
 \Axiom$!A, \Gamma \fCenter \Delta, !B$
@@ -67,55 +54,44 @@ est vraie. On peut donc introduire les règles pour $\oplus$ :
 \BinaryInf$\Gamma \fCenter \Delta, !A \oplus !B$
 \DisplayProof
 \end{align*}
-qui donnent une présentation correcte et complète
-de ce connecteur : chaque conclusion est vraie
-exactement quand toutes ses prémisses sont vraies.
+et ces règles seraient elles aussi correctes et complètes. Leurs conclusions
+sont vraies si et seulement si toutes les prémisses sont vraies.
 
 \begin{prob}
-Supposons $!A \downarrow !B$ vraie exactement
-quand ni $!A$ ni~$!B$ n'est vraie : c'est
-le connecteur \emph{non-ou}, ou NOR.
-Quelles seraient ses règles dans \Log{G3c} ?
-Trouver deux séquents simultanément vrais
-exactement quand $!A \downarrow !B$ est vraie :
-ils donnent la règle \RightR{\downarrow}.
-Puis trouver un séquent vrai exactement quand
-$!A \downarrow !B$ est fausse :
-il donne la règle \LeftR{\downarrow}.
+Supposons $!A \downarrow !B$ vraie si et seulement si ni $!A$ ni~$!B$ n'est vraie
+(« NOR »). Quelles seraient ses règles dans \Log{G3c} ? (Trouver deux séquents
+qui sont vrais en même temps si et seulement si $!A \downarrow !B$ est vraie.
+Cela donne la règle \RightR{\downarrow}. Puis trouver un séquent qui est vrai
+si et seulement si $!A \downarrow !B$ est fausse. Cela donne la règle
+\LeftR{\downarrow}.)
 \end{prob}
 
 Dans \Log{G3c}, chaque connecteur et chaque quantificateur
 a exactement deux règles : une règle gauche et une règle droite.
-Dans \Log{G1c}, on a cependant deux règles
-\LeftR{\land} et deux règles \RightR{\lor}.
-Le système original de Gentzen, \Log{LK},
-sur lequel \Log{G1c} est modelé, avait une
-variante~\Log{LJ} pour la logique intuitionniste.
-Cette variante a des conséquents contenant
-au plus une formule et des règles adaptées
-à cette restriction. La règle \RightR{\lor}
-de~\Log{G3c} ne convient pas, puisque sa prémisse
-contient $!A$ et~$!B$ dans le conséquent.
-Gentzen a donc employé deux règles
-\RightR{\lor} dans \Log{LJ}, et les mêmes
-dans~\Log{LK}.
+Dans \Log{G1c}, en revanche, il y a deux règles
+\LeftR{\land} et deux règles \RightR{\lor}. La raison en est que
+le système original de Gentzen, \Log{LK}, sur lequel \Log{G1c} est modelé, avait
+une variante~\Log{LJ} pour une importante logique non classique, à savoir
+la logique intuitionniste. Pour obtenir un système correct et complet pour
+la logique intuitionniste, les conséquents de tout séquent de~\Log{LJ} sont
+restreints à contenir au plus une !!{formula}. Cela rend
+impossible l'emploi de la règle \RightR{\lor} de~\Log{G3c}, puisque sa prémisse
+contient à la fois $!A$ et~$!B$ dans le conséquent. Gentzen a donc employé une paire
+de règles \RightR{\lor} pour \Log{LJ}, et a employé la même pour~\Log{LK}.
 La version intuitionniste~\Log{G1i} est de même simplement~\Log{G1c}
-avec tous les conséquents restreints à au plus une formule.
-La variante intuitionniste de \Log{G3c}
-modifie aussi certaines règles ; elle emploie
-elle aussi deux règles \RightR{\lor}.
+avec tous les conséquents restreints à au plus une !!{formula}. (\Log{G3c} a
+aussi une version intuitionniste, mais certaines de ses règles diffèrent des
+règles correspondantes de~\Log{G3c}. Par exemple, elle aussi emploie une
+paire de règles \RightR{\lor}.)
 
-La correction des règles structurelles de~\Log{G1c}
-est facile à vérifier. Si
-$\Gamma \Sequent \Delta$ contient une formule
-fausse à gauche ou une formule vraie à droite,
-$\Gamma \Sequent \Delta, !A$ conserve cette
-même formule, quelle que soit la valeur de $!A$.
-Si la prémisse de~\RightR{\Weakening} est
-vraie, sa conclusion l'est donc aussi.
-La réciproque ne vaut pas : la conclusion
-peut être vraie seulement parce que $!A$
-est vraie, sans que la prémisse soit vraie.
+Il est facile de voir que les règles structurelles de~\Log{G1c} sont correctes. Par
+exemple, si $\Gamma \Sequent \Delta$ contient une !!{formula} fausse à
+droite ou une !!{formula} vraie à gauche, il en va de même de $\Gamma \Sequent
+\Delta, !A$ : la même, que $!A$ soit vraie ou fausse n'importe pas.
+Ainsi, si la prémisse de~\RightR{\Weakening} est vraie, sa
+conclusion l'est aussi. Notons qu'ici la réciproque n'est pas vraie. La
+conclusion peut être vraie parce que $!A$ est vraie, et la prémisse n'est alors
+pas assurément vraie.
 
 À quoi servent les règles structurelles ?
 La contraction (\RightR{\Contraction}, \LeftR{\Contraction})
@@ -127,11 +103,9 @@ On peut ensuite utiliser successivement les deux
 versions de \RightR{\lor}, une fois pour obtenir
 $!A \lor \lnot !A$ à partir de $\lnot !A$, et une
 fois pour obtenir $!A \lor \lnot !A$ à partir de~$!A$.
-Il reste le séquent
-$\ \Sequent !A \lor \lnot !A, !A \lor \lnot !A$.
-Pour finir cet arbre dans~\Log{G1c} par
-$\Sequent !A \lor \lnot !A$, on contracte
-les deux occurrences :
+Ce que l'on obtient est $\ \Sequent !A \lor \lnot !A, !A \lor \lnot !A$. Ainsi, pour
+obtenir $\Sequent !A \lor \lnot !A$ dans~\Log{G1c}, il faut pouvoir
+« contracter » deux occurrences de la même !!{formula} dans !!a{proof} :
 \[
 \Axiom$!A \fCenter !A$
 \RightLabel{\RightR{\lnot}}
@@ -144,8 +118,7 @@ les deux occurrences :
 \UnaryInf$\fCenter !A \lor \lnot !A$
 \DisplayProof
 \]
-
-Certains séquents valides ne se prouvent pas
+Il existe en fait des séquents valides que l'on ne pourrait pas !!{prove}
 dans~\Log{G1c} sans affaiblissement ni contraction.
 Par exemple, une preuve du séquent $!A \Sequent !B \lif !A$
 dans~\Log{G1c} doit se terminer par \RightR{\lif} (puisque
@@ -162,24 +135,17 @@ $!A \Sequent !A$ :
 \DisplayProof
 \]
 
-Dans \Log{G3c}, affaiblissement et contraction
-ne sont pas des règles primitives : ils sont
-admissibles. L'affaiblissement est déjà incorporé
-dans les contextes des axiomes.
-Les règles à deux prémisses de \Log{G1c}
-et de \Log{G3c} partagent leurs contextes
-$\Gamma$ et $\Delta$, ce qui évite de réunir
-deux copies de chaque contexte dans la conclusion.
-Pour les règles à une prémisse, la contraction
-intervient notamment avec \RightR{\lor},
-\LeftR{\land}, \RightR{\lexists}
-et~\LeftR{\lforall} dans la présentation G1c.
-Les versions G3c évitent ces contractions explicites.
-Le calcul \Log{G2c}, présenté dans la \olref{tab:G2c},
-a au contraire des contextes indépendants
-dans ses règles à deux prémisses.
-La contraction y joue donc un rôle encore
-plus important que dans~\Log{G1c}.
+Dans \Log{G3c}, les règles de contraction et d'affaiblissement ne sont pas du tout
+nécessaires. L'affaiblissement est incorporé dans les axiomes. La contraction peut
+en grande partie être évitée en fusionnant en une seule les deux copies du contexte
+$\Gamma$, $\Delta$ dans les règles à deux prémisses. \Log{G1c} et \Log{G3c} ont
+tous deux de telles règles « à contexte partagé ». Dans les règles à une prémisse,
+la contraction n'est nécessaire que pour \RightR{\lor}, \LeftR{\land}, \RightR{\lexists}
+et~\LeftR{\lforall}. Les versions de ces règles dans~\Log{G3c} rendent la
+contraction entièrement superflue. Il existe un système \Log{G2c} (voir la
+\olref{tab:G2c}) dans lequel les règles à deux prémisses ont des contextes
+indépendants. Dans \Log{G2c}, la contraction est encore plus importante
+que dans~\Log{G1c}.
 
 \subfile{rules-G2c}
 

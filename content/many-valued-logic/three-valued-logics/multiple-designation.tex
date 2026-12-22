@@ -8,7 +8,7 @@
 
 \olfileid[fr]{mvl}{thr}{mul}
 
-\olsection{Désigner d'autres valeurs que~\texorpdfstring{$\True$}{𝕋}}
+\olsection{Désigner plus que~\texorpdfstring{$\True$}{𝕋}}
 
 Dans toutes les logiques rencontrées
 jusqu'ici, l'ensemble des valeurs de
@@ -18,7 +18,7 @@ comme vrai si et seulement si sa
 valeur de vérité était~$\True$.
 Mais on pourrait aussi compter un
 énoncé comme vrai dès lors que sa
-valeur n'est pas~$\False$. On peut
+valeur n'est simplement pas~$\False$. On peut
 ainsi obtenir une logique en posant,
 par exemple, $V^+=\{\True,\Undef\}$
 dans sa matrice.
@@ -83,21 +83,21 @@ propositionnelle classique.
   si $\Entails[\LogLP] !A$, alors
   $\Entails[\LogCL] !A$. Pour établir
   la réciproque, montrons que, s'il
-  existe une valuation
+  existe !!a{valuation}
   $\pAssign v\colon \PVar \to \{\False, \True, \Undef\}$ telle que
   $\pValue v(!A)[\LogKs] = \False$,
-  il existe une valuation
+  il existe !!a{valuation}
   $\pAssign {v'}\colon \PVar \to \{\False, \True\}$ telle que
   $\pValue {v'}(!A)[\LogCL] = \False$.
   Cela établit le résultat pour~$\LogLP$, puisque $\LogKs$ et $\LogLP$ ont
   les mêmes fonctions de vérité caractéristiques, et que $\False$ est la seule
   valeur de vérité de $\LogLP$ qui ne soit pas désignée (c'est la seule différence entre $\LogLP$ et~$\LogKs$). Ainsi, si
-  $\Entails/[\LogLP] !A$, pour une valuation
+  $\Entails/[\LogLP] !A$, pour une !!{valuation}
   $\pAssign v$,
   $\pValue v(!A)[\LogLP] = \pValue v[\LogKs](!A) = \False$.
   Par l'affirmation que nous démontrons,
-  $\pValue{v'}[\LogCL](!A) = \False$;
-  par conséquent,
+  $\pValue{v'}[\LogCL](!A) = \False$,
+  c'est-à-dire
   $\Entails/[\LogCL] !A$.
 
   Pour prouver cette affirmation,
@@ -187,9 +187,9 @@ propositionnelle classique.
   manière analogue et sont laissés
   en exercice. On peut aussi remarquer
   que la démonstration précédente
-  établit le résultat pour les formules
+  établit le résultat pour toutes les !!{formula}s
   ne contenant que $\lnot$ et~$\land$.
-  Dans $\LogKs$ comme dans $\LogCL$,
+  On peut alors invoquer le fait que, dans $\LogKs$ comme dans $\LogCL$,
   et pour toute valuation~$\pAssign v$,
   $\pValue v(!B \lor !C) = \pValue v(\lnot(\lnot!B \land \lnot !C))$ et
   $\pValue v(!B \lif !C) = \pValue v(\lnot(!B \land \lnot !C))$.
@@ -269,8 +269,8 @@ Que se passe-t-il si l'on désigne $\Undef$ dans $\LogLuk[3]$?
 Des tables de vérité différentes
 peuvent parfois définir la même
 logique, c'est-à-dire la même relation
-de conséquence, selon le choix des
-valeurs désignées. C'est par exemple
+de conséquence, simplement en changeant
+les valeurs désignées. C'est par exemple
 le cas si, dans la logique de G\"odel,
 on prend
 $V^+=\{\True,\Undef\}$
@@ -304,11 +304,11 @@ au lieu de~$\{\True\}$.
   (a) et (b), que
   $\pValue v(!A)[\LogGod] = \False$
   si et seulement si
-  $\pValue {v'}(!A)[\LogCL] = \False$;
-  il s'ensuit que
+  $\pValue {v'}(!A)[\LogCL] = \False$
+  (et donc que
   $\pValue v(!A)[\LogGod] \in \{\True,\Undef\}$ si et
   seulement si
-  $\pValue{v'}(!A)[\LogCL]=\True$.
+  $\pValue{v'}(!A)[\LogCL]=\True$).
   Expliquer pourquoi cela établit
   la proposition.
 \end{prob}

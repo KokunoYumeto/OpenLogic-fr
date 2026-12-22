@@ -14,21 +14,22 @@ manières. Elles peuvent, d'abord, rendre vrais les mêmes !!{sentence}s.
 On les dit alors \emph{élémentairement équivalentes}. Mais deux
 structures peuvent être très différentes tout en rendant vrais les
 mêmes !!{sentence}s : l'une peut, par exemple, être !!{enumerable}
-et l'autre non. Certaines propriétés d'!!a{structure} ne sont en effet
+et l'autre non. C'est qu'il existe de nombreuses propriétés d'!!a{structure} qui ne sont
 pas exprimables dans un langage du premier ordre, soit parce que le
 langage n'est pas assez riche, soit en raison de limites fondamentales
 de la logique du premier ordre, comme le théorème de
 L\"owenheim--Skolem. Il existe donc une manière plus exigeante de
-dire que deux !!{structure}s se ressemblent : elles ne diffèrent que
+dire que deux !!{structure}s se ressemblent : elles sont fondamentalement
+les mêmes, au sens où elles ne diffèrent que
 par les objets qui les composent, sans différer par leurs propriétés
-structurelles. La notion d'\emph{isomorphisme} précise cette idée.
+structurelles. Une manière de préciser cette idée passe par la notion d'\emph{isomorphisme}.
 
 \begin{defn}
 \ollabel{defn:elem-equiv}
 Soient deux !!{structure}s $\Struct{M}$ et $\Struct M'$ pour un même
 !!{language}~$\Lang{L}$. On dit que $\Struct{M}$ et $\Struct M'$ sont
 \emph{élémentairement équivalentes}, ce que l'on note
-$\Struct{M} \equiv \Struct M'$, si, pour tout !!{sentence}~$!A$
+$\Struct{M} \equiv \Struct M'$, si et seulement si, pour tout !!{sentence}~$!A$
 de~$\Lang{L}$, $\Sat{M}{!A}$ si et seulement si $\Sat{M'}{!A}$.
 \end{defn}
 
@@ -36,7 +37,7 @@ de~$\Lang{L}$, $\Sat{M}{!A}$ si et seulement si $\Sat{M'}{!A}$.
 \ollabel{defn:isomorphism} Soient deux !!{structure}s $\Struct{M}$ et
 $\Struct M'$ pour un même !!{language}~$\Lang L$. On dit que
 $\Struct{M}$ et $\Struct M'$ sont \emph{isomorphes}, ce que l'on note
-$\Struct{M} \simeq \Struct M'$, s'il existe une application
+$\Struct{M} \simeq \Struct M'$, si et seulement s'il existe une application
 $h \colon \Domain{M} \to \Domain{M'}$ telle que :
 \begin{enumerate}
 \item $h$ est !!{injective} : si $h(x) =
@@ -108,7 +109,7 @@ La première se démontre par induction sur la complexité de~$t$.
 La démonstration de (b) est laissée en exercice.
 
 Si $!A$ est un énoncé, les assignations~$s$ et $h \circ s$ sont
-sans effet sur sa valeur de vérité; on a donc $\Sat{M}{!A}$
+sans importance, et l'on a $\Sat{M}{!A}$
 si et seulement si $\Sat{M'}{!A}$.
 \end{proof}
 

@@ -40,8 +40,8 @@
   moins une branche ouverte.
 
   Pour appliquer cette stratégie au cas modal, nous devons étendre la
-  définition de « satisfaisable » aux formules modales munies de
-  préfixes. Une fois cette définition posée, la démonstration est
+  définition de « satisfaisable » aux modèles modaux et aux
+  préfixes. Une fois cette définition posée, cependant, la démonstration est
   directe.
 \end{explain}
 
@@ -67,7 +67,7 @@
   de~$P(\Gamma)$ dans $\mModel{M}$, nous disons que $\mModel{M}$ satisfait
   $\Gamma$ relativement à~$f$, ce que nous notons $\mSat{M}{\Gamma}[f]$,
   si $\mModel{M}$ satisfait chaque !!{formula} préfixée de~$\Gamma$
-  relativement à~$f$. L'ensemble $\Gamma$ est \emph{satisfaisable} s'il
+  relativement à~$f$. L'ensemble $\Gamma$ est \emph{satisfaisable} si et seulement s'il
   existe un modèle~$\mModel{M}$ et une interprétation~$f$ de
   $P(\Gamma)$ tels que $\mSat{M}{\Gamma}[f]$.
 \end{defn}
@@ -102,7 +102,7 @@ satisfaisable produit toujours un !!{tableau} satisfaisable. Cela
 de règles d'inférence au !!{tableau} formé des seules hypothèses
 de~$\Gamma$. Si $\Gamma$ était satisfaisable, tout !!{tableau}
 construit à partir de lui le serait donc aussi. Or un !!{tableau}
-fermé ne peut être satisfaisable : toutes ses branches sont fermées,
+fermé n'est clairement pas satisfaisable : toutes ses branches sont fermées,
 et une branche fermée n'est pas satisfaisable.
 
 Supposons que nous ayons un !!{tableau} satisfaisable, c'est-à-dire
@@ -185,7 +185,7 @@ Examinons d'abord les inférences possibles à une seule prémisse.
   $Rf(\sigma)w$ et $\mSat/{M}{!B}[w]$. Soit $f'$ identique à $f$, sauf
   que $f'(\sigma.n) = w$. Comme $f'(\sigma) = f(\sigma)$ et
   $Rf(\sigma)w$, nous avons $Rf'(\sigma)f'(\sigma.n)$, de sorte que $f'$
-  est une interprétation de $P(\Gamma) \cup \{\sigma.n\}$. De plus,
+  est une interprétation de $P(\Gamma) \cup \{\sigma.n\}$. Évidemment,
   $\mSat/{M}{!B}[f'(\sigma.n)]$. Comme $f(\sigma') = f'(\sigma')$ pour
   tout préfixe $\sigma' \in P(\Gamma)$, $\mSat{M}{\Gamma}[f']$. Ainsi,
   $\mModel{M}, f'$ satisfait $\Gamma \cup
@@ -209,7 +209,7 @@ Examinons d'abord les inférences possibles à une seule prémisse.
   $Rf(\sigma)w$ et $\mSat{M}{!B}[w]$. Soit $f'$ identique à $f$, sauf
   que $f'(\sigma.n) = w$. Comme $f'(\sigma) = f(\sigma)$ et
   $Rf(\sigma)w$, nous avons $Rf'(\sigma)f'(\sigma.n)$, de sorte que $f'$
-  est une interprétation de $P(\Gamma) \cup \{\sigma.n\}$. De plus,
+  est une interprétation de $P(\Gamma) \cup \{\sigma.n\}$. Évidemment,
   $\mSat{M}{!B}[f'(\sigma.n)]$. Comme $f(\sigma') = f'(\sigma')$ pour
   tout préfixe $\sigma' \in P(\Gamma)$, $\mSat{M}{\Gamma}[f']$. Ainsi,
   $\mModel{M}, f'$ satisfait $\Gamma \cup
@@ -267,8 +267,8 @@ Si $\Gamma \Proves !A$, alors $\Gamma \Entails !A$.
   interprétation de~$P(\Delta)$ dans~$\mModel{M}$, et $\mModel{M}$
   satisfait~$\Delta$ relativement à~$f$. Or, d'après le
   \olref{thm:tableau-soundness}, $\Delta$ n'est pas satisfaisable,
-  puisqu'il admet un !!{tableau} fermé : contradiction. Donc
-  $\Gamma \Proves !A$.
+  puisqu'il admet un !!{tableau} fermé : contradiction. Nous devons donc
+  avoir $\Gamma \Proves !A$ après tout.
 \end{proof}
 
 \begin{cor}

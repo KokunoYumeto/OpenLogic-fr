@@ -154,8 +154,8 @@ qu'il contient, et vaut $0$ s'il est normal :
 \end{enumerate}
 \end{proof}
 
-Le fait que les $\lambd$-termes typés normalisent signifie que chaque terme
-de ce type \emph{possède une forme normale}. Si l'on conçoit la
+Le fait que les $\lambd$-termes typés normalisent signifie que tout terme
+de cette sorte \emph{possède une forme normale}. Si l'on conçoit la
 $\beta$-réduction des $\lambd$-termes vers leur forme normale comme
 l'exécution d'un calcul et la forme normale comme la valeur du calcul, cela
 signifie que tout calcul dans le $\lambd$-calcul typé finit par s'arrêter
@@ -182,7 +182,7 @@ typé possède une autre propriété importante : il est \emph{confluent} ou
 terme~$N'$ tel que $N_1 \red N'$ et $N_2 \red N'$. Rappelons que $N \red N'$
 signifie que $N'$ résulte de zéro ou plusieurs étapes de $\redone$-réduction.
 Si $N_1$ est en forme normale, alors le seul terme $N'$ tel que $N_1 \red N'$
-est $N_1$ lui-même (en zéro étapes de $\redone$-réduction). Il s'ensuit que si
+est $N_1$ lui-même (en zéro étape de $\redone$-réduction). Il s'ensuit que si
 $N_1$ et $N_2$ sont tous deux en forme normale, alors $N_1 = N' = N_2$.
 Autrement dit, puisque $\red$ est fortement normalisante, toute manière de
 réduire un terme finit par aboutir à une forme normale. Puisque $\red$ est
@@ -233,7 +233,7 @@ Church-Rosser, elle est confluente.
   forme normale.)
 
   Si $N_1' = N_1''$, alors il possède deux formes normales distinctes ($N'$ et
-  $N''$). Si $N_1' \neq N_1''$, alors par propriété faible de Church-Rosser
+  $N''$). Si $N_1' \neq N_1''$, alors par la propriété faible de Church-Rosser
   il existe un $N'''$ tel que $N_1' \red N'''$ et $N_1'' \red N'''$. Puisque
   $N' \neq N''$, on a soit $N''' \neq N'$, soit $N''' \neq N''$.
   Par conséquent, soit $N_1'$ soit $N_1''$ possède deux formes normales

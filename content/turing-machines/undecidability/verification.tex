@@ -11,17 +11,17 @@
 
 \begin{explain}
 Pour vérifier que notre représentation fonctionne, nous devons
-établir deux implications. Si~$M$ s'arrête sur l'entrée~$w$, alors
-$!T(M,w)\lif !E(M,w)$ est valide. Réciproquement, si $!T(M,w)\lif !E(M,w)$ est
-valide, alors~$M$ finit effectivement par s'arrêter sur~$w$.
+démontrer deux choses. D'abord, nous devons montrer que si~$M$ s'arrête sur l'entrée~$w$, alors
+$!T(M,w)\lif !E(M,w)$ est valide. Ensuite, nous devons montrer la réciproque, c'est-à-dire que si $!T(M,w)\lif !E(M,w)$ est
+valide, alors~$M$ finit effectivement par s'arrêter lorsqu'on la lance sur l'entrée~$w$.
 
-Les stratégies diffèrent. Pour la première implication, il faut
-montrer qu'!!a{sentence} du premier ordre, à savoir
-$!T(M,w)\lif !E(M,w)$, est valide. On peut établir cette validité
-en donnant !!a{derivation}. Mais l'argument doit valoir pour tous
-$M$ et~$w$ : il porte donc sur une infinité d'!!{sentence}s, et
-non sur un seul dont nous pourrions exhiber !!a{derivation} fixe.
-Nous allons montrer par récurrence que, quels que soient~$M$ et~$w$
+Les stratégies pour démontrer ces deux résultats sont très différentes. Pour le premier résultat, il faut
+montrer qu'!!a{sentence} du premier ordre (à savoir
+$!T(M,w)\lif !E(M,w)$) est valide. Le moyen le plus simple d'y parvenir est
+de donner !!a{derivation}. Notre preuve doit cependant valoir pour tous
+$M$ et~$w$ : il n'y a donc pas vraiment un seul !!{sentence} dont nous devrions
+donner !!a{derivation}, mais une infinité.
+Le mieux que nous puissions faire est donc de montrer par récurrence que, quels que soient~$M$ et~$w$
 et quel que soit le nombre d'étapes nécessaires à~$M$ pour s'arrêter sur l'entrée~$w$, il existe
 !!a{derivation} de $!T(M,w)\lif !E(M,w)$.
 
@@ -40,7 +40,7 @@ configuration d'arrêt, et, puisque dans ce cas
 $!C(M,w,n)\Entails !E(M,w)$, on obtient $!T(M,w)\Entails !E(M,w)$,
 c'est-à-dire $\Entails !T(M,w)\lif !E(M,w)$.
 
-Pour la réciproque, supposons $\Entails !T(M,w)\lif !E(M,w)$ et
+La stratégie pour la réciproque est très différente. Ici, nous supposons $\Entails !T(M,w)\lif !E(M,w)$ et
 montrons que $M$ s'arrête sur l'entrée~$w$. Cela signifie que
 $!T(M,w)\Entails !E(M,w)$ : $!E(M,w)$ est vrai dans toute !!{structure}
 où $!T(M,w)$ est vrai. Nous construirons une !!{structure}~$\Struct{M}$
@@ -48,8 +48,8 @@ de domaine~$\Nat$ satisfaisant $!T(M,w)$, dans laquelle les interprétations
 de $\Obj Q_q$ et de~$\Obj S_\sigma$ sont déterminées par l'exécution réelle
 de~$M$ sur~$w$. Par exemple, $\Sat{M}{\Obj Q_q(\num{m},\num{n})}$ si et
 seulement si $T$, lancée sur l'entrée~$w$ pendant $n$ étapes, est dans
-l'état~$q$ et lit la case~$m$. Puisque $\Sat{M}{!T(M,w)}$ par construction
-et que $!T(M,w)\Entails !E(M,w)$, nous aurons $\Sat{M}{!E(M,w)}$.
+l'état~$q$ et lit la case~$m$. Puisque $!T(M,w)\Entails !E(M,w)$ par hypothèse
+et que $\Sat{M}{!T(M,w)}$ par construction, nous aurons $\Sat{M}{!E(M,w)}$.
 Or $\Sat{M}{!E(M,w)}$ si et seulement s'il existe un $n\in\Domain{M}=\Nat$
 tel que~$M$, lancée sur l'entrée~$w$, se trouve dans une configuration d'arrêt
 après~$n$ étapes.
@@ -114,8 +114,8 @@ Base de la récurrence : si $n=0$, les conjoints
 de $!C(M,w,0)$ sont aussi des conjoints de~$!T(M,w)$, et sont donc entraînés par lui.
 
 Hypothèse de récurrence : si~$M$ ne s'est pas arrêtée avant la
-$n$-ième étape, alors $!T(M,w)\Entails !C(M,w,n)$. Il faut montrer que,
-sauf si $!C(M,w,n)$ décrit une configuration d'arrêt,
+$n$-ième étape, alors $!T(M,w)\Entails !C(M,w,n)$. Il faut montrer que
+(sauf si $!C(M,w,n)$ décrit une configuration d'arrêt)
 $!T(M,w)\Entails !C(M,w,n+1)$.
 
 Supposons que $n>0$ et qu'après $n$ étapes, $M$, lancée sur~$w$, soit dans
@@ -282,9 +282,9 @@ $!T(M,w)\lif !E(M,w)$.
 \end{proof}
 
 \begin{explain}
-Il reste à prouver la réciproque : si
+Pour achever la vérification de notre affirmation, nous devons aussi établir la réciproque : si
 $!T(M,w)\lif !E(M,w)$ est valide, alors~$M$ s'arrête
-effectivement sur l'entrée~$w$.
+effectivement lorsqu'on la lance sur l'entrée~$w$.
 \end{explain}
 
 \begin{lem}

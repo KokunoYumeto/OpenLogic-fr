@@ -18,16 +18,15 @@ peut néanmoins définir une filtration qui conserve ces propriétés.
 Pour cela, suivons la définition de la filtration la plus grossière,
 en ajoutant des conditions à la définition de~$R^*$. Supposons
 $\Gamma$ clos par sous-!!{formula}s. Considérons les
-conditions~$C_i(u,v)$ de la \olref{tab:Cn-filtrations}, portant sur des
+relations~$C_i(u,v)$ de la \olref{tab:Cn-filtrations}, portant sur des
 mondes $u$, $v$ d'un modèle $\mModel{M} =\tuple{W, R, V}$. Nous
 pouvons définir $R^*[u][v]$ par des combinaisons de ces conditions.
-Si, par exemple, nous posons $R^*[u][v]$ si et seulement si
-$C_1(u,v)$, nous retrouvons exactement la filtration la plus
+Si, par exemple, nous posons que $R^*[u][v]$ si et seulement si la
+condition $C_1(u,v)$ est vérifiée, nous retrouvons exactement la filtration la plus
 grossière. Si nous posons $R^*[u][v]$ si et seulement si
-$C_1(u,v)$ et $C_2(u, v)$, nous obtenons une filtration « plus
-fine » que la plus grossière : moins de couples de mondes satisfont
-à la fois $C_1(u,v)$ et $C_2(u,v)$ que la seule condition
-$C_1(u,v)$.
+$C_1(u,v)$ et $C_2(u, v)$ sont toutes deux vérifiées, nous obtenons une filtration différente.
+Elle est « plus fine » que la plus grossière, puisque moins de couples de mondes satisfont
+$C_1(u,v)$ et $C_2(u,v)$ que $C_1(u,v)$ seule.
 
 \begin{table}[ht]
   \centering
@@ -118,15 +117,15 @@ $C_1(u,v)$.
       vérifier $C_1(u,v)$ et $C_2(u,v)$. Pour $C_1$ :
       \iftag{prvBox}{si $\Box!A
         \in\Gamma$ et $\mSat{M}{\Box!A}[u]$, alors
-        $\mSat{M}{!A}[v]$ puisque $Ruv$.\iftag{prvDiamond}{ De même,
+        aussi $\mSat{M}{!A}[v]$ (puisque $Ruv$).\iftag{prvDiamond}{ De même,
         }{}}{}\iftag{prvDiamond}{si $\Diamond!A \in \Gamma$ et
         $\mSat{M}{!A}[v]$, alors $\mSat{M}{\Diamond!A}[u]$ puisque
         $Ruv$.}{} Pour $C_2$ : \iftag{prvBox}{si $\Box!A \in \Gamma$ et
         $\mSat{M}{\Box!A}[v]$, alors $Ruv$ entraîne $Rvu$ par symétrie,
         d'où $\mSat{M}{!A}[u]$.\iftag{prvDiamond}{ De même,
         }{}}{}\iftag{prvDiamond}{si $\Diamond!A \in\Gamma$ et
-        $\mSat{M}{!A}[u]$, alors $\mSat{M}{\Diamond!A}[v]$, puisque
-        $Rvu$ par symétrie.}{}
+        $\mSat{M}{!A}[u]$, alors $\mSat{M}{\Diamond!A}[v]$ (puisque
+        $Rvu$ par symétrie).}{}
     \item Exercice.
     \item Exercice.
     \item Exercice.

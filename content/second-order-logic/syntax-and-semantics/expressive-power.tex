@@ -23,9 +23,9 @@ universelle du second ordre permet d'affirmer que
 tous les sous-ensembles du !!{domain}, toutes les
 relations sur ce !!{domain}, ou toutes les fonctions
 de ce !!{domain} dans lui-même possèdent une
-propriété. Au premier ordre, on ne peut parler que
-des sous-ensembles, relations ou fonctions attribués
-à l'un des symboles non logiques du langage.
+propriété. Au premier ordre, on peut seulement affirmer
+que les sous-ensembles, relations ou fonctions attribués
+à l'un des symboles non logiques du langage possèdent une propriété.
 De plus, pour préciser la propriété dont on affirme
 qu'elle appartient à certains ou à tous ces objets,
 on peut encore employer la quantification du second
@@ -54,14 +54,14 @@ $\Setabs{\tuple{a,a}}{a\in\Domain{M}}$.
 Au second ordre, nous pouvons la définir
 \emph{sans~$\eq$}. Si $a$ et $b$ sont le même
 !!{element} de~$\Domain{M}$, ils appartiennent
-aux mêmes sous-ensembles de~$\Domain{M}$.
+aux mêmes sous-ensembles de~$\Domain{M}$ (puisque les ensembles sont déterminés par leurs !!{element}s).
 Réciproquement, si $a$ et $b$ sont distincts,
 ils n'appartiennent pas aux mêmes sous-ensembles :
 par exemple, $a\in\{a\}$ mais $b\notin\{a\}$
-si $a\neq b$. La propriété « appartenir aux
-mêmes sous-ensembles de~$\Domain{M}$ » vaut donc
-de $a$ et~$b$ exactement lorsque $a=b$.
-Elle s'exprime au second ordre, puisqu'on peut
+si $a\neq b$. Ainsi, « appartenir aux
+mêmes sous-ensembles de~$\Domain{M}$ » est une relation qui vaut
+de $a$ et~$b$ si et seulement si $a=b$.
+C'est une relation qui s'exprime au second ordre, puisqu'on peut
 quantifier sur tous les sous-ensembles
 de~$\Domain{M}$. La !!{formula} suivante définit
 donc $\Id{\Domain{M}}$ :
@@ -85,7 +85,7 @@ confusion, nous utiliserons~$R$ comme
 !!{predicate} pour~$R$ et pour la relation
 $\Assign{R}{M}$ elle-même. La
 \emph{fermeture transitive}~$R^*$ de~$R$
-relie $a$ à~$b$ si, pour certains
+relie $a$ à~$b$ si et seulement si, pour certains
 $c_1$, \dots, $c_k$, on a
 $R(a,c_1)$, $R(c_1,c_2)$, \dots, $R(c_k,b)$.
 Le cas $k=0$ est inclus : si $R(a,b)$,
@@ -101,8 +101,8 @@ transitive contenant~$R$ :
 \lforall[x][\lforall[y][\lforall[z]
 [((X(x,y)\land X(y,z))\lif X(x,z))]]].
 \end{multline*}
-La première conjonction dit que $R\subseteq X$;
-la seconde, que $X$ est transitive.
+Le premier conjoint dit que $R\subseteq X$ ;
+le second, que $X$ est transitive.
 
 Dire que $X$ est la plus petite de ces relations,
 c'est dire qu'elle est incluse dans toute relation

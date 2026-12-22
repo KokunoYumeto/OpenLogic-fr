@@ -70,7 +70,7 @@ ainsi, $\tf{\lnot}(\Undef)=\Undef$.
 Si l'un des membres d'une conjonction
 est indéterminé et l'autre vrai,
 la conjonction est elle aussi
-indéterminée : selon l'issue du futur
+indéterminée : après tout, selon l'issue du futur
 contingent, elle pourrait devenir
 vraie ou fausse. Nous posons donc
 \[
@@ -92,7 +92,7 @@ est un peu plus délicate. Supposons
 que $q$ porte sur un futur contingent.
 Si $p$ est faux, alors $p\lif q$
 sera vrai quelle que soit l'issue
-de $q$; nous posons donc
+de $q$; nous devrions donc poser
 $\tf{\lif}(\False,\Undef)=\True$.
 Si $p$ est vrai, alors $q\lif p$
 sera vrai quelle que soit l'issue
@@ -106,8 +106,8 @@ pourra devenir vrai ou faux, d'où
 $\tf{\lif}(\Undef,\False)=\Undef$.
 Reste le cas où $p$ et $q$ portent
 tous deux sur des futurs contingents.
-La motivation initiale nous conduirait
-à attribuer $\Undef$ à ce cas. Mais
+Sur la base de la motivation, nous devrions en réalité
+attribuer $\Undef$ à ce cas. Mais
 alors $!A\lif !A$ ne serait \emph{pas}
 une tautologie. \L ukasiewicz acceptait
 de renoncer à $!A\lor\lnot !A$ et à
@@ -165,11 +165,11 @@ suivante :
 \end{enumerate}
 \end{defn}
 
-Toute formule~$!A$ ne contenant
+Comme on le voit facilement, toute !!{formula}~$!A$ ne contenant
 que $\lnot$, $\land$ et $\lor$
 prend la valeur~$\Undef$ si toutes
-ses variables propositionnelles
-reçoivent~$\Undef$. Ainsi, les
+ses !!{propositional variable}s
+reçoivent~$\Undef$. Ainsi, par exemple, les
 tautologies classiques
 $p\lor\lnot p$ et
 $\lnot(p\land\lnot p)$ ne sont
@@ -178,7 +178,7 @@ pour chacune d'elles,
 $\pValue{v}(!A)=\Undef$ lorsque
 $\pAssign v(p) = \Undef$.
 
-Pour les valuations où $\pAssign v(p) = \True$
+Pour les !!{valuation}s où $\pAssign v(p) = \True$
 ou $\False$, $\pValue v(!A)$
 coïncide avec sa valeur de vérité classique.
 
@@ -248,12 +248,12 @@ vérifier par une table de vérité :
   \end{enumerate}
 \end{prob}
 
-On pourrait alors penser que, même si
+On pourrait donc peut-être penser que, même si
 toutes les tautologies classiques ne
 sont pas des tautologies de~$\LogLuk[3]$,
-elles prennent au moins la valeur
+elles devraient au moins prendre la valeur
 $\True$ ou $\Undef$ dans toute
-valuation. Ce n'est pas le cas.
+!!{valuation}. Ce n'est pas le cas.
 La formule
 \[
   \lnot(p\lif\lnot p)
@@ -322,7 +322,7 @@ Quelle que soit l'issue des événements,
 $p\land\lnot p$ ne pourra jamais
 devenir vrai. Même si sa valeur n'est
 pas encore fixée et qu'il est donc
-indéterminé, cet énoncé devrait être
+indéterminé, cet énoncé devrait compter comme
 impossible : $\lnot\Diamond
 (p\land\lnot p)$ devrait donc être
 une tautologie. Pourtant, si

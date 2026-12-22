@@ -10,10 +10,10 @@
 
 \olsection{Types}
 
-Un terme de preuve tel que $(MN)$ ne détermine pas, à lui seul,
-les formules de la preuve qu'il encode. Les variables libres,
-c'est-à-dire les termes associés aux axiomes, ne précisent pas
-ces formules. Cependant, si nous les précisons dans un
+Un terme de preuve tel que $(MN)$ ne détermine pas, à lui seul, de façon unique
+la preuve dont il est le terme de preuve. C'est parce que les variables libres,
+c'est-à-dire les termes de preuve des axiomes, ne précisent pas les !!{formula}s
+des axiomes correspondants. Cependant, si nous les précisons dans un
 contexte~$\Gamma$, la preuve \emph{est} uniquement déterminée.
 
 \begin{defn}
@@ -68,17 +68,17 @@ Nous écrivons $\Gamma \Sequent N : !A$ si le type de $N$ relativement
 à $\Gamma$ est~$!A$. Les clauses de la \olref{defn:type} devraient
 paraître familières : ce sont précisément les règles de \Log{tN2i}
 avec une légère différence : le contexte~$\Gamma$ est le même partout.
-Elles forment le calcul \Log{tN3i}, présenté dans la
-\olref{tab:tN3ip}.
+Nous pouvons codifier la définition sous la forme d'un calcul \Log{tN3i}, dont les
+règles sont données dans la \olref{tab:tN3ip}.
 
 \subfile{rules-tN3}
 
 Les termes de preuve sont les termes d'une variante du
 $\lambd$-calcul : le \emph{$\lambd$-calcul typé avec produits,
-sommes et type vide}. Le $\lambd$-calcul non typé traditionnel
-ne comporte que des variables, des
-\emph{$\lambd$-abstractions}~$\lambd[x][N]$ et des applications
-$(MN)$, et il manque l'annotation par~$!A$ de la $\lambd$-abstraction
+sommes et type vide}. Le $\lambd$-calcul classique ne comporte que des termes
+construits à partir de variables, de
+\emph{$\lambd$-abstractions}~$\lambd[x][N]$ et d'applications
+$(MN)$, et il ne dispose pas de l'annotation par~$!A$ de la $\lambd$-abstraction
 typée $\lambd[\typeof{x}{!A}][N]$.
 Le $\lambd$-calcul est un modèle de calcul
 Turing-complet (c'est-à-dire que toute fonction partielle calculable
@@ -94,13 +94,13 @@ pour aucune formule $!A$.
 En effet, les règles de typage exigent que, pour que $(xx)$ ait un type,
 le premier~$x$ ait le type $!A \lif !B$ et le second $x$ le type~$!A$,
 ce qui est impossible puisque $!A$ est une
-sous-formule propre de~$!A \lif !B$.
+sous-!!{formula} propre de~$!A \lif !B$.
 
 Intuitivement, on peut interpréter un type comme la sorte
-d'objet désigné par un terme.
+d'objet désigné par un terme de ce type.
 Un terme de type $!A \land !B$ désigne un couple dont
 les composantes ont respectivement les types~$!A$ et~$!B$,
-c'est-à-dire un élément du produit~$!A \times !B$.
+c'est-à-dire !!a{element} du produit~$!A \times !B$.
 Un terme de type $!A \lif !B$ représente une fonction
 des objets de type $!A$ vers ceux de type~$!B$.
 Un terme de type $!A \lor !B$ indique un objet de type
@@ -110,14 +110,14 @@ définie par $\{\tuple{i,x} : i = 1 \text{ ou } 2,
 x \in !A \text{ si } i = 1, x \in !B \text{ si } i=2\}$.
 Le type $\lfalse$ est interprété par l'ensemble vide :
 un terme de ce type ne peut donc désigner aucun objet.
-La déduction naturelle intuitionniste, y compris \Log{tN3i},
-est cohérente ; elle ne prouve pas~$\lfalse$ sans hypothèse
-ouverte. Il n'existe donc pas de terme de preuve clos,
-c'est-à-dire sans variable libre, de type~$\lfalse$.
+Puisque la déduction naturelle (y compris \Log{tN3i})
+est cohérente, il n'y a pas de !!{proof} de~$\lfalse$ à moins qu'il y ait
+des hypothèses ouvertes, et il n'existe donc pas de terme de preuve clos
+(terme sans variable libre) de type~$\lfalse$.
 
 Les opérateurs du $\lambd$-calcul typé produisent des termes
-qui désignent les objets attendus, à condition que leurs
-arguments aient les types requis.
+qui, intuitivement, désignent la bonne sorte d'objet, à condition que les termes
+auxquels ils sont appliqués désignent certains objets.
 Ainsi, « si $N_1 : !A$ et $N_2 : !B$, alors
 $\pair{N_1}{N_2} : !A \land !B$ » signifie que
 si $N_1$ désigne un objet de type~$!A$ et $N_2$ un objet

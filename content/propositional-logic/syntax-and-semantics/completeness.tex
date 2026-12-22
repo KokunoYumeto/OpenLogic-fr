@@ -42,12 +42,12 @@ Soit $\Gamma$ maximalement cohérent. Alors :
   que $\Gamma$ n'est pas maximal. L'autre sens se démontre
   de la même manière.
 \item Si $!A\in\Gamma$, on a bien entendu
-  $\Gamma\Proves !A$. Si $\Gamma\Proves !A$
-  mais $!A\notin\Gamma$, le point~\olref{lem:truth-1}
-  donne $\lnot !A\in\Gamma$. On aurait ainsi
+  $\Gamma\Proves !A$. Inversement, supposons $\Gamma\Proves !A$.
+  Si $!A\notin\Gamma$, alors, par le point~\olref{lem:truth-1},
+  $\lnot !A\in\Gamma$. Donc
   $\Gamma\Proves !A$ et
-  $\Gamma\Proves\lnot !A$, ce qui contredit
-  la cohérence.
+  $\Gamma\Proves\lnot !A$, ce qui est une
+  contradiction.
 \item Exercice.
 \end{enumerate}
 \end{proof}
@@ -86,7 +86,7 @@ Posons ensuite
 \[
 \Gamma^*=\bigcup_{0\le n}\Gamma_n.
 \]
-Trois faits achèvent la construction :
+La preuve se poursuit en établissant tour à tour les faits suivants :
 \begin{enumerate}
 \item Pour chaque $n$, l'ensemble $\Gamma_n$ est cohérent
   (par récurrence sur~$n$, en utilisant

@@ -23,9 +23,9 @@ est incohérente, nous obtenons seulement que $\Proves \lnot\lnot !A$.
 Puisque $\lnot\lnot !A \lif !A$ ne vaut pas en général en logique
 intuitionniste, nous ne pouvons pas conclure que~$\Proves !A$.
 
-Pour construire le modèle~$\mModel{M}$, il faut donc conserver la
-non-!!{derivability} de la !!{formula}~$!A$. Nous ne pouvons pas
-simplement utiliser un ensemble complet
+Pour construire le modèle~$\mModel{M}$, il faut donc garder trace de la
+non-!!{derivability} de la !!{formula}~$!A$. Nous ne pourrons donc pas
+utiliser un ensemble complet
 $\Gamma^* \supseteq \Gamma$ pour construire $\mModel{M}$ : dans tout ensemble complet
 $\Gamma^*$, on a $\Gamma^* \Proves !A \lor \lnot !A$.
 
@@ -96,32 +96,31 @@ d'ensemble premier de formules.
   Prouvons la contraposée. Supposons $\Gamma_{n+1} \Proves !A$.
   Par construction, $\Gamma_{n+1} = \Gamma_n \cup \{!B_i\}$ si
   $\Gamma_n \cup \{!B_i\} \Proves/ !A$ ; sinon,
-  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$. Le premier cas est
-  impossible, puisqu'il donnerait $\Gamma_{n+1} \Proves/ !A$.
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$. Clairement, ce ne peut pas être
+  le premier cas, puisqu'il donnerait $\Gamma_{n+1} \Proves/ !A$.
   Il s'ensuit que $\Gamma_n \cup \{!B_i\} \Proves !A$ et
   $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$. Par la définition de
   $i(n)$, nous avons $\Gamma _n \Proves !B_i \lor !C_i$.
   Nous avons aussi $\Gamma_n \cup \{!B_i\} \Proves !A$ et
   $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$.
-  L'élimination de la disjonction donne donc $\Gamma_n \Proves !A$,
+  Donc $\Gamma_n \Proves !A$,
   ce qui prouve la contraposée.
 
   Si $\Gamma^* \Proves !A$, il existerait un sous-ensemble fini
   $\Gamma' \subseteq \Gamma^*$ tel que $\Gamma' \Proves !A$.
   Chaque $!D \in \Gamma'$ appartient à un certain $\Gamma_i$ pour un
   indice~$i$.
-  Prenons $n$ plus grand que tous ces indices. Puisque
+  Soit $n$ le plus grand de ces indices. Puisque
   $\Gamma_i \subseteq \Gamma_n$ lorsque $i \le n$, nous avons
   $\Gamma' \subseteq \Gamma_n$. Mais alors $\Gamma_n \Proves !A$,
-  contrairement à $\Gamma_n \Proves/ !A$.
+  contrairement à ce que nous avons démontré plus haut, $\Gamma_n \Proves/ !A$.
 
   Enfin, vérifions que $\Gamma^*$ est premier, c'est-à-dire qu'il
   satisfait \olref{defn:prime1}, \olref{defn:prime2} et
   \olref{defn:prime3} de la \olref{defn:prime}.
 
-  D'abord, $\Gamma^* \Proves/ !A$ entraîne que $\Gamma^*$ est
-  cohérent,
-  Ainsi, \olref{defn:prime1} est vérifiée.
+  D'abord, $\Gamma^* \Proves/ !A$, donc $\Gamma^*$ est
+  cohérent, et ainsi \olref{defn:prime1} est vérifiée.
 
   Montrons maintenant que si $\Gamma^* \Proves !B \lor !C$, alors
   $!B \in \Gamma^*$ ou $!C \in \Gamma^*$. Cela établit

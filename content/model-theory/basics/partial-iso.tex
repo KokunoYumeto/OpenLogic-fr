@@ -37,7 +37,7 @@ isomorphisme partiel entre deux !!{structure}s quelconques.
 \begin{defn}\ollabel{defn:partialisom}
   Deux !!{structure}s $\Struct{M}$ et $\Struct{N}$ sont
   \emph{partiellement isomorphes}, ce que l'on note
-  $\Struct{M} \iso[p] \Struct{N}$, s'il existe un ensemble non vide
+  $\Struct{M} \iso[p] \Struct{N}$, si et seulement s'il existe un ensemble non vide
   $I$ d'isomorphismes partiels entre $\Struct{M}$ et $\Struct{N}$ qui possède la propriété
   de \emph{va-et-vient} :
   \begin{enumerate}
@@ -107,9 +107,9 @@ sous-!!{structure} de $\Struct{M}$ engendrée par $a_1$, \dots, $a_n$
 et la sous-!!{structure} de $\Struct{N}$ engendrée par $b_1$, \dots, $b_n$.
 \end{rem}
 
-Le résultat précédent peut se décomposer en étapes : le nombre
-de quantificateurs emboîtés dans !!a{formula} est lié au nombre
-de prolongements d'isomorphismes partiels dont on a besoin.
+Le résultat précédent peut être «~décomposé~» en étapes, en établissant
+un lien entre le nombre de quantificateurs emboîtés dans !!a{formula} et
+le nombre de fois que les isomorphismes partiels concernés peuvent être prolongés.
 
 \begin{defn}
   Pour toute !!{formula}~$!A$, le \emph{rang de quantification} de $!A$,
@@ -152,7 +152,7 @@ de prolongements d'isomorphismes partiels dont on a besoin.
    \begin{enumerate}
    \item $I_0(\mathbf{a},\mathbf{b})$ si et seulement si
      $\mathbf{a}$ et $\mathbf{b}$ satisfont les mêmes
-     !!{formula}s atomiques dans $\Struct{M}$ et $\Struct{N}$.
+     !!{formula}s atomiques dans $\Struct{M}$ et $\Struct{N}$ ;
      c'est-à-dire que si $s_1(x_i) = a_i$ et $s_2(x_i) = b_i$
      et si $!A$ est atomique avec toutes ses !!{variable}s parmi
      $x_1$, \dots,~$x_n$,
@@ -177,10 +177,10 @@ de prolongements d'isomorphismes partiels dont on a besoin.
   formule $!A$ telle que
   $\QuantRank{!A} \le n$, on a
   $\Sat{M}{!A}[\mathbf{a}]$ si et seulement si
-  $\Sat{N}{!A}[\mathbf{b}]$; ici,
-  $\mathbf{a}$ satisfait $!A$ si une assignation $s$
-  telle que $s(x_i) = a_i$ satisfait $!A$.
-  Si, de plus, $\Lang{L}$ est fini, la réciproque est vraie.
+  $\Sat{N}{!A}[\mathbf{b}]$ (où, là encore,
+  $\mathbf{a}$ satisfait $!A$ si une assignation $s$ quelconque
+  telle que $s(x_i) = a_i$ satisfait $!A$).
+  De plus, si $\Lang{L}$ est fini, la réciproque est aussi vraie.
 \end{thm}
 
 \begin{proof}

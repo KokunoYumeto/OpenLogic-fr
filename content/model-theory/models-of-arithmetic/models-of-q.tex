@@ -22,11 +22,11 @@ Une théorie plus faible est plus facile à satisfaire :
 elle a davantage de modèles. Par exemple, $\Th{Q}$
 possède des modèles qui rendent faux
 $\lforall[x][\lforall[y][\eq[(x + y)][(y+x)]]]$,
-mais ceux-ci ne peuvent
-être des modèles de~$\Th{TA}$, ni d'ailleurs
+mais ceux-ci ne peuvent pas
+être aussi des modèles de~$\Th{TA}$, ni d'ailleurs
 de~$\Th{PA}$. Les modèles de~$\Th{Q}$ sont
-aussi assez simples pour que nous puissions
-en donner des descriptions explicites.
+aussi relativement simples : nous pouvons
+les décrire explicitement.
 \end{explain}
 
 \begin{ex}
@@ -58,7 +58,7 @@ suivantes :
 \end{align*}
 Pour montrer que $\Sat{K}{\Th{Q}}$, il faut
 vérifier que tous les axiomes de~$\Th{Q}$ sont
-vrais dans~$\Struct{K}$. Écrivons
+vrais dans~$\Struct{K}$. Pour plus de commodité, écrivons
 $x^\nssucc$ pour $\Assign{\prime}{K}(x)$,
 le « successeur » de~$x$ dans~$\Struct{K}$;
 $x\nsplus y$ pour $\Assign{+}{K}(x,y)$,
@@ -97,10 +97,10 @@ Pour $n$, $m \in \Nat$, on a $n\nsless m$
 si et seulement si $n<m$; de plus,
 $x\nsless a$ pour tout $x\in\Domain{K}$.
 
-L'axiome
+On a
 $\Sat{K}{\lforall[x][\lforall[y][
 (\eq[x'][y']\lif\eq[x][y])]]}$
-est satisfait, car $\nssucc$ est !!{injective}.
+car $\nssucc$ est !!{injective}.
 De même,
 $\Sat{K}{\lforall[x][\eq/[\Obj 0][x']]}$,
 car $0$ n'est le $\nssucc$-successeur d'aucun
@@ -113,10 +113,10 @@ et $a=a^\nssucc$.
 On a aussi
 $\Sat{K}{\lforall[x][\eq[(x+\Obj 0)][x]]}$,
 puisque $n\nsplus 0=n+0=n$ et
-$a\nsplus 0=a$ par définition de~$\nsplus$. Pour l'axiome
+$a\nsplus 0=a$ par définition de~$\nsplus$.
 $\Sat{K}{\lforall[x][\lforall[y][
-\eq[(x+y')][(x+y)']]]}$, distinguons les cas.
-Si $n$, $m$ sont tous deux standards, alors
+\eq[(x+y')][(x+y)']]]}$ est un peu plus délicat.
+Si $n$, $m$ sont tous deux standards, nous avons :
 \begin{align*}
 (n\nsplus m^\nssucc)
   &=(n+(m+1))=(n+m)+1
@@ -138,17 +138,17 @@ Si $n$, $m$ sont tous deux standards, alors
   &=(a\nsplus a)=a=a^\nssucc
    =(a\nsplus a)^\nssucc.
 \end{align*}
-Ces distinctions sont même plus détaillées
-que nécessaire : comme $a\nsplus z=a$
-pour tout~$z$, on peut conclure directement
+Ceci est bien sûr un peu plus détaillé
+que nécessaire. Par exemple, comme $a\nsplus z=a$
+quel que soit~$z$, on peut conclure immédiatement
 que $a\nsplus a^\nssucc=a$. On vérifie
 les autres axiomes de la même manière.
 
 Ainsi, $\Struct{K}$ est un modèle de~$\Th{Q}$.
-Son « addition » $\nsplus$ est même commutative.
-Il existe pourtant des !!{sentence}s vrais
+Son « addition » $\nsplus$ est aussi commutative.
+Il existe pourtant d'autres !!{sentence}s vrais
 dans~$\Struct{N}$ et faux dans~$\Struct{K}$,
-et inversement. En particulier,
+et inversement. Par exemple,
 $a\nsless a$, donc
 $\Sat{K}{\lexists[x][x<x]}$ et
 $\Sat/{K}{\lforall[x][\lnot x<x]}$.
@@ -170,19 +170,18 @@ satisfait les axiomes restants de~$\Th{Q}$ :
     (x<y\liff\lexists[z][\eq[(z'+x)][y]])]]
     \tag{$!Q_8$}.
 \end{align*}
-Trouver un !!{sentence} ne faisant intervenir,
-parmi les symboles non logiques, que~$\prime$,
+Trouver un !!{sentence} ne faisant intervenir que~$\prime$,
 qui soit vrai dans~$\Struct{N}$ mais faux
 dans~$\Struct{K}$.
 \end{prob}
 
 \begin{ex}
 \ollabel{ex:model-L-of-Q}
-Considérons maintenant la !!{structure}~$\Struct{L}$
+Considérons la !!{structure}~$\Struct{L}$
 de domaine $\Domain{L}=\Nat\cup\{a,b\}$
-et les interprétations
-$\Assign{\prime}{L}=\nssucc$ et
-$\Assign{+}{L}=\nsplus$ sont données par
+et d'interprétations
+$\Assign{\prime}{L}=\nssucc$,
+$\Assign{+}{L}=\nsplus$ données par
 \[
 \begin{array}{c|c}
   x & x^\nssucc \\
@@ -207,11 +206,10 @@ y figure. Les axiomes $!Q_1$--$!Q_3$
 sont donc vrais dans~$\Struct{L}$.
 Comme $x\nsplus 0=x$ pour tout~$x$,
 $!Q_4$ l'est également.
-
 Pour $!Q_5$, comparons
 $x\nsplus y^\nssucc$ et
 $(x\nsplus y)^\nssucc$.
-Ils sont égaux si $x$ et $y$ sont
+Ils sont égaux si $x$ et $y$ sont tous deux
 standards, puisque alors $\nssucc$ et $\nsplus$
 coïncident avec $\prime$ et $+$. Si $x$ est
 non standard et $y$ standard,
@@ -274,7 +272,7 @@ $b^\nssucc=a$ ?
 Nous avons construit explicitement des
 modèles de~$\Th{Q}$ où les !!{element}s
 non standards se trouvent « au-delà »
-des éléments standards. Les axiomes
+des éléments standards. En fait, les axiomes
 l'imposent : un !!{element} non standard~$x$
 ne peut être ${} \nsless 0$,
 car $\Th{Q}\Proves
@@ -286,7 +284,7 @@ $\Th{Q}\Proves
 (\eq[x][\num{0}]\lor\eq[x][\num{1}]
 \lor\dots\lor\eq[x][\num{n}]))]$
 (\olref[inc][req][min]{lem:less-nsucc}),
-nous ne pouvons donc pas avoir $a \nsless n$
+nous ne pouvons donc avoir $a \nsless n$
 pour aucun~$n>0$.
 \end{explain}
 

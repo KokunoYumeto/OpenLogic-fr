@@ -13,7 +13,7 @@
 On peut représenter visuellement une machine de
 Turing par un \emph{diagramme d'états}. Celui-ci
 est formé de nœuds reliés par des flèches.
-Chaque nœud représente un état de la machine;
+Sans surprise, chaque nœud représente un état de la machine;
 chaque flèche, une instruction exécutable à partir
 de cet état. Le détail de l'instruction figure
 au-dessus ou au-dessous de la flèche correspondante.
@@ -45,9 +45,9 @@ $\tuple{q_1,\TMstroke,\TMright}$.
 \begin{ex}
 \emph{Machine paire} : la machine de Turing suivante
 s'arrête si et seulement si le ruban porte un nombre
-pair de symboles $\TMstroke$, à condition que tous les
+pair de symboles $\TMstroke$ (en supposant que tous les
 $\TMstroke$ précèdent le premier $\TMblank$ du
-ruban.
+ruban).
 \[
 \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
                     semithick]
@@ -107,8 +107,8 @@ et la machine passe dans l'état~$q_1$.
 \[
 \TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
 \]
-Comme la tête lit maintenant un~$\TMstroke$
-dans l'état~$q_1$, elle suit l'instruction
+Comme la machine est maintenant dans l'état~$q_1$ et lit un~$\TMstroke$,
+nous devons « suivre » l'instruction
 $\delta(q_1,\TMstroke)=\tuple{q_0,
   \TMstroke,\TMright}$. On obtient :
 \[
@@ -124,13 +124,13 @@ configurations suivantes :
 \TMendtape \TMstroke \TMstroke \TMstroke \TMstroke \TMblank_0 \ldots
 \]
 La machine lit alors un~$\TMblank$ dans
-l'état~$q_0$. Le diagramme ne prévoit aucune
-instruction pour cette situation : la machine
+l'état~$q_0$. D'après le diagramme de transition, on voit aisément qu'aucune
+instruction n'est à exécuter : la machine
 s'est arrêtée, et l'entrée est donc acceptée.
 
 Partons maintenant d'une entrée de trois symboles
-$\TMstroke$. Les premières instructions sont les
-mêmes; seul le contenu du ruban change :
+$\TMstroke$. Les premières configurations sont semblables, car les mêmes
+instructions sont exécutées; seul le contenu du ruban diffère légèrement :
 \[
 \TMendtape \TMstroke_0 \TMstroke \TMstroke \TMblank \ldots
 \]
@@ -156,13 +156,13 @@ ne s'arrête jamais et n'accepte donc pas l'entrée.
 \end{explain}
 
 \begin{explain}
-Toutes les machines ne s'arrêtent pas. Si une
-machine s'arrête quand aucune instruction n'est
-applicable, on peut construire une machine qui
+Il est important de remarquer que toutes les machines ne s'arrêtent pas. Si
+s'arrêter signifie qu'une machine n'a plus d'instruction à exécuter,
+on peut construire une machine qui
 ne s'arrête jamais en prévoyant, dans chaque état,
-une flèche pour chaque symbole. Pour que la machine
-paire fonctionne indéfiniment même sur une entrée
-paire, il suffit d'ajouter une instruction pour
+une flèche pour chaque symbole. On peut modifier la machine
+paire pour qu'elle fonctionne indéfiniment en lui
+ajoutant une instruction pour
 la lecture de $\TMblank$ dans l'état~$q_0$.
 \end{explain}
 
@@ -192,11 +192,12 @@ l'axe des~$x$ et l'ensemble des états de la machine
 sur l'axe des~$y$. À l'intersection d'un état et d'un
 symbole, la case donne le reste de l'instruction :
 nouvel état, nouveau symbole et sens du déplacement.
-La table permet de repérer aisément les situations
-où la machine s'arrête : toute case vide marque
-une absence d'instruction. Ces points d'arrêt ne
-sont pas toujours aussi visibles dans un diagramme
-d'états ou une liste d'instructions.
+Les tables de machine permettent de déterminer aisément dans quel état,
+et pour quel symbole, la machine s'arrête. Partout où la table présente
+une case vide, la machine peut s'arrêter. Contrairement aux diagrammes
+d'états et aux listes d'instructions, où les points d'arrêt de la machine ne sont
+pas toujours immédiatement visibles, on repère rapidement tous les points d'arrêt
+en cherchant les cases vides de la table.
 \end{explain}
 
 \begin{ex}
@@ -295,8 +296,8 @@ et de $B$ contenant autant de $A$ que de $B$
 tous les $B$. Elle doit rejeter, c'est-à-dire
 ne pas s'arrêter sur, les chaînes où le nombre de $A$
 diffère du nombre de~$B$ ou où les $A$ ne précèdent pas tous les~$B$.
-Par exemple, elle doit accepter $AABB$ et $AAABBB$,
-mais rejeter $AAB$ et $AABBAABB$.
+(Par exemple, elle doit accepter $AABB$ et $AAABBB$,
+mais rejeter $AAB$ et $AABBAABB$.)
 \end{prob}
 
 \begin{prob}
@@ -304,8 +305,8 @@ Concevez une machine de Turing d'alphabet
 $\{\TMendtape,\TMblank,A,B\}$ qui prend pour
 entrée une chaîne quelconque~$\alpha$ de $A$
 et de $B$, et la duplique pour produire
-$\alpha\alpha$. Par exemple, l'entrée $ABBA$
-doit produire $ABBAABBA$.
+$\alpha\alpha$. (Par exemple, l'entrée $ABBA$
+doit produire $ABBAABBA$.)
 \end{prob}
 
 \begin{prob}
@@ -323,8 +324,8 @@ et tourner indéfiniment sinon.
 d'alphabet $\{\TMendtape,\TMblank,A,B\}$ qui
 réordonne une suite finie de $A$ et de $B$ de
 façon que tous les $A$ soient à gauche de tous
-les~$B$. Par exemple, $BABAA$ doit devenir
-$AAABB$, et $ABBABB$ doit devenir $AABBBB$.
+les~$B$. (Par exemple, $BABAA$ doit devenir
+$AAABB$, et $ABBABB$ doit devenir $AABBBB$.)
 \end{prob}
 
 \end{document}

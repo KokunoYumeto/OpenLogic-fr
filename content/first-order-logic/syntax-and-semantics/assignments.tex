@@ -13,16 +13,16 @@
 \begin{explain}
 Une assignation de !!{variable}s~$s$ donne une valeur à
 \emph{chaque} variable, alors qu'il y en a une infinité. Cette
-exigence n'est pas indispensable; nous l'adoptons parce qu'elle
+exigence n'est bien sûr pas indispensable; nous l'adoptons simplement parce qu'elle
 simplifie considérablement les choses. La valeur d'un terme~$t$
 ne dépend que des valeurs attribuées par~$s$ aux !!{variable}s de~$t$;
 de même, la satisfaction d'!!a{formula}~$!A$ dans !!a{structure}
 relativement à~$s$ ne dépend que des !!{variable}s libres de~$!A$.
-Les deux propositions suivantes expriment ces faits avec précision :
-deux assignations qui coïncident sur toutes les variables de~$t$
-donnent la même valeur ; si elles coïncident sur toutes les
-variables libres de~$!A$, $!A$ est satisfaite relativement
-à l'une si et seulement si elle l'est relativement à l'autre.
+C'est le contenu des deux propositions suivantes. Pour préciser l'idée
+de « dépendre de », nous montrons que deux assignations qui coïncident
+sur toutes les variables de~$t$ donnent la même valeur et que, si
+elles coïncident sur toutes les variables libres de~$!A$, $!A$ est
+satisfaite relativement à l'une si et seulement si elle l'est relativement à l'autre.
 \end{explain}
 
 \begin{prop}\ollabel{prop:valindep}
@@ -214,12 +214,13 @@ Compléter la démonstration de la \olref[fol][syn][ass]{prop:satindep}.
 
 \begin{explain}
 Les !!{sentence}s n'ont aucune variable libre. Deux assignations
-quelconques coïncident donc, trivialement, sur toutes les variables
-libres d'un !!{sentence}. La proposition précédente montre ainsi que
-la satisfaction d'!!a{sentence} dans une !!{structure} ne dépend
-pas de l'assignation choisie. Nous énonçons ce fait avant de définir
-la satisfaction d'!!a{sentence} dans !!a{structure} sans mentionner
-d'assignation.
+quelconques attribuent donc les mêmes valeurs à toutes les variables
+libres, au nombre de zéro, d'un !!{sentence}. La proposition précédente
+montre ainsi que la satisfaction d'!!a{sentence} dans une !!{structure}
+relativement à une assignation de variables est entièrement indépendante
+de l'assignation. Nous énonçons ce fait, qui justifie la définition de la
+satisfaction d'!!a{sentence} dans !!a{structure} (sans mention d'une
+assignation de variables) qui suit.
 \end{explain}
 
 \begin{cor}

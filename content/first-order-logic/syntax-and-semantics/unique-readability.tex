@@ -20,8 +20,9 @@ interprétations, ce que nous voulons évidemment éviter. Surtout, sans
 cette propriété, la plupart des définitions et des démonstrations qui
 suivent ne seraient pas valables.
 
-Pour le comprendre, voyons ce qui se passerait si nous avions donné
-des règles de formation ne garantissant pas la lecture unique.
+Le meilleur moyen de le faire comprendre est peut-être de voir ce qui
+se passerait si nous avions donné de mauvaises règles de formation
+des !!{formula}s, qui ne garantiraient pas la lecture unique.
 Supposons, par exemple, que nous ayons omis les parenthèses dans la
 règle relative aux connecteurs et autorisé ceci :
 \begin{quote}
@@ -34,7 +35,7 @@ cette dernière construction peut se faire de deux façons :
 \item Prendre $!A$ pour~$!D$ et $!B$ pour~$!D \lif !D$.
 \item Prendre $!A$ pour~$!D \lif !D$ et $!B$ pour~$!D$.
 \end{enumerate}
-La !!{formula}~$!D \lif !D \lif !D$ admet donc deux lectures.
+La !!{formula}~$!D \lif !D \lif !D$ admet donc deux « lectures ».
 Elle est de la forme $!B \lif !C$ avec $!B$ égal à~$!D$ et $!C$
 égal à~$!D \lif !D$ ; mais elle est \emph{aussi} de la forme
 $!B \lif !C$
@@ -47,8 +48,8 @@ de l'occurrence indiquée de~$\lif$. Or, si $!D \lif !D \lif !D$
 correspond à $!B \lif !C$ des deux façons ci-dessus, la première
 occurrence de~$\lif$ est l'!!{main operator} dans un cas, et la
 seconde dans l'autre. Nous voulons pourtant que l'!!{main operator}
-soit une \emph{fonction} de la !!{formula} non atomique : chaque !!{formula} non
-atomique doit posséder exactement une occurrence de son !!{main operator}.
+soit une \emph{fonction} de la !!{formula} : chaque !!{formula} doit
+posséder exactement une occurrence d'!!{main operator}.
 \end{explain}
 
 \begin{lem}
@@ -57,11 +58,12 @@ au nombre de parenthèses fermantes.
 \end{lem}
 
 \begin{proof}
-Nous raisonnons par induction sur la construction de~$!A$. Il faut
-d'abord vérifier la propriété pour toutes les !!{formula}s atomiques
-(cas de base), puis montrer que, si elle vaut pour des !!{formula}s
-données, elle vaut aussi pour celles que l'on construit à partir
-d'elles (étape d'induction).
+Nous raisonnons par induction sur la construction de~$!A$. Cela
+demande deux choses. (a) Il faut d'abord démontrer que toutes les
+!!{formula}s atomiques ont la propriété en question (la base de
+l'induction). (b) Il faut ensuite démontrer que, lorsque nous
+construisons de nouvelles !!{formula}s à partir de !!{formula}s
+données, les nouvelles ont la propriété pourvu que les anciennes l'aient.
 
 Notons $l(!A)$ le nombre de parenthèses ouvrantes et $r(!A)$ celui
 des parenthèses fermantes dans~$!A$ ; définissons de même $l(t)$ et
@@ -172,7 +174,7 @@ Toute !!{formula} vérifie une et une seule des conditions suivantes.
 \tagitem{prvEx}{$!A$ est de la forme $\lexists[x][!B]$.}{}
 \end{enumerate}
 De plus, dans chaque cas, $!B$, ou bien $!B$ et $!C$, sont déterminées
-de façon unique. Ainsi, il n'existe pas deux paires distinctes $!B$,
+de façon unique. Cela signifie, par exemple, qu'il n'existe pas deux paires distinctes $!B$,
 $!C$ et $!B'$, $!C'$ telles que $!A$ soit à la fois de la forme
 \iftag{prvIf}{$(!B \lif !C)$ et $(!B' \lif !C')$.}{
     \iftag{prvOr}{$(!B \lor !C)$ et $(!B' \lor !C')$.}{
@@ -184,7 +186,7 @@ Les règles de formation imposent à toute !!{formula} non atomique de
 commencer par une parenthèse ouvrante~(, \iftag{prvNot}{$\lnot$,}{}
 ou par un quantificateur. Toute !!{formula} qui commence par l'un des
 symboles suivants est, en revanche, nécessairement atomique :
-!!a{predicate}, !!a{function}, !!a{constant}, !!a{variable}%
+!!a{predicate}, !!a{function}, !!a{constant}%
 \iftag{prvFalse}{, $\lfalse$}{}\iftag{prvTrue}{, $\ltrue$}{}.
 
 Il nous reste donc seulement à montrer que si $!A$ est de la forme
@@ -193,7 +195,7 @@ alors $!B \ident !B'$, $!C \ident !C'$ et $\ast = {\ast'}$.
 
 Supposons donc que $!A \ident (!B \ast !C)$ et
 $!A \ident (!B' \mathbin{\ast'} !C')$. Soit $!B \ident !B'$, soit
-ce n'est pas le cas. Dans le premier cas, $\ast = {\ast'}$ et
+ce n'est pas le cas. Dans le premier cas, il est clair que $\ast = {\ast'}$ et
 $!C \ident !C'$ : ce sont alors des sous-chaînes de~$!A$ qui
 commencent au même endroit et ont la même longueur. Dans le second
 cas, $!B \not\ident !B'$. Puisque $!B$ et $!B'$ sont des sous-chaînes

@@ -10,30 +10,30 @@
 
 \olsection{Termes de preuve}
 
-Dans \Log{N1i}, nous étiquetons les hypothèses par des variables,
-par exemple $!A^x$, pour indiquer leur décharge.
-Dans \Log{N2i}, le contexte~$\Gamma$ à gauche de chaque
-séquent $\Gamma \Sequent !A$ est un ensemble compatible de couples
-variable--formule. Chaque séquent d'une preuve indique donc
-la formule déjà prouvée, $!A$, et les hypothèses ouvertes
-à ce stade, $\Gamma$.
-Ajoutons à chaque séquent une information sur la manière
-dont $!A$ a été prouvée. Nous obtenons un système
-\emph{étiqueté par des termes}, \Log{tN2i}, dont les séquents
-ont la forme $\Gamma \Sequent N : !A$.
-Comme auparavant, $\Gamma$ est un ensemble de couples
-$x: !B$, et $!A$ est la formule que la sous-preuve
-achevée par ce séquent établit à partir des hypothèses
-de~$\Gamma$. Le terme $N$ encode cette sous-preuve.
+Dans \Log{N1i}, nous étiquetons les hypothèses par des variables
+(par exemple $!A^x$), qui servent d'étiquettes de décharge.
+Dans \Log{N2i}, tout séquent $\Gamma \Sequent !A$ a, dans le contexte~$\Gamma$
+à gauche, une liste de couples variable--!!{formula}. Ainsi, dans \Log{N2i},
+tout séquent d'!!a{proof} porte non seulement l'information de ce que la
+!!{proof} a démontré jusque-là (à savoir $!A$), mais aussi celle des
+hypothèses ouvertes à chaque étape (à savoir $\Gamma$). Et si nous incluions
+aussi dans chaque séquent l'information sur la \emph{manière} dont $!A$ a été
+démontrée ? Pour cela, nous pouvons définir un système \emph{étiqueté par des
+termes}, \Log{tN2i}, dont les séquents ont la forme $\Gamma \Sequent N : !A$.
+$\Gamma$~et $!A$ sont comme auparavant : un ensemble de couples de la forme
+$x: !B$, et la !!{formula} dont la sous-!!{proof} qui se termine par ce séquent
+a montré qu'elle suit des hypothèses de~$\Gamma$.
+$N$~sera un certain terme qui encode la !!{proof} se terminant par
+ce séquent.
 
 Les termes attribués aux séquents sont construits à partir
 des variables $x$, $y$, \dots, à l'aide de symboles de fonction
-qui encodent les inférences effectuées.
+qui encodent les inférences effectuées jusque-là.
 Chaque règle d'inférence reçoit son propre symbole.
-Ceux associés aux règles d'introduction sont des
-« constructeurs » ; ceux associés aux règles d'élimination,
-des « destructeurs ». Le nombre d'arguments d'un symbole
-correspond au nombre de prémisses de la règle.
+Ceux qui correspondent aux règles d'!!{introduction} sont appelés
+« constructeurs », et ceux qui correspondent aux règles d'!!{elimination},
+« destructeurs ». Chaque symbole de fonction prend autant d'arguments
+que la règle a de prémisses.
 Ainsi, pour \Intro{\land} et \Elim{\land}[1], on pourrait
 employer respectivement $c^\land$, d'arité deux,
 et $d^\land_1$, d'arité un.
@@ -50,18 +50,18 @@ Les règles correspondantes de \Log{tN2i} seraient :
 \UnaryInf$\Gamma \fCenter d^\land_1(N) : !A$
 \DisplayProof
 \]
-Lorsqu'une règle décharge une hypothèse, le terme de preuve
-doit également l'indiquer : une formule étiquetée~$x:!A$
-figure dans une prémisse mais n'est plus une hypothèse
-ouverte dans la conclusion. Les symboles associés à ces
-règles \emph{lient} les variables correspondantes.
-Par exemple, \Intro{\lif} passe de
-$x:!A, \Gamma \Sequent !B$ à $\Gamma \Sequent !A \lif !B$.
-Le constructeur $c^{\lif}$ prend un argument et indique
-que la variable $x$ devient liée : c'est ainsi que le terme
-encode la décharge de l'hypothèse étiquetée par~$x$.
-Si le terme de preuve de la prémisse est~$N$, celui de
-la conclusion peut s'écrire $c^{\lif}([x]N)$ :
+Si une règle d'inférence décharge une hypothèse, c'est-à-dire si la règle a
+une prémisse qui indique une !!{formula} étiquetée~$x:!A$ dans une prémisse
+qui n'est pas dans le contexte de la conclusion, nous devons l'indiquer
+aussi dans le terme de preuve. Les symboles de fonction associés à de telles
+règles \emph{lient} les variables correspondantes. Par exemple, la règle
+\Intro{\lif} va de la prémisse $x:!A, \Gamma \Sequent !B$ à
+$\Gamma \Sequent !A \lif !B$. Le constructeur $c^{\lif}$ prend un
+argument, mais doit aussi indiquer que la variable $x$ devient liée.
+C'est la manière dont le terme de preuve exprime que l'hypothèse
+d'étiquette~$x$ a été déchargée. Par exemple, si le terme de preuve de la
+prémisse est~$N$, nous pourrions écrire le terme de preuve de la conclusion
+$c^{\lif}([x]N)$, et la règle ainsi :
 \[
 \Axiom$x:!A, \Gamma \fCenter N: !B$
 \RightLabel{\Intro{\lif}}
@@ -69,13 +69,13 @@ la conclusion peut s'écrire $c^{\lif}([x]N)$ :
 \DisplayProof
 \]
 
-Pour reconstruire toute la preuve, certaines annotations
-supplémentaires sont nécessaires. Lorsque les formules
-des prémisses ne déterminent pas entièrement celle de
-la conclusion, il faut enregistrer l'information manquante
-dans le terme. C'est le cas de \Intro{\lif}, pour laquelle
-nous écrivons $c^{\lif}([x:!A]N)$.
-C'est aussi le cas de \Intro{\lor} et de~\FalseInt :
+Pour pouvoir reconstruire entièrement !!a{proof}, nous avons besoin
+d'informations supplémentaires. Si les !!{formula}s des prémisses d'une règle
+ne déterminent pas entièrement la !!{formula} de la conclusion, nous devons
+ajouter cette information au terme. C'est le cas de \Intro{\lif}, et
+nous écrirons donc $c^{\lif}([x:!A]N)$. C'est aussi le cas de \Intro{\lor}
+et de~\FalseInt, et nous utilisons donc des symboles de fonction qui portent
+cette information, par exemple :
 \[
 \Axiom$\Gamma \fCenter N:!A$
 \RightLabel{\Intro{\lor}[1]}
@@ -92,11 +92,11 @@ On peut ainsi définir une présentation séquentielle de
 la déduction naturelle dont tous les séquents ont la forme
 $\Gamma \Sequent N : !A$, où $N$ est un \emph{terme de preuve}.
 
-Ces termes sont étroitement liés aux termes du
-\emph{lambda-calcul typé}. Pour faire apparaître ce lien,
-nous utiliserons les notations usuelles du lambda-calcul
-plutôt que les symboles génériques précédents.
-Nous écrirons $\lambd[\typeof{x}{!A}][N]$ à la place de
+Il s'avère qu'il existe un lien étroit entre de tels termes de preuve
+et les termes de ce qu'on appelle le \emph{lambda-calcul typé}. Pour respecter
+ce lien, nous utiliserons les symboles employés dans la littérature sur le
+lambda-calcul plutôt que les symboles génériques de constructeur et de destructeur
+ci-dessus. Par exemple, nous écrivons $\lambd[\typeof{x}{!A}][N]$ à la place de
 $c^{\lif}([x:!A]N)$, $(NM)$ à la place de $d^{\lif}(N,M)$,
 $\pair{N}{M}$ à la place de $c^\land(N,M)$, et $\proj{i}{N}$
 à la place de~$d^\land_i(N)$.
@@ -106,15 +106,15 @@ Les termes de preuve sont engendrés inductivement par
 les règles suivantes :
 \begin{enumerate}
 \item Toute variable $x$ est un terme de preuve (axiomes).
-\item Si $x$ est une variable, $!A$ une formule et $N$
+\item Si $x$ est une variable, $!A$ une !!{formula} et $N$
   un terme de preuve, alors $\lambd[\typeof{x}{!A}][N]$
-  est un terme de preuve~(\Intro\lif).
+  est aussi un terme de preuve~(\Intro\lif).
 \item Si $N$ et $M$ sont des termes de preuve, alors $(NM)$
-  est un terme de preuve~(\Elim\lif).
+  est aussi un terme de preuve~(\Elim\lif).
 \item Si $N$ et $M$ sont des termes de preuve, alors
   $\pair{N}{M}$ est un terme de preuve~(\Intro\land).
 \item Si $N$ est un terme de preuve, alors $\proj{i}{N}$
-  est un terme de preuve, pour $i$ égal à $1$ ou à~$2$
+  est aussi un terme de preuve, pour $i$ égal à $1$ ou à~$2$
   ~(\Elim\land[i]).
 \item Si $N$ est un terme de preuve et $!A$ une formule,
   alors $\inj[!A]{i}{!M}$ est un terme de preuve,
@@ -123,7 +123,7 @@ les règles suivantes :
   et $x_1$, $x_2$ des variables, alors
   $\dcase{M}{x_1}{N_1}{x_2}{N_2}$ est un terme de preuve
   ~(\Elim\lor).
-\item Si $N$ est un terme de preuve et $!A$ une formule,
+\item Si $N$ est un terme de preuve et $!A$ une !!{formula},
   alors $\abort{!A}{N}$ est un terme de preuve~(\FalseInt).
 \end{enumerate}
 \end{defn}
@@ -131,7 +131,7 @@ les règles suivantes :
 Tout terme de preuve ainsi construit n'encode pas
 nécessairement une preuve correcte.
 Par exemple, $\pair{N}{M}$ encode une preuve dont la
-dernière inférence est \Intro{\land}, et dont la formule
+dernière inférence est \Intro{\land}, et dont la !!{formula}
 finale est donc une conjonction $!A \land !B$.
 Elle ne peut pas servir de prémisse majeure à \Elim{\lif}.
 Le terme $(\pair{N}{M}P)$ ne peut donc pas être le terme

@@ -32,10 +32,9 @@ Nous utiliserons désormais cette méthode.
   \begin{align*}
     \fn{exp}(x, 0) & = 1\\
     \fn{exp}(x, y+1) & = \Mult(x, \fn{exp}(x,y)).
-    \intertext{À strictement parler, cette écriture ne donne pas
-      encore une définition à partir de fonctions dont on sait
-      qu'elles sont récursives primitives. Sous la forme requise,
-      elle devient :}
+    \intertext{À strictement parler, ce n'est pas une définition
+      récursive à partir de fonctions récursives primitives.
+      Officiellement, cependant, on a :}
     \fn{exp}(x, 0) & = f(x)\\
     \fn{exp}(x, y+1) & = g(x, y, \fn{exp}(x,y)).
     \intertext{où}
@@ -63,11 +62,12 @@ Nous utiliserons désormais cette méthode.
    \fn{pred}(0) & = 0 \text{ et}\\
    \fn{pred}(y+1) & = y.
  \end{align*}
- Ces équations ressemblent à une définition par récurrence
- primitive, mais le schéma formel exige au moins un argument
- supplémentaire~$x$. Il est également inhabituel que la
- définition de $\fn{pred}(y+1)$ n'utilise pas la valeur
- précédente~$\fn{pred}(y)$. Définissons d'abord
+ Ces équations constituent presque une définition par récurrence
+ primitive. À strictement parler, elles n'entrent pas dans le schéma
+ de la définition par récurrence primitive, puisque ce schéma exige au
+ moins un argument supplémentaire~$x$. Elles sont aussi inhabituelles
+ en ce que la définition de $\fn{pred}(y+1)$ n'utilise pas réellement
+ $\fn{pred}(y)$. Mais on peut d'abord définir
  $\fn{pred}'(x,y)$ par
  \begin{align*}
    \fn{pred}'(x, 0) & = \Zero(x) = 0,\\
@@ -97,8 +97,8 @@ Nous utiliserons désormais cette méthode.
       \Succ(\Proj{3}{1}(x,y,z)))$, puis posons}
     \fn{fac}(y) & = h(\Proj{1}{0}(y), \Proj{1}{0}(y)) = h(y,y).
   \end{align*}
-  Dans la suite, nous omettrons parfois ces développements
-  formels en compositions et en récurrences primitives.
+  Dorénavant, nous serons un peu plus laxistes et ne donnerons pas
+  les définitions officielles par composition et récurrence primitive.
 \end{proof}
 
 \begin{prop}

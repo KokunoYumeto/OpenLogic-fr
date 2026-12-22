@@ -9,7 +9,7 @@
 \olfileid[fr]{cmp}{thy}{clo}
 \olsection[Réunion et intersection d'ensembles effectivement énumérables]{Stabilité des ensembles effectivement énumérables par réunion et intersection}
 
-Le théorème suivant donne deux propriétés de
+Le théorème suivant donne quelques propriétés de
 stabilité des ensembles effectivement énumérables.
 
 \begin{thm}
@@ -19,8 +19,8 @@ $A\cap B$ et $A\cup B$ le sont aussi.
 
 \begin{proof}
 Le \olref[eqc]{thm:ce-equiv} permet d'utiliser
-diverses caractérisations de ces ensembles.
-Nous allons donner plusieurs démonstrations.
+diverses caractérisations de ces ensembles. À titre
+d'illustration, nous allons donner plusieurs démonstrations différentes.
 
 Pour la première preuve, supposons que $A$ soit
 énuméré par une fonction calculable~$f$ et que $B$
@@ -52,8 +52,8 @@ g((x-1)/2) & \text{si $x$ est impair.}
 La fonction $k$ énumère $A\cup B$ ; l'idée est que $k$
 alterne simplement entre les énumérations fournies par $f$ et~$g$. Pour
 $A\cap B$, la construction est plus délicate.
-Si $A\cap B$ est vide, il est effectivement
-énumérable par définition. Sinon, soit $c$ un élément
+Si $A\cap B$ est vide, il est trivialement effectivement
+énumérable. Sinon, soit $c$ un élément
 quelconque de $A\cap B$, et définissons $l$ par
 \[
 l(x) = \begin{cases}
@@ -61,9 +61,9 @@ f((x)_0) & \text{si $f((x)_0) = g((x)_1)$} \\
 c & \text{sinon.}
 \end{cases}
 \]
-La fonction $l$ parcourt les paires de valeurs
-produites par $f$ et~$g$, et renvoie chaque valeur
-commune; en l'absence de coïncidence, elle renvoie~$c$.
+En termes de calcul, $l$ parcourt les paires d'éléments
+des énumérations de $f$ et~$g$, et renvoie chaque coïncidence
+trouvée ; sinon, elle se contente de temporiser en renvoyant~$c$.
 
 Pour la dernière preuve, supposons que $A$ soit
 le \emph{domaine} de la fonction partielle
@@ -79,8 +79,8 @@ est l'ensemble des entrées où les
 deux procédures s'arrêtent.
 \end{explain}
 
-Exprimer $A\cup B$ comme domaine d'une fonction
-calculable partielle exige de simuler $m$ et~$n$
+Exprimer $A\cup B$ comme ensemble de valeurs d'arrêt est plus
+difficile, car il faut simuler $m$ et~$n$
 en parallèle. Soient $d$ et~$e$ des indices de
 $m$ et~$n$, respectivement, donc
 $m = \cfind{d}$ et $n = \cfind{e}$.
@@ -89,9 +89,9 @@ Alors $A\cup B$ est le domaine de la fonction
 p(x) = \umin{y}{(T(d,x,y) \lor T(e,x,y))}.
 \]
 \begin{explain}
-Sur l'entrée~$x$, la fonction $p$ cherche un
-calcul qui s'arrête pour $m$ ou pour~$n$, et
-est définie si elle en trouve un.
+En termes de calcul, sur l'entrée~$x$, $p$ cherche un
+calcul qui s'arrête pour $m$ ou un calcul qui s'arrête pour~$n$,
+et s'arrête si elle en trouve un.
 \end{explain}
 \end{proof}
 

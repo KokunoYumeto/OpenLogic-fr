@@ -30,12 +30,12 @@ des 45 fonctions et relations énumérées dans son
 article. La quarante-cinquième, $x B y$, est
 précisément $\Prf[\Th{T}](x,y)$ pour ce choix de
 $\Th{T}$. Rappelons que là où Gödel écrivait
-« récursif », nous dirions aujourd'hui « récursif
+« récursif » dans son article, nous dirions aujourd'hui « récursif
 primitif ».
 
 La relation $\Prf[\Th{T}](x,y)$ étant calculable,
 elle est représentable dans~$\Th{T}$. Notons
-$\OPrf[\Th{T}](x,y)$ une !!{formula} qui la
+$\OPrf[\Th{T}](x,y)$ la !!{formula} qui la
 représente. Soit $\OProv[\Th{T}](y)$ la !!{formula}
 $\lexists[x][\OPrf[\Th{T}](x,y)]$.
 Cette !!{formula} décrit la quarante-sixième
@@ -52,14 +52,14 @@ $\Prf[\Th{T}](x,y)$ est décidable; une
 !!{formula}~$\OPrf[\Th{T}](x,y)$ la représente
 donc dans~$\Th{Q}$. Gardons la notation
 $\OProv[\Th{T}](y)$ ci-dessus. Le lemme du point
-fixe fournit un !!{sentence}~$!G_\Th{T}$ tel
-que $\Th{Q}$, donc aussi $\Th{T}$, démontre
+fixe fournit une formule~$!G_\Th{T}$ telle
+que $\Th{Q}$ (et donc aussi $\Th{T}$) !!{derive}s
 \begin{equation}
 \ollabel{eqn:qpf}
 !G_\Th{T}\liff\lnot\OProv[\Th{T}](\gn{!G_\Th{T}}).
 \end{equation}
-L'!!{sentence}~$!G_\Th{T}$ affirme donc, en
-substance : « $!G_\Th{T}$ n'est pas démontrable
+Notons que $!G_\Th{T}$ affirme, en
+substance : « $!G_\Th{T}$ n'est pas !!{derivable}
 dans~$\Th{T}$ ».
 
 \begin{lem}
@@ -70,39 +70,39 @@ $\Th{T}\Proves/ !G_\Th{T}$.
 \end{lem}
 
 \begin{proof}
-Supposons que $\Th{T}$ démontre $!G_\Th{T}$.
-Il existe alors effectivement une !!{derivation}
-de cet !!{sentence}; pour un certain entier~$m$,
+Supposons que $\Th{T}$ !!{derive}s $!G_\Th{T}$.
+Il \emph{existe} alors !!a{derivation},
+et donc, pour un certain nombre~$m$,
 la relation
 $\Prf[\Th{T}](m,\Gn{!G_\Th{T}})$ est vraie.
-Par représentation, $\Th{Q}$ démontre
+Mais alors $\Th{Q}$ !!{derive}s l'énoncé
 $\OPrf[\Th{T}](\num m,\gn{!G_\Th{T}})$.
-Donc $\Th{Q}$ démontre
+Donc $\Th{Q}$ !!{derive}s
 $\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$,
-c'est-à-dire
+qui est, par définition,
 $\OProv[\Th{T}](\gn{!G_\Th{T}})$.
-L'équivalence ci-dessus (\olref{eqn:qpf}) permet
-alors à $\Th{Q}$ de démontrer $\lnot !G_\Th{T}$,
-et puisque $\Th{T}$ étend $\Th{Q}$, $\Th{T}$ le démontre aussi.
-Si $\Th{T}$ démontrait $!G_\Th{T}$, elle
-démontrerait donc aussi $\lnot !G_\Th{T}$, en contradiction
-avec sa cohérence.
+D'après l'\olref{eqn:qpf}, $\Th{Q}$
+!!{derive}s $\lnot !G_\Th{T}$,
+et puisque $\Th{T}$ étend $\Th{Q}$, $\Th{T}$ le !!{derive}s aussi.
+Nous avons montré que si $\Th{T}$ !!{derive}s $!G_\Th{T}$, elle
+!!{derive}s aussi $\lnot !G_\Th{T}$, et serait donc
+incohérente.
 \end{proof}
 
 \begin{defn}
 \ollabel{thm:oconsis-q}
 Une théorie~$\Th{T}$ est \emph{$\omega$-cohérente}
 si, pour tout !!{sentence} de la forme
-$\lexists[x][!A(x)]$, lorsque $\Th{T}$ démontre
+$\lexists[x][!A(x)]$, lorsque $\Th{T}$ !!{derive}s
 $\lnot !A(\num 0)$, $\lnot !A(\num 1)$,
 $\lnot !A(\num 2)$, \dots, $\Th{T}$ ne démontre pas
 $\lexists[x][!A(x)]$.
 \end{defn}
 
-Toute théorie $\omega$-cohérente est cohérente.
-En effet, si $\Th{T}$ est incohérente, alors
+Notons que toute théorie $\omega$-cohérente est aussi cohérente.
+Cela découle simplement du fait que si $\Th{T}$ est incohérente, alors
 $\Th{T} \Proves !A$ pour tout~$!A$. En particulier, si $\Th{T}$ est
-incohérente, elle démontre, pour chaque~$n$,
+incohérente, elle !!{derive}s, pour chaque~$n$,
 $\lnot !A(\num n)$, ainsi que
 $\lexists[x][!A(x)]$. Ainsi, si $\Th{T}$ est incohérente, elle est
 $\omega$-incohérente. Par contraposition, si $\Th{T}$ est
@@ -116,23 +116,23 @@ $\Th{T}\Proves/\lnot !G_\Th{T}$.
 \end{lem}
 
 \begin{proof}
-Montrons que, si $\Th{T}$ démontre
+Montrons que, si $\Th{T}$ !!{derive}s
 $\lnot !G_\Th{T}$, elle est $\omega$-incohérente.
-Supposons que $\Th{T}$ démontre $\lnot !G_\Th{T}$.
+Supposons que $\Th{T}$ !!{derive}s $\lnot !G_\Th{T}$.
 Si $\Th{T}$ est incohérente, elle est $\omega$-incohérente et le résultat est
-immédiat. Sinon, $\Th{T}$ est cohérente; le lemme
-précédent (\olref{lem:cons-G-unprov}) montre
-qu'elle ne démontre pas $!G_\Th{T}$.
-Il n'existe donc aucune !!{derivation} de
-$!G_\Th{T}$ dans~$\Th{T}$. Par la clause
-négative de représentation, $\Th{Q}$ démontre
+immédiat. Sinon, $\Th{T}$ est cohérente, donc elle ne
+!!{derive}s pas $!G_\Th{T}$ d'après le
+\olref{lem:cons-G-unprov}.
+Puisqu'il n'existe aucune !!{derivation} de
+$!G_\Th{T}$ dans~$\Th{T}$, $\Th{Q}$
+!!{derive}s
 \[
 \lnot\OPrf[\Th{T}](\num 0,\gn{!G_\Th{T}}),
 \lnot\OPrf[\Th{T}](\num 1,\gn{!G_\Th{T}}),
 \lnot\OPrf[\Th{T}](\num 2,\gn{!G_\Th{T}}),\dots
 \]
-et $\Th{T}$ les démontre aussi. D'autre part,
-par l'équivalence ci-dessus (\olref{eqn:qpf}),
+et $\Th{T}$ les !!{derive}s aussi. D'autre part,
+d'après l'\olref{eqn:qpf},
 $\lnot !G_\Th{T}$ équivaut à
 $\lexists[x][\OPrf[\Th{T}](x,\gn{!G_\Th{T}})]$.
 La théorie $\Th{T}$ est donc $\omega$-incohérente.
@@ -156,12 +156,11 @@ complète.
 
 \begin{proof}
 Si $\Th{T}$ est $\omega$-cohérente, elle est
-cohérente. Le premier lemme
-(\olref{lem:cons-G-unprov}) donne donc
-$\Th{T}\Proves/ !G_\Th{T}$. Le second
-(\olref{lem:omega-cons-G-unref}) donne
+cohérente, donc $\Th{T}\Proves/ !G_\Th{T}$ d'après le
+\olref{lem:cons-G-unprov}. D'après le
+\olref{lem:omega-cons-G-unref},
 $\Th{T}\Proves/\lnot !G_\Th{T}$.
-Cela signifie que $\Th{T}$ est incomplète, car elle ne démontre
+Cela signifie que $\Th{T}$ est incomplète, car elle ne !!{derive}s
 ni $!G_\Th{T}$ ni $\lnot !G_\Th{T}$.
 \end{proof}
 

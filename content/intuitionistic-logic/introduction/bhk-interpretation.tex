@@ -45,10 +45,10 @@ le sens des connecteurs intuitionnistes.
 \end{enumerate}
 
 \begin{ex}
-Prenons $\lnot \lfalse$. Une construction de cette formule est
+Prenons par exemple $\lnot \lfalse$. Une construction de cette formule est
 une fonction qui, recevant une construction de $\lfalse$, renvoie
-une construction de~$\lfalse$. La fonction identité~$\Id{}$
-convient : si l'on lui donne une construction~$M$ de~$\lfalse$,
+une construction de~$\lfalse$. Évidemment, la fonction identité~$\Id{}$
+est une telle construction : si l'on lui donne une construction~$M$ de~$\lfalse$,
 alors $\Id{}(M) = M$ fournit une construction de~$\lfalse$.
 \end{ex}
 
@@ -56,8 +56,8 @@ De manière générale, $\lnot !A$ signifie : « Une construction
 de $!A$ est impossible ».
 
 \begin{ex}
-Donnons une construction de $!A \lif \lnot \lnot !A$, pour toute
-proposition~$!A$, c'est-à-dire de
+Démontrons $!A \lif \lnot \lnot !A$ pour toute
+proposition~$!A$, c'est-à-dire
 $!A \lif ((!A \lif \lfalse) \lif \lfalse)$.
 Il faut une fonction~$f$ qui, recevant une construction~$M$
 de $!A$, renvoie une construction~$f(M)$ de
@@ -66,8 +66,8 @@ Voici comment~$f$ construit la construction de
 $(!A \lif \lfalse) \lif \lfalse$ : nous devons définir
 une fonction $g$ qui, recevant une construction~$h$
 de $!A \lif \lfalse$, renvoie une construction de~$\lfalse$.
-La fonction $g$ applique~$h$ à la construction~$M$ de $!A$
-reçue auparavant. Le résultat~$h(M)$ de $h$ est alors une
+Nous pouvons définir $g$ ainsi : elle applique l'entrée~$h$ à la construction~$M$
+de $!A$ (reçue auparavant). Le résultat~$h(M)$ de $h$ est alors une
 construction de $\lfalse$. Ainsi, $f(M)(h) = h(M)$ est une
 construction de~$\lfalse$ dès lors que $M$ est une construction
 de~$!A$.
@@ -81,7 +81,7 @@ de $!A \land (!A \lif \lfalse)$, renvoie une construction
 de~$\lfalse$. Une construction d'une conjonction
 $!B_1 \land !B_2$ est un couple $\tuple{N_1, N_2}$, où
 $N_1$ est une construction de~$!B_1$ et $N_2$ une construction
-de~$!B_2$. Les fonctions $p_1$ et $p_2$ extraient d'une
+de~$!B_2$. Nous pouvons définir des fonctions $p_1$ et $p_2$ qui extraient d'une
 construction de $!B_1 \land !B_2$ les constructions de
 $!B_1$ et de $!B_2$, respectivement :
 \begin{align*}
@@ -108,13 +108,13 @@ en constructions de~$!C$. Son image $f(g)$ doit être une
 fonction~$h_g$ qui transforme des constructions de $!A$ en
 fonctions allant des constructions de~$!B$ aux constructions de~$!C$.
 
-Décomposons cette construction en trois étapes. Nous devons définir
+Bon, tout cela prête à confusion. Nous devons construire
 une fonction $h_g$, qui sera le résultat de $f$ appliqué à~$g$.
 L'entrée de~$h_g$ est une construction~$M$ de~$!A$.
 Le résultat $h_g(M)$ doit être une fonction~$k_M$
 transformant des constructions~$N$ de~$!B$ en constructions
 de~$!C$. Posons $k_{g,M}(N) = g(\tuple{M, N})$.
-Le couple $\tuple{M, N}$ est une construction de~$!A \land !B$.
+Rappelons que $\tuple{M, N}$ est une construction de~$!A \land !B$.
 Ainsi, $k_{g,M}$ est une construction de $!B \lif !C$ : elle
 transforme les constructions~$N$ de~$!B$ en constructions de~$!C$.
 Posons ensuite $h_g(M) = k_{g,M}$. Cette fonction associe aux
@@ -124,9 +124,9 @@ transforme les constructions $g$ de $(!A \land !B) \lif !C$
 en constructions de $!A \lif (!B \lif !C)$. Ouf!{}
 \end{ex}
 
-L'énoncé $!A \lor \lnot !A$ exprime le principe du tiers exclu.
-On peut en construire certaines instances, pour des propositions
-$!A$ particulières, par exemple $\lfalse \lor \lnot \lfalse$,
+L'énoncé $!A \lor \lnot !A$ est appelé principe du tiers exclu.
+On peut le démontrer pour certaines propositions
+$!A$ particulières (par exemple $\lfalse \lor \lnot \lfalse$),
 mais pas en général. En effet, la disjonction intuitionniste exige
 une construction de l'un des disjoints, mais il existe des énoncés
 qui ne peuvent actuellement être ni démontrés ni réfutés (par exemple
@@ -135,7 +135,7 @@ le principe du tiers exclu : autrement dit,
 $\lnot \lnot (!A \lor \lnot !A)$ vaut.
 
 \begin{ex}
-Pour construire $\lnot \lnot (!A \lor \lnot !A)$, il nous faut
+Pour démontrer $\lnot \lnot (!A \lor \lnot !A)$, il nous faut
 une fonction~$f$ qui transforme une construction de
 $\lnot(!A \lor \lnot !A)$, c'est-à-dire de
 $(!A \lor (!A \lif \lfalse)) \lif \lfalse$, en une construction
@@ -175,5 +175,4 @@ validité intuitionniste de !!{formula}s devient vite laborieux
 et difficile à suivre. Heureusement, il existe des systèmes de
 !!{derivation} plus commodes pour la logique intuitionniste,
 ainsi que des interprétations sémantiques plus précises.
-
 \end{document}

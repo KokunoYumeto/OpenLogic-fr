@@ -9,7 +9,7 @@
 \olsection{Propriétés des relations d'accessibilité}
 
 De nombreuses !!{formula}s modales caractérisent des propriétés
-simples, et parfois familières, de la relation d'accessibilité.
+simples, et même familières, de la relation d'accessibilité.
 Dans un premier sens, tout modèle dont la relation possède une
 propriété donnée rend vraie la !!{formula} correspondante,
 ainsi que toutes ses instances par substitution. Commençons par
@@ -90,15 +90,15 @@ d'accessibilité et des formules dont elles garantissent la vérité.
 \ollabel{fig:Bsymm}
 \end{figure}
 
-Les réciproques du \olref{thm:soundschemas} ne valent pas en général :
-le fait qu'un modèle vérifie un schéma n'implique pas que sa
-relation d'accessibilité possède la propriété correspondante.
-Pour \Ax{T} et la réflexivité, considérons d'abord un modèle
-où le schéma échoue : posons $W = \{w\}$
+Notons que les réciproques du \olref{thm:soundschemas} ne valent pas :
+il n'est pas vrai que si un modèle vérifie un schéma, alors la
+relation d'accessibilité de ce modèle possède la propriété correspondante.
+Dans le cas de \Ax{T} et des modèles réflexifs, il est facile de donner
+l'exemple d'un modèle dans lequel \Ax{T} lui-même échoue : posons $W = \{w\}$
 et $V(p) = \emptyset$. La relation $R$
-n'est pas réflexive; pourtant $\mSat{M}{\Box p}[w]$ et
-$\mSat/{M}{p}[w]$, si bien que cette instance de \Ax{T}
-est fausse dans~$\mModel{M}$. D'autres instances, par exemple
+n'est pas réflexive, mais $\mSat{M}{\Box p}[w]$ et
+$\mSat/{M}{p}[w]$. Mais nous n'avons ici qu'une seule instance de \Ax{T}
+qui échoue dans~$\mModel{M}$ ; d'autres instances, par exemple
 $\Box \lnot p \lif \lnot p$, y sont vraies. Il est moins
 immédiat de construire un modèle non réflexif~$\mModel{M}$
 où \emph{toutes les instances par substitution} de~\Ax{T}
@@ -107,8 +107,8 @@ sont vraies dans~$\mModel{M}$. De tels modèles existent néanmoins :
 \begin{prop}\ollabel{prop:reflexive}
   Soit $\mModel{M} = \tuple{W, R, V}$ un modèle tel que
   $W = \{u, v\}$ où les deux mondes $u$ et $v$ sont reliés
-  par $R$ (c'est-à-dire que l'on a à la fois $Ruv$ et $Rvu$),
-  mais aucun n'est relié à lui-même. Supposons
+  par $R$ : c'est-à-dire que l'on a à la fois $Ruv$ et $Rvu$.
+  Supposons
   en outre que, pour tout $p$,
   $u \in V(p) \Leftrightarrow v \in V(p)$. Alors :
   \begin{enumerate}
@@ -132,14 +132,14 @@ Nous nous concentrerons sur les cinq !!{formula}s classiques
 \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} et \Ax{5}, mais
 la \olref{tab:anotherfive} présente quelques autres propriétés des
 relations d'accessibilité. La relation~$R$ est
-\emph{partiellement fonctionnelle} si chaque monde donne accès
+partiellement fonctionnelle si chaque monde donne accès
 à au plus un monde. Si chaque monde donne accès à exactement
-un monde, nous disons qu'elle est \emph{fonctionnelle}.
+un monde, nous disons qu'elle est fonctionnelle.
 Les relations fonctionnelles sont donc précisément celles qui
 sont à la fois sérielles et partiellement fonctionnelles.
 Ce terme indique que la relation d'accessibilité se comporte
 comme une fonction, éventuellement partielle. Une relation
-est \emph{faiblement dense} si, chaque fois que $Ruv$, il existe
+est faiblement dense si, chaque fois que $Ruv$, il existe
 un monde~$w$ « entre » $u$ et~$v$. En un certain sens, la
 densité faible inverse la transitivité : dans une relation
 transitive, si l'on peut atteindre $v$ depuis~$u$ en passant
@@ -147,7 +147,7 @@ par~$w$, on peut aussi atteindre $v$ depuis $u$ directement; dans une
 relation faiblement dense, si l'on peut atteindre $v$
 directement depuis~$u$, on peut également y parvenir en passant
 par un certain monde~$w$. Une relation est
-\emph{faiblement dirigée} si, chaque fois que l'on peut
+faiblement dirigée si, chaque fois que l'on peut
 atteindre les mondes $u$ et~$v$ depuis un monde~$w$, on peut
 atteindre un même monde~$t$ depuis $u$ et depuis~$v$.
 On parle aussi parfois de « propriété du diamant » ou de

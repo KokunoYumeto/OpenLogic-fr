@@ -42,7 +42,7 @@ L'axiome dit que tout sous-ensemble~$X$ du
 !!{domain} qui contient $\Assign{\Obj{0}}{M}$
 et qui, avec chaque $x\in\Domain{M}$,
 contient aussi $\Assign{\prime}{M}(x)$
-(autrement dit, qui est \emph{clos par successeur})
+(c'est-à-dire qu'il est « clos par successeur »)
 contient tout le !!{domain} : $X=\Domain{M}$.
 
 L'axiome d'induction garantit qu'une !!{structure}
@@ -61,7 +61,7 @@ $\Domain{M}=\Setabs{\Value{\num{n}}{M}}{n\in\Nat}$.
 \begin{proof}
 Posons
 $N=\Setabs{\Value{\num{n}}{M}}{n\in\Nat}$
-et supposons $\Sat{M}{\Th{PA^2}}$. Pour chaque
+et supposons $\Sat{M}{\Th{PA^2}}$. Bien sûr, pour chaque
 $n\in\Nat$, on a
 $\Value{\num{n}}{M} \in \Domain{M}$, donc
 $N\subseteq\Domain{M}$.
@@ -74,11 +74,10 @@ assignation~$s$ telle que $s(X)=N$. Par hypothèse,
 \Sat{M}{(X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
   \lforall[x][X(x)]}[s]. &
 \end{align*}
-L'antécédent de cette implication est satisfait.
-En effet, $\Value{\Obj{0}}{M}\in N$, d'où
-$\Sat{M}{X(\Obj{0})}[s]$. Le second conjoint,
-$\lforall[x][(X(x)\lif X(x'))]$, l'est aussi :
-si $x\in N$, alors par définition de~$N$,
+Considérons l'antécédent de cette implication. $\Value{\Obj{0}}{M}\in N$,
+et donc $\Sat{M}{X(\Obj{0})}[s]$. Le second conjoint,
+$\lforall[x][(X(x)\lif X(x'))]$, est aussi satisfait. En effet,
+supposons $x\in N$. Par définition de~$N$,
 $x=\Value{\num{n}}{M}$ pour un certain~$n$. Cela donne
 $\Assign{\prime}{M}(x)=
 \Value{\num{n+1}}{M}\in N$. Ainsi,
@@ -104,7 +103,7 @@ de tout modèle de~$\Th{PA^2}$ est épuisé par
 les valeurs $\Value{\num{n}}{M}$. Un tel modèle
 satisfait aussi~$\Th{Q}$. Par la
 \olref[mod][mar][stm]{prop:thq-standard}, il est
-standard, donc isomorphe à~$\Struct{N}$.
+standard, c'est-à-dire isomorphe à~$\Struct{N}$.
 \end{proof}
 
 Nous avons défini $\Th{PA^2}$ au moyen des huit
@@ -146,7 +145,7 @@ l'addition dans~$\Th{PA^{2\dagger}}$ par la formule suivante :
 !A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u
  (x)'] \land u(y)=z)]
 \]
-Il en résulte que
+Il devrait être clair que
 $\Sat{N}{!A_+(\num k,\num l,\num m)}$
 si et seulement si $k+l=m$.
 \end{proof}

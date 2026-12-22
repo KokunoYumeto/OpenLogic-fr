@@ -12,9 +12,9 @@
 \begin{explain}
 Il est souvent utile de définir une fonction par le plus petit
 nombre qui satisfait une propriété ou une relation~$P$. Si
-$P$ est décidable, on peut chercher ce nombre en testant
-successivement $0$, $1$, $2$, \dots, jusqu'à trouver le
-premier qui satisfait~$P$. Ce type de recherche non bornée nous
+$P$ est décidable, on peut calculer cette fonction simplement
+en essayant tous les nombres possibles, $0$, $1$, $2$, \dots,
+jusqu'à trouver le plus petit qui satisfait~$P$. Ce type de recherche non bornée nous
 fait sortir du domaine des fonctions récursives primitives.
 Toutefois, si nous ne nous intéressons qu'au plus petit nombre
 \emph{inférieur à une borne donnée indépendamment}, nous restons
@@ -31,7 +31,7 @@ Pourquoi est-elle elle-même récursive primitive ?
 Si $R(\vec x,z)$ est récursive primitive, il en va de même
 de la fonction $m_R(\vec{x},y)$ qui renvoie le plus petit
 $z$ inférieur à~$y$ tel que $R(\vec x,z)$, s'il en existe un, et
-la borne~$y$ sinon. Nous noterons cette fonction~$m_R$ :
+$y$ sinon. Nous noterons cette fonction~$m_R$ :
 \[
 \bmin{z < y}{R(\vec{x}, z)},
 \]

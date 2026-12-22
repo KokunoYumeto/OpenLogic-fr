@@ -7,7 +7,7 @@
 \begin{document}
 
 \olfileid[fr]{lam}{int}{pr}
-\olsection{Les fonctions lambda-définissables et la récurrence primitive}
+\olsection{Les fonctions lambda-définissables sont fermées par récurrence primitive}
 
 Pour la récurrence primitive, un travail supplémentaire s'impose.
 Nous procéderons par étapes. Comme auparavant, en supposant que nous
@@ -41,8 +41,8 @@ Autrement dit, grâce à un artifice du lambda-calcul, nous pouvons
 éviter de nous soucier des paramètres supplémentaires~$\vec z$ : ils
 sont simplement absorbés dans la notation lambda.
 
-Avant de définir~$F$, construisons un terme qui
-représente les couples ordonnés.
+Avant de définir le terme~$F$, il nous faut un mécanisme pour
+manipuler les couples ordonnés. Le lemme suivant le fournit.
 
 \begin{lem}
 Il existe un lambda-terme~$D$ tel que, pour tous
@@ -70,7 +70,7 @@ D(M,N,\num 1) & \red \num 1 (K(N)) M \red K(N) M \red N,
 comme voulu.
 \end{proof}
 
-Le terme $D(M,N)$ représente donc le couple
+L'idée est que $D(M,N)$ représente le couple
 $\tuple{M,N}$. Si $P$ représente un tel couple,
 $P(\num 0)$ et $P(\num 1)$ en donnent les
 projections gauche et droite. Nous noterons
@@ -88,18 +88,18 @@ $H$, nous pouvons trouver un terme~$F$ tel que
 F(\num{0}) & \equiv G, \\
 F(\num{n+1}) & \equiv H(\num{n},F(\num{n}))
 \end{align*}
-pour chaque entier naturel~$n$. L'idée est de
+pour chaque entier naturel~$n$. L'idée est, grosso modo, de
 calculer, en utilisant les numéraux comme
 itérateurs, la suite de \emph{couples}
 \[
 \tuple{\num 0, F(\num 0)}, \tuple{\num 1, F(\num 1)}, \dots,
 \]
-Le premier couple est $\tuple{\num 0, G}$.
+Remarquons que le premier couple est simplement $\tuple{\num 0, G}$.
 À partir de $\tuple{\num{n},F(\num{n})}$,
 le couple suivant, $\tuple{\num{n+1}, F(\num{n+1})}$, doit être équivalent à
 $\tuple{\num{n+1},H(\num{n},F(\num{n}))}$.
-Nous allons définir un terme~$T$ qui effectue
-cette transition.
+Nous allons concevoir un lambda-terme~$T$ qui effectue
+cette transition en une étape.
 
 Les détails sont les suivants. Définissons $T(u)$ par
 \[
@@ -110,7 +110,7 @@ Il est maintenant facile de vérifier que, pour tout nombre~$n$,
 T(\tuple{\num{n},M})
 \red\tuple{\num{n+1},H(\num{n},M)}.
 \]
-Étant donnés $G$ et~$H$, définissons~$F(u)$ par
+Comme suggéré plus haut, étant donnés $G$ et~$H$, définissons~$F(u)$ par
 \[
 F(u) = (u(T,\tuple{\num 0, G}))_1.
 \]

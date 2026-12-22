@@ -31,24 +31,27 @@ Pour montrer que $K_1$ n'est pas calculable,
 réduisons-y $K_0$.
 
 \begin{explain}
-Cette réduction demande une petite astuce :
-les questions portant sur~$K_1$ concernent
-seulement les calculs lancés sur l'entrée~$0$.
-Supposons qu'un interlocuteur puisse répondre
-à de telles questions; on appelle « oracle »
-un moyen d'obtenir ces réponses. Pour savoir
-si $\tuple{e, x}$ appartient à~$K_0$, c'est-à-dire si la
-machine d'indice~$e$ s'arrête sur l'entrée~$x$,
-construisons une autre machine, d'indice~$e_x$,
-qui ignore toute entrée qu'on lui fournit et
-exécute à la place la machine~$e$ sur~$x$.
-Alors $e$ s'arrête sur~$x$ si et seulement si
-$e_x$ s'arrête sur~$0$ (ou sur n'importe
-quelle autre entrée). Vous demandez donc à votre
-oracle si cette nouvelle machine, $e_x$, s'arrête
-sur l'entrée~$0$; sa réponse à la question modifiée
-fournit la réponse à la question initiale. Cela
-donne la réduction voulue de $K_0$ à~$K_1$.
+C'est un peu délicat, puisqu'à l'aide de~$K_1$ on ne
+peut poser que des questions sur des calculs qui
+commencent par une entrée particulière, $0$.
+Supposons que vous ayez un ami astucieux qui puisse
+répondre à des questions de ce type (de tels amis sont
+appelés des « oracles »). Supposons ensuite que
+quelqu'un vienne vous demander si $\tuple{e, x}$
+appartient ou non à~$K_0$, c'est-à-dire si la machine
+$e$ s'arrête ou non sur l'entrée~$x$. Vous pouvez
+notamment construire une autre machine, $e_x$, qui,
+pour \emph{n'importe quelle} entrée, ignore cette entrée
+et exécute à la place $e$ sur l'entrée~$x$. Alors,
+clairement, la question de savoir si la machine $e$
+s'arrête sur l'entrée~$x$ équivaut à la question de
+savoir si la machine $e_x$ s'arrête sur l'entrée~$0$
+(ou sur n'importe quelle autre entrée). Vous demandez
+donc à votre ami si cette nouvelle machine, $e_x$,
+s'arrête sur l'entrée~$0$ ; la réponse de votre ami à
+la question modifiée fournit la réponse à la question
+initiale. Cela donne la réduction voulue de $K_0$
+à~$K_1$.
 \end{explain}
 
 À l'aide de la fonction universelle partielle
@@ -64,7 +67,7 @@ $f = \cfind{e}[3]$; on a donc
 \cfind{e}[3](x,y,z) \simeq \cfind{x}(y).
 \]
 Par le théorème $s$-$m$-$n$, il existe une
-fonction récursive primitive $s(e,x,y)$ telle que,
+fonction $s(e,x,y)$ telle que,
 pour tout~$z$,
 \begin{align*}
 \cfind{s(e,x,y)}(z) & \simeq \cfind{e}[3](x,y,z) \\
@@ -82,7 +85,7 @@ En particulier,
 \cfind{s(e,x,y)}(0) \fdefined \quad \text{si et seulement si} \quad
 \cfind{x}(y) \fdefined.
 \]
-Ainsi, $\tuple{x,y}\in K_0$ si et seulement si
+Autrement dit, $\tuple{x,y}\in K_0$ si et seulement si
 $s(e,x,y)\in K_1$. Ainsi, la fonction $g$ définie par
 \[
 g(w) = s(e,(w)_0,(w)_1)

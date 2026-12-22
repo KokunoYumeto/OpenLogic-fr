@@ -36,11 +36,11 @@ déduction naturelle est un arbre de !!{formula}s. Une seule !!{formula}
 figure à la racine de cet arbre ; ses « feuilles » sont des !!{formula}s
 à partir desquelles la conclusion est dérivée. En déduction naturelle,
 certaines !!{formula}s situées aux feuilles jouent un rôle au cours de la
-!!{derivation}, mais ne sont plus requises lorsque l'on atteint la
+!!{derivation}, mais sont « consommées » lorsque la !!{derivation} atteint la
 conclusion. Cela correspond à la pratique qui consiste, dans un
 raisonnement effectif, à introduire des hypothèses qui ne restent en
 vigueur que temporairement. Dans un raisonnement par cas, on suppose
-vrai le terme de la disjonction correspondant au cas considéré ;
+vrai chacun des termes de la disjonction ;
 pour démontrer une implication, on suppose vrai l'antécédent ; dans un
 raisonnement par l'absurde, on suppose vraie la négation de la conclusion.
 Introduire ainsi des hypothèses temporaires, puis s'en défaire pour
@@ -50,7 +50,7 @@ déduction naturelle s'appellent des hypothèses, et certaines règles
 d'inférence permettent de les « !!{discharge} ». Par exemple, si une
 !!{derivation} établit~$!B$ à partir d'hypothèses parmi lesquelles
 figure~$!A$, la règle $\Intro{\lif}$ permet d'inférer~$!A \lif !B$ et
-de décharger toute hypothèse choisie de la forme~$!A$. Pour indiquer quelle
+de décharger toute hypothèse de la forme~$!A$. Pour indiquer quelle
 inférence décharge quelles hypothèses, on marque cette inférence et
 les hypothèses qu'elle décharge d'un même numéro. Si les hypothèses qui
 restent !!{undischarged}s à la fin de la !!{derivation} sont vraies, la

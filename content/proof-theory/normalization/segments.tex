@@ -10,14 +10,14 @@
 
 \olsection{Segments et coupures}
 
-Une règle d'introduction suivie d'une règle d'élimination
-constitue un détour dans une !!{proof} ; normaliser la preuve
-consiste à supprimer ces détours. Les règles \Elim{\lor}
-et \Elim{\lexists} compliquent toutefois la définition.
-L'élimination ne suit pas nécessairement
-\emph{immédiatement} l'introduction : une application de
-\Elim{\lor} ou de \Elim{\lexists} peut les séparer.
-Par exemple :
+Une règle d'!!{introduction} suivie d'une règle d'!!{elimination}
+constitue un détour dans une !!{proof}, et normaliser une !!{proof}
+consiste à supprimer de tels détours. Cependant, les règles \Elim{\lor}
+et \Elim{\lexists} rendent même la définition du « détour que nous voulons
+supprimer » un peu compliquée. Le problème est le suivant. À cause de ces règles,
+il n'est pas garanti que, dans un détour, la règle d'!!{elimination} suive
+\emph{immédiatement} la règle d'!!{introduction}. Il pourrait y avoir
+une \Elim{\lor} ou une \Elim{\lexists} entre les deux, par exemple :
 \[
 \AxiomC{}
 \DeduceC{$\lexists[x][!C(x)]$}
@@ -58,20 +58,19 @@ Un nombre quelconque de ces règles peut même séparer
 \BinaryInfC{$!B$}
 \DisplayProof
 \]
-Une même application de \Elim{\lif} peut donc participer
-à plusieurs détours, puisqu'elle se trouve au-dessous de
-plusieurs applications de \Intro{\lif}.
-Pour décrire ces situations, nous considérons des suites
-d'occurrences de !!{formula}s dans une preuve de \Log{N1i},
-appelées \emph{segments}. Dans le deuxième arbre, les
-occurrences de~$!A \lif !B$ se suivent d'une prémisse
-mineure de $\Elim{\lor}$ ou de $\Elim{\lexists}$ à la
-conclusion de cette inférence. Deux segments de ce type
-comportent chacun trois occurrences de~$!A \lif !B$.
+Cet exemple montre que la même \Elim{\lif} peut même être impliquée
+dans plusieurs détours, puisqu'elle suit plus d'une~\Intro{\lif}.
+Pour tenir compte de toutes ces possibilités, nous définissons les détours
+au moyen de certaines sortes de suites d'occurrences de !!{formula}s dans une
+preuve de \Log{N1i}, appelées \emph{segments}. Dans notre exemple,
+c'est une suite d'occurrences de~$!A \lif !B$, où une prémisse
+mineure de $\Elim{\lor}$ ou de $\Elim{\lexists}$ suit sa conclusion.
+Dans l'exemple, il y a deux tels segments, chacun contenant trois
+occurrences de~$!A \lif !B$. Voici la définition officielle.
 
 \begin{defn}
 Un \emph{segment} d'une !!{proof}~$\delta$ de \Log{N1i}
-est une suite non vide d'occurrences $!A_1$, \dots, $!A_n$
+est une suite d'occurrences $!A_1$, \dots, $!A_n$
 d'une même !!{formula}~$!A$ dans~$\delta$, telle que :
 \begin{enumerate}
   \item $!A_1$ n'est la conclusion ni de \Elim{\lor}
@@ -92,10 +91,9 @@ supprimer. Ceux qui en constituent sont appelés
 
 \begin{defn}
 Une \emph{coupure} est un segment dont la dernière
-occurrence~$!A_n$ est la prémisse majeure d'une règle
-d'élimination et qui satisfait l'une des deux conditions
-suivantes : soit $n=1$ et $!A_1 = !A_n$ est la
-conclusion d'une règle d'introduction ou de~\FalseInt,
+occurrence~$!A_n$ est la prémisse majeure d'une inférence
+d'!!{elimination}, et tel que soit $n=1$ et $!A_1 = !A_n$ est la
+conclusion d'une inférence d'!!{introduction} ou de~\FalseInt,
 soit~$n>1$.
 \end{defn}
 

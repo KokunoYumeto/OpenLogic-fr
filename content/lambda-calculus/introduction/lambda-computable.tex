@@ -11,12 +11,12 @@
 
 \begin{thm}
 \ollabel{thm:lambda-computable}
-Toute fonction partielle~$f$ définie par un lambda-terme
-est partielle calculable.
+Si une fonction partielle~$f$ est lambda-définie par un lambda-terme,
+elle est calculable.
 \end{thm}
 
 \begin{proof}
-Supposons que la fonction~$f$ soit définie par un
+Supposons que la fonction~$f$ soit lambda-définie par un
 lambda-terme~$X$. Décrivons une procédure informelle
 pour calculer~$f$. Étant donnés $m_0$, \dots,
 $m_{n-1}$, écrivons le terme
@@ -30,11 +30,11 @@ Si vous atteignez jamais un numéral, renvoyez-le comme réponse ;
 sinon, la fonction n'est pas définie.
 
 En invoquant la thèse de Church, nous pouvons conclure
-que cette fonction est partielle calculable. Une
+que cette fonction est calculable. Une
 meilleure démonstration donnerait une description
 récursive de cette recherche. On pourrait, par exemple,
-définir une suite de fonctions et de relations primitives
-récursives, « $\fn{IsASubterm}$ »,
+définir une suite de fonctions et de relations récursives
+primitives, « $\fn{IsASubterm}$ »,
 « $\fn{Substitute}$ »,
 « $\fn{ReducesToInOneStep}$ »,
 « $\fn{ReductionSequence}$ »,

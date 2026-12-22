@@ -10,26 +10,26 @@
 
 \olsection{Complétude}
 
-Nous montrons maintenant que, si l'algorithme s'arrête
-sans succès ou ne s'arrête jamais, le séquent initial
-$\Gamma \Sequent \Delta$ n'a pas de preuve.
-Nous construisons pour cela une structure~$\Struct M$
+Nous montrons maintenant que l'algorithme de recherche de preuves est infaillible,
+c'est-à-dire que, s'il s'arrête sans succès ou ne s'arrête jamais, le séquent initial
+$\Gamma \Sequent \Delta$ n'a pas de !!{proof}.
+Pour cela, nous définissons !!a{structure}~$\Struct M$
 telle que $\Sat{M}{!A}$ pour tout $!A \in \Gamma$,
 et $\Sat/{M}{!A}$ pour tout~$!A \in \Delta$.
-Toutes les formules de~$\Gamma$ y sont donc vraies
-et toutes celles de~$\Delta$ fausses dans~$\Struct M$, c'est-à-dire que
+Autrement dit, toutes les !!{formula}s de~$\Gamma$ sont vraies
+et toutes les !!{formula}s de~$\Delta$ sont fausses dans~$\Struct M$, c'est-à-dire que
 $\Gamma \Sequent \Delta$ n'est pas valide. Par correction
 de \Log{G3c}, $\Gamma \Sequent \Delta$ n'a alors
 aucune preuve.
 
-La structure $\Struct{M}$ est définie à partir de
-deux ensembles de formules $\Theta, \Xi$ et d'un
-ensemble~$C$ de constantes. On obtient $\Theta, \Xi$
-et~$C$ sur une \emph{branche d'échec} de la recherche.
-Il s'agit d'une suite de séquents
-$\Pi_n \Sequent \Lambda_n$, munis d'ensembles de
-constantes~$C_n$, qui commence par le séquent final
-$\Pi_0 \Sequent \Lambda_0$, égal à $\Gamma \Sequent \Delta$.
+Nous définissons $\Struct{M}$ à partir d'une paire $\Theta, \Xi$ de !!{formula}s et
+d'un ensemble~$C$ de !!{constant}s. Nous obtenons $\Theta, \Xi$
+et~$C$ à partir d'une \emph{branche d'échec} de l'exécution échouée (interrompue
+ou qui ne se termine pas) de la recherche de preuves.
+Une branche d'échec est une suite de séquents
+$\Pi_n \Sequent \Lambda_n$ et d'ensembles de
+!!{constant}s~$C_n$ telle que
+$\Pi_0 \Sequent \Lambda_0$ est le séquent final $\Gamma \Sequent \Delta$,
 et $\Pi_{n+1} \Sequent \Lambda_{n+1}$ est une prémisse de
 $\Pi_n \Sequent \Lambda_n$ engendrée à l'étape~$n+1$ pour laquelle
 l'algorithme ne trouve pas de !!{proof}. Une telle prémisse doit
@@ -38,41 +38,41 @@ une !!{proof}. On note $C_n$ l'ensemble de !!{constant}s associé
 à~$\Pi_n \Sequent \Delta_n$.
 
 Si l'algorithme s'arrête sans succès sur un séquent
-supérieur ne contenant que des formules atomiques,
-le chemin menant à ce séquent est une branche
-d'échec finie. Sinon, lorsque la recherche ne
-s'arrête jamais, elle engendre des arbres de
-plus en plus grands. Leur union est un arbre
-infini à ramifications finies. Chaque nœud
-a au plus deux prémisses immédiates.
-Le lemme de K\H{o}nig fournit une branche infinie.
-Comme aucune feuille de clôture n'est développée,
-cette branche ne passe par aucune clôture ;
-c'est une branche d'échec.
+supérieur ne contenant que des !!{formula}s atomiques,
+la branche qui se termine par ce séquent est une branche
+d'échec. Si l'algorithme ne se termine jamais, il continue d'engendrer
+des arbres de plus en plus grands. On peut se les représenter
+comme la croissance d'un arbre infini (l'arbre que l'on obtiendrait
+après une infinité d'étapes de l'algorithme). Ce serait un arbre infini,
+mais à ramifications finies (chaque nœud n'a qu'un ou deux enfants,
+les séquents immédiatement au-dessus de lui). Tout arbre infini à
+ramifications finies a une branche infinie, par le lemme de K\H{o}nig.
+Une telle branche infinie serait une branche d'échec dans le cas où
+l'algorithme de recherche tourne indéfiniment.
 
-À partir de $\Pi_n \Sequent \Lambda_n$ et $C_n$,
-on pose $\Theta = \bigcup_n \Pi_n$ et
-$\Xi = \bigcup_n \Lambda_n$, en supprimant les
-indices et les répétitions de formules, ainsi que
+Si la suite des $\Pi_n \Sequent \Lambda_n$ et des $C_n$ est une branche d'échec,
+posons $\Theta = \bigcup_n \Pi_n$ et
+$\Xi = \bigcup_n \Lambda_n$ (en supprimant les
+indices et les occurrences multiples de !!{formula}s) et
 $C = \bigcup_n C_n$.
 
 On définit alors~$\Struct{M}$ comme suit.
 \begin{enumerate}
   \item Son domaine $\Domain{M}$ est l'ensemble
   des termes que l'on peut former à partir de~$C$
-  et des symboles de fonction qui figurent dans
-  $\Gamma \Sequent \Delta$, s'il y en a, mais sans variable.
+  et des !!{function}s qui figurent dans
+  $\Gamma \Sequent \Delta$, s'il y en a, mais sans !!{variable}.
 
   \item Si $c \in \Domain{M}$,
   on pose $\Assign{c}{M} = c$.
 
-  \item Si $f$ est un symbole de fonction d'arité $m$
+  \item Si $f$ est un !!{function} d'arité $m$
   présent dans $\Gamma \Sequent \Delta$, et
   $t_1$, \dots, $t_m \in \Domain{M}$, on pose
   $\Assign{f}{M}(t_1, \dots, t_m) =
   f(t_1, \dots, t_n)$.
 
-  \item Si $R$ est un symbole de prédicat d'arité $m$
+  \item Si $R$ est un !!{predicate} d'arité $m$
   présent dans $\Gamma \Sequent \Delta$, on pose
   $\Assign{R}{M} = \Setabs{\tuple{t_1, \dots, t_m} \in
   \Domain{M}^n}{R(t_1, \dots, t_n) \in \Theta}$.
@@ -80,8 +80,8 @@ On définit alors~$\Struct{M}$ comme suit.
 
 La structure $\Struct{M}$ est un \emph{modèle de termes} :
 son domaine est constitué de termes, et l'interprétation
-des constantes et des fonctions garantit que
-$\Value{t}{M} = t$. Les formules atomiques de~$\Theta$
+des !!{constant}s et des !!{function}s garantit que
+$\Value{t}{M} = t$. Les !!{formula}s atomiques de~$\Theta$
 définissent $\Assign{R}{M}$ de façon que
 $\Sat{M}{R(t_1, \dots, t_n)}$ équivaille à
 $R(t_1, \dots, t_n) \in \Theta$.
@@ -99,9 +99,9 @@ On raisonne par récurrence sur $\depth{!A}$.
 
 Supposons d'abord $!A$ atomique : soit
 $!A \ident \lfalse$, soit $!A \ident R(t_1, \dots, t_m)$.
-Aucun antécédent $\Pi_n$ de la branche d'échec
-$\Pi_n \Sequent \Lambda_n$ ne contient $\lfalse$,
-(car sinon $\Pi_n \Sequent \Lambda_n$ serait un axiome).
+Comme $\Pi_n \Sequent \Lambda_n$ est une branche d'échec, aucun $\Pi_n$
+ne peut contenir $\lfalse$
+(sinon $\Pi_n \Sequent \Lambda_n$ serait un axiome).
 D'autre part, $\Sat{M}{R(t_1, \dots, t_m)}$ équivaut
 à $R(t_1, \dots, t_m) \in \Theta$ par définition
 de~$\Struct{M}$. Ainsi, si $!A \in \Theta$,
@@ -120,7 +120,7 @@ si $!A \in \Xi$, alors $!A \notin \Theta$. Cela implique que si
 $!A \in \Xi$, alors $\Sat/{M}{!A}$ par définition de~$\Struct{M}$.
 
 Pour l'étape de récurrence, supposons que (1) et (2) valent pour toutes
-les formules de profondeur inférieure à celle de~$!A$. Nous prouvons
+les !!{formula}s de profondeur inférieure à celle de~$!A$. Nous prouvons
 (1) et (2) pour $!A$ en distinguant les cas.
 
 Notons d'abord que lorsque $!A^i$ apparaît dans $\Pi_n \Sequent \Lambda_n$,
@@ -211,13 +211,13 @@ est invalide et n'a donc pas de preuve.
 \end{cor}
 
 \begin{proof}
-Une telle recherche possède une branche d'échec,
-à partir de laquelle on définit $\Struct{M}$.
+Si l'algorithme s'arrête sans succès ou ne s'arrête jamais, il existe une branche d'échec
+à partir de laquelle on peut définir $\Struct{M}$.
 Par le \olref{lem:truth}, pour tout $!A \in \Gamma$,
 on a $\Sat{M}{!A}$, et pour tout $!A \in \Delta$,
-on a $\Sat/{M}{!A}$. En effet, $\Pi_0 = \Gamma$
+on a $\Sat/{M}{!A}$. (Rappelons que $\Pi_0 = \Gamma$
 et $\Lambda_0 = \Delta$, donc
-$\Gamma \subseteq \Theta$ et $\Delta \subseteq \Xi$.
+$\Gamma \subseteq \Theta$ et $\Delta \subseteq \Xi$.)
 Le séquent $\Gamma \Sequent \Delta$ est invalide.
 Par correction de~\Log{G3c},
 $\Gamma \Sequent \Delta$ n'a aucune preuve.

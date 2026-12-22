@@ -16,26 +16,26 @@ théorème d'interpolation. Pour définir
 une relation~$R$ à $n$ places,
 on peut donner une !!{formula}~$!C$
 à $n$ !!{variable}s libres qui ne
-fait pas intervenir~$R$. C'est une
+fait pas intervenir~$R$. Ce serait une
 définition \emph{explicite} de~$R$
-au moyen de~$!C$. De même, une
-théorie~$\Sigma(P)$ dont le langage
+au moyen de~$!C$. On peut alors dire
+aussi qu'une théorie~$\Sigma(P)$ dont le !!{language}
 contient le !!{predicate}~$P$ à
 $n$ places définit explicitement~$P$
-si elle contient, ou du moins entraîne,
-une définition formalisée :
+si elle contient (ou du moins entraîne)
+une définition explicite formalisée, c'est-à-dire
 \[
 \Sigma(P)\Entails\lforall[x_1][\dots
   \lforall[x_n][(\Atom{P}{x_1,\dots,x_n}
   \liff !C(x_1,\dots,x_n))]].
 \]
-Mais on peut aussi déterminer
-entièrement une relation sans en
-donner de formule explicite : il
-se peut que, dans tout modèle de
-la théorie, l'interprétation de~$P$
-soit fixée par celle des autres
-symboles du langage. Le théorème
+Mais une définition explicite n'est
+qu'une manière de définir --- au sens
+de déterminer entièrement --- une
+relation. Une théorie peut aussi être
+telle que, dans tout modèle,
+l'interprétation de~$P$ soit fixée
+par celle du reste du !!{language}. Le théorème
 de définissabilité affirme que
 chaque fois qu'une théorie fixe
 l'interprétation de~$P$ de cette
@@ -62,7 +62,7 @@ de~$\Lang{L}$ telle que
 
 \begin{defn}
 Soit $\Lang{L}$ un !!{language}
-ne contenant ni~$P$ ni~$P'$.
+ne contenant pas les !!{predicate}s~$P$ et~$P'$.
 Un ensemble $\Sigma(P)$ d'%
 !!{sentence}s de $\Lang{L}\cup\{P\}$
 \emph{définit implicitement}~$P$

@@ -32,16 +32,17 @@ se termine donc par cette règle :
   !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
   \DisplayProof
   \]
-Nous ne connaissons pas encore $!C$, mais l'antécédent
-de l'implication finale est $!A \land !B$, et le contexte
+Nous ne savons pas encore ce qu'est $!C$, mais nous savons que l'antécédent
+est $!A \land !B$, et que le contexte
 de la prémisse doit contenir $x:!A \land !B$.
 
-Le terme associé à cette prémisse est déjà déterminé :
+Or le terme de preuve associé à la prémisse est déjà déterminé :
 $\pair{\proj{2}{x}}{\proj{1}{x}}$.
-La preuve qu'il encode se termine nécessairement par
-\Intro{\land}. La formule $!C$ est donc une conjonction,
-$!C \ident (!C_1 \land !C_2)$.
-La reconstruction se poursuit :
+La !!{proof} qu'\emph{il} encode doit se terminer par
+\Intro{\land}. Nous ne savons toujours pas ce qu'est $!C$, mais comme c'est la
+conclusion de~\Intro{\land}, nous savons que ce doit être une conjonction,
+c'est-à-dire $!C \ident (!C_1 \land !C_2)$.
+Nous poursuivons la reconstruction :
 \[
   \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
   \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
@@ -56,9 +57,9 @@ La reconstruction se poursuit :
 Le terme de preuve $\pi_2(x)$ indique que le séquent
 supérieur gauche est obtenu par \Elim{\land}[2] :
 sa prémisse a donc la forme $!D \land !C_1$.
-À droite, l'inférence qui produit $!C_2$ est
-\Elim{\land}[1], et sa prémisse a la forme
-$!C_2 \land !E$ :
+À droite, nous pouvons déterminer que l'inférence qui mène à $!C_2$
+doit être \Elim{\land}[1], et que sa prémisse a la forme
+$!C_2 \land !E$.
 \[
   \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
   \RightLabel{\Elim\land[2]}

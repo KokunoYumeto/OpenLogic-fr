@@ -19,7 +19,7 @@ $Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$;
 on peut donc aussi la décrire en donnant ses valeurs pour les
 couples d'arguments, en nombre fini, où elle est définie.
 
-Une subtilité demeure. Notre définition ne restreint pas les
+Cela est vrai dans une certaine mesure, mais il y a une différence subtile. Notre définition ne restreint pas les
 !!{element}s qui peuvent constituer les états ou l'alphabet du
 ruban : techniquement, pour chaque nombre réel, il existe par
 exemple une machine qui l'emploie comme état. Mais le
@@ -51,7 +51,7 @@ et ses symboles. Considérons les deux machines représentées en
 edge [bend left] node {\TMtrans{A}{A}{\TMright}} (A);
 \end{tikzpicture}
 \end{center}
-\caption{Deux variantes de la \emph{machine paire}}
+\caption{Variantes de la \emph{machine paire}}
 \ollabel{fig:variants}
 \end{figure}
 Ces diagrammes définissent deux machines : $M$, dont l'alphabet
@@ -66,10 +66,10 @@ Nous avons seulement renommé
 $\TMstroke$ en~$A$, $q_0$ en~$s$ et $q_1$ en~$h$. Cet exemple
 se généralise : nous pouvons identifier deux machines qui ne
 diffèrent que par un tel renommage de leurs symboles et états.
-Nous pouvons alors choisir des entiers positifs pour nommer
-tous ces symboles et états : $1$ à la place de $\sigma_0$,
-$2$ à la place de $\sigma_1$, et ainsi de suite; $\TMendtape$
-devient~$1$, $\TMblank$ devient~$2$, etc. La \emph{machine paire}
+En fait, nous pouvons simplement considérer les symboles et les états d'une
+machine de Turing comme des entiers positifs : au lieu de $\sigma_0$, pensons à~$1$,
+au lieu de $\sigma_1$, à~$2$, etc.; $\TMendtape$
+est~$1$, $\TMblank$ est~$2$, etc. De cette façon, la \emph{machine paire}
 prend alors la forme représentée en \olref{fig:standard-even}.
 \begin{figure}
 \[\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
@@ -87,28 +87,28 @@ edge [bend left] node {\TMtrans{3}{3}{\TMright}} (A);
 \caption{Une \emph{machine paire} standard}
 \ollabel{fig:standard-even}
 \end{figure}
-Nous appellerons \emph{standard} une machine dont les états et les
-symboles sont des entiers positifs, et pourrons désormais nous
-limiter à ces machines.\footnote{Cette appellation de « machine
-standard » n'est pas consacrée par l'usage.}
+Nous pourrions appeler \emph{standard} une machine dont les états et les
+symboles sont des entiers positifs, et ne considérer désormais que les
+machines standard.\footnote{La terminologie « machine
+standard » n'est pas standard.}
 
 Nous voulions établir que l'ensemble des machines de Turing est
-!!{enumerable}; compte tenu de cette identification par renommage,
+!!{enumerable}; compte tenu des considérations ci-dessus,
 il suffit d'établir que l'ensemble des machines standard est
 !!{enumerable}. Soit donc une telle
 machine $M = \tuple{Q, \Sigma, q_0, \delta}$. Comment la décrire
 par une suite finie d'entiers positifs ? Indiquons d'abord le
 nombre d'états, puis les états eux-mêmes, le nombre de symboles,
-les symboles eux-mêmes et l'état initial. Tous sont des entiers
-positifs, puisque $M$ est standard. Pour décrire~$\delta$,
+les symboles eux-mêmes et l'état initial. (Rappelons que ce sont tous des entiers
+positifs, puisque $M$ est une machine standard.) Pour décrire~$\delta$,
 remarquons que son ensemble d'arguments possibles, les couples
 $\tuple{q,\sigma}$, est fini parce que $Q$ et~$\Sigma$ le sont.
 Les informations sur~$\delta$ se ramènent donc à la liste finie
 des $5$-uplets
 $\tuple{q, \sigma, q', \sigma', d}$ pour lesquels
 $\delta(q,\sigma) = \tuple{q', \sigma', D}$, où $d$ code
-la direction~$D$ : par exemple, $1$ pour~$\TMleft$,
-$2$ pour~$\TMright$ et $3$ pour~$\TMstay$.
+la direction~$D$ (par exemple, $1$ pour~$\TMleft$,
+$2$ pour~$\TMright$ et $3$ pour~$\TMstay$).
 
 Chaque machine standard est ainsi décrite par une liste finie
 d'entiers positifs, c'est-à-dire une suite $s_M \in
@@ -130,17 +130,17 @@ pas calculables par machine de Turing.
 L'ensemble $(\PosInt)^*$ des suites finies d'entiers positifs
 est !!{enumerable} (\zcref{sfr:siz:zigzag:prob:posint-star}).
 L'ensemble des descriptions de machines standard, qui est une
-partie de~$(\PosInt)^*$, est donc lui aussi dénombrable. Toute fonction
+partie de~$(\PosInt)^*$, est donc lui-même !!{enumerable}. Toute fonction
 calculable par machine de Turing de $\Nat$ vers~$\Nat$ est
-calculée par au moins une machine de Turing, et même par
-plusieurs. En renommant ses états et ses symboles par des
+calculée par une machine de Turing (en fait, par beaucoup
+de machines). En renommant ses états et ses symboles par des
 entiers positifs --- notamment $\TMendtape$ par~$1$,
 $\TMblank$ par~$2$ et $\TMstroke$ par~$3$ ---, nous voyons que
 toute fonction calculable par machine de Turing est calculée par
-une machine standard. L'ensemble des fonctions de $\Nat$ vers~$\Nat$
-calculables par machine de Turing est donc dénombrable.
+une machine standard. Cela signifie que l'ensemble de toutes les fonctions de $\Nat$ vers~$\Nat$
+calculables par machine de Turing est lui aussi !!{enumerable}.
 
-En revanche, l'ensemble de \emph{toutes} les fonctions de
+En revanche, l'ensemble de toutes les fonctions de
 $\Nat$ vers~$\Nat$ n'est pas !!{enumerable}
 (\zcref{sfr:siz:red:prob:nat-nat}). Si chacune de ces fonctions
 était calculée par une machine de Turing, les descriptions
@@ -154,7 +154,7 @@ machine de Turing.
   énumérer explicitement leurs états et les symboles de leur
   alphabet ? Vous pouvez proposer votre propre notion de machine
   « standard », mais expliquez pourquoi toute machine de Turing
-  peut être simulée par une machine « standard » au sens choisi.
+  peut être calculée par une machine « standard » au sens choisi.
 \end{prob}
 
 \end{document}

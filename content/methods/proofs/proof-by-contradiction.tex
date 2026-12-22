@@ -44,7 +44,7 @@ contradiction. Voici un exemple.
     nous supposons son antécédent et
     cherchons à démontrer son conséquent.
     Celui-ci dit que $A$ n'a aucun
-    !!{element}. Reformulons-le plus
+    !!{element}. Reformulons-le un peu plus
     explicitement : il est faux qu'il
     existe un~$x \in A$.
   \end{quote}
@@ -95,8 +95,8 @@ contradiction. Voici un exemple.
     et $B = \emptyset$, ne sont pas
     mises en cause, c'est la dernière,
     l'existence d'un $x \in A$, qui
-    doit être fausse. Nous pouvons
-    expliciter cette conclusion.
+    doit être fausse. Mais, si nous voulons
+    être rigoureux, nous pouvons expliciter cette conclusion.
   \end{quote}
   Ainsi, l'hypothèse qu'il existe
   un $x \in A$ est fausse ; par
@@ -108,7 +108,7 @@ Tout énoncé positif est trivialement
 équivalent à un énoncé négatif :
 $p$ si et seulement si $\lnot\lnot p$.
 On peut donc aussi établir un énoncé
-positif \emph{indirectement}, par l'absurde.
+positif «~indirectement~», par l'absurde.
 Pour démontrer~$p$, considérons l'énoncé
 négatif $\lnot\lnot p$. Si l'hypothèse
 $\lnot p$ conduit à une contradiction,
@@ -129,7 +129,7 @@ raisonné jusqu'à $x \in \emptyset$.
 Pour démontrer indirectement un énoncé
 positif, on commence au contraire par
 une hypothèse négative. Mais on peut
-souvent reformuler facilement un énoncé
+très souvent reformuler facilement un énoncé
 positif comme un énoncé négatif, et
 inversement. La démonstration précédente
 aurait été essentiellement la même si
@@ -150,14 +150,14 @@ Il est parfois plus facile de partir
 de l'hypothèse $\lnot p$ que de
 démontrer directement~$p$. Même
 lorsqu'une démonstration directe serait
-aussi simple, voire plus simple,
+aussi simple, voire plus simple (comme dans les exemples suivants),
 certains préfèrent l'argument indirect.
 Si la double négation vous déroute,
-retenez les deux points de départ.
-Pour démontrer $\lnot p$, on suppose
-$p$ et on en tire une contradiction.
-Pour démontrer $p$, on tire une contradiction de sa
-\emph{négation}~$\lnot p$.
+voyez une démonstration par l'absurde d'un énoncé
+comme la démonstration d'une contradiction à partir de l'énoncé \emph{opposé}.
+Ainsi, une démonstration par l'absurde de $\lnot p$ est la démonstration
+d'une contradiction à partir de l'hypothèse~$p$ ; et une démonstration
+par l'absurde de~$p$ est la démonstration d'une contradiction à partir de~$\lnot p$.
 
 \begin{prop}
 $A \subseteq A \cup B$.
@@ -173,9 +173,9 @@ $A \subseteq A \cup B$.
     à $A \cup B$. Sa négation
     dit qu'un certain $x \in A$
     est $\notin A \cup B$.
-    Nous pouvons donc supposer
-    cette négation et montrer
-    qu'elle mène à une contradiction.
+    Nous pouvons donc démontrer l'énoncé
+    indirectement en supposant cette négation
+    et en montrant qu'elle mène à une contradiction.
   \end{quote}
   Supposons le contraire,
   c'est-à-dire
@@ -187,20 +187,20 @@ $A \subseteq A \cup B$.
     est aussi $\in A \cup B$.
     Pour comprendre
     $A \nsubseteq A \cup B$,
-    nions correctement cet
-    énoncé universel :
+    il faut appliquer une manipulation logique
+    élémentaire à la définition dépliée :
     il est faux que tout
     $x \in A$ soit aussi $\in A \cup B$
     si et seulement s'il existe
     \emph{un certain}~$x \in A$
     qui est $\notin C$.
-    Il faut être attentif :
+    (C'est un endroit où il faut être très prudent :
     beaucoup de tentatives de
-    démonstration par l'absurde
+    démonstration par l'absurde d'étudiants
     échouent parce qu'elles
-    nient incorrectement un
+    analysent incorrectement la négation d'un
     énoncé comme «~tous les
-    $A$ sont des $B$~».
+    $A$ sont des $B$~».)
     Autrement dit,
     $A \nsubseteq A \cup B$
     si et seulement s'il
@@ -245,13 +245,13 @@ $A \subseteq C$.
   Supposons donc le contraire,
   $A \nsubseteq C$.
   \begin{quote}
-    Comme auparavant,
-    $A \nsubseteq C$ signifie
-    qu'il n'est pas vrai
+    Comme auparavant, nous raisonnons que
+    $A \nsubseteq C$ si et seulement
+    s'il n'est pas vrai
     que tout $x \in A$
     soit aussi $\in C$,
     c'est-à-dire qu'un certain
-    $x \in A$ est $\notin C$. Avec
+    $x \in A$ est $\notin C$. Ne vous inquiétez pas : avec
     l'habitude, ce dépliage
     des négations deviendra
     immédiat.
@@ -298,7 +298,7 @@ alors $A = B$.
     $A = B$ si et
     seulement si
     $A \subseteq B$
-    \emph{et}
+    et
     $B \subseteq A$.
     Par négation,
     $A \neq B$ si et
@@ -306,9 +306,9 @@ alors $A = B$.
     $A \nsubseteq B$
     \emph{ou}
     $B \nsubseteq A$.
-    Il faut être
-    attentif lorsqu'on
-    nie une conjonction !{}
+    (Remarquez combien il
+    est important d'être prudent
+    lorsqu'on manipule des négations !{})
     Pour tirer une
     contradiction de
     cette disjonction,

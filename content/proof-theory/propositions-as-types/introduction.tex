@@ -30,26 +30,26 @@ ne peut être $\beta$-contracté, ce terme est dit \emph{normal},
 ou constitue une forme normale de~$N$.
 On représente ainsi le calcul dans le $\lambd$-calcul par de telles suites.
 Il s'arrête lorsqu'il atteint une forme normale, qui en donne
-le résultat. Ce modèle simple est Turing-complet : toute
+le résultat. Ce modèle simple de calcul s'avère Turing-complet : toute
 fonction partielle récursive peut être calculée par un terme
 du $\lambd$-calcul.
 
 Haskell Curry et William Howard ont découvert indépendamment
-une correspondance étroite entre la déduction naturelle et le
+une étroite ressemblance entre la déduction naturelle et le
 $\lambd$-calcul. Intuitivement, un terme $\lambd[x][N]$
-est une fonction : $x$ représente l'argument, et $N$ indique
-comment en calculer la valeur à partir de~$x$.
-Le terme $(\lambd[x][N]M)$ applique donc la fonction
-$\lambd[x][N]$ à un argument~$M$. La $\beta$-contraction
-indique comment évaluer cette application : remplacer
-$x$ par~$M$ dans $N$, puis poursuivre l'évaluation du résultat.
-Considérons maintenant des fonctions dont le domaine et
-l'image sont fixés. Si $\lambd[x][N]$ a pour domaine $A$
-et pour image~$B$, la variable~$x$ doit recevoir
-des arguments de~$A$, et $N$ doit produire des valeurs de~$B$.
-L'expression $(\lambd[x][N]M)$ ne convient donc que si
+est une fonction : $x$ est l'argument ; $N$ nous indique
+comment calculer la valeur étant donné~$x$.
+Un terme $(\lambd[x][N]M)$ applique alors la fonction
+$\lambd[x][N]$ à un argument~$M$, et la $\beta$-contraction
+nous indique comment l'évaluer : remplacer
+$x$ dans $N$ par~$M$ (et continuer d'évaluer le terme obtenu).
+Considérons maintenant ces termes comme des fonctions dont le domaine et
+l'image sont fixés. Si le domaine de $\lambd[x][N]$ est $A$
+et son image~$B$, nous devons alors considérer que la variable~$x$ ne prend
+que des arguments de~$A$, et que $N$ produit des valeurs de~$B$.
+Par conséquent, $(\lambd[x][N]M)$ ne devrait avoir de sens que si
 $\lambd[x][N]$ est une fonction $A \to B$ et $M \in A$.
-Ajouter cette information au $\lambd$-calcul conduit au
+Si nous voulons ajouter cette information au $\lambd$-calcul, nous obtenons le
 $\lambd$-calcul \emph{typé}.
 Dans le $\lambd$-calcul typé, toute expression $(\lambd[x][N]M)$
 n'est pas admise, mais seulement celles dont les «~types~» de
@@ -61,10 +61,10 @@ $(M_1M_2)$ n'est pas admise. Seuls les termes $(M_1M_2)$ où $M_1$
 a le type $A \to B$ et $M_2$ le type~$A$ sont admis ; dans ce cas,
 $(M_1M_2)$ a le type~$B$.
 
-Ces règles de typage correspondent aux dérivations en
-déduction naturelle : les types y sont représentés par des
-formules, et les dérivations par des $\lambd$-termes.
-Par exemple, une dérivation de $!A \lif !B$ correspond
+Ces règles de typage correspondent maintenant clairement aux !!{derivation}s en
+déduction naturelle, où les types sont représentés par des
+!!{formula}s, et les !!{derivation}s elles-mêmes aux $\lambd$-termes.
+Par exemple, !!a{derivation} de $!A \lif !B$ correspond
 à un terme $\lambd[\typeof{x}{!A}][N]$ de type fonction
 $!A \lif !B$.
 Les règles d'inférence de la déduction naturelle correspondent
@@ -79,9 +79,9 @@ aux règles de typage du lambda-calcul typé. Ainsi :
   \Axiom$x: !A \fCenter N: !B$
   \UnaryInf$ \fCenter \lambd[\typeof{x}{!A}][N] : !A \lif !B$
 \end{prooftree}
-Si $N$ a le type~$!B$ sous l'hypothèse que $x$ a le
-type~$!A$, alors $\lambd[\typeof{x}{!A}][N]$
-a le type~$!A \lif !B$.
+où la règle de droite signifie que, si $x$ est de type~$!A$ et $N$
+est de type~$!B$, alors $\lambd[\typeof{x}{!A}][N]$
+est de type~$!A \lif !B$.
 
 La règle $\Elim\lif$ correspond à la règle de typage
 des termes de composition, c'est-à-dire :
@@ -98,7 +98,7 @@ des termes de composition, c'est-à-dire :
   \DisplayProof
 \]
 Lorsqu'une règle \Intro\lif{} est immédiatement suivie
-d'une règle \Elim\lif{}, la dérivation peut être simplifiée :
+d'une règle \Elim\lif{}, la !!{derivation} peut être simplifiée :
 \begin{gather*}
   \AxiomC{$\Discharge{!A}{x}$}
   \DeduceC{$!B$}
@@ -127,17 +127,17 @@ $\land$ aux types « produit », et les règles pour $\lor$
 aux types « somme ».
 
 La correspondance entre les termes du lambda-calcul simplement
-typé et les dérivations en déduction naturelle porte les noms
+typé et les !!{derivation}s en déduction naturelle porte les noms
 de « correspondance de Curry--Howard », « preuves comme
 programmes » ou « propositions comme types ».
-Outre les formules, ou propositions, qui correspondent aux
+Outre les !!{formula}s (propositions) qui correspondent aux
 types, et les preuves qui correspondent aux termes,
 on peut résumer ces correspondances ainsi :
 \begin{center}
   \begin{tabular}{c c c}
     logique & programme \\
     \hline
-    proposition/formule & type \\
+    proposition/!!{formula} & type \\
     preuve & terme \\
     hypothèse & variable \\
     hypothèse déchargée & variable liée \\
@@ -151,9 +151,8 @@ on peut résumer ces correspondances ainsi :
 \end{center}
 
 La correspondance de Curry--Howard est l'un des fondements
-des assistants de preuve et des vérificateurs de types :
-vérifier une preuve qui témoigne d'une proposition revient
-à vérifier qu'un programme, représenté par un terme,
-possède le type annoncé.
-
+des assistants de preuve automatisés et des vérificateurs de types pour les programmes,
+puisque vérifier une preuve qui témoigne d'une proposition (comme nous l'avons fait
+ci-dessus) revient à vérifier si un programme (un terme)
+possède le type déclaré.
 \end{document}

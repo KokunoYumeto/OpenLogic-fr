@@ -13,23 +13,23 @@
 Une question importante à propos d'une logique est toujours celle de
 sa décidabilité : existe-t-il une procédure effective qui réponde à
 la question « cette !!{formula} est-elle valide ? » La logique
-propositionnelle est décidable : pour déterminer si une !!{formula}
-est une tautologie, on peut construire sa table de vérité, laquelle
+propositionnelle est décidable : on peut tester effectivement si une !!{formula}
+est une tautologie en construisant sa table de vérité, laquelle
 est finie pour toute !!{formula} donnée. Mais il n'est pas évident de
 tester si une formule modale est vraie dans tous les modèles, car
-il en existe une infinité. Pour chaque taille finie, nous pouvons
-énumérer les modèles pertinents pour une formule donnée : seules
+il en existe une infinité. Nous pouvons énumérer tous les modèles
+finis pertinents pour une formule donnée : seules
 comptent les affectations des ensembles de mondes aux
 !!{propositional variable}s qui figurent effectivement dans cette
 !!{formula}. Une fois fixée la relation d'accessibilité, les valeurs
 possibles de $V(p)$ sont les sous-ensembles de~$W$ ; si $\card{W} =
 n$, il y en a $2^n$. Si notre !!{formula}~$!A$ contient $m$
-!!{propositional variable}s, il existe donc $2^{nm}$ valuations
-différentes sur~$n$ mondes. Pour chacune de ces valuations, on peut tester
-si~$!A$ est vraie en tous les mondes en calculant la valeur de vérité
-de~$!A$ en chacun d'eux. Il faut aussi examiner les relations d'accessibilité possibles,
-mais leur nombre sur~$n$ mondes est fini : c'est le nombre de
-sous-ensembles de $W \times W$, soit $2^{n^2}$.
+!!{propositional variable}s, il existe donc $2^{nm}$ modèles
+différents à~$n$ mondes. Pour chacun d'eux, on peut tester
+si~$!A$ est vraie en tous les mondes, simplement en calculant la valeur de vérité
+de~$!A$ en chacun. Bien sûr, il faut aussi examiner toutes les relations d'accessibilité possibles,
+mais il n'y a, là aussi, qu'un nombre fini de relations sur~$n$ mondes (précisément, le nombre de
+sous-ensembles de $W \times W$, soit $2^{n^2}$).
 
 Si nous étudions non pas \Log{K}, mais une logique définie par une
 classe de modèles, par exemple les modèles réflexifs et transitifs,
@@ -53,25 +53,25 @@ cette difficulté, il suffirait de montrer que toute !!{formula} ayant
 un contre-modèle en a un fini. Une logique qui possède cette propriété
 a la \emph{propriété du modèle fini}.
 
-Comment établir la propriété du modèle fini ? Une méthode consiste à
+Mais comment montrer qu'une logique possède la propriété du modèle fini ? Une méthode consiste à
 transformer un (contre-)modèle infini de~$!A$ en un modèle fini. Si
 cette transformation est possible, tout modèle où $!A$ est fausse
 donne un modèle fini où $!A$ est également fausse. Ce dernier
 figurera dans notre énumération, qui finira donc par déceler la
 non-validité de toute formule non valide. En revanche, la procédure ne
-s'arrêtera pas si la formule est valide. Si nous avons en plus une
-taille maximale que le modèle fini produit peut avoir, ne dépendant
+s'arrêtera pas si la formule est valide. Si nous pouvons montrer en outre qu'il existe une
+taille maximale que le modèle fini produit par notre procédure peut avoir, et que cette taille ne dépend
 que de la !!{formula}~$!A$, nous saurons jusqu'à quelle taille
 examiner les modèles finis pour chercher un contre-modèle. Si aucun
-n'apparaît avant cette borne, il n'en existe pas. La procédure pourra
-alors répondre, pour toute !!{formula}~$!A$, à la question : « $!A$ est-elle valide ? »
+n'apparaît avant cette borne, il n'en existe pas. Notre procédure
+décidera alors, en fait, pour toute !!{formula}~$!A$, la question « $!A$ est-elle valide ? »
 
 Pour transformer une structure infinie en une structure finie, on
 peut souvent « identifier » les !!{element}s qui se comportent de la
 même manière sous les aspects pertinents. Si une infinité de mondes
 de~$\mModel{M}$ ont le même comportement pertinent, nous pouvons
-peut-être répartir \emph{tous} les mondes en un nombre fini de classes
-d'équivalence, dont certaines peuvent être infinies. Autrement dit,
+peut-être répartir \emph{tous} les mondes en un nombre fini de « classes »
+(éventuellement infinies) de tels mondes. Autrement dit,
 on pourrait essayer de partitionner convenablement l'ensemble des mondes :
 chaque classe contient une infinité de mondes, mais il n'y a qu'un nombre
 fini de classes. On définit alors un nouveau modèle~$\mModel{M^*}$ dont
@@ -93,7 +93,7 @@ toutes les !!{propositional variable}s de~$\mModel{M}$, c'est-à-dire
 $\mSat{M}{p}[u]$ si et seulement si $\mSat{M}{p}[v]$. Posons
 $V^*(p) = \Setabs{[w]}{\mSat{M}{p}[w]}$. Nous voulons montrer que
 $\mSat{M}{!A}[w]$ si et seulement si
-$\mSat{M^*}{!A}[{[w]}]$. Une récurrence convient. Dans le cas de
+$\mSat{M^*}{!A}[{[w]}]$. Évidemment, nous le démontrerions par récurrence. Dans le cas de
 base, $!A \equiv p$. Supposons d'abord $\mSat{M}{p}[w]$. Par
 définition, $[w] \in V^*$ ; donc $\mSat{M^*}{p}[{[w]}]$.
 Réciproquement, si $\mSat{M^*}{p}[{[w]}]$, alors $[w] \in V^*(p)$ :

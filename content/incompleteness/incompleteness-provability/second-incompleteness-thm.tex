@@ -20,7 +20,7 @@ exprime alors le résultat recherché.
 
 \begin{thm}
 \ollabel{thm:second-incompleteness}
-Si $\Th{PA}$ est cohérente, alors $\Th{PA}$ ne démontre pas
+Si $\Th{PA}$ est cohérente, alors $\Th{PA}$ ne !!{derive}s pas
 $\OCon[\Th{PA}]$.
 \end{thm}
 
@@ -29,47 +29,47 @@ représentation particulière de
 $\OCon[\Th{PA}]$, c'est-à-dire de celle de
 $\OProv[\Th{PA}](y)$. Nous n'utiliserons que le fait que la
 représentation de $\OProv[\Th{PA}](y)$ satisfait les trois conditions
-de dérivabilité. Le résultat s'étend donc à toute théorie dotée d'un
-prédicat de dérivabilité qui possède ces propriétés.
+de !!{derivability}. Le résultat s'étend donc à toute théorie dotée d'un
+prédicat de !!{derivability} qui possède ces propriétés.
 
 Il est instructif de suivre l'esquisse de
 l'argument donnée par Gödel : le théorème en est
-la conclusion frappante. Soit $!G_\Th{PA}$
+la conclusion frappante. Il se déroule ainsi. Soit $!G_\Th{PA}$
 l'!!{sentence} de Gödel construit dans la preuve du
 \olref[1in]{thm:first-incompleteness}. Nous avons
 montré : « Si $\Th{PA}$ est cohérente, alors $\Th{PA}$ ne
-démontre pas $!G_\Th{PA}$. » En formalisant cette
+!!{derive}s pas $!G_\Th{PA}$. » En formalisant cette
 implication \emph{dans} $\Th{PA}$, nous obtenons
 une preuve de
 \[
 \OCon[\Th{PA}] \lif
 \lnot\OProv[\Th{PA}](\gn{!G_\Th{PA}}).
 \]
-Supposons maintenant que $\Th{PA}$ démontre
-$\OCon[\Th{PA}]$. Elle démontre alors
+Supposons maintenant que $\Th{PA}$ !!{derive}s
+$\OCon[\Th{PA}]$. Elle !!{derive}s alors
 $\lnot\Prov[\Th{PA}](\gn{!G_\Th{PA}})$.
 Mais, puisque $!G_\Th{PA}$ est un !!{sentence}
 de Gödel, cette dernière formule équivaut à
-$!G_\Th{PA}$. Ainsi, $\Th{PA}$ démontre
+$!G_\Th{PA}$. Ainsi, $\Th{PA}$ !!{derive}s
 $!G_\Th{PA}$.
 
 Or, si $\Th{PA}$ est cohérente, nous savons
-qu'elle ne démontre pas $!G_\Th{PA}$!{} Ainsi, si $\Th{PA}$ est cohérente, elle ne
-peut pas démontrer
+qu'elle ne !!{derive}s pas $!G_\Th{PA}$!{} Ainsi, si $\Th{PA}$ est cohérente, elle ne
+peut pas !!{derive}
 $\OCon[\Th{PA}]$.
 
 Précisons l'argument. Prenons pour $!G_\Th{PA}$
 l'!!{sentence} de Gödel de~$\Th{PA}$ et utilisons
-les conditions de dérivabilité P1--P3 afin de
-montrer que $\Th{PA}$ démontre
+les conditions de !!{derivability} P1--P3 afin de
+montrer que $\Th{PA}$ !!{derive}s
 $\OCon[\Th{PA}]\lif !G_\Th{PA}$. Cela montrera que
-$\Th{PA}$ ne démontre pas
+$\Th{PA}$ ne !!{derive}s pas
 $\OCon[\Th{PA}]$. Voici une esquisse de la preuve,
 dans~$\Th{PA}$. (Pour simplifier, nous omettons les indices
 $\Th{PA}$.)
 \begin{align}
 & !G \liff \lnot \OProv(\gn{!G}) \ollabel{G2-1}\\
-& \qquad\text{$!G$ est une phrase de Gödel}\notag \\
+& \qquad\text{$!G$ est un énoncé de Gödel}\notag \\
 & !G \lif \lnot \OProv(\gn{!G}) \ollabel{G2-2}\\
 & \qquad\text{par l'\olref{G2-1}} \notag\\
 & !G \lif
@@ -79,14 +79,14 @@ $\Th{PA}$.)
     !G \lif
     (\OProv(\gn{!G}) \lif \lfalse)
   }) \ollabel{G2-4}\\
-& \qquad\text{par l'\olref{G2-3} et P1} \notag\\
+& \qquad\text{par l'\olref{G2-3} et la condition P1} \notag\\
 & \OProv(\gn{!G}) \lif
   \OProv(\gn{
     (\OProv(\gn{!G}) \lif \lfalse)
     }) \ollabel{G2-5}\\
-& \qquad\text{par l'\olref{G2-4} et P2} \notag\\
+& \qquad\text{par l'\olref{G2-4} et la condition P2} \notag\\
 & \OProv(\gn{!G}) \lif (\OProv(\gn{\OProv(\gn{!G})}) \lif \OProv(\gn{\lfalse})) \ollabel{G2-6}\\
-& \qquad\text{par l'\olref{G2-5}, P2 et la logique} \notag\\
+& \qquad\text{par l'\olref{G2-5}, la condition P2 et la logique} \notag\\
 & \OProv(\gn{!G}) \lif
   \OProv(\gn{\OProv(\gn{!G})}) \ollabel{G2-7}\\
 & \qquad\text{par P3} \notag\\
@@ -120,25 +120,25 @@ d'incomplétude est la suivante.
 Soit $\Th{T}$ une théorie cohérente, axiomatisée
 et étendant~$\Th{Q}$, et soit
 $\OProv[\Th{T}](y)$ une !!{formula} quelconque satisfaisant
-les conditions de dérivabilité P1--P3 pour~$\Th{T}$.
-Alors $\Th{T}$ ne démontre pas~$\OCon[T]$.
+les conditions de !!{derivability} P1--P3 pour~$\Th{T}$.
+Alors $\Th{T}$ ne !!{derive}s pas~$\OCon[T]$.
 \end{thm}
 
 \begin{prob}
-Montrez que $\Th{PA}$ démontre
+Montrez que $\Th{PA}$ !!{derive}s
 $!G_{\Th{PA}}\lif\OCon[\Th{PA}]$.
 \end{prob}
 
 \begin{digress}
 La leçon à retenir est qu'aucune théorie cohérente
-« raisonnable » des mathématiques ne peut démontrer
-son propre énoncé de cohérence. Supposons qu'une
-telle théorie mathématique cohérente~$\Th{T}$ contienne $\Th{Q}$
+« raisonnable » des mathématiques ne peut !!{derive}
+son propre énoncé de cohérence. Supposons que
+$\Th{T}$ soit une théorie des mathématiques qui contienne $\Th{Q}$
 ainsi que les raisonnements « finitaires » de
-Hilbert, quels qu'ils soient. La théorie entière
-$\Th{T}$ ne peut démontrer l'énoncé de cohérence de~$\Th{T}$;
+Hilbert (quels qu'ils soient). La théorie entière
+$\Th{T}$ ne peut !!{derive} l'énoncé de cohérence de~$\Th{T}$;
 à plus forte raison, le fragment finitaire ne peut pas non plus
-démontrer l'énoncé de cohérence de~$\Th{T}$. En ce sens,
+!!{derive} l'énoncé de cohérence de~$\Th{T}$. En ce sens,
 il ne peut exister de preuve finitaire de la
 cohérence de « toutes les mathématiques ».
 

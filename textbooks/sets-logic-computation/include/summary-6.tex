@@ -1,13 +1,13 @@
 Un \emph{langage du premier ordre} possède des symboles de
 \emph{constante}, de \emph{fonction} et de \emph{prédicat}. À chaque
-symbole de fonction ou de prédicat est associé un nombre déterminé
+symbole de fonction ou de constante est associé un nombre déterminé
 d'arguments. Ainsi, dans le
-\emph{langage de l'arithmétique}, il y a une seule constante $\Obj 0$,
+\emph{langage de l'arithmétique}, il y a un seul symbole de constante~$\Obj 0$,
 un symbole de fonction à une place $\prime$, deux symboles de
 fonction à deux places $+$ et $\times$, et un symbole de prédicat
 à deux places $<$. À partir des \emph{variables}, des constantes et
 des symboles de fonction, on forme les \emph{termes} du langage.
-Les termes, les symboles de prédicat et le \emph{symbole d'identité}
+Les termes, les symboles de prédicat et le \emph{symbole d'égalité}
 $\eq$ permettent de former les \emph{formules atomiques}. À partir de
 celles-ci, on construit les \frterme{formula}{formules} à l'aide des
 connecteurs logiques $\lnot$, $\lor$, $\land$, $\lif$, $\liff$ et des
@@ -16,10 +16,10 @@ d'insérer les parenthèses nécessaires en formant les termes et les
 formules, une formule ne se lit que d'une seule façon. On peut donc
 procéder à des définitions par induction sur la structure des formules.
 
-Certaines occurrences de variables dans les formules sont régies par
-un quantificateur. Une occurrence d'une variable est dite
-\frterme{bound}{liée} si elle se trouve dans la \emph{portée} d'un
-quantificateur portant sur cette variable. Sinon, elle est
+Les occurrences de variables dans les formules sont parfois régies par
+un quantificateur correspondant : si une variable se trouve dans la
+\emph{portée} d'un quantificateur, elle est dite \frterme{bound}{liée} ;
+sinon, elle est
 \frterme{free}{libre}. Toutes ces notions se définissent par induction.
 On définit de même l'opération qui consiste à \emph{substituer} un
 terme à une variable dans une formule. Les formules sans occurrence

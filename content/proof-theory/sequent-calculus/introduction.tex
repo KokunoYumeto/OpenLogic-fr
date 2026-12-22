@@ -10,33 +10,31 @@
 
 \olsection{Introduction}
 
-Les calculs des séquents sont des systèmes de preuve
-introduits par Gerhard Gentzen dans les années~1930.
-Gentzen les employait surtout pour étudier la structure
-possible des preuves et leurs propriétés, plutôt que
-comme méthode pratique de démonstration. Ces questions
-sont précisément celles de la théorie de la démonstration.
+Les calculs des séquents sont des systèmes de !!{proof} qui ont été introduits
+dans les années~1930 par Gerhard Gentzen. Ils étaient moins destinés à être une
+méthode pratique pour !!{proving} des choses. Gentzen les employait plutôt pour
+pouvoir démontrer certains résultats sur la structure possible des
+!!{proof}s et leurs propriétés. Ce genre de questions est
+exactement celui dont s'occupe la théorie de la démonstration.
 
-Ces calculs portent sur des \emph{séquents}, plutôt
-que sur des formules isolées. Un séquent est un couple
-de suites ou de multiensembles de formules.
-Les systèmes originaux de Gentzen, \Log{LK} et \Log{LJ},
-utilisaient des suites ; on emploie aujourd'hui souvent
-des multiensembles. Un multiensemble ressemble à un
-ensemble, mais un même élément peut y figurer plusieurs
-fois. L'ordre n'importe pas : $\{!A, !A, !B\}$ et
-$\{!A, !B, !A\}$ représentent le même multiensemble.
-Il est cependant différent de $\{!A, !B\}$ et
-de $\{!A, !A, !B, !B\}$, car les multiplicités
-de $!A$ et de $!B$ diffèrent.
+Les calculs des séquents opèrent sur des \emph{séquents}, comme leur nom l'indique,
+et non sur des !!{formula}s. Un séquent est un couple de suites ou de multiensembles
+de !!{formula}s. Les systèmes originaux de Gentzen (\Log{LK} et \Log{LJ}) utilisaient
+des suites ; les théoriciens de la démonstration préfèrent aujourd'hui utiliser des
+multiensembles. Un multiensemble est comme un ensemble, sauf qu'un multiensemble
+peut contenir !!a{element} plus d'une fois. Comme dans les ensembles, l'ordre des
+!!{element}s n'importe cependant pas. Ainsi, les expressions $\{!A, !A, !B\}$ et
+$\{!A, !B, !A\}$ décrivent le même multiensemble, mais ce multiensemble est différent
+de $\{!A, !B\}$ et de $\{!A, !A, !B, !B\}$, puisque ces derniers contiennent
+des nombres de $!A$ et de $!B$ différents de ceux du premier.
 
-On désigne traditionnellement les multiensembles
-de formules par des lettres grecques majuscules :
-$\Gamma$, $\Delta$, $\Pi$, $\Lambda$, $\Theta$.
-Les formules appartiennent au langage logique
-considéré. Plutôt que d'écrire le couple
-$\tuple{\Gamma, \Delta}$, on sépare ses deux
-membres par un symbole de séquent, ici~$\Sequent$.
+Traditionnellement, en théorie de la démonstration, les multiensembles de !!{formula}s
+s'écrivent avec des lettres grecques majuscules. Ainsi, quand nous écrivons $\Gamma$,
+$\Delta$, $\Pi$, $\Lambda$ ou $\Theta$, nous entendons par là des multiensembles de
+!!{formula}s de la logique, quelle qu'elle soit, avec laquelle nous travaillons.
+Traditionnellement aussi, au lieu d'écrire $\tuple{\Gamma, \Delta}$, les théoriciens
+de la démonstration séparent les deux composantes par un symbole de séquent ; nous
+utilisons~$\Sequent$.
 
 \begin{defn}[Séquent]
 Un \emph{séquent} est une expression de la forme
@@ -44,41 +42,37 @@ Un \emph{séquent} est une expression de la forme
 \Gamma \Sequent \Delta
 \]
 où $\Gamma$ et $\Delta$ sont des multiensembles
-finis, éventuellement vides, de formules.
+finis, éventuellement vides, de !!{formula}s.
 On appelle $\Gamma$ l'\emph{antécédent}
 et $\Delta$ le \emph{conséquent}.
 \end{defn}
 
-Soit $!G$ la conjonction des formules de~$\Gamma$,
-la conjonction vide valant~$\ltrue$, et soit
-$!D$ la disjonction des formules de~$\Delta$,
-la disjonction vide valant~$\lfalse$.
-Le séquent $\Gamma \Sequent \Delta$ est vrai
+Soit $!G$ la conjonction des !!{formula}s de~$\Gamma$ (la conjonction vide
+étant prise égale à~$\ltrue$), et soit $!D$ la disjonction des !!{formula}s
+de~$\Delta$ (la disjonction vide étant prise égale à~$\lfalse$).
+Alors le séquent $\Gamma \Sequent \Delta$ est vrai
 (dans une structure~$\Struct{M}$) si et seulement
-si $!G \lif !D$ y est vrai. En logique classique,
-cela signifie qu'au moins une formule de~$\Gamma$
-est fausse ou qu'au moins une formule de~$\Delta$
+si $!G \lif !D$ est vrai. En logique classique,
+cela revient à dire que l'une des !!{formula}s de~$\Gamma$
+est fausse, ou que l'une des !!{formula}s de~$\Delta$
 est vraie.
 
-Si $\Gamma$ est un multiensemble de formules,
-on note $\Gamma, !A$, ou $!A, \Gamma$, le
-résultat de l'ajout d'une occurrence de $!A$
-à~$\Gamma$. Si $\Delta$ est aussi un multiensemble,
-$\Gamma, \Delta$ est la réunion multiensembliste des deux suites
---- si $\Gamma$ contient $!A$ avec la \emph{multiplicité}~n
-(c'est-à-dire qu'il contient $n$ copies de~$!A$) et $\Delta$
-avec la multiplicité~$m$, alors $\Gamma, \Delta$ contient $!A$
-avec la multiplicité~$n+m$.
-Un membre vide est généralement laissé en blanc.
-Ainsi, $\Sequent !A$ a un antécédent vide
-et un conséquent contenant $!A$ avec multiplicité~$1$.
+Si $\Gamma$ est un multiensemble de !!{formula}s, nous écrivons $\Gamma, !A$ (ou
+$!A, \Gamma$) pour le résultat de l'ajout de $!A$ à~$\Gamma$. Si $\Delta$
+est aussi un multiensemble de !!{formula}s, alors $\Gamma, \Delta$ est la
+réunion multiensembliste des deux suites --- si $\Gamma$ contient $!A$ avec la
+\emph{multiplicité}~n (c'est-à-dire qu'il contient $n$ copies de~$!A$) et
+$\Delta$ avec la multiplicité~$m$, alors $\Gamma, \Delta$ contient $!A$
+avec la multiplicité~$n+m$. Si le multiensemble d'un côté d'un séquent est
+vide, nous laissons généralement simplement un blanc. Par exemple, $\Sequent !A$ est
+le séquent dont l'antécédent est vide et dont le conséquent contient $!A$
+avec la multiplicité~$1$.
 
-Une preuve est un arbre de séquents. Ses séquents
-supérieurs, ou initiaux, sont des axiomes du système,
-et chaque autre séquent est la conclusion d'une règle
-d'inférence dont les prémisses se trouvent immédiatement
-au-dessus. Nous considérons d'abord
-deux calculs pour la logique classique :
+!!^a{proof} dans le calcul des séquents est un arbre de séquents, dont les séquents
+supérieurs (ou initiaux) sont des axiomes du système considéré, et dans lequel,
+si un séquent se trouve au-dessous d'un ou de deux autres séquents, il doit
+en découler correctement par une règle d'inférence du système. Nous considérerons
+d'abord deux calculs des séquents différents pour la logique classique,
 $\Log{G1c}$ et~$\Log{G3c}$. Leurs axiomes et
 règles figurent dans les
 \zcref{pt:seq:int:tab:G1c,pt:seq:int:tab:G3c}.
@@ -89,51 +83,42 @@ règles figurent dans les
 \subfile{rules-G1c}
 \subfile{rules-G3c}
 
-Les différences entre ces systèmes ont des
-conséquences sur leurs propriétés de preuve.
-Les axiomes d'identité de \Log{G1c} sont
-$!A \Sequent !A$, sans formule de contexte.
-Ceux de \Log{G3c} ont la forme
-$!C, \Gamma \Sequent \Delta, !C$, avec des
-contextes $\Gamma$ et~$\Delta$ arbitraires,
-mais la formule~$!C$ commune aux deux membres
-doit être \emph{atomique}.
-\Log{G1c} a deux versions de $\LeftR{\land}$
-et de $\RightR{\lor}$, tandis que \Log{G3c}
-n'en a qu'une de chaque. \Log{G1c} possède
-aussi des règles \emph{structurelles} :
-la contraction, \LeftR{\Contraction}
-et \RightR{\Contraction}, et l'affaiblissement,
-\LeftR{\Weakening} et \RightR{\Weakening}.
+Les systèmes sont subtilement différents, et ces différences font qu'ils
+ont des propriétés différentes du point de vue de la théorie de la démonstration.
+\Log{G1c} a des axiomes $!A \Sequent !A$ sans qu'aucune autre !!{formula} soit
+permise. \Log{G3c} a des axiomes de la forme $!C, \Gamma \Sequent \Delta, !C$
+avec des !!{formula}s « latérales » arbitraires dans $\Gamma$ et~$\Delta$, mais
+la !!{formula}~$!C$ qui apparaît des deux côtés doit être \emph{atomique}.
+\Log{G1c} a deux versions de chacune des règles $\LeftR{\land}$ et $\RightR{\lor}$,
+tandis que \Log{G3c} n'en a qu'une de chaque. Et \Log{G1c} a des « règles
+structurelles » supplémentaires appelées « contraction »
+(\LeftR{\Contraction}, \RightR{\Contraction}) et « affaiblissement »
+(\LeftR{\Weakening}, \RightR{\Weakening}).
 
-Les systèmes \Log{G1c} et \Log{G3c} sont
-corrects et complets pour la logique classique :
-tout séquent qu'ils prouvent est vrai dans
-toute structure, et tout séquent vrai dans
-toute structure possède une preuve.
-La question de l'existence d'une preuve
-peut donc aussi être étudiée par des
-méthodes sémantiques, notamment celles
-de la théorie des modèles. Les deux calculs
-prouvent exactement les mêmes séquents.
+Il se trouve que les systèmes \Log{G1c} et \Log{G3c} sont corrects et complets
+pour la logique classique. Autrement dit, tout séquent !!{provable} dans
+ces systèmes est vrai dans toute !!{structure}, et tout séquent qui
+est vrai dans toute !!{structure} a !!a{proof}. Ainsi, la question de savoir
+\emph{si} un séquent a !!a{proof} peut aussi trouver une réponse par d'autres
+méthodes de la logique (par exemple, celles de la théorie des modèles). Et puisque
+les deux systèmes prouvent exactement les séquents vrais dans toute !!{structure},
+ils prouvent en particulier les mêmes séquents.
 
-La théorie de la démonstration étudie toutefois
-aussi \emph{comment} on prouve. Peut-on toujours
-éviter une règle ? Peut-on l'ajouter sans
-obtenir de nouveaux séquents prouvables ?
-Peut-on transformer les preuves d'un système
-en preuves d'un autre ? Une réponse positive
-se démontre souvent par récurrence sur
-la complexité ou sur la structure des preuves.
-Elle fournit alors non seulement un résultat,
-par exemple que \Log{G3c} prouve tout séquent
-prouvé par \Log{G1c}, mais aussi une procédure
-qui transforme une preuve de~\Log{G1c}
-en une preuve de~\Log{G3c}.
+La théorie de la démonstration ne s'occupe cependant pas seulement de savoir
+\emph{si} quelque chose est démontrable, mais \emph{comment}. Les théoriciens de la
+démonstration examinent des questions telles que « Peut-on toujours éviter une
+certaine règle ? », « Peut-on ajouter cette règle au système sans que de nouveaux
+séquents deviennent démontrables ? » ou « Peut-on transformer les !!{proof}s d'un
+système en !!{proof}s d'un autre ? ». Si la réponse à une telle question est « oui »,
+la preuve de ce fait est souvent obtenue par récurrence sur la complexité
+des !!{proof}s ou, de manière équivalente, par récurrence sur la structure des
+!!{proof}s. On obtient ainsi non seulement une preuve du fait (par exemple, si
+\Log{G1c} prouve un séquent, alors \Log{G3c} prouve le même séquent),
+mais aussi une procédure (par exemple, pour transformer les !!{proof}s de~\Log{G1c}
+en !!{proof}s de~\Log{G3c}).
 
-Le \emph{théorème d'élimination des coupures}
-est un résultat central. On peut ajouter
-la règle de coupure
+Un résultat central de la théorie de la démonstration est le \emph{théorème
+d'élimination des coupures}. Il montre que nous pouvons ajouter la règle de coupure
 \[
 \Axiom$\Gamma \fCenter \Delta, !A$
 \Axiom$!A, \Pi \fCenter \Lambda$
@@ -141,13 +126,11 @@ la règle de coupure
 \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
 \DisplayProof
 \]
-sans augmenter l'ensemble des séquents
-prouvables. Sa démonstration fournit en outre
-une méthode qui transforme toute preuve
-utilisant les règles de \Log{G1c}, ou
-de \Log{G3c}, avec~\Cut{}, en une preuve
-qui n'utilise que les règles du calcul
-initial. Cette méthode \emph{élimine}
-donc les coupures.
+aux calculs des séquents sans changer les séquents qui sont
+!!{provable}s. De plus, sa démonstration fournit une méthode qui transforme
+toute !!{proof} utilisant les règles de \Log{G1c} (ou de \Log{G3c}) avec
+\Cut{} en une !!{proof} qui n'utilise que les règles de \Log{G1c} (ou de \Log{G3c}).
+Autrement dit, cette procédure « élimine » la règle \Cut{} des
+!!{proof}s qui l'utilisent ; d'où le nom.
 
 \end{document}

@@ -24,9 +24,9 @@ satisfaisabilité des !!{sentence}s du premier ordre
 Ces deux notions portent toutefois sur des !!{structure}s
 arbitraires, finies ou infinies. On pourrait penser qu'il est plus
 facile de décider si !!a{sentence} est satisfaisable dans une
-!!{structure} finie, ou valide dans toutes les !!{structure}s
-finies. En adaptant la réduction précédente, nous allons montrer
-que ce n'est pas le cas.
+!!{structure} finie (ou valide dans toutes les !!{structure}s
+finies). Nous pouvons adapter la preuve de l'insolubilité du problème de la décision
+de sorte qu'elle montre que ce n'est pas le cas.
 
 Revenons d'abord à la preuve du \olref[ver]{lem:halt-if-valid}. Nous y
 avons construit un modèle~$\Struct M$ de~$!T(M,w)$ qui décrit exactement
@@ -36,7 +36,7 @@ sur l'entrée~$w$, nous pouvons construire de la même manière un modèle
 fini~$\Struct M'$. Supposons que~$M$, lancée sur l'entrée~$w$, s'arrête
 après~$k$ étapes. Prenons pour domaine~$\Domain{M'}$ l'ensemble
 $\{0,\dots,n\}$, où $n$ est le plus grand des deux nombres $k$ et
-longueur de~$w$, et posons
+la longueur de~$w$, et posons
 \[
 \Assign{\prime}{M'}(x)=
 \begin{cases}
@@ -61,12 +61,12 @@ Considérons, par exemple, la machine~$M$ dont l'unique
 état est~$q_0$ et dont l'unique instruction est
 $\delta(q_0,\TMblank)=\tuple{q_0,\TMblank,\TMstay}$.
 Sur l'entrée vide~$w=\emptyseq$, elle ne s'arrête jamais : elle
-reste dans une boucle sans changer le ruban ni déplacer sa tête.
+est dans une boucle infinie, mais ne change pas le ruban et ne déplace pas sa tête.
 Toutes les configurations sont identiques (même état, même position
 de la tête, même contenu du ruban). Pourtant, on peut
 construire une !!{structure} finie~$\Struct{M''}$ qui satisfait
 $!T(M,\emptyseq)\land !E(M,\emptyseq)$ (exercice).
-Nous allons modifier~$!T(M,w)$ pour exclure ce type de
+Nous pouvons cependant modifier~$!T(M,w)$ de façon appropriée pour exclure de telles
 !!{structure}s.
 
 \begin{prob}
@@ -80,7 +80,7 @@ $\Assign{<}{M''}=\{\tuple{0,1},\tuple{1,1},\tuple{2,2}\}$.
 Définissez $\Assign{\Obj Q_{q_0}}{M''}$,
 $\Assign{\Obj S_{\TMblank}}{M''}$ et~$\Assign{\Obj S_{\TMendtape}}{M''}$ de façon à rendre
 vrais $!T(M,\emptyseq)$ et~$!E(M,\emptyseq)$; expliquez pourquoi
-ils le sont. Indication : $\delta(q_0,\TMendtape)$ n'est pas
+ils le sont. Indication : observez que $\delta(q_0,\TMendtape)$ n'est pas
 définie. Faites en sorte que
 \begin{align*}
 & \Obj Q_{q_0}(\num{1},\num{n})\land
@@ -109,7 +109,6 @@ Gardons la définition précédente de~$!A(x,y)$ et posons
 \[
 !B(y)\ident\lforall[x][(x<y\lif\eq/[x][y])].
 \]
-
 \begin{enumerate}
 \item \ollabel{rep-right} Pour chaque instruction
   $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMright}$,
@@ -146,10 +145,10 @@ Gardons la définition précédente de~$!A(x,y)$ et posons
   \Obj S_{\sigma'}(x,y')\land !A(x,y)\land !B(y')))
 \end{align*}
 \end{enumerate}
-Les !!{sentence}s décrivant les transitions de~$M$ reprennent les clauses de transition de~$!T(M,w)$
-en leur ajoutant $!B(y')$. $!B(y')$ assure que
-l'instant~$y'$ de la nouvelle configuration diffère de tous les
-instants précédents~$\Obj 0$, $\Obj 0'$, \dots{}.
+Comme on le voit, les !!{sentence}s décrivant les transitions de~$M$ sont les mêmes que les !!{sentence}s correspondants
+de~$!T(M,w)$, sauf que nous ajoutons $!B(y')$ à la fin. $!B(y')$ assure que
+le nombre~$y'$ de la configuration « suivante » diffère de tous les
+nombres précédents~$\Obj 0$, $\Obj 0'$, \dots{}.
 % Conditions de cohérence proposées dans la source, mais inactives :
 % \item Énoncés assurant des conditions de cohérence :
 % \begin{enumerate}
@@ -240,8 +239,8 @@ que, si~$M$, lancée sur l'entrée~$w$, ne s'est pas arrêtée après~$n$
 \begin{thm}[Théorème de Trakhtenbrot]
 \ollabel{thm:trakhtenbrodt}
 Le problème de savoir si un !!{sentence} arbitraire de logique
-du premier ordre possède un modèle fini, autrement dit s'il
-est finiment satisfaisable, est indécidable.
+du premier ordre possède un modèle fini (c'est-à-dire s'il
+est finiment satisfaisable) est indécidable.
 \end{thm}
 
 \begin{proof}
@@ -253,12 +252,12 @@ modèle fini. D'après les
 \zcref{tur:und:tra:lem:halts-sat,tur:und:tra:lem:sat-halts},
 la réponse est affirmative si et seulement si~$M$ s'arrête sur~$w$.
 La machine~$F$ permettrait donc de résoudre le problème de l'arrêt,
-ce qui est impossible.
+dont nous savons qu'il est insoluble.
 \end{proof}
 
 \begin{cor}\ollabel{cor:fproof-incomp}
 Il ne peut y avoir aucun système de !!{derivation} correct et complet pour
-la \emph{validité finie}, c'est-à-dire aucun système de !!{derivation}
+la validité \emph{finie}, c'est-à-dire aucun système de !!{derivation}
 dans lequel $\Proves !B$ si et seulement si $\Sat{M}{!B}$ pour toute
 !!{structure} finie~$\Struct{M}$.
 \end{cor}

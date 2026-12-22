@@ -10,11 +10,11 @@
 
 \olsection{Preuves régulières et substitution}
 
-Les règles quantifiées présentent quelques difficultés
-liées aux conditions sur les constantes propres des
+Les règles des quantificateurs introduisent quelques complications dues
+aux « conditions sur les constantes propres » qui s'appliquent aux
 règles \LeftR{\lexists} et~\RightR{\lforall}.
-La plupart se résolvent en veillant à ne jamais
-réutiliser la constante~$a$ de ces inférences.
+La plupart de ces complications peuvent être traitées en veillant à ne jamais
+réutiliser la !!{constant}~$a$ de ces inférences.
 Introduisons la définition suivante.
 
 \begin{defn}
@@ -32,10 +32,9 @@ est \emph{régulière} si :
 \end{defn}
 
 \begin{lem}\ollabel{lem:subst-regular}
-Soit $\pi$ une preuve régulière de séquent final
-$\Gamma \Sequent \Delta$.
-Soit $c$ une constante qui n'est pas une constante
-propre de~$\pi$, et soit $t$ un terme ne contenant
+Si $\pi$ est régulière et se termine par
+$\Gamma \Sequent \Delta$, si $c$ est !!a{constant} qui n'est pas utilisée
+comme constante propre dans~$\pi$, et si $t$ est un terme ne contenant
 aucune constante propre de~$\pi$, alors $\Subst{\pi}{t}{c}$
 obtenu à partir de~$\pi$ en remplaçant chaque occurrence de~$c$
 par~$t$ est une preuve régulière. Le séquent final de
@@ -49,12 +48,12 @@ $\Subst{\Gamma}{t}{c} = \Setabs{!A(t)}{!A(c) \in \Gamma}$.
   On raisonne par récurrence sur $\pheight{\pi}$.
   Si $\pheight{\pi} = 0$, elle consiste simplement en un axiome.
   Alors $\Subst{\pi}{t}{c}$ est aussi un axiome, puisque toute
-  formule~$!A(c)$ qui y figure devient $!A(t)$.
+  !!{formula}~$!A(c)$ qui y figure devient $!A(t)$.
 
   Si $\pheight{\pi} > 0$, on distingue les cas selon
   la dernière inférence de~$\pi$.
-  Les cas des règles structurelles, dans \Log{G1c},
-  et des règles propositionnelles sont laissés en exercice.
+Les cas des règles structurelles (dans \Log{G1c})
+et des règles logiques pour les connecteurs propositionnels sont faciles et laissés en exercice.
   Considérons les cas où $\pi$ se termine par une règle quantifiée.
   \begin{enumerate}
     \item Si la dernière inférence est $\RightR{\lforall}$,
@@ -124,7 +123,7 @@ $\Subst{\Gamma}{t}{c} = \Setabs{!A(t)}{!A(c) \in \Gamma}$.
 \begin{prop}
 Toute preuve $\pi$ de \Log{G1c} ou de \Log{G3c}
 possède une preuve régulière~$\pi'$ de même structure,
-et en particulier de même hauteur, qui ne diffère de~$\pi$
+et en particulier de même !!{height}, qui ne diffère de~$\pi$
 que par des renommages de constantes propres.
 \end{prop}
 
@@ -154,7 +153,7 @@ La condition sur la constante propre garantit
 que $c$ n'apparaît ni dans~$\Gamma$,
 ni dans~$\Delta$, ni dans $\lforall[x][!A(x)]$.
 La preuve $\pi_2$ est régulière, puisqu'elle ne contient
-aucune inférence à constante propre. Soit $a$ une constante
+aucune inférence à constante propre. Soit $a$ !!a{constant}
 qui n'apparaît pas dans~$\pi$. Par le \olref{lem:subst-regular},
 $\Subst{\pi_2}{a}{c}$ est une preuve régulière de
 $\Gamma \fCenter \Delta, !A(a)$, à laquelle nous pouvons
@@ -175,9 +174,8 @@ constante propre sales, et le résultat découle de l'hypothèse de
 récurrence.
 \end{proof}
 
-Nous ne citerons pas explicitement cette proposition
-à chaque emploi. Nous supposerons désormais les
-preuves régulières : si nécessaire, un renommage
-de leurs constantes propres les met sous cette forme.
+Nous ne ferons pas appel explicitement à la proposition qui vient d'être démontrée, mais
+nous supposerons que toutes les !!{proof}s considérées sont régulières --- si elles ne le
+sont pas, nous pouvons toujours remplacer les constantes propres pour les rendre régulières.
 
 \end{document}

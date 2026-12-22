@@ -138,7 +138,7 @@ Supposons que $\Gamma_0 \Proves !A \land !B$.
 3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
 \end{derivation}
 
-La monotonie donne $\Gamma \Proves !A$. Une !!{derivation}
+Donc $\Gamma \Proves !A$. Une !!{derivation}
 analogue établit $\Gamma \Proves !B$.}}
 
 % prop:provability-land-right
@@ -191,7 +191,7 @@ $\Gamma \Proves \lforall[x][!A]$.
 
 \begin{proof}
 Procédons par récurrence sur $\mathsf{Thm}_\Gamma$ : si $!A$ est un
-axiome, sa clôture
+axiome, alors
 $\lforall[x][!A]$ est également un axiome. Si $!A\in\Gamma$,
 alors $x$ n'est pas libre dans $!A$ ; par \textbf{Ax3},
 $!A\lif\lforall[x][!A]$ est un axiome, et le modus ponens
@@ -234,14 +234,14 @@ En effet, pour chaque $i=1,\ldots,n$ :
 $\Subst{!A_i}{x}{c}$ en est un également ;
 \item si $!A_i\in\Gamma$, alors comme $c$ ne figure pas dans $\Gamma$, nous avons
 $\Subst{!A_i}{x}{c}=!A_i\in\Gamma$ ;
-\item si $!A_i$ s'obtient par modus ponens à partir de
+\item si $!A_i$ s'obtient à partir de
 $!A_j$ et de $!A_j\lif !A_i$, alors
 $\Subst{!A_i}{x}{c}$ s'obtient par modus ponens à partir de
 $\Subst{!A_j}{x}{c}$ et de
 $\Subst{(!A_j\lif !A_i)}{x}{c}
 =\Subst{!A_j}{x}{c}\lif\Subst{!A_i}{x}{c}$.
 \end{itemize}
-La !!{constant} $c$ ne figure plus dans cette nouvelle
+Il est clair que la !!{constant} $c$ ne figure plus dans cette nouvelle
 suite. Soit $\Gamma'$ l'ensemble des !!{formula}s de
 $\Gamma$ qui apparaissent dans la !!{derivation} de
 $\Subst{!A}{x}{c}$. La variable $x$ n'est libre dans aucune
@@ -250,14 +250,14 @@ $\Gamma'\Proves\Subst{!A}{x}{c}$. La généralisation
 (\olref{thm:Generalization}) donne
 $\Gamma'\Proves\lforall[x][\Subst{!A}{x}{c}]$ ; la
 monotonie permet donc de conclure
-$\Gamma\Proves\lforall[x][\Subst{!A}{x}{c}]$.
+$\Gamma\Proves\lforall[x][\Subst{!A}{x}{c}]$, comme souhaité.
 \end{proof}
 
 \begin{explain}
 Nous voulons remplacer, dans le \olref{thm:WeakGen}, l'exigence
 que $x$ ne figure pas du tout dans $!A$ par deux conditions
 plus faibles : $x$ n'est pas libre dans $!A$ et est
-!!{free for} $c$ dans $!A$. Un changement de variable liée
+!!{free for} $c$ dans $!A$. Il est clair qu'un changement de variable liée
 permet d'y parvenir ; nous allons donc d'abord démontrer
 ce résultat.
 \end{explain}
@@ -302,21 +302,20 @@ Ainsi,
 \Proves\lforall[x][\Subst{!A}{x}{c}]
 \lif\Subst{!A}{y}{c}.
 \]
-En ajoutant l'antécédent comme hypothèse et en appliquant le
-modus ponens, on obtient
+Le théorème de la déduction donne alors
 $\lforall[x][\Subst{!A}{x}{c}]\Proves\Subst{!A}{y}{c}$.
 Comme $y$ n'est pas libre dans $!A$, il n'est pas non plus
 libre dans $\lforall[x][\Subst{!A}{x}{c}]$.
 La généralisation donne
 $\lforall[x][\Subst{!A}{x}{c}]
 \Proves\lforall[y][\Subst{!A}{y}{c}]$,
-puis le théorème de la déduction donne
+puis le théorème de la déduction donne de nouveau
 $\Proves\lforall[x][\Subst{!A}{x}{c}]
 \lif\lforall[y][\Subst{!A}{y}{c}]$.
-La démonstration de l'implication inverse,
+La démonstration de
 $\Proves\lforall[y][\Subst{!A}{y}{c}]
-\lif\lforall[x][\Subst{!A}{x}{c}]$,
-est symétrique ; la règle Taut permet donc de conclure.
+\lif\lforall[x][\Subst{!A}{x}{c}]$
+est parfaitement symétrique, si bien que la conclusion découle de Taut.
 \end{proof}
 
 \begin{thm}[Généralisation forte sur les constantes]
@@ -336,10 +335,10 @@ Puisque $y$ ne figure pas dans $!A$ (du tout), elle n'est pas libre
 dans $!A$ et est aussi !!{free for} $c$ dans $!A$ ; si de plus (par
 hypothèse) $x$ n'est pas libre dans $!A$ et est !!{free for} $c$ dans
 $!A$, alors les conditions d'un changement de variable liée sont
-s'applique, et donne
+remplies, donc
 $\Proves\lforall[x][\Subst{!A}{x}{c}]
-\equiv\lforall[y][\Subst{!A}{y}{c}]$.
-On en déduit $\Gamma\Proves\lforall[x][\Subst{!A}{x}{c}]$.
+\equiv\lforall[y][\Subst{!A}{y}{c}]$,
+d'où $\Gamma\Proves\lforall[x][\Subst{!A}{x}{c}]$.
 \end{proof}
 
 \begin{thm}\ollabel{thm:provability-quantifiers}

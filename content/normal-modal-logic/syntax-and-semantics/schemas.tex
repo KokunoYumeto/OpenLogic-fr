@@ -16,15 +16,15 @@
   \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
   \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
   \]
-  La !!{formula}~$!C$ est appelée \emph{formule caractéristique}
+  La !!{formula}~$!C$ est appelée la !!{formula} \emph{caractéristique}
   du schéma; elle est unique à un renommage des !!{propositional
   variable}s près. Une !!{formula}~$!A$ est une \emph{instance}
   d'un schéma si elle appartient à cet ensemble.
 \end{defn}
 
 Il est commode de désigner un schéma par l'expression métalinguistique
-obtenue en remplaçant les !!{propositional variable}s de~$!C$ par
-« $!A$ », « $!B$ »,~\dots. Ainsi, « $!A$ »,
+obtenue en remplaçant les composantes atomiques de~$!C$ par
+« $!A$ », « $!B$ »,~\dots. Ainsi, par exemple, « $!A$ »,
 « $!A \lif \Box!A$ » et « $!A \lif (!B \lif !A)$ »
 désignent des schémas. Leurs !!{formula}s caractéristiques sont
 respectivement $p$, $p \lif \Box p$ et $p \lif (q \lif p)$.
@@ -97,8 +97,7 @@ Le schéma « $!A$ » désigne l'ensemble de \emph{toutes} les
   \SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$ une
   instance de~$!A$ par substitution. Définissons
   $\mModel{M'} = \tuple{W, R, V'}$ en posant
-  $V'(p_i) = \Setabs{w}{\mSat{M}{!D_i}[w]}$, et en attribuant
-  arbitrairement des valeurs aux autres variables. Alors
+  $V'(p_i) = \Setabs{w}{\mSat{M}{!D_i}[w]}$. Alors
   $\mSat{M}{!B}[w]$ si et seulement si
   $\mSat{M'}{!A}[w]$, pour tout~$w \in W$. (La démonstration
   est laissée en exercice.) Supposons maintenant que $!A$ soit
@@ -117,14 +116,14 @@ Le schéma « $!A$ » désigne l'ensemble de \emph{toutes} les
   (Indication : procédez par induction sur~$!A$.)
 \end{prob}
 
-En revanche, un schéma n'est pas nécessairement vrai dans un
-modèle lorsque sa formule caractéristique l'est. Le sens
-« seulement si » demeure : si toute instance de $!A$ est vraie
+Notons cependant qu'il n'est pas vrai qu'un schéma soit vrai dans un
+modèle si et seulement si sa formule caractéristique l'est. Bien sûr, le sens
+« seulement si » est vérifié : si toute instance de $!A$ est vraie
 dans~$\mModel{M}$, alors $!A$ elle-même est vraie
 dans~$\mModel{M}$.
 Mais $!A$ peut être vraie dans~$\mModel{M}$ alors qu'une
 instance de~$!A$ est fausse dans un monde de~$\mModel{M}$.
-Pour un contre-exemple simple, considérons~$p$ dans un modèle
+Pour un contre-exemple très simple, considérons~$p$ dans un modèle
 ayant pour seul monde~$w$ et tel que $V(p) = \{w\}$. Ainsi,
 $p$ est vraie en~$w$. Pourtant, $\lfalse$ est une instance
 de~$p$ et elle n'est pas vraie en~$w$.
@@ -164,7 +163,7 @@ de~$p$ et elle n'est pas vraie en~$w$.
       & $\Box \Diamond !A \lif \Diamond \Box !A$. \\
       \hline
     \end{tabular}
-    \caption{Schémas valides et non valides.}
+    \caption{Schémas valides et (ou ?) non valides.}
     \ollabel{tab:valid-invalidSchemas}
 \end{table}
 

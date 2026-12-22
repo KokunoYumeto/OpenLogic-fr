@@ -9,7 +9,7 @@
 \olfileid[fr]{tur}{mac}{var}
 \olsection{Variantes des machines de Turing}
 
-Il existe de nombreuses façons de définir les machines de Turing;
+Il existe en fait de nombreuses façons possibles de définir les machines de Turing;
 la nôtre n'en est qu'une. À certains égards, elle est plus
 permissive que d'autres. Nous autorisons tout alphabet fini,
 alors qu'une définition plus restrictive pourrait ne permettre
@@ -18,12 +18,11 @@ Nous permettons à la machine d'écrire un symbole et de déplacer
 sa tête au cours d'une même étape; d'autres définitions lui
 permettent soit d'écrire, soit de se déplacer. Nous admettons
 aussi qu'elle écrive sans déplacer la tête, tandis que
-d'autres omettent le mouvement~$\TMstay$.
-
+d'autres omettent l'« instruction »~$\TMstay$.
 À d'autres égards, notre définition est plus restrictive.
 Nous avons supposé que le ruban n'est infini que dans une
 direction; d'autres définitions le rendent infini à gauche
-comme à droite. On peut même autoriser plusieurs rubans
+comme à droite. En fait, on peut même autoriser un nombre quelconque de rubans
 distincts, voire une grille infinie de cases. Nous représentons
 les instructions de la machine par une fonction de transition;
 d'autres définitions emploient une relation de transition,
@@ -85,11 +84,11 @@ plusieurs rubans, n'ajoute aucune puissance de calcul. La raison
 en est, en gros, qu'une machine à un seul
 ruban infini dans une direction peut les simuler. À l'aide
 d'états et d'instructions supplémentaires, on peut, par
-exemple, traduire le programme d'une machine à plusieurs
+exemple, « traduire » le programme d'une machine à plusieurs
 rubans ou à ruban bidirectionnel en celui d'une machine
 à ruban unilatéral. Celle-ci peut affecter les cases paires
-aux cases du ruban~$1$, ou aux positions « positives »
-du ruban bidirectionnel, et les cases impaires aux cases
-du ruban~$2$, ou aux positions « négatives ».
+aux cases du ruban~$1$ (ou aux positions « positives »
+du ruban bidirectionnel) et les cases impaires aux cases
+du ruban~$2$ (ou aux positions « négatives »).
 
 \end{document}

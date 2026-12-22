@@ -47,17 +47,17 @@ Nous pouvons écrire $\hat h$ comme
 \hat h(\vec x, y) = \umin{d}{(\beta(d,0) = f(\vec x) \land \bforall{i <
   y}{\beta(d,i+1) = g(\vec x, i,\beta(d,i))})}.
 \]
-Aucune récurrence primitive n'est nécessaire ici : il suffit
-d'une minimisation. Le lemme de la fonction bêta
-(\olref[bet]{lem:beta}) garantit que la recherche est régulière,
-car toute suite finie des valeurs prescrites possède un code.
+Remarque : aucune récurrence primitive n'est nécessaire ici, seulement
+une minimisation. La fonction que nous minimisons est régulière en vertu
+du lemme de la fonction bêta
+(\olref[bet]{lem:beta}).
 
 Nous avons alors
 \[
 h(\vec x, y) = \beta(\hat h(\vec x, y), y),
 \]
 de sorte que $h$ se définit à partir des
-fonctions de base par composition et minimisation régulière.
+fonctions de base par la seule composition et la minimisation régulière.
 \end{proof}
 
 \end{document}

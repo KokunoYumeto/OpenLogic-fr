@@ -10,12 +10,12 @@
 
 \olsection{Preuves régulières et substitution}
 
-Les règles de quantification demandent quelques précautions en raison
-des conditions de constante propre, aussi appelées conditions
-d'\emph{eigenvariable}, de \Elim{\lexists} et de~\Intro{\lforall}.
-On peut résoudre la plupart des difficultés en veillant à ne jamais
-réutiliser la !!{constant}~$c$ de ces inférences. Donnons une définition
-précise.
+Les règles des quantificateurs introduisent quelques complications en raison
+des « conditions de constante propre » qui s'appliquent aux règles
+\Elim{\lexists} et~\Intro{\lforall}.
+On peut régler la plupart de ces complications en veillant à ne jamais
+réutiliser la !!{constant}~$c$ de ces inférences. Introduisons la
+définition suivante.
 
 \begin{defn}
 Une preuve de déduction naturelle~$\delta$ est \emph{régulière} si :
@@ -36,7 +36,7 @@ dans~$\delta$, et que $t$ soit un terme ne contenant aucune
 constante propre de~$\delta$. Alors $\Subst{\delta}{t}{c}$,
 obtenue en remplaçant toutes les occurrences de~$c$ par~$t$
 dans~$\delta$, est une preuve régulière.
-La formule finale de $\Subst{\delta}{t}{c}$ est $\Subst{!C}{t}{c}$.
+La !!{formula} finale de $\Subst{\delta}{t}{c}$ est $\Subst{!C}{t}{c}$.
 Si $!A^x$ est une hypothèse ouverte de~$\delta$,
 $\Subst{!A}{t}{c}^x$ est une hypothèse ouverte de
 $\Subst{\delta}{t}{c}$.
@@ -78,7 +78,6 @@ $\Subst{\delta}{t}{c}$,
     \]
 est donc correcte : comme $t$ ne contient pas~$a$, ni la
 conclusion ni aucune hypothèse ouverte ne contient~$a$.
-
 \item Si la dernière inférence est $\Elim{\lforall}$,
 $\delta$ a la forme
 \[
@@ -91,8 +90,8 @@ $\delta$ a la forme
     \]
 L'hypothèse de récurrence donne une preuve régulière
 $\Subst{\delta'}{t}{c}$ de $\lforall[x][!A(x,t)]$.
-Le terme~$s(c)$ de la conclusion peut contenir~$c$, mais
-ce n'est pas obligatoire. La dernière inférence de
+(Le terme~$s(c)$ de la conclusion peut contenir~$c$, mais
+ce n'est pas obligatoire.) La dernière inférence de
 $\Subst{\delta}{t}{c}$,
 \[
     \AxiomC{}
@@ -105,7 +104,6 @@ $\Subst{\delta}{t}{c}$,
 est correcte, et
 $!A(s(t),t) \ident \Subst{!A(s(c),c)}{t}{c}$.
 Le cas de \Intro{\lexists} est analogue.
-
 \item Si la dernière inférence est $\Elim{\lexists}$,
 $\delta$ a la forme
 \[
@@ -123,7 +121,6 @@ Par hypothèse de récurrence, $\Subst{\delta_1'}{t}{c}$ et
 $\Subst{\delta_2'}{t}{c}$ sont des preuves régulières de
 $\lexists[x][!A(x,c)]$ et de $!C$ à partir de l'hypothèse
 ouverte~$!A(a,t)$.
-
 Puisque $a$ est une constante propre de~$\delta$, $a$ n'apparaît
 pas dans~$t$. Par conséquent, la dernière inférence de
 $\Subst{\delta}{t}{c}$,
@@ -143,8 +140,8 @@ ni la conclusion~$!C$ ni aucune hypothèse ouverte ne contient~$a$.
 
 \begin{prop}\ollabel{prop:regular}
 Si $\delta$ est une preuve dans \Log{N1c} ou \Log{N1i},
-il existe une preuve régulière~$\delta'$ de même structure,
-donc de même hauteur, qui ne diffère de $\delta$
+il existe une preuve régulière~$\delta'$ de même structure
+(en particulier, de même !!{height}), qui ne diffère de $\delta$
 que par le remplacement de constantes propres.
 \end{prop}
 
@@ -155,7 +152,6 @@ la constante propre d'aucune autre inférence et n'apparaît
 ailleurs dans~$\delta$ que dans la sous-preuve immédiate de
 l'inférence.
 Dans le cas contraire, disons qu'elle est \emph{sale}.
-
 Soit $n$ le nombre d'inférences sales de~$\delta$.
 Nous montrons par récurrence sur~$n$ que $\delta$ peut être
 transformée en la !!{proof} régulière~$\delta'$ recherchée.
@@ -173,16 +169,14 @@ a la forme
     \UnaryInfC{$\lforall[x][!A(x)]$}
     \DisplayProof
     \]
-La condition de constante propre garantit que $c$ n'apparaît
+Notons que, comme $c$ est une constante propre, elle n'apparaît
 ni dans~$\lforall[x][!A(x)]$ ni dans une hypothèse ouverte.
 La preuve $\delta_2$ est régulière, puisqu'elle ne contient aucune
 inférence à constante propre.
-
-
 Soit $a$ une !!{constant} n'apparaissant pas dans~$\delta$.
 Par le \olref{lem:subst-regular}, $\Subst{\delta_2}{a}{c}$
 est une preuve régulière de $!A(a)$.
-Comme aucune hypothèse ouverte de~$\delta_2$ ne contient~$c$,
+Par la condition de constante propre, aucune hypothèse ouverte de~$\delta_2$ ne contient~$c$ ; par suite,
 aucune hypothèse ouverte de~$\Subst{\delta_2}{a}{c}$
 ne contient~$a$. Nous pouvons donc appliquer~$\Intro{\lforall}$.
 Remplaçons $\delta_1$ dans~$\delta$ par la preuve $\delta_1'$ :
@@ -194,8 +188,8 @@ Remplaçons $\delta_1$ dans~$\delta$ par la preuve $\delta_1'$ :
     \UnaryInfC{$\lforall[x][!A(x)]$}
     \DisplayProof
     \]
-L'inférence sale choisie est devenue propre ; seul le paramètre
-$c$ a été remplacé par~$a$ dans sa sous-preuve.
+Nous avons remplacé une inférence sale à constante propre par une inférence propre,
+et la seule différence est le remplacement de la constante propre $c$ par~$a$.
 La preuve résultante possède donc moins de $n$ inférences sales,
 et l'hypothèse de récurrence s'applique.
 \end{proof}
@@ -206,9 +200,9 @@ où l'inférence à constante propre la plus haute est~\Elim{\lexists}.
 \end{prob}
 
 Nous n'invoquerons plus explicitement cette proposition :
-nous supposerons les preuves considérées régulières.
-Au besoin, leurs constantes propres peuvent être renommées
-pour les rendre régulières.
+nous supposerons que toutes les !!{proof}s considérées sont régulières ;
+si elles ne le sont pas, nous pouvons toujours remplacer leurs constantes
+propres pour les rendre régulières.
 
 Le \olref{lem:subst-regular} et la \olref{prop:regular} valent aussi
 pour \Log{N2c} et~\Log{N2i}. Les preuves sont laissées en exercice.

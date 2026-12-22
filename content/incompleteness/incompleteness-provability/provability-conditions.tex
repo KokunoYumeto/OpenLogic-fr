@@ -8,7 +8,7 @@
 
 \olfileid[fr]{inc}{inp}{prc}
 
-\olsection{Les conditions de dérivabilité pour $\Th{PA}$}
+\olsection{Les conditions de \usetoken{s}{derivability} pour $\Th{PA}$}
 
 L'arithmétique de Peano, $\Th{PA}$, étend
 $\Th{Q}$ en lui ajoutant les axiomes d'induction
@@ -18,13 +18,13 @@ pour chaque !!{formula}~$!A$, des axiomes de la forme
 (!A(0)\land\lforall[x][(!A(x)\lif !A(x'))])
 \lif\lforall[x][!A(x)].
 \]
-Il s'agit bien d'un \emph{schéma}, donc d'une
-infinité d'axiomes; $\Th{PA}$ n'est d'ailleurs
-pas finiment axiomatisable. Toutefois, on peut
+Notons qu'il s'agit vraiment d'un \emph{schéma}, c'est-à-dire d'une
+infinité d'axiomes (et il se trouve que $\Th{PA}$ n'est
+\emph{pas} finiment axiomatisable). Toutefois, on peut
 décider effectivement si une chaîne de symboles
 est une instance du schéma d'induction. L'ensemble
 des axiomes de~$\Th{PA}$ est donc calculable.
-$\Th{PA}$ est beaucoup plus puissante que
+$\Th{PA}$ est une théorie beaucoup plus robuste que
 $\Th{Q}$. Par exemple, l'induction usuelle
 permet d'y démontrer facilement la commutativité
 de l'addition et de la multiplication. La plupart
@@ -32,17 +32,17 @@ des raisonnements finitaires d'arithmétique et de
 combinatoire peuvent même être menés dans~$\Th{PA}$.
 
 Puisque $\Th{PA}$ admet une axiomatisation
-calculable, la relation de vérification des preuves
+calculable, le prédicat de !!{derivability}
 $\Prf[\Th{PA}](x,y)$ est calculable et donc
-représentable dans~$\Th{Q}$, et a fortiori dans
+représenté dans~$\Th{Q}$, et a fortiori dans
 $\Th{PA}$. Comme auparavant,
 $\OPrf[\Th{PA}](x,y)$ désignera la !!{formula}
 qui représente cette relation. Soit $\OProv[\Th{PA}](y)$ la !!{formula}
 $\lexists[x][\Prf[\Th{PA}](x,y)]$, qui dit intuitivement : « $y$ est
-!!{derivable} à partir des axiomes de~$\Th{PA}$ ». Nous avons besoin d'une
-théorie un peu plus forte que~$\Th{Q}$ afin de
-démontrer certains faits fondamentaux sur ce
-prédicat de démontrabilité. En fait, voici
+!!{derivable} à partir des axiomes de~$\Th{PA}$ ». Si nous avons besoin d'un
+peu plus que les axiomes de~$\Th{Q}$, c'est qu'il nous faut savoir que la
+théorie que nous utilisons est assez forte pour !!{derive}
+quelques faits fondamentaux sur ce prédicat de !!{derivability}. En fait, voici
 les conditions qu'il nous faut :
 \begin{enumerate}
 \item[P1.] Si $\Th{PA}\Proves !A$, alors
@@ -78,12 +78,12 @@ satisfait également :
 Mais nous n'aurons pas besoin de ce fait.
 
 \begin{digress}
-Gödel lui-même a été, sur ce point, aussi peu
-disert que nous. À la fin de son article de 1931,
+Soit dit en passant, Gödel a été paresseux de la même
+façon que nous le sommes maintenant. À la fin de son article de 1931,
 il esquisse la preuve du second théorème
 d'incomplétude et promet d'en donner les détails
 dans un article ultérieur. Il ne l'a jamais fait :
-les lecteurs qui comprenaient l'argument étaient
+tous ceux qui comprenaient l'argument étaient
 convaincus qu'il pouvait être mené à bien, si bien
 qu'il n'avait pas besoin d'en rédiger les détails.
 \end{digress}

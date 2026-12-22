@@ -38,7 +38,7 @@ Précisons quelques points sur les énumérations :
 \begin{enumerate}
 \item Nous ne comptons comme énumérations que les listes qui ont un
   début et dans lesquelles chaque !!{element} autre que le premier
-  possède un unique !!{element} immédiatement avant lui. En outre,
+  possède un unique !!{element} immédiatement avant lui. Autrement dit,
   il n’y a qu’un nombre fini d’éléments entre le premier
   !!{element} de la liste et tout autre !!{element}. En particulier,
   chaque !!{element} d’une énumération occupe donc une position finie :
@@ -46,7 +46,7 @@ Précisons quelques points sur les énumérations :
 %
 \item Un même ensemble~$A$ peut avoir plusieurs énumérations, où les
   !!{element}s apparaissent dans des ordres différents : $4$, $1$,
-  $25$, $16$,~$9$ énumère les cinq premiers carrés strictement positifs
+  $25$, $16$,~$9$ énumère (l’ensemble des) cinq premiers carrés
   aussi bien que $1$, $4$, $9$, $16$,~$25$.
 \item Une liste avec répétitions reste une énumération : $1$, $1$, $2$,
   $2$, $3$, $3$,~\dots{} énumère le même ensemble que $1$, $2$,
@@ -58,12 +58,12 @@ Précisons quelques points sur les énumérations :
   habituelle $1$, $2$, $3$, $4$,~\dots
 \item Une énumération doit avoir un début : \dots, $3$, $2$,
   $1$ n’est pas une énumération des entiers strictement positifs, car
-  cette liste n’a pas de premier !!{element}. Pour comprendre le lien
-  avec la définition informelle, demandez-vous à quelle position
-  de cette liste se trouverait le nombre 76.
+  cette liste n’a pas de premier !!{element}. Pour voir comment cela
+  découle de la définition informelle, demandez-vous : « à quelle position
+  de la liste le nombre 76 apparaît-il ? »
 \item La liste suivante n’énumère pas non plus les entiers strictement
-  positifs : $1$, $3$, $5$, \dots, $2$, $4$, $6$, \dots\@ Les nombres
-  pairs y seraient placés aux positions $\infty + 1$, $\infty + 2$,
+  positifs : $1$, $3$, $5$, \dots, $2$, $4$, $6$, \dots\@ Le problème est que les nombres
+  pairs y apparaissent aux positions $\infty + 1$, $\infty + 2$,
   $\infty + 3$, et non à des positions finies.
 \item L’ensemble vide est au plus dénombrable : la liste vide l’énumère !
 \end{enumerate}
@@ -76,7 +76,8 @@ Si $A$ possède une énumération, il en possède une sans répétitions.
 \begin{proof}
 Supposons que $A$ possède une énumération $x_1$, $x_2$, \dots{}, dont
 chaque terme $x_i$ est un !!{element} de~$A$. On peut supprimer les
-répétitions en retirant les termes déjà rencontrés : on inscrit $x_i$
+répétitions d’une énumération en retirant les !!{element}s répétés. Par exemple, on peut
+transformer l’énumération en une nouvelle énumération dans laquelle on inscrit $x_i$
 si c’est !!a{element} de~$A$ qui ne figure pas parmi $x_1$, \dots, $x_{i-1}$,
 ou on retire $x_i$ de la liste s’il apparaît déjà parmi $x_1$, \dots,~$x_{i-1}$.
 \end{proof}
@@ -100,8 +101,8 @@ la liste $f(1)$, $f(2)$, $f(3)$, \dots. La surjectivité de $f$
 assure que chaque !!{element} de~$A$ est la valeur de~$f(n)$ pour
 un certain~$n \in \PosInt$. Chaque !!{element} de $A$ apparaît donc à une
 position finie. La fonction n’étant pas nécessairement !!{injective},
-la liste peut comporter des répétitions ; nous avons vu que cela
-est permis.
+la liste peut comporter des répétitions, mais cela est acceptable (comme nous
+l’avons noté plus haut).
 
 Réciproquement, à partir d’une liste qui énumère tous les !!{element}s
 de~$A$, on peut définir une fonction !!{surjective} $f\colon \PosInt \to A$
@@ -196,7 +197,7 @@ utilisent pourtant volontiers les entiers naturels~$\Nat$ pour
 numéroter les objets : ils parlent du terme d’indice~$0$, puis des
 termes d’indices~$1$, $2$, etc. On peut donc aussi définir une énumération
 comme une fonction !!{surjective} de $\Nat$ dans~$A$.
-Les deux définitions sont équivalentes.
+Bien entendu, les deux définitions sont équivalentes.
 
 \begin{prop}\ollabel{prop:enum-shift}
 Il existe !!a{surjection} $f\colon \PosInt \to A$ si et seulement
@@ -222,7 +223,7 @@ d’un ensemble~$A$ en une liste sans répétitions. Cela vaut aussi pour
 les énumérations au sens formel, mais l’énoncé et la démonstration
 demandent davantage de soin. Toute fonction $f\colon \PosInt \to A$
 doit être définie pour chaque $n \in \PosInt$. Si $A$ ne possède
-qu’un nombre fini d’!!{element}s, une fonction définie sur tous les
+qu’un nombre fini d’!!{element}s, il est clair qu’une fonction définie sur l’infinité des
 !!{element}s de $\PosInt$ ne peut prendre pour valeurs tous les
 !!{element}s de~$A$ sans jamais se répéter. Lorsque la liste sans
 répétitions est finie, il faut donc choisir pour~$f$ un autre domaine,
@@ -277,8 +278,8 @@ $g\colon N \to A$, où $N = \Nat$ ou $N = \{0, \dots, n-1\}$.
 D’après la \olref[sfr][siz][enm]{defn:enumerable}, un ensemble $A$
 est au plus dénombrable si et seulement si $A = \emptyset$ ou s’il
 existe une fonction !!{surjective} $f\colon \PosInt \to A$.
-On peut aussi définir les ensembles !!{enumerable}s par l’existence
-d’une fonction !!{injective} $g\colon A \to \PosInt$. Montrez que
+On peut aussi définir précisément la notion d’« ensemble !!{enumerable} » ainsi : un ensemble
+est au plus dénombrable si et seulement s’il existe une fonction !!{injective} $g\colon A \to \PosInt$. Montrez que
 les deux définitions sont équivalentes : il existe une fonction
 !!{injective} $g\colon A \to \PosInt$ si et seulement si $A = \emptyset$
 ou s’il existe une fonction !!{surjective} $f\colon \PosInt \to A$.

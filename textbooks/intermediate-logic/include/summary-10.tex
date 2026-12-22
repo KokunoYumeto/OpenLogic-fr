@@ -1,29 +1,29 @@
 Les \emph{systèmes de preuve} permettent de caractériser la conséquence
 et la compatibilité entre énoncés par des méthodes purement syntaxiques.
 Le \emph{calcul des séquents} en est un exemple. Une
-\frterme{derivation}{dérivation} y est un arbre de séquents. Un
+\frterme{derivation}{dérivation} y est un arbre de séquents (un
 \frterme{sequent}{séquent} $\Gamma\Sequent\Delta$ est constitué de
-deux suites de formules séparées par $\Sequent$. Les séquents qui se
+deux suites de formules séparées par~$\Sequent$). Les séquents qui se
 trouvent tout en haut d'!!a{derivation} sont des \emph{séquents initiaux}
 de la forme $!A\Sequent !A$. Pour que la !!{derivation} soit correcte,
-chacun des autres séquents doit être justifié par l'application correcte
-d'une \emph{règle d'inférence}. Ces règles vont par paires. Pour chaque
+chacun des autres séquents doit être correctement justifié par l'une
+des \emph{règles d'inférence}. Ces règles vont par paires. Pour chaque
 connecteur et chaque quantificateur, une règle agit à gauche du séquent
 et l'autre à droite. Par exemple, si le séquent
 $\Gamma\Sequent\Delta,!A\lif !B$ est justifié par la règle
 $\RightR{\lif}$, le séquent qui le précède (la \emph{prémisse}) doit
 être $!A,\Gamma\Sequent\Delta,!B$. D'autres règles permettent de
-modifier l'ordre ou le nombre des formules d'un séquent. Ainsi, la
+modifier l'ordre ou le nombre des énoncés d'un séquent. Ainsi, la
 règle \RightR{\Exchange} permet de permuter deux formules du côté
 droit d'un séquent.
 
 S'il existe !!a{derivation} du séquent $\quad\Sequent !A$,
 on dit que $!A$ est un \frterme{theorem}{théorème} et l'on écrit
 $\Proves !A$. S'il existe !!a{derivation} de $\Gamma_0\Sequent !A$
-où chaque formule $!B$ de $\Gamma_0$ appartient à $\Gamma$, on dit
+où chaque $!B$ de $\Gamma_0$ appartient à $\Gamma$, on dit
 que $!A$ est \frterme{derivability}{dérivable à partir de} $\Gamma$
 et l'on écrit $\Gamma\Proves !A$. S'il existe !!a{derivation} de
-$\Gamma_0\Sequent\quad$ où chaque formule $!B$ de $\Gamma_0$
+$\Gamma_0\Sequent\quad$ où chaque $!B$ de $\Gamma_0$
 appartient à $\Gamma$, on dit que $\Gamma$ est
 \frterme{inconsistent}{incohérent}. Sinon, il est
 \frterme{consistent}{cohérent}. Ces notions sont liées. Par exemple,

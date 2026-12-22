@@ -21,12 +21,12 @@ quantificateurs de la logique du premier ordre, permettent d'exprimer
 les assertions mathématiques. On admet généralement l'existence d'un
 tel langage : celui de la théorie des ensembles, dont~$\in$ est le
 seul symbole non logique. Qu'un langage si simple soit aussi expressif
-semble d'abord peu plausible; il a fallu beaucoup de travail pour
+est bien sûr, à première vue, une affirmation très peu plausible; il a fallu beaucoup de travail pour
 établir que presque toutes les mathématiques peuvent se formuler dans
-ce vocabulaire austère. Pour simplifier, limitons-nous à présent à
+ce vocabulaire très austère. Pour simplifier, limitons-nous à présent à
 l'arithmétique, c'est-à-dire à la partie des mathématiques qui traite
-des nombres naturels~$\Nat$. Nous retiendrons pour exprimer les
-faits arithmétiques le langage~$\Lang L_A$. $\Lang L_A$ contient un seul !!{predicate}
+des nombres naturels~$\Nat$. Le langage le plus naturel pour exprimer les
+faits arithmétiques est~$\Lang L_A$. $\Lang L_A$ contient un seul !!{predicate}
 binaire~$<$, une seule !!{constant}~$\Obj 0$, un !!{function} unaire
 $\prime$, et deux !!{function}s binaires~$+$ et~$\times$.
 
@@ -59,7 +59,7 @@ N$ définie ainsi :
 Notons la différence entre « $\times$ » et « $\cdot$ » : $\times$ est un symbole du langage
 arithmétique. Nous l'avons certes choisi pour évoquer la multiplication, mais $\times$ n'est pas
 l'opération de multiplication : c'est un symbole de fonction binaire
-(officiellement, $\Obj f^2_1$). En revanche, $\cdot$ est la fonction
+(officiellement, $\Obj f^2_1$). En revanche, $\cdot$ \emph{est} la fonction
 ordinaire de multiplication. Ainsi, $n\cdot m$ désigne le produit des
 nombres $n$ et~$m$, tandis que $x\times y$ est un terme du langage
 arithmétique. Dans le modèle standard, le symbole de fonction~$\times$
@@ -161,7 +161,7 @@ démontrer toutes les vérités sur~$\Nat$ exprimables dans~$\Lang L_A$ ?
 Les axiomes de~$\Th{PA}$ tranchent-ils toutes les questions formulables dans~$\Lang L_A$ ?
 
 Autrement dit, a-t-on $\Th{PA}=\Th{TA}$ ? La théorie~$\Th{TA}$
-contient, par définition, toutes les vérités sur~$\Nat$ et tranche
+démontre évidemment (c'est-à-dire contient) toutes les vérités sur~$\Nat$ et tranche
 toutes les questions exprimables dans~$\Lang L_A$ : pour tout
 !!{sentence}~$!A$ de~$\Lang L_A$, on a soit $\Sat{N}{!A}$, soit
 $\Sat{N}{\lnot !A}$, et donc soit $\Th{TA}\Entails !A$, soit
@@ -189,7 +189,7 @@ la formuler précisément, définissons ce que signifie être
 d'!!{sentence}s.
 
 \begin{defn}
-Un ensemble~$X$ est \emph{!!{decidable}} s'il existe une procédure
+Un ensemble~$X$ est \emph{!!{decidable}} si et seulement s'il existe une procédure
 calculable qui, recevant~$x$ en entrée, renvoie~$1$ si $x\in X$
 et~$0$ sinon.
 \end{defn}
@@ -219,8 +219,9 @@ de~$\Th{PA}$, c'est-à-dire calculer la fonction~$\Char{X}$ qui vaut
 $\Char{X}(!B)=1$ si~$!B$ est un axiome de~$\Th{PA}$ et~$= 0$ sinon, procédons ainsi.
 Vérifions d'abord si~$!B$ est l'un des axiomes de~$\Th{Q}$ : si oui,
 la réponse est « oui » et $\Char{X}(!B)=1$. Sinon, vérifions si~$!B$
-est une instance du schéma d'induction. Cela se fait mécaniquement.
-Toute instance commence par un nombre éventuellement nul de
+est une instance du schéma d'induction. Cela peut se faire systématiquement;
+ici, le plus simple est peut-être de voir que cela peut se faire comme suit :
+Toute instance commence par un certain nombre de
 quantificateurs universels, suivi d'une sous-!!{formula} qui est une
 implication. Le conséquent de cette implication est
 $\lforall[x][!A(x,y_1,\dots,y_n)]$, où $x$ et $y_1$, \dots, $y_n$ sont toutes les
@@ -238,9 +239,9 @@ il n'en est pas une.
 
 Pour répondre à cette question, et plus généralement pour savoir
 quelles théories sont complètes ou décidables, la définition suivante
-sera utile. Rappelons qu'un ensemble~$X$ est !!{enumerable} s'il est
-vide ou s'il existe une fonction surjective~$f\colon\Nat\to X$;
-on appelle cette fonction une \emph{énumération} de~$X$.
+sera utile. Rappelons qu'un ensemble~$X$ est !!{enumerable} si et seulement s'il est
+vide ou s'il existe une fonction !!{surjective}~$f\colon\Nat\to X$;
+on appelle cette fonction une énumération de~$X$.
 
 \begin{defn}
 Un ensemble~$X$ est \emph{!!{computably enumerable}}
@@ -255,7 +256,7 @@ fonctions calculables et les relations !!{decidable}s. Par « faits
 élémentaires », nous entendons des !!{sentence}s qui expriment les
 valeurs des fonctions calculables pour chacun de leurs arguments.
 Être « assez forte » signifie que la théorie compte ces
-!!{sentence}s parmi ses théorèmes. Prenons, par exemple, l'addition.
+!!{sentence}s parmi ses théorèmes. Prenons, par exemple, une fonction calculable typique : l'addition.
 La valeur de~$+$ pour les arguments~$2$ et~$3$ est~$5$, soit
 $2+3=5$. Un énoncé du langage de l'arithmétique qui exprime que la
 valeur de~$+$ pour les arguments $2$ et $3$ est~$5$ est :
@@ -297,7 +298,7 @@ Une théorie est « assez forte » pour les théorèmes d'incomplétude si
 elle !!{represents} toutes les fonctions calculables et toutes les
 relations !!{decidable}s. $\Th{Q}$ et ses extensions satisfont cette
 condition, mais il nous faudra du temps pour le démontrer. C'est un
-fait non trivial sur ce que~$\Th{Q}$ peut prouver, d'autant que cette
+fait non trivial sur ce que~$\Th{Q}$ peut prouver, et il est difficile à montrer parce que
 $\Th{Q}$ ne possède qu'un petit nombre d'axiomes à partir desquels
 nous devrons démontrer tous ces faits. $\Th{Q}$ est
 pourtant très faible. Ainsi, bien qu'il soit difficile d'établir que $\Th{Q}$

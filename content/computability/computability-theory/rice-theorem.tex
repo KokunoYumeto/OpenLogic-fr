@@ -9,7 +9,7 @@
 \olfileid[fr]{cmp}{thy}{rce}
 \olsection{Le théorème de Rice}
 
-Les particularités de $\fn{Tot}$ ne jouent aucun
+En y réfléchissant, vous verrez que les particularités de $\fn{Tot}$ ne jouent aucun
 rôle dans la preuve de la \olref[tot]{prop:total}.
 Nous avons conçu $h(x,y)$ pour qu'elle coïncide
 avec la fonction constante $j(y)=0$ exactement
@@ -34,11 +34,11 @@ calculables partielles.
 \end{thm}
 
 Un \emph{ensemble d'indices} est un ensemble~$A$
-tel que, si les indices $n$ et~$m$ calculent la
+tel que, si les indices $n$ et~$m$ « calculent » la
 même fonction, alors soit $n$ et $m$ appartiennent tous deux à~$A$,
 ou n'y appartiennent ni l'un ni l'autre.
-L'ensemble~$A$ du théorème possède manifestement
-cette propriété. Réciproquement, si $A$ est un
+Il n'est pas difficile de voir que l'ensemble~$A$ du
+théorème possède cette propriété. Réciproquement, si $A$ est un
 ensemble d'indices et $C$ l'ensemble des fonctions
 calculées par ces indices, alors
 $A=\Setabs{n}{\cfind{n}\in C}$.
@@ -46,18 +46,18 @@ $A=\Setabs{n}{\cfind{n}\in C}$.
 \begin{explain}
 En ces termes, le théorème de Rice affirme
 qu'aucun ensemble d'indices non trivial n'est
-décidable. Pour en comprendre la portée, il
-faut distinguer les \emph{programmes}, objets
-syntaxiques d'un langage de programmation, des
-fonctions qu'ils calculent. Certaines questions
+décidable. Pour comprendre ce que dit le théorème,
+il est utile de souligner la distinction entre les
+\emph{programmes} (par exemple dans votre langage de
+programmation préféré) et les fonctions qu'ils calculent. Certaines questions
 sur les programmes et leurs indices sont
 effectivement décidables : ce programme contient-il
 plus de 150 symboles ? Plus de 22 lignes ?
 Une instruction « while » ? La chaîne
 « hello world » apparaît-elle comme argument
 d'une instruction « print » ? Le théorème de
-Rice dit qu'aucune question non triviale sur la
-\emph{fonction} calculée par un programme
+Rice dit qu'aucune question non triviale sur le
+\emph{comportement} du programme
 n'est décidable. Par exemple : le programme
 s'arrête-t-il sur l'entrée~$0$ ? S'arrête-t-il
 pour au moins une entrée ? Produit-il parfois
@@ -74,10 +74,10 @@ problème de l'arrêt. Donc $A$ n'est pas calculable.
 
 On peut supposer, sans perte de généralité,
 que la fonction~$f$ nulle part définie n'appartient
-pas à~$C$; dans le cas contraire, on échange~$C$
-et son complémentaire parmi les fonctions
-calculables partielles. Soit $g$ une fonction
-quelconque de~$C$. Si l'on pouvait décider~$A$,
+pas à~$C$ (dans le cas contraire, on échange~$C$
+et son complémentaire dans l'argument qui suit).
+Soit $g$ une fonction quelconque de~$C$. L'idée est
+que si l'on pouvait décider~$A$,
 on pourrait distinguer les indices calculant~$f$
 de ceux calculant~$g$, et exploiter cette
 distinction pour résoudre le problème de l'arrêt.
@@ -134,8 +134,8 @@ $K$ le serait aussi, ce qui est une contradiction.
 Donc $A$ n'est pas calculable.
 \end{proof}
 
-Le théorème de Rice a de nombreuses applications.
-Le corollaire suivant en donne quelques exemples.
+Le théorème de Rice est très puissant. Le corollaire
+immédiat suivant en montre quelques exemples d'application.
 \begin{cor}
 Les ensembles suivants sont indécidables :
 \begin{enumerate}

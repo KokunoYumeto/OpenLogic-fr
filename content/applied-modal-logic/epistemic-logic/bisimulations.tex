@@ -10,20 +10,20 @@
 
 \olsection{Bisimulations}
 
-Une question subsiste sur le pouvoir expressif du langage épistémique :
-comment les modèles sont-ils liés aux formules qui y sont vraies ?
-Les résultats de correspondance montrent que la validité de certaines
-formules sur un cadre impose à celui-ci certaines propriétés. Mais notre
-langage modal permet-il de distinguer un modèle réduit à un monde
-muni d'une boucle réflexive d'une chaîne infinie de mondes dont chacun
-n'a que le suivant pour successeur ? Existe-t-il une formule $A$ qui
-soit vraie à un seul de leurs deux mondes de départ ?
+Une question qui pourrait encore se poser sur le pouvoir expressif de
+notre langage épistémique concerne le lien entre les modèles et les
+formules qui y sont vraies. Nos résultats de correspondance pour les
+cadres nous ont montré que lorsque certaines formules sont valides sur
+un cadre, elles garantissent aussi que ce cadre a certaines propriétés.
+Mais notre langage modal permet-il, par exemple, de distinguer un monde
+muni d'une flèche réflexive d'une chaîne infinie de mondes dont chacun
+mène au suivant ? Autrement dit, existe-t-il une formule $A$ qui soit
+vraie à un seul de ces deux mondes ?
 
-La bisimulation est une relation entre modèles relationnels qui
-exprime un accord sur les valuations et sur les possibilités de
-transition. Comme nous le verrons, elle donne une notion d'équivalence
-qui préserve ce que notre langage épistémique peut exprimer ; elle
-n'exige pas que les graphes des modèles soient identiques.
+La bisimulation est une relation que l'on peut définir entre modèles
+relationnels pour dire qu'ils ont en fait la même structure. Et, comme
+nous le verrons, elle saisit une notion d'équivalence entre modèles qui
+peut être exprimée dans notre langage épistémique.
 
 \begin{defn}[Bisimulation]
 Soient $M_1 = \tuple{W_1, R_1, V_1}$ et $M_2 = \tuple{W_2, R_2, V_2}$
@@ -54,10 +54,9 @@ $\tuple{M_2, w_2}$ sont \emph{bisimilaires}.
 Les clauses de la définition garantissent différentes propriétés.
 La première garantit que deux mondes bisimilaires satisfont les mêmes
 formules sans modalités, puisqu'ils s'accordent sur toutes les
-!!{propositional variable}s. Les deux autres, souvent appelées
-respectivement « forth » et « back » (aller et retour), garantissent
-que les transitions accessibles pour chaque agent peuvent être
-reproduites dans les deux sens entre mondes reliés.
+!!{propositional variable}s. Les deux autres, parfois appelées
+respectivement « forth » et « back », garantissent que les relations
+d'accessibilité ont la même structure.
 
 \begin{thm}
 Si $\tuple{M_1, w_1} \leftrightarroweq \tuple{M_2, w_2}$, alors,
@@ -92,11 +91,12 @@ seulement si $\mSat{M_2}{!A}[w_2]$.
   \ollabel{fig:bisimilar}
 \end{figure}
 
-Les modèles de la \olref{fig:bisimilar} sont différents, mais
-une bisimulation relie les mondes $w_1$ et~$v_1$. Elle relie aussi
-chacun des mondes $w_2$ et $w_3$ au monde~$v_2$ : rien dans notre
-langage modal ne permet de distinguer ces mondes ainsi appariés.
-La situation serait différente si $w_2$ et~$w_3$ satisfaisaient
+Bien que les deux modèles représentés dans la \olref{fig:bisimilar} ne
+soient pas tout à fait identiques, une bisimulation relie les mondes
+$w_1$ et~$v_1$. Cette bisimulation relie aussi chacun des mondes $w_2$
+et $w_3$ au monde~$v_2$, l'idée étant que rien de ce qui est exprimable
+dans notre langage modal ne permet vraiment de les distinguer.
+La situation serait cependant différente si $w_2$ et~$w_3$ satisfaisaient
 des !!{propositional variable}s différentes.
 
 \end{document}

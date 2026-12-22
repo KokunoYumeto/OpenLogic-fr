@@ -64,7 +64,7 @@ $\Sat{N}{\eq[\num{n}][x]}[s]$ et, d'après la preuve du
 $\Sat{M}{\eq[\num{n}][x]}[h \circ s]$.
 Il s'ensuivrait que
 $\Assign{c}{M} = \mathbf{z}^{*\cdots *}$, où $*$ est appliqué $n$ fois.
-Cela est impossible, puisque $\Sat{M}{\num{n} < c}$ et que $\prec$
+Cela est impossible, puisque, par hypothèse, $\Sat{M}{\num{n} < c}$ et que $\prec$
 est irréflexive. Ainsi, $\Struct{M}$ est non standard.
 \end{proof}
 
@@ -90,9 +90,9 @@ modèles non standards !!{enumerable}s de $\Theory{N}$.
   à lui-même pour $\prec$ : l'!!{sentence}
   $\lforall[x][\lnot x < x]$ est vrai dans $\Struct{N}$, donc aussi
   dans $\Struct{M}$.
-\item Le même raisonnement montre que $\prec$ est un \emph{ordre
-  linéaire strict} sur $\Domain{M}$ : il est irréflexif et transitif,
-  et deux éléments distincts de $\Domain{M}$ sont toujours comparables.
+\item Par un raisonnement analogue, nous obtenons que $\prec$ est un \emph{ordre
+  linéaire} sur $\Domain{M}$, c'est-à-dire une relation totale,
+  irréflexive et transitive sur $\Domain{M}$.
 \item L'élément $\mathbf{z}$ est le plus petit élément de $\Domain{M}$
   pour $\prec$.
 \item Tout élément de $\Domain{M}$ est $\prec$-inférieur à son successeur pour~$*$,
@@ -112,9 +112,8 @@ modèles non standards !!{enumerable}s de $\Theory{N}$.
   \Sat{N}{\lforall[z][(\lnot(\eq[z][\Obj{0}] \lor
   \dots \lor \eq[z][\num{n}]) \lif \num{n} < z)]},
   \]
-  et cet !!{sentence} est donc aussi vrai dans le modèle non standard.
   Si $z \in \Domain{M}$ est distinct de tous les éléments standards,
-  il est ainsi \emph{supérieur} à chacun d'eux.
+  il doit donc être \emph{supérieur} à chacun d'eux.
 \item Tout élément de $\Domain{M}$ autre que $\mathbf{z}$ est
   le successeur pour~$*$ d'un unique élément de $\Domain{M}$,
   que nous notons $^*x$. Si $x = y^*$, alors $x$ et $y$ sont tous
@@ -123,7 +122,7 @@ modèles non standards !!{enumerable}s de $\Theory{N}$.
 \item Définissons une relation d'équivalence $\approx$ sur
   $\Domain{M}$ : on pose $x \approx y$ si et seulement s'il existe
   un $n$ \emph{standard} tel que $x \oplus n = y$ ou $y \oplus n =x$.
-  Autrement dit, $x \approx y$ signifie que $x$ et $y$ sont à
+  Autrement dit, $x \approx y$ si et seulement si $x$ et $y$ sont à
   distance finie l'un de l'autre. Si $n$ et $m$ sont standards,
   alors $n \approx m$. Le \emph{bloc} de $x$ est sa classe
   d'équivalence $[x] = \Setabs{y}{x \approx y}$.
@@ -160,8 +159,8 @@ modèles non standards !!{enumerable}s de $\Theory{N}$.
   non standard.
   En outre, $x$ et $y$ appartiennent à des blocs distincts,
   c'est-à-dire $x \not\approx y$.
-  Sinon, puisque le premier précède le second, il existerait un
-  $n$ standard tel que $x \oplus n = y$.
+  Pour le voir, supposons qu'ils appartiennent au même bloc, c'est-à-dire
+  que $x \oplus n = y$ pour un certain $n$ standard.
   Dans le cas $y = x \oplus x$, on aurait
   $x \oplus n = x \oplus x$, d'où $x = n$ par simplification
   additive. Cette loi est vraie dans $\Struct{N}$, donc aussi
@@ -187,7 +186,6 @@ modèles non standards !!{enumerable}s de $\Theory{N}$.
   contrairement à l'hypothèse. Ainsi, $u \not\approx x$.
   De même, $u \not\approx y$.
 \end{enumerate}
-
 Les blocs non standards sont donc ordonnés comme les rationnels : ils forment
 un ordre linéaire !!{enumerable} sans extrémités.
 Il s'ensuit que, pour deux modèles non standards !!{enumerable}s
@@ -198,22 +196,19 @@ Les parties standards de $\Struct{M_1}$ et $\Struct{M_2}$
 sont isomorphes au modèle standard $\Struct{N}$, donc l'une à l'autre.
 Les ensembles de blocs non standards sont eux-mêmes ordonnés comme
 les rationnels et, d'après le \olref[dlo]{thm:cantorQ}, sont isomorphes.
-Cet isomorphisme entre les ordres des blocs s'étend \emph{à l'intérieur}
-des blocs : on choisit arbitrairement un élément dans chacun des
-deux blocs correspondants, puis on fait correspondre leurs successeurs
-et leurs prédécesseurs. Ainsi, le successeur de $x$ dans
-$\Struct{M_1}$ a pour image le successeur de l'image de $x$
+Un isomorphisme des blocs peut être étendu en un isomorphisme \emph{à l'intérieur}
+des blocs : on fait correspondre des éléments arbitraires dans chacun,
+puis on prend pour image du successeur de $x$ dans
+$\Struct{M_1}$ le successeur de l'image de $x$
 dans $\Struct{M_2}$.
-
-Cela n'implique \emph{pas} que $\mathfrak{M}_1$ et $\mathfrak{M}_2$
+Notons que cela n'implique \emph{pas} que $\mathfrak{M}_1$ et $\mathfrak{M}_2$
 soient isomorphes dans tout le langage arithmétique : l'isomorphisme
 est toujours relatif à une signature. On peut interpréter l'addition
 et la multiplication sur $\Domain{M_1}$ et $\Domain{M_2}$
 de façons qui ne donnent pas des structures isomorphes.
-L'existence de modèles arithmétiques non isomorphes résulte aussi
-d'un théorème de Vaught : une théorie complète dans un langage
-dénombrable ne peut avoir exactement~2 modèles dénombrables
-à isomorphisme près.
+(Cela découle aussi d'un célèbre théorème de Vaught, selon lequel
+le nombre de modèles dénombrables d'une théorie complète
+ne peut pas être~2.)
 
 \begin{prob}
 Montrer qu'un modèle non standard de l'arithmétique ne possède

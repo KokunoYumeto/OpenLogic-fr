@@ -24,15 +24,15 @@ cours de la recherche de preuve, soit «~réduite~» :
 elle doit devenir la formule principale d'une règle appliquée à rebours,
 autant de fois que nécessaire. Cette exigence est celle de l'\emph{équité}.
 
-La recherche procède par étapes. Chaque étape produit
-un arbre de séquents. À l'étape suivante, on réduit une
-formule dans chaque séquent supérieur dont la recherche
-n'est pas déjà close.
+L'algorithme procède par étapes. Le résultat de chaque étape est
+un arbre de séquents, et le résultat de l'étape suivante est produit en réduisant
+!!a{formula} dans chaque séquent supérieur qui n'est pas
+déjà un axiome.
 
 À l'étape $0$, on part de $\Gamma \Sequent \Delta$.
-Pour assurer l'équité, on attribue aux occurrences de
-formules de $\Gamma$ et $\Delta$ des indices numériques
-distincts, par exemple en les comptant de gauche à droite.
+Pour assurer l'équité, on attribue des nombres comme indices aux
+!!{formula}s de $\Gamma$ et $\Delta$, de telle sorte que des !!{formula}s différentes
+reçoivent des nombres différents, par exemple en les comptant de gauche à droite.
 Ces indices sont écrits en exposant. Pour chercher une
 preuve de $!A, !B \Sequent !C$, on peut ainsi partir,
 à l'étape~$0$, de $!A^1, !B^2 \Sequent !C^3$.
@@ -42,40 +42,40 @@ son \emph{indice maximal} : $3$ dans cet exemple.
 En présence de quantificateurs, il faut également choisir
 les termes employés pour réduire $\lexists[x][!A(x)]$
 à droite ou $\lforall[x][!A(x)]$ à gauche.
-Il suffit de termes construits à partir des constantes
-$\Obj c_0$, $\Obj c_1$, $\Obj c_2$, \dots, et des symboles
+Nous n'aurons besoin que de termes construits à partir des !!{constant}s
+$\Obj c_0$, $\Obj c_1$, $\Obj c_2$, \dots, au moyen de n'importe lequel des symboles
 de fonction présents dans~$\Gamma$ et $\Delta$.
 Nous supposons que l'ensemble de tous ces termes est donné
 dans une énumération fixe, de sorte que l'on puisse parler,
 par exemple, de «~la première
-constante absente de $\Gamma \Sequent \Delta$.
-À chaque séquent indexé est associé un ensemble
-de constantes. À l'étape~$0$, il contient toutes
-les constantes du séquent initial s'il y en a,
-et vaut $\{\Obj c_0\}$ sinon.
+!!{constant} absente de $\Gamma \Sequent \Delta$~».
+À chaque séquent indexé de l'arbre que produit l'algorithme est associé un ensemble
+de !!{constant}s. L'ensemble de !!{constant}s assigné au séquent à l'étape~$0$ est
+l'ensemble de toutes les !!{constant}s qui y apparaissent (s'il y en a),
+et $\{\Obj c_0\}$ s'il ne contient aucune !!{constant}.
 
 Supposons qu'un arbre de séquents indexés, munis de
 leurs ensembles de constantes, soit construit à
 l'étape~$n$. À l'étape~$n+1$, on traite chacun des
 séquents supérieurs comme suit.
 
-S'il existe une formule atomique~$!A$ qui figure à la fois à gauche et
+S'il existe une !!{formula} atomique~$!A$ qui figure à la fois à gauche et
 à droite du séquent, ou si le membre gauche contient~$\lfalse$, nous ne
 faisons rien : de tels séquents possèdent des preuves dans~\Log{G3c}, et
 pour ce séquent supérieur particulier il ne reste rien à faire.
 
-S'il n'y a aucune formule non atomique dans le séquent, l'algorithme
+S'il n'y a aucune !!{formula} non atomique dans le séquent, l'algorithme
 s'arrête sans succès. Il n'existe pas de preuve de $\Gamma \Sequent \Delta$.
 
-Sinon, on choisit la formule non atomique~$!A$
+Sinon, on choisit la !!{formula} non atomique~$!A$
 d'indice~$i$ minimal. Le séquent considéré est alors
 $!A^i, \Pi \Sequent \Lambda$ ou $\Pi \Sequent \Lambda, !A^i$.
 Soit $k$ l'indice maximal du séquent, et $C$ l'ensemble
 de constantes associé à ce séquent.
 
 Nous «~réduisons~» $!A^i$, c'est-à-dire que nous engendrons de nouveaux
-séquents supérieurs selon la règle d'inférence déterminée par l'opérateur
-principal de~$!A$ et selon que $!A^i$ figure à gauche ou à droite.
+séquents supérieurs selon la règle d'inférence déterminée par l'!!{main operator}
+de~$!A$ et selon que $!A^i$ figure à gauche ou à droite.
 
 \begin{enumerate}
   \item Si $!A \ident !B \land !C$ figure à gauche,
@@ -88,7 +88,6 @@ principal de~$!A$ et selon que $!A^i$ figure à gauche ou à droite.
   \DisplayProof
   \]
   L'ensemble de constantes de cette prémisse reste~$C$.
-
   \item Si $!A \ident !B \land !C$ figure à droite,
   on ajoute deux prémisses au-dessus de
   $\Pi \Sequent \Lambda, (!B \land !C)^i$ :
@@ -115,7 +114,6 @@ principal de~$!A$ et selon que $!A^i$ figure à gauche ou à droite.
   \]
   où $c$ est la première constante absente de~$C$.
   L'ensemble de constantes de la prémisse est $C \cup \{c\}$.
-
   \item Si $!A \ident \lexists[x][!B(x)]$ figure à droite,
   on ajoute une prémisse au-dessus de
   $\Pi \Sequent \Lambda, \lexists[x][!B(x)]$ :
@@ -125,14 +123,12 @@ principal de~$!A$ et selon que $!A^i$ figure à gauche ou à droite.
   \UnaryInf$\Pi \fCenter \Lambda, \lexists[x][!B(x)]^i$
   \DisplayProof
   \]
-  Le terme $t$ est le premier terme de l'énumération
-  dont les constantes appartiennent à~$C$ et qui n'a
-  pas encore été employé pour cette occurrence de
-  $\lexists[x][!B(x)]$ à droite, sur la branche considérée.
-  Si tous ces termes ont déjà été employés, on reprend
-  la première constante de~$C$. L'ensemble de constantes associé
-  à la prémisse reste $C$.
-
+  où $t$ est le premier terme ne contenant que des !!{constant}s de~$C$
+  qui n'a pas déjà été employé dans la réduction de $\lexists[x][!B(x)]$
+  à droite au-dessous de ce séquent (ou la première !!{constant} de~$C$
+  si tous ces termes ont déjà été employés).
+  L'ensemble de !!{constant}s assigné
+  au nouveau séquent est $C$.
   \item Les cas $!A \ident \lforall[x][!B(x)]$ sont
   analogues et leur mise en forme détaillée est laissée
   en exercice.

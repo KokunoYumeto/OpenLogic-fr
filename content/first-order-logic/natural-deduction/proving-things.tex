@@ -38,7 +38,7 @@ ainsi facilement si toutes les hypothèses ont été !!{discharged}s
 
 Il reste à compléter les étapes qui conduisent de l'hypothèse
 $!A \land !B$ à $!A$. Le seul connecteur à traiter étant $\land$,
-nous utilisons la règle d'élimination de $\land$. On obtient la preuve suivante :
+nous devons utiliser la règle d'élimination de $\land$. On obtient la preuve suivante :
 \begin{prooftree}
 \AxiomC{$\Discharge{!A \land !B}{1}$}
 \RightLabel{\Elim{\land}}
@@ -153,7 +153,7 @@ hypothèses}, sans \emph{l'imposer}. Autrement dit, il est permis
 de dériver $!B$ à partir d'une seule des hypothèses $!A$ et $!B$,
 sans utiliser l'autre. Or dériver $!B$ à partir de~$!B$ est
 immédiat : $!B$ seul constitue une telle !!{derivation}, sans
-aucune inférence. Nous pouvons donc supprimer l'hypothèse~$!A$.
+aucune inférence. Nous pouvons donc simplement supprimer l'hypothèse~$!A$.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
 \AxiomC{$\Discharge{\lnot !A}{2}$}
@@ -172,8 +172,8 @@ aucune inférence. Nous pouvons donc supprimer l'hypothèse~$!A$.
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
 \end{prooftree}
-Dans la !!{derivation} achevée, l'inférence \Intro{\lif} la plus
-à droite ne décharge donc aucune hypothèse.
+Notons que, dans la !!{derivation} achevée, l'inférence \Intro{\lif} la plus
+à droite ne décharge en fait aucune hypothèse.
 \end{ex}
 
 \begin{ex}

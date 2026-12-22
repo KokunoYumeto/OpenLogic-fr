@@ -15,11 +15,12 @@ peuvent être traduites les unes dans les autres.
 Tout d'abord, la traduction des !!{proof}s sans coupure
 de \Log{2i} donne des !!{proof}s normales de \Log{N2i}.
 
-Rappelons la correspondance des contextes.
-Un ensemble~$\Gamma'$ de formules étiquetées
-\emph{correspond} à un multiensemble~$\Gamma$
-de formules sans étiquette si, pour chaque
-formule~$!A$, le nombre d'éléments de
+Pour énoncer le résultat, nous avons besoin d'un peu de terminologie qui nous
+permette de relier plus facilement les antécédents des séquents de~\Log{N2i} et
+de~\Log{G2i} : un ensemble~$\Gamma'$ de !!{formula}s étiquetées
+\emph{correspond} au multiensemble~$\Gamma$
+de !!{formula}s sans étiquette si, pour toute
+!!{formula}~$!A$, le nombre d'!!{element}s de
 $\Gamma'$ de la forme $x : !A$ est inférieur
 ou égal à la multiplicité de~$!A$ dans~$\Gamma$.
 
@@ -41,33 +42,33 @@ que nous n'introduisons jamais une règle d'!!{introduction} au-dessus d'une
 règle d'!!{elimination}.
 \end{proof}
 
-La traduction de \Cut{} dans la
-\olref[nat][tgi]{prop:G2i-to-N2i} peut,
-en revanche, créer une coupure dans
-la preuve~$\delta$ de \Log{N2i}.
-Si une preuve de \Log{G2i} se termine par
-une coupure dont les sous-preuves
-$\pi_1$ et~$\pi_2$ concluent
-$\Gamma_1 \Sequent !A$ et
-$!A, \Gamma_2 \Sequent \Delta_2$,
+La traduction de la règle \Cut{} donnée dans la
+\olref[nat][tgi]{prop:G2i-to-N2i} peut
+cependant créer des coupures dans
+la !!{proof}~$\delta$ de \Log{N2i}.
+Si une !!{proof} de \Log{G2i} se termine par
+\Cut{}, avec des sous-!!{proof}s immédiates
+$\pi_1$ et~$\pi_2$ de
+$\Gamma_1 \Sequent !A$ et de
+$!A, \Gamma_2 \Sequent \Delta_2$ respectivement,
 on greffe la traduction~$\delta_1$
-de~$\pi_1$ aux axiomes
-$x:!A \Sequent !A$ de la classe
-désignée dans la traduction~$\delta_2$
+de~$\pi_1$ sur les axiomes
+$x:!A \Sequent !A$ qui apparaissent
+dans la traduction~$\delta_2$
 de~$\pi_2$. Si~$\delta_1$ se termine
-par une introduction de formule
+par une règle d'!!{introduction} de !!{formula}
 principale~$!A$, et si l'axiome
 $x:!A \Sequent !A$ dans~$\delta_2$ est la prémisse
-majeure d'une règle d'élimination, cela entraînerait une coupure
+majeure d'une règle d'!!{elimination}, cela entraînerait une coupure
 dans~$\delta$.
 
 Il est également possible de traduire les !!{proof}s de \Log{N2i} en
 !!{proof}s de~\Log{G2i}. Dans la preuve de la
-\olref[nat][tni]{prop:N2-to-G2} emploie
-des coupures pour \Elim{\land},
-\Elim{\lif}, \Elim{\lnot} et
-\Elim{\lforall}. Si la preuve initiale
-est normale, on peut les éviter.
+\olref[nat][tni]{prop:N2-to-G2}, la traduction de
+\Elim{\land}, \Elim{\lif}, \Elim{\lnot} et
+\Elim{\lforall} donne des inférences~\Cut{} dans la
+!!{proof} de \Log{G2i} obtenue. Si la !!{proof} de \Log{N2i} dont on part
+est normale, on peut cependant les éviter.
 
 Appelons une liste $S_1$, \dots,~$S_n$ d'occurrences de séquents dans
 une !!{proof}~$\delta$ de \Log{N2i} une \emph{branche} si $S_1$ est
@@ -142,7 +143,7 @@ Si $\delta$ se termine par une règle d'inférence, nous distinguons les cas :
   \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
   \DisplayProof
   \]
-  La branche principale qui inclut $x:!D \land !E \Sequent !D$ ne contient
+  Puisque la branche principale, qui inclut $x:!D \land !E \Sequent !D$, ne contient
   aucune prémisse majeure de \Intro{\lif}, \Intro{\lnot} ni aucune prémisse
   mineure de \Elim{\lor} ou \Elim{\lexists}, les !!{formula}s de contexte
   dans $x:!D \land !E$ restent inchangées le long de la branche principale.

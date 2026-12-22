@@ -10,81 +10,79 @@
 
 \olsection{Introduction}
 
-Les axiomes et les règles d'inférence de systèmes tels que
-\Log{G3c} ou \Log{N1i} déterminent quels arbres de séquents ou
-de formules constituent des preuves correctes. Lorsqu'un tel
-arbre est donné, avec, si nécessaire, l'indication des règles
-appliquées et les étiquettes des hypothèses et de leurs décharges,
-ces définitions permettent de vérifier qu'il s'agit bien d'une
-preuve. \emph{Trouver} une preuve d'un séquent, ou d'une formule
-à partir d'hypothèses données, est un autre problème, généralement
-plus difficile : celui de la \emph{recherche de preuves}.
+Les axiomes et les règles d'inférence de systèmes de !!{proof} tels que
+\Log{G3c} ou \Log{N1i} définissent quels arbres de séquents ou de
+!!{formula}s comptent comme des !!{proof}s correctes. Étant donné un tel arbre
+de séquents ou de !!{formula}s (éventuellement avec des informations
+supplémentaires, comme les règles appliquées à chaque étape, ou des étiquettes
+pour les hypothèses et les règles d'inférence qui les déchargent), les
+définitions des axiomes et des règles nous permettent de vérifier si l'arbre
+donné est une !!{proof} correcte. C'est un problème différent, et
+généralement plus difficile, que de \emph{trouver} !!a{proof} d'un séquent
+donné, ou d'une !!{formula} donnée à partir d'hypothèses données. C'est le
+problème de la \emph{recherche de preuves}.
 
-Une procédure élémentaire consiste à énumérer les preuves.
-On peut représenter les formules par des suites de symboles
-sur un alphabet fini.
-On peut également coder les séquents et les arbres de séquents
-ou de formules par de telles suites, avec des délimiteurs
-pour indiquer les ramifications. Les axiomes et les règles
-permettent alors de vérifier mécaniquement si une suite donnée
-code une preuve correcte. Il suffit donc d'énumérer toutes
-les suites finies de symboles et de ne retenir que celles
-qui codent des preuves. Pour chercher une preuve du séquent
-donné, on poursuit cette énumération jusqu'à en trouver une
-dont il soit la conclusion. Pour une formule et des hypothèses
-données, on demande de même que les hypothèses ouvertes
-figurent parmi celles qui sont données.
+Il existe une procédure très rudimentaire de recherche de preuves. On peut
+considérer les !!{formula}s comme des suites de symboles d'un alphabet fini.
+Les séquents et les arbres de séquents ou de !!{formula}s peuvent eux aussi
+être considérés comme des suites de !!{formula}s (en utilisant peut-être des
+parenthèses spéciales pour indiquer les ramifications de l'arbre). Les axiomes
+et les règles nous permettent de vérifier mécaniquement si une suite de
+symboles représente une !!{proof} correcte. Par conséquent, nous pouvons
+engendrer mécaniquement \emph{toutes les !!{proof}s correctes possibles}
+(en engendrant toutes les suites de symboles de l'alphabet utilisé pour
+représenter les !!{proof}s et en vérifiant, pour chaque suite candidate, si elle
+représente une !!{proof} correcte). La procédure rudimentaire de recherche de
+preuves est la suivante : engendrer toutes les !!{proof}s correctes jusqu'à en
+trouver une qui soit une !!{proof} du séquent donné (ou de la !!{formula}
+donnée, avec des hypothèses ouvertes parmi celles qui sont données).
 
-Une méthode plus directe reprend la démarche usuelle d'une
-recherche à la main. On part du séquent final, on choisit une
-formule et on applique une règle d'inférence \emph{à rebours}.
-On obtient ainsi une ou plusieurs prémisses : leurs preuves,
-suivies de cette inférence, donneraient une preuve du séquent
-cherché. On peut procéder de manière analogue en déduction
-naturelle, bien que la recherche y soit plus complexe.
+Une meilleure méthode consiste à utiliser la méthode naïve que l'on emploierait
+pour trouver !!a{proof} à la main : on part du séquent final, on choisit
+!!a{formula} et on applique une règle d'inférence « à rebours » pour engendrer
+une ou plusieurs prémisses qui, si elles avaient des !!{proof}s, se
+combineraient avec la dernière inférence en !!a{proof} du séquent donné.
+C'est une méthode analogue (bien que plus compliquée) que l'on emploierait
+pour trouver !!a{proof} dans un système de déduction naturelle.
 
-Cette méthode ne garantit pourtant pas à elle seule le succès.
-Un mauvais choix de règle, ou un mauvais ordre de traitement
-des formules, peut conduire à une impasse. La procédure n'est
-pas non plus entièrement déterminée : plusieurs formules
-ou plusieurs règles peuvent être disponibles à une étape.
-Un \emph{algorithme de recherche de preuves} précise tous ces
-choix. Nous dirons qu'il est \emph{complet} s'il trouve une
-preuve dès qu'il en existe une.
+Mais cette méthode n'est pas infaillible : si l'on choisit la mauvaise règle, ou
+les !!{formula}s dans le mauvais ordre, on peut aboutir à une impasse. Elle
+n'est pas non plus entièrement spécifiée : à chaque étape, il peut y avoir plus
+d'une !!{formula} possible à choisir, ou plus d'une règle à appliquer à rebours.
+Un \emph{algorithme de recherche de preuves} est une procédure entièrement
+spécifiée qui trouvera !!a{proof} s'il en existe une (c'est-à-dire qui est
+infaillible).
 
-Certains systèmes se prêtent mieux que d'autres à la recherche
-de preuves. Dans les calculs des séquents, l'opérateur principal
-d'une formule et le membre où elle figure indiquent la règle
-logique à appliquer à rebours. Ainsi, pour chercher une preuve
-de $\Gamma \Sequent \Delta, !A \land !B$, où $!A \land !B$
-figure dans le conséquent, on peut appliquer
-\RightR{\land} à rebours et obtenir les deux prémisses
-$\Gamma \Sequent \Delta, !A$ et $\Gamma \Sequent \Delta, !B$.
-Dans \Log{G1c}, la contraction multiplie toutefois les choix.
-On peut aussi appliquer \RightR{\Contraction} à rebours
-et obtenir $\Gamma \Sequent \Delta, !A \land !B, !A \land !B$,
-puis $\Gamma \Sequent \Delta, !A \land !B, !A \land !B, !A \land !B$,
-et ainsi de suite.
-
-Dans \Log{G2c}, l'application à rebours de \RightR{\land}
-exige en outre de répartir les contextes : il faut choisir
-$\Gamma_1$, $\Gamma_2$ tels que $\Gamma = \Gamma_1 \cup \Gamma_2$
-et $\Delta_1$, $\Delta_2$ tels que $\Delta = \Delta_1 \cup \Delta_2$.
-On cherche ensuite des preuves de
-$\Gamma_1 \Sequent \Delta_1, !A$ et
-$\Gamma_2 \Sequent \Delta_2, !B$.
-Une répartition mal choisie peut conduire à une impasse et
-obliger à revenir en arrière pour choisir d'autres
-$\Gamma_1$, $\Gamma_2$, $\Delta_1$, $\Delta_2$.
-Si la formule principale est $!A \lor !B$, il faut choisir
-l'une des deux règles \RightR{\lor}, donnant pour prémisse
-$\Gamma \Sequent \Delta, !A$ ou $\Gamma \Sequent \Delta, !B$.
-Un mauvais choix peut, là encore, imposer un retour en arrière.
+Certains systèmes de !!{proof} se prêtent à des algorithmes de recherche de preuves
+plus simples que d'autres. Dans les systèmes de séquents, l'!!{main operator}
+d'une !!{formula}, et le fait qu'elle figure à gauche ou à droite, déterminent
+quelle règle appliquer à rebours. Par exemple, si l'on veut trouver
+!!a{proof} de $\Gamma \Sequent \Delta, !A \land !B$, où $!A \land !B$
+figure à droite, on doit appliquer \RightR{\land} à rebours et
+engendrer les deux prémisses correspondantes $\Gamma \Sequent \Delta, !A$ et
+$\Gamma \Sequent \Delta, !B$. Si le système est \Log{G1c}, cependant,
+la présence de la contraction complique les choses, car elle
+donne davantage d'options : on pourrait aussi appliquer \RightR{\Contraction}
+à rebours et engendrer à la place la prémisse
+$\Gamma \Sequent \Delta, !A \land !B, !A \land !B$. Puis la prémisse
+$\Gamma \Sequent \Delta, !A \land !B, !A \land !B, !A \land !B$, et ainsi de suite.
+Dans \Log{G2c}, c'est encore pire. Appliquer la règle \RightR{\land} à rebours
+signifie aussi qu'il faut deviner $\Gamma_1$, $\Gamma_2$ tels que
+$\Gamma = \Gamma_1 \cup \Gamma_2$ et $\Delta_1$, $\Delta_2$ tels que
+$\Delta = \Delta_1 \cup \Delta_2$, et tenter sa chance avec les prémisses
+$\Gamma_1 \Sequent \Delta_1, !A$ et $\Gamma_2 \Sequent \Delta_2, !B$.
+Une mauvaise supposition peut mener plus tard à une impasse, et il faudrait
+revenir en arrière jusqu'au début et choisir d'autres $\Gamma_1$,
+$\Gamma_2$, $\Delta_1$, $\Delta_2$. Si la !!{formula} est $!A \lor !B$,
+il faut choisir l'une des deux possibilités pour \RightR{\lor},
+ce qui produit l'une des deux prémisses possibles $\Gamma \Sequent \Delta, !A$
+ou $\Gamma \Sequent \Delta, !B$. Un mauvais choix obligerait là encore
+à revenir en arrière.
 
 Le système \Log{G3c} évite ces difficultés. Il ne comporte
-pas de règles structurelles, et l'opérateur principal ainsi
-que le membre où figure la formule déterminent la règle
-logique à appliquer. Il se prête donc mieux à la recherche
+pas de règles structurelles, et le choix de la règle d'inférence est déterminé
+par l'!!{main operator} et par le côté où figure la !!{formula}.
+Il se prête donc mieux à la recherche
 que \Log{G1c} ou \Log{G2c}. Une recherche réussie fournit
 une preuve dans \Log{G3c}, que l'on peut ensuite traduire
 dans \Log{G1c}, \Log{G2c}, ou encore \Log{N1c}.
@@ -92,35 +90,32 @@ Un algorithme de recherche pour \Log{G3c}, associé à ces
 traductions de preuves, fournit ainsi une méthode de recherche
 pour les autres systèmes.
 
-Comment établir la complétude d'un algorithme de recherche ?
-Il faut montrer que, s'il ne trouve aucune preuve, aucune
-preuve n'existe. Un algorithme mal conçu peut manquer une
-preuve existante. L'énumération exhaustive évite ce défaut,
-puisqu'elle examine toutes les preuves possibles, mais
-elle est peu efficace. Mais un algorithme de recherche de preuves
+Comment savoir qu'un algorithme de recherche de preuves est infaillible ?
+Il faudrait montrer que, si l'algorithme ne trouve pas de !!{proof}, aucune
+!!{proof} ne peut exister. Après tout, si nous choisissons un mauvais algorithme,
+nous pourrions tomber sur des cas où il ne trouve pas de preuve alors qu'il en
+existe une. L'algorithme rudimentaire n'a pas ce problème,
+puisqu'il parcourt toutes les !!{proof}s possibles. Mais un algorithme de recherche de preuves
 est censé être efficace et exiger un minimum d'effort.
 
-L'idée essentielle est de tirer du déroulement d'une recherche
-infructueuse un \emph{contre-modèle} du séquent initial.
-En logique classique du premier ordre, les séquents valides $\Gamma \Sequent \Delta$
-est valide si, dans toute structure, au moins une formule
-de $\Gamma$ est fausse ou au moins une formule de~$\Delta$
-est vraie. Le calcul \Log{G3c} est \emph{correct} :
-il ne prouve que des séquents valides. On l'établit par
-récurrence sur les preuves. Les axiomes sont valides
-et une règle à prémisses valides a une conclusion valide.
-Pour établir la complétude de la recherche, on montre que,
-si elle ne trouve pas de preuve de $\Gamma \Sequent \Delta$,
-on peut définir une structure dans laquelle toutes les
-formules de $\Gamma$ sont vraies et toutes celles
-de~$\Delta$ sont fausses. Le séquent
-$\Gamma \Sequent \Delta$ est donc invalide
-et, par correction du calcul, il n'a pas de preuve.
-Cela établit aussi la \emph{complétude} de \Log{G3c} :
-si $\Gamma \Sequent \Delta$ est valide, il possède une
-preuve dans ce calcul. Toute recherche menée selon
-l'algorithme complet décrit ci-dessous réussit donc sur
-un séquent valide.
+L'idée clé pour montrer qu'un algorithme de recherche de preuves est infaillible
+est de montrer que, si l'algorithme échoue, nous pouvons montrer, à partir de la
+façon dont il échoue, que le séquent ne peut pas avoir de !!{proof}. Et la façon
+de le montrer est de montrer qu'il n'est pas valide. En logique classique du premier
+ordre, les séquents valides $\Gamma \Sequent \Delta$ sont ceux où toute
+!!{structure} rend fausse au moins une !!{formula} de $\Gamma$ ou rend vraie
+au moins une !!{formula} de~$\Delta$. \Log{G3c} est
+\emph{correct}, c'est-à-dire qu'il ne !!{prove}s que des séquents valides. Cela
+s'établit par récurrence sur les !!{proof}s : les axiomes sont évidemment valides,
+et si les prémisses d'une règle sont valides, la conclusion l'est aussi. Pour montrer
+qu'un algorithme de recherche de preuves est infaillible, nous montrons que, si la
+recherche d'!!a{proof} de $\Gamma \Sequent \Delta$ échoue, nous pouvons définir
+!!a{structure} dans laquelle toutes les !!{formula}s de $\Gamma$ sont vraies et
+toutes les !!{formula}s de~$\Delta$ sont fausses. Cela établit aussi que
+\Log{G3c} est \emph{complet}, c'est-à-dire que si $\Gamma \Sequent \Delta$
+est valide, il en existe une !!{proof} dans \Log{G3c}. Puisque toutes les
+recherches de preuves qui échouent montrent que $\Gamma \Sequent \Delta$ est
+invalide, toute recherche de preuves pour un séquent valide doit réussir.
 
 
 

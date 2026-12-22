@@ -10,33 +10,35 @@
 
 \olsection{Introduction}
 
-En logique classique, les formules
-se construisent à partir de variables
-propositionnelles au moyen des connecteurs
+En logique classique, nous traitons de !!{formula}s
+construites à partir de !!{propositional variable}s
+au moyen des connecteurs propositionnels
 $\lnot$, $\land$, $\lor$, $\lif$ et
-$\liff$. Sa sémantique emploie les deux
+$\liff$. Quand nous définissons une sémantique pour la
+logique classique, nous le faisons au moyen des deux
 valeurs de vérité $\True$ et~$\False$.
-Une valuation~$\pAssign{v}$ attribue
-ces valeurs de vérité $\True$, $\False$ aux variables
-propositionnelles. Elle détermine alors
-une valeur~$\pValue{v}(!A)$ pour chaque
-formule~$!A$, et une formule est
-satisfaite dans une valuation~$\pAssign{v}$,
+Nous interprétons les !!{propositional variable}s dans
+!!a{valuation}~$\pAssign{v}$, qui attribue
+ces valeurs de vérité $\True$, $\False$ aux
+!!{propositional variable}s. Toute !!{valuation} détermine alors
+une valeur de vérité~$\pValue{v}(!A)$ pour toute
+!!{formula}~$!A$, et !!a{formula} est
+satisfaite dans !!a{valuation}~$\pAssign{v}$,
 $\pSat{v}{!A}$, si et seulement si
 $\pValue{v}(!A)=\True$.
 
 Les logiques plurivalentes généralisent
-la logique classique en admettant
-d'autres valeurs de vérité que
-$\True$ et~$\False$. Une valuation
-$\pAssign{v}$ attribue ainsi à chaque
-variable propositionnelle~$p$ une
-valeur prise dans un ensemble~$V$.
-La logique classique en est un cas
-où $V=\{\True,\False\}$; les tables
-de vérité familières des connecteurs
-permettent alors de calculer
-$\pValue{v}(!A)$.
+la logique classique bivalente en admettant
+plus de valeurs de vérité que
+$\True$ et~$\False$ seulement. Ainsi, en logique plurivalente,
+!!a{valuation}~$\pAssign{v}$ est une fonction qui attribue à chaque
+!!{propositional variable}~$p$ l'une des valeurs de vérité
+d'un éventail de valeurs possibles. Nous appellerons en général~$V$
+l'ensemble des valeurs de vérité admises.
+La logique classique est une logique plurivalente
+où $V=\{\True,\False\}$, et la valeur de vérité~$\pValue{v}(!A)$
+se calcule au moyen des tables de vérité caractéristiques
+familières des connecteurs.
 
 Dès que l'on ajoute d'autres valeurs,
 plusieurs choix naturels s'offrent pour
@@ -45,37 +47,36 @@ lisons « et », « ou », « non » et
 « si... alors ». Une logique plurivalente est donc déterminée
 non seulement par l'ensemble des valeurs de vérité, mais aussi par les \emph{fonctions de vérité} retenues pour
 chaque connecteur. Une fois ces fonctions fixées pour une
-logique~$\Log L$, la valuation détermine de manière unique la
-valeur $\pValue{v}(!A)[\Log L]$ de chaque formule. Comme la
+logique plurivalente~$\Log L$, cependant, la valuation détermine de manière unique
+la valeur de vérité $\pValue{v}(!A)[\Log L]$, tout comme en logique classique. Comme la
 logique classique, ces logiques sont \emph{vérifonctionnelles}.
 
-Nous pouvons alors généraliser les notions
-sémantiques de tautologie, de conséquence
+Munis de ces éléments sémantiques, nous pouvons passer à la définition
+des analogues des notions sémantiques de tautologie, de conséquence
 et de satisfaisabilité. En logique
-classique, une formule est une tautologie
-si $\pValue{v}(!A)=\True$ pour toute
-valuation~$\pAssign{v}$. Dans une
-logique plurivalente, l'ensemble~$V$
-ne contient pas nécessairement la
-valeur~$\True$. Il peut, par exemple,
-être formé de tous les rationnels
-compris entre~$0$ et~$1$; la valeur~$1$
-y joue généralement le rôle de~$\True$.
-Dans d'autres logiques, plusieurs
-valeurs jouent ce rôle. Nous distinguons
-donc un ensemble~$V^+$
-de \emph{valeurs désignées}.
-
-Une formule est satisfaite dans
-une valuation~$\pAssign{v}$,
+classique, !!a{formula} est une tautologie
+si sa valeur de vérité $\pValue{v}(!A)=\True$ pour toute
+valuation~$\pAssign{v}$. En logique plurivalente, nous devons
+aussi généraliser un peu cela. Tout d'abord, rien n'exige que
+l'ensemble des valeurs de vérité~$V$ contienne
+$\True$. Par exemple, certaines logiques plurivalentes
+emploient des nombres, comme tous les rationnels
+compris entre~$0$ et~$1$, comme ensemble de valeurs de vérité.
+Dans ce cas, la valeur~$1$ joue généralement le rôle de~$\True$.
+Dans d'autres logiques, ce n'est pas une seule mais plusieurs
+valeurs qui jouent ce rôle. Nous exigeons donc que toute logique
+plurivalente ait un ensemble~$V^+$
+de \emph{valeurs désignées}. Nous pouvons alors dire que
+!!a{formula} est satisfaite dans
+!!a{valuation}~$\pAssign{v}$,
 $\pSat{v}{!A}[\Log L]$, si et seulement
 si $\pValue{v}(!A)[\Log L]\in V^+$.
-Une formule~$!A$ est une tautologie de la logique,
+!!^a{formula}~$!A$ est une tautologie de la logique,
 $\Entails[\Log L] !A$, si et seulement si
 $\pValue{v}(!A) \in V^+$ pour toute valuation~$\pAssign{v}$.
-Enfin, nous disons que $!A$ est entraînée par un ensemble de formules,
+Enfin, nous disons que $!A$ est entraînée par un ensemble de !!{formula}s,
 $\Gamma\Entails[\Log L] !A$, si toute
-valuation qui satisfait toutes les
-formules de~$\Gamma$ satisfait aussi~$!A$.
+!!{valuation} qui satisfait toutes les
+!!{formula}s de~$\Gamma$ satisfait aussi~$!A$.
 
 \end{document}

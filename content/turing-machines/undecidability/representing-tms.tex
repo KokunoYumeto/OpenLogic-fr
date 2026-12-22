@@ -27,7 +27,7 @@ Pour exprimer les positions de la tête et le nombre d'étapes
 exécutées, nous devons pouvoir représenter des nombres. Nous
 utilisons à cette fin !!a{constant}~$\Obj 0$ et une fonction
 à $1$ argument~$\prime$, la fonction successeur. Par convention, ce symbole
-s'écrit \emph{après} son argument, sans parenthèses.
+s'écrit \emph{après} son argument (et nous omettons les parenthèses).
 
 À chaque nombre~$n$ correspond un terme canonique~$\num{n}$,
 le \emph{numéral} de~$n$, qui le représente dans~$\Lang L_M$.
@@ -39,7 +39,7 @@ $\num{2}$ est $\Obj 0''$, et ainsi de suite. Plus précisément :
 \end{align*}
 Le terme~$\num{0}$, c'est-à-dire $\Obj 0$, désigne à la fois la
 case la plus à gauche du ruban et l'instant qui précède la première
-étape du calcul : celui de la configuration initiale. Le terme
+étape du calcul (la configuration initiale). Le terme
 $\num{1}$, c'est-à-dire $\Obj 0'$, désigne à la fois la case située
 immédiatement à droite de cette première case et l'instant qui suit
 la première étape; et ainsi de suite.
@@ -109,7 +109,6 @@ sont les suivants :
 \dots\land
 \Obj S_{\sigma_{i_k}}(\num{k},\num{0})
 \]
-  
 \item Toutes les autres cases sont blanches :
 \[
 \lforall[x][(\num{k}<x\lif\Obj S_\TMblank(x,\num{0}))]
@@ -127,7 +126,7 @@ symboles $\sigma\in\Sigma$, des !!{sentence}s de la forme
 \]
 Nous employons $!A(\num{m},\num{n})$ pour exprimer qu'après $n+1$
 étapes, le contenu du ruban est le même qu'après $n$ étapes,
-sauf éventuellement dans la case~$m$.
+sauf dans la case~$m$.
 \begin{enumerate}
 \item \ollabel{rep-right} Pour chaque instruction
   $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMright}$,
@@ -138,7 +137,7 @@ sauf éventuellement dans la case~$m$.
 &\qquad (\Obj Q_{q_j}(x',y')\land\Obj S_{\sigma'}(x,y')
   \land !A(x,y)))
 \end{align*}
-Si, après $y$ étapes, la machine est dans l'état~$q_i$ et sa tête
+Cette formule dit que si, après $y$ étapes, la machine est dans l'état~$q_i$ et sa tête
 lit la case~$x$ contenant~$\sigma$, alors, après $y+1$ étapes,
 elle est dans l'état~$q_j$ et lit la case~$x+1$; la case~$x$
 contient désormais~$\sigma'$, et chaque case autre que~$x$
@@ -158,22 +157,21 @@ contient le même symbole qu'après~$y$ étapes.
   \land\Obj S_{\sigma'}(\num{0},y')
   \land !A(\num{0},y)))
 \end{align*}
-Examinons ce fonctionnement. Cette fois, le point de départ n'est
-pas « la tête lit la case~$x$ », mais « la tête lit la case~$x+1$ ».
-Après un déplacement vers la gauche, elle lit la case~$x$, alors
-que l'écriture a eu lieu dans la case~$x+1$. Cette formulation évite
-d'avoir à introduire une soustraction ou une fonction prédécesseur.
+Prenons un moment pour réfléchir à ce fonctionnement : cette fois, nous ne partons pas
+de « si la tête lit la case~$x$\dots », mais de « si la tête lit la case~$x+1$\dots ».
+Un déplacement vers la gauche signifie qu'à l'étape suivante, la machine lit la case~$x$.
+Mais la case sur laquelle elle écrit est~$x+1$. Nous procédons ainsi parce que
+nous ne disposons ni de la soustraction ni d'une fonction prédécesseur.
 
 
-Les nombres de la forme $x+1$ sont $1$, $2$, \dots{} : le premier
-conjoint ne couvre donc pas le cas où la tête lit la case~$0$ et
-reçoit l'instruction d'aller à gauche. Elle ne peut alors reculer
-et reste en place. Le second conjoint traite ce cas : si, après
+Notons que les nombres de la forme $x+1$ sont $1$, $2$, \dots{}, c'est-à-dire que ceci
+ne couvre pas le cas où la tête lit la case~$0$ et
+doit aller à gauche (ce qu'elle ne peut bien sûr pas faire : elle reste
+simplement en place). Le second conjoint traite ce cas particulier : si, après
 $y$ étapes, la machine lit la case~$0$ dans l'état~$q_i$ et la
 case~$0$ contient~$\sigma$, alors, après $y+1$ étapes, elle lit
 encore la case~$0$, l'état est~$q_j$, le symbole sur la case~$0$ est
 $\sigma'$, et les cases autres que la case~$0$ contiennent les mêmes symboles qu'après $y$~étapes.
-
 \item \ollabel{rep-stay} Pour chaque instruction
   $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMstay}$,
   l'!!{sentence} :
@@ -188,9 +186,9 @@ $\sigma'$, et les cases autres que la case~$0$ contiennent les mêmes symboles q
 Notons~$!T(M,w)$ la conjonction de tous les !!{sentence}s qui
 précèdent, pour la machine de Turing~$M$ et l'entrée~$w$.
 
-Pour exprimer que~$M$ finit par s'arrêter, cherchons !!a{sentence}
-affirmant qu'après un certain nombre d'étapes, la fonction de
-transition n'est pas définie. Soit~$X$ l'ensemble des couples
+Pour exprimer que~$M$ finit par s'arrêter, nous devons trouver !!a{sentence}
+affirmant « après un certain nombre d'étapes, la fonction de
+transition ne sera pas définie ». Soit~$X$ l'ensemble des couples
 $\tuple{q,\sigma}$ pour lesquels $\delta(q,\sigma)$ n'est pas
 définie. Notons alors~$!E(M,w)$ l'!!{sentence}
 \[
@@ -217,7 +215,7 @@ La preuve est laissée en exercice.
 
 \begin{prob}
 Démontrez la \olref[tur][und][rep]{prop:mlessk}.
-Indication : raisonnez par récurrence sur~$k-m$.
+(Indication : raisonnez par récurrence sur~$k-m$.)
 \end{prob}
 
 \end{document}

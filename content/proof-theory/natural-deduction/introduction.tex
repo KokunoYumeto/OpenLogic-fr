@@ -10,33 +10,33 @@
 
 \olsection{Introduction}
 
-La déduction naturelle est une famille de systèmes de preuve
+La déduction naturelle est une famille de systèmes de !!{proof}
 dans lesquels chaque connecteur logique ou quantificateur possède
-deux types d'inférence : une règle qui l'introduit et une règle
-qui l'élimine. Par exemple, \Intro{\lif} conclut à une formule
-de la forme~$!A \lif !B$, tandis que \Elim{\lif} a une formule
-de la forme~$!A \lif !B$ parmi ses prémisses.
+une paire d'inférences : l'une « introduit » l'opérateur (une règle
+d'!!{introduction}), l'autre l'« élimine » (une règle d'!!{elimination}).
+Par exemple, \Intro{\lif} a pour conclusion des !!{formula}s
+de la forme~$!A \lif !B$, et \Elim{\lif} a pour prémisses des !!{formula}s
+de la forme~$!A \lif !B$.
 
 Les deux premières versions de la déduction naturelle ont été
 introduites dans les années 1930 par Gerhard Gentzen et
 Stanisław Jaśkowski. Le système de Gentzen est celui qu'étudie
 le plus souvent la théorie de la démonstration ; celui de Jaśkowski
 est à l'origine des systèmes les plus employés dans l'enseignement.
-Dans les deux cas, on peut partir d'\emph{hypothèses} :
-des formules qui n'ont pas à être démontrées, mais qui peuvent
-servir à en démontrer d'autres. Une preuve entière peut dépendre
-de telles hypothèses. Comme celles-ci ne sont pas démontrées,
-la preuve n'établit pas sa conclusion, ou \emph{formule finale},
-indépendamment d'elles : elle établit que cette conclusion
-en découle.
+Dans les deux systèmes, on peut partir d'\emph{hypothèses} :
+des !!{formula}s qui n'ont pas à être démontrées, mais qui peuvent
+servir à démontrer d'autres !!{formula}s. Une !!{proof} entière peut dépendre
+de telles hypothèses et, comme celles-ci ne sont pas démontrées,
+la !!{proof} n'établit pas sa conclusion (sa \emph{!!{formula} finale}),
+mais seulement que sa conclusion découle des hypothèses.
 
 Certaines règles permettent de conclure sans plus dépendre de certaines
-hypothèses : elles les \emph{déchargent}. Ainsi, \Intro{\lif}
+hypothèses : elles les « déchargent ». Ainsi, \Intro{\lif}
 prend une preuve de la conclusion~$!B$ sous l'hypothèse~$!A$
 et conclut à $!A \lif !B$. La preuve se terminant par $!A \lif !B$
 ne dépend plus de~$!A$ ; l'hypothèse $!A$ est déchargée.
-Dans les systèmes de Gentzen, les preuves sont des arbres de formules,
-les hypothèses figurent en haut, et des étiquettes portées par
+Dans les systèmes de Gentzen, les preuves sont des arbres de !!{formula}s,
+les hypothèses sont les !!{formula}s les plus hautes, et des étiquettes portées par
 les règles telles que~\Intro{\lif} désignent les hypothèses
 déchargées. Dans les systèmes de Jaśkowski, les parties d'une
 preuve dépendant d'une hypothèse sont délimitées, par exemple
@@ -45,17 +45,16 @@ L'hypothèse~$!A$ déchargée et le conséquent $!B$ de l'implication
 figurent à la première et à la dernière ligne de ce cadre ;
 la conclusion~$!A \lif !B$ de \Intro{\lif} se trouve à l'extérieur.
 
-Ces systèmes sont dits naturels parce que leurs règles reflètent
-les formes usuelles du raisonnement mathématique.
-Pour établir une implication, on suppose son antécédent et
+Ces systèmes sont « naturels » parce que leurs règles d'inférence reflètent
+la façon dont nous raisonnons naturellement (ou du moins les mathématiciens).
+Pour établir un résultat hypothétique (une implication), on suppose son antécédent et
 l'on s'en sert pour démontrer son conséquent : c'est
 \Intro{\lif}. Si l'on connaît une implication $!A \lif !B$
 et son antécédent~$!A$, on conclut à~$!B$ : c'est \Elim{\lif}.
-Une preuve par cas permet de tirer une conclusion commune
-d'une disjonction~$!A \lor !B$ : c'est \Elim{\lor}.
-Pour établir un énoncé général~$\lforall[x][!A(x)]$,
-on démontre $!A(c)$ pour un paramètre arbitraire~$c$,
-respectant la condition de constante propre :
+On utilise la preuve par cas pour montrer que, si l'on suppose
+une disjonction~$!A \lor !B$, une certaine conclusion est vraie : c'est \Elim{\lor}.
+Pour démontrer un énoncé général~$\lforall[x][!A(x)]$,
+on démontre que $!A(c)$ est vrai pour un~$c$ arbitraire :
 c'est \Intro{\lforall}. Et ainsi de suite.
 
 Voici, par exemple, une preuve simple de~$!A \lif (!A \lor !B)$
@@ -73,17 +72,16 @@ obtenir~$!A \lor !B$, puis \Intro{\lif} pour conclure
 à~$!A \lif (!A \lor !B)$. L'inférence \Intro{\lif}
 décharge l'hypothèse~$!A$, comme l'indique l'étiquette~$x$.
 
-La théorie de la démonstration emploie surtout les systèmes
-originaux de Gentzen, fondés sur des arbres de formules.
-Une variante présente cependant aussi un intérêt.
+Les théoriciens de la démonstration préfèrent les systèmes
+originaux de Gentzen, fondés sur des arbres de !!{formula}s,
+bien qu'une variante soit aussi importante en théorie de la démonstration.
 Une preuve de~$!A$ sous les hypothèses~$\Gamma$ montre que
 $!A$ découle de~$\Gamma$, c'est-à-dire que
-$\Gamma \Entails !A$. On peut donc lire les règles de déduction
-naturelle comme des règles portant sur ces conséquences logiques.
+$\Gamma \Entails !A$. Les règles d'inférence de la déduction
+naturelle peuvent naturellement se lire comme nous apprenant quelque chose de ces conséquences logiques.
 Ainsi, \Intro{\lif} exprime que, si
 $\Gamma + !A \Entails !B$, alors
 $\Gamma \Entails !A \lif !B$.
-
 Il est naturel de formuler directement les règles de façon
 qu'elles portent à la fois sur les hypothèses et sur la conclusion
 qui en découle, dans leurs prémisses et leur conclusion :
@@ -97,21 +95,21 @@ La preuve simple ci-dessus s'écrit ainsi dans un tel système :
 \UnaryInf$\fCenter !A \lif (!A \lor !B)$
 \DisplayProof
 \]
-Les règles sont les mêmes : elles agissent sur la formule
-à droite de~$\Sequent$, tandis que les formules à gauche
-énumèrent les hypothèses dont chaque étape dépend.
+Comme on le voit, les règles sont les mêmes : elles agissent sur la !!{formula}
+à droite de~$\Sequent$ ; les !!{formula}s à gauche
+énumèrent simplement les hypothèses dont elles dépendent à chaque étape.
 
 L'ensemble des règles d'introduction et d'élimination ne suffit
 pas à lui seul à la complétude pour la logique classique.
 Il faut ajouter deux règles liées à~$\lfalse$.
-La première est la \emph{règle d'absurdité intuitionniste}~\FalseInt,
-ou \emph{explosion} : de $\lfalse$, on peut déduire n'importe
-quelle formule. La seconde est le principe classique de
-preuve indirecte~\FalseCl, ou \emph{règle d'absurdité classique} :
-si l'on démontre~$\lfalse$ à partir de~$\lnot !A$,
-on peut conclure à~$!A$ en déchargeant cette hypothèse.
-Sans \FalseCl, on obtient la logique intuitionniste.
-Sans ces deux règles, on obtient la \emph{logique minimale}.
+La première est la « règle d'absurdité intuitionniste »~\FalseInt,
+ou « explosion », selon laquelle de $\lfalse$ on peut déduire n'importe
+quoi. La seconde est le principe classique de
+preuve indirecte~\FalseCl{} (ou « règle d'absurdité classique »),
+selon lequel, si l'on peut démontrer~$\lfalse$ à partir de~$\lnot !A$,
+on a démontré~$!A$.
+Si l'on omet \FalseCl, on obtient un système adapté à la logique intuitionniste.
+Si l'on omet les deux, on obtient ce qu'on appelle la « logique minimale ».
 
 Nous étudierons la déduction naturelle à la Gentzen pour
 les logiques classique et intuitionniste, dans les systèmes

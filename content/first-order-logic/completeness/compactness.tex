@@ -15,11 +15,11 @@
 Le théorème de compacité est une conséquence importante du théorème de
 complétude. Il affirme que si chaque sous-ensemble \emph{fini} d'un
 ensemble d'!!{sentence}s est satisfaisable, l'ensemble entier l'est
-aussi, même s'il est infini. Cela n'a rien d'évident. À première vue,
-on pourrait imaginer qu'un ensemble infini d'!!{sentence}s soit
-contradictoire uniquement en raison de son infinité, alors que chacun
-de ses sous-ensembles finis serait satisfaisable. Le théorème exclut
-cette possibilité : aucun ensemble infini non satisfaisable d'!!{sentence}s ne possède cette propriété. Comme pour la complétude,
+aussi, même s'il est infini. Cela n'a rien d'évident. Rien ne semble
+exclure, à première vue du moins, l'existence d'ensembles infinis
+d'!!{sentence}s contradictoires dont la contradiction ne naît, pour ainsi
+dire, que de leur nombre infini. Le théorème de compacité affirme qu'un
+tel scénario peut être exclu : il n'existe pas d'ensemble infini non satisfaisable d'!!{sentence}s dont chaque sous-ensemble fini soit satisfaisable. Comme pour la complétude,
 il existe aussi une formulation en termes de conséquence logique : si
 un ensemble infini d'!!{sentence}s entraîne quelque chose, un de ses
 sous-ensembles finis l'entraîne déjà.
@@ -131,16 +131,16 @@ Considérons !!a{language}~$\Lang{L}$ contenant le
 les !!{function}s $+$, $\times$ et $-$. Soit $\Gamma$ l'ensemble
 des !!{sentence}s de ce langage qui sont vrais dans la
 !!{structure}~$\Struct{Q}$ de domaine~$\Rat$, avec les
-interprétations usuelles. Ainsi, $\Gamma$ exprime tous les énoncés
-de~$\Lang{L}$ vrais dans les rationnels. Dans~$\Rat$ (et même
+interprétations usuelles. Ainsi, $\Gamma$ est l'ensemble de tous les !!{sentence}s
+de~$\Lang{L}$ vrais des nombres rationnels. Bien entendu, dans~$\Rat$ (et même
 dans~$\Real$), aucun nombre~$r$ n'est supérieur à~$0$ tout en étant
 inférieur à~$1/k$ pour chaque $k\in\PosInt$. Un tel nombre, s'il
 existait, serait un \emph{infinitésimal} : non nul, mais infiniment petit. Le théorème de compacité permet de montrer qu'il existe des
 modèles de~$\Gamma$ contenant des infinitésimaux. Notre langage n'a
 pas de !!{function} de division (la division par zéro n'est pas
 définie, alors que les !!{function}s doivent être interprétés par
-des fonctions totales). Nous pouvons néanmoins exprimer $r<1/k$ par
-$r\cdot k<1$. Soit maintenant $c$ une nouvelle !!{constant}, et
+des fonctions totales). Nous pouvons néanmoins exprimer que $r<1/k$,
+puisque c'est le cas si et seulement si $r\cdot k<1$. Soit maintenant $c$ une nouvelle !!{constant}, et
 soit $\Delta$ l'ensemble
 \[
 \{\Obj{0} < c\}
@@ -149,7 +149,7 @@ soit $\Delta$ l'ensemble
 (où $\num{k}=(\Obj{1}+(\Obj{1}+\dots+(\Obj{1}+
 \Obj{1})\dots))$ contient $k$ occurrences de~$\Obj{1}$).
 Pour tout sous-ensemble fini~$\Delta_0$ de~$\Delta$, il existe un~$K$
-tel que chaque énoncé $c\times\num{k}<\Obj{1}$
+tel que chaque !!{sentence} $c\times\num{k}<\Obj{1}$
 appartenant à~$\Delta_0$ ait $k<K$. Si nous élargissons
 $\Struct{Q}$ en~$\Struct{Q'}$ avec
 $\Assign{c}{Q'}=1/K$, alors

@@ -10,15 +10,18 @@
 \olsection{Combiner des machines de Turing}
 
 \begin{explain}
-Les machines de Turing vues jusqu'ici étaient assez simples.
-En réalité, tout problème que l'on peut résoudre au moyen
-d'un langage de programmation usuel peut aussi être résolu
-par une machine de Turing. Pour construire des machines plus
-complexes, il faut voir comment en combiner plusieurs :
-on décompose alors une procédure en étapes plus simples,
-on construit une machine pour chaque étape, puis on les
-réunit en une seule machine. Cette méthode jouera notamment
-un rôle dans l'étude du problème de l'arrêt.
+Les exemples de machines de Turing vus jusqu'ici étaient d'une nature assez simple.
+Mais en fait, tout problème que l'on peut résoudre au moyen
+d'un langage de programmation moderne quelconque peut aussi être résolu
+par des machines de Turing. Pour construire des machines de Turing plus
+complexes, il est important de nous convaincre que nous pouvons les combiner,
+afin de construire des machines qui résolvent des problèmes plus complexes
+en décomposant la procédure en parties plus simples. Si nous trouvons une
+manière naturelle de décomposer un problème complexe en ses parties
+constitutives, nous pouvons traiter le problème en plusieurs étapes, en créant
+plusieurs machines de Turing simples et en les combinant en une seule machine
+capable de résoudre le problème. Ce point est particulièrement important
+pour aborder le problème de l'arrêt au chapitre suivant.
 
 Comment combiner les machines de Turing
 $M=\tuple{Q,\Sigma,q_0,\delta}$ et
@@ -48,8 +51,8 @@ un état $q\in Q$, et celles de~$M'$ dans un état
 $q\in Q'$. Quand $q\in Q$ et que la tête lit un symbole
 $\sigma$ pour lequel~$M$ ne possède aucune transition
 (autrement dit, lorsque~$M$ s'arrêterait), elle passe
-dans l'état initial de~$M'$ sans modifier le ruban ni
-la position de la tête.
+dans l'état initial de~$M'$ (et laisse le contenu du ruban et
+la position de la tête tels qu'ils sont).
 
 Remarquons que, si~$M$ n'est pas disciplinée, nous ne savons pas où se
 trouve la tête lorsque $M$ s'arrête, de sorte que la configuration
@@ -108,7 +111,7 @@ la machine d'addition.
             edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
 \end{tikzpicture}
 \]
-Il reste à raccorder la machine doubleuse à l'état~$q_4$.
+Il est maintenant facile de doubler l'entrée : il suffit de raccorder la machine doubleuse à l'état~$q_4$.
 Pour cela, renommons ses états de façon que son état
 initial devienne~$q_4$ au lieu de~$q_0$ : ainsi, nous
 n'obtenons pas deux états initiaux.
@@ -178,5 +181,4 @@ Le diagramme complet est donné dans la
     la machine disciplinée $M\frown M$
     qui calcule $f(x)=x+2$.
 \end{prob}
-
 \end{document}

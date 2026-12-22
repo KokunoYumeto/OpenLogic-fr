@@ -10,14 +10,15 @@
 
 \olsection{Réduction}
 
-Dans une dérivation en déduction naturelle, une règle
-d'introduction suivie d'une règle d'élimination forme un détour que l'on
+Dans les !!{derivation}s en déduction naturelle, une règle
+d'!!{introduction} suivie d'une règle d'!!{elimination} est un détour que l'on
 peut « réduire ». Par exemple, une $\Intro{\land}$
-suivie de $\Elim{\land}$ « s'annulent » :
+suivie de $\Elim{\land}$ « s'annulent », puisque
 la conclusion de $\Elim{\land}$ est toujours l'un des conjoints
-de la conjonction que \Intro{\land} produit, et les prémisses
-de $\Intro{\land}$ sont les deux conjoints.
-On peut donc utiliser directement cette sous-preuve :
+de la conjonction que \Intro{\land} produit, et que les prémisses
+de $\Intro{\land}$ sont les deux conjoints. Ainsi, si nous avons besoin
+d'!!a{derivation} de l'un ou l'autre conjoint, nous pouvons simplement utiliser cette
+!!{derivation} sans introduire la conjonction pour l'éliminer ensuite. Nous avons :
 \begin{gather*}
   \bottomAlignProof
   \AxiomC{}
@@ -40,11 +41,11 @@ On peut donc utiliser directement cette sous-preuve :
   \DisplayProof
 \end{gather*}
 
-Cette simplification suggère une relation de réduction
-sur les termes de preuve correspondants. Si $N_1$
+Nous pouvons considérer une relation de réduction analogue sur les termes
+de preuve associés, suggérée par cette simplification. Si $N_1$
 est le terme de preuve de~$\delta_1$ et $N_2$
-celui de~$\delta_2$, le terme de la preuve de gauche
-se réduit en une étape au terme de la preuve de droite :
+celui de~$\delta_2$, nous pouvons dire que le terme de preuve de la preuve de gauche
+se réduit (en une étape) au terme de preuve de la preuve de droite :
 \[
   \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
 \]
@@ -129,10 +130,9 @@ Pour les termes de preuve, cela revient à la réduction bêta ordinaire :
   \redone \Subst{N}{M}{x}
 \end{gather*}
 
-Outre ces conversions qui suppriment un détour,
-on peut considérer des \emph{conversions de permutation}.
-Elles s'appliquent, par exemple, lorsqu'une
-\Elim{\lor} est suivie d'une autre règle d'élimination :
+Outre les conversions de réduction sur les !!{proof}s, nous pouvons considérer
+des conversions de permutation. Elles s'appliquent aux (sous-)!!{proof}s qui se terminent
+par une \Elim{\lor} suivie d'une autre règle d'!!{elimination}, par exemple :
 \begin{multline*}
   \bottomAlignProof
   \AxiomC{}
@@ -181,8 +181,9 @@ pour les termes de preuve, c'est-à-dire les $\lambd$-termes, est :
 \dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
 \]
 
-Les détours peuvent se trouver à l'intérieur d'une preuve :
-on applique alors la conversion à la sous-preuve concernée.
+Bien sûr, nous pouvons éliminer les détours non seulement à la fin des !!{proof}s,
+mais aussi à l'intérieur des !!{proof}s, en appliquant la conversion de réduction à une
+sous-!!{proof} qui se termine par un détour.
 De même, la $\beta$-réduction s'applique aux sous-termes des
 $\lambd$-termes. Si $N$ est un sous-terme de $M$ et $N \redone N'$,
 nous pouvons remplacer le sous-terme $N$ dans~$M$ par $N'$ pour obtenir

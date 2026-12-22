@@ -10,10 +10,10 @@
 
 \olsection{Introduction}
 
-Si vous avez démontré l'implication~$!A \lif !B$,
-vous pouvez l'employer dans une !!{proof} de~$!B$
-au moyen de~\Elim{\lif}, pourvu que vous disposiez
-aussi d'une !!{proof}~$\delta_1$ de~$!A$.
+Si vous avez démontré une implication~$!A \lif !B$, vous pourriez être
+en mesure de l'employer dans une !!{proof} de~$!B$
+au moyen de~\Elim{\lif}. Cela exigerait bien sûr
+aussi une !!{proof}~$\delta_1$ de~$!A$.
 Votre !!{proof}~$\delta_1$ de~$!A \lif !B$ se termine le plus souvent par
 \Intro{\lif}, qui transforme une !!{proof}~$\delta_2$
 de~$!B$ sous l'hypothèse ouverte~$!A$ en une
@@ -32,35 +32,34 @@ preuve de~$!A \lif !B$. Dans ce cas, la
 \BinaryInfC{$!B$}
 \DisplayProof
 \]
-Réemployer une preuve déjà obtenue de~$!A \lif !B$
-peut faciliter votre travail ; l'arbre obtenu comporte
-néanmoins un détour. On introduit $!A \lif !B$ pour
-l'éliminer aussitôt. Il devrait être possible de
-démontrer~$!B$ plus directement.
+Bien que votre stratégie soit efficace, puisque vous avez réemployé quelque chose
+que vous aviez déjà (une !!{proof} de~$!A \lif !B$), votre !!{proof} ne l'est pas.
+Introduire $!A \lif !B$ pour l'éliminer aussitôt ressemble à un détour.
+Il devrait y avoir une façon plus directe de
+démontrer~$!B$.
 
-C'est effectivement possible. Les détours de ce
-genre --- une règle d'introduction suivie de la
-règle d'élimination correspondante --- peuvent être
-supprimés en déduction naturelle. Cette transformation
-est appelée \emph{normalisation} ; elle donne une
-!!{proof} \emph{normale}, ou \emph{en forme normale}.
+En fait, il y en a toujours une. Les « détours » comme
+celui-ci --- une règle d'!!{introduction} immédiatement suivie
+d'une règle d'!!{elimination} --- peuvent toujours être
+supprimés des !!{proof}s de déduction naturelle. C'est ce
+qu'on appelle la \emph{normalisation}, et le résultat est une
+!!{proof} \emph{normale} (ou !!a{proof} \emph{en forme normale}).
 
-Comme l'élimination des coupures en calcul des
-séquents, la démonstration de ce résultat exige
-de nombreux cas. Le traitement classique de
-\Log{N1c} est plus délicat que le traitement
-intuitionniste de \Log{N1i}. De même que l'élimination des
-coupures montre que la règle \Cut{} n'ajoute
-aucun séquent démontrable au calcul, la
-normalisation montre que les détours n'ajoutent
-aucune conclusion démontrable.
-
-Les deux résultats présentent d'autres analogies.
-Une preuve normale peut être beaucoup plus longue
-qu'une preuve plus courte de la même conclusion
-comportant des détours. De même, une preuve avec
-coupures peut être beaucoup plus courte que toute
-preuve sans coupure du même séquent.
+Comme le théorème d'élimination des coupures en calcul des
+séquents, la démonstration de ce résultat est assez complexe et exige
+d'examiner de nombreux cas. Elle est plus difficile pour
+\Log{N1c}, classique, que pour \Log{N1i}, intuitionniste.
+De même que l'élimination des
+coupures montre que l'on ne peut pas !!{prove} davantage avec la règle \Cut{}
+en calcul des séquents, la
+normalisation montre que l'on ne peut pas démontrer davantage de choses
+avec des détours qu'en les évitant.
+Il y a d'autres analogies : une
+!!{proof} normale peut être beaucoup plus longue
+que la plus courte !!{proof} avec détours du même résultat, tout comme
+les !!{proof}s en calcul des séquents peuvent être
+beaucoup plus courtes avec coupures que la plus courte
+!!{proof} sans coupure.
 La propriété de la sous-!!{formula}, selon laquelle on peut
 toujours démontrer un résultat en n'utilisant dans sa !!{proof}
 que des sous-!!{formula}s de ce résultat, découle de la

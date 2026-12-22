@@ -15,8 +15,8 @@
 \begin{explain}
 Un système de !!{derivation}, tel que la déduction naturelle, est
 \emph{correct} s'il ne permet de !!{derive} que ce qui résulte
-effectivement des hypothèses. La correction garantit ainsi la
-fiabilité du système. Selon la propriété de théorie de la
+effectivement des hypothèses. La correction constitue ainsi une sorte
+de propriété de sûreté garantie pour les systèmes de !!{derivation}. Selon la propriété de théorie de la
 démonstration considérée, nous voulons par exemple savoir que :
 \begin{enumerate}
 \item tout !!{sentence} !!{derivable} est
@@ -25,16 +25,16 @@ démonstration considérée, nous voulons par exemple savoir que :
   aussi une conséquence de ceux-ci;
 \item tout ensemble incohérent d'!!{sentence}s est insatisfaisable.
 \end{enumerate}
-Ces propriétés sont essentielles pour un système de !!{derivation}.
-Si l'une d'elles était en défaut, le système permettrait de dériver
+Ce sont des propriétés importantes d'un système de !!{derivation}.
+Si l'une d'elles était en défaut, le système de !!{derivation} serait défectueux : il permettrait de dériver
 trop d'!!{sentence}s. Il est donc primordial d'en établir la
 correction.
 \end{explain}
 
 \begin{thm}[Correction]
 \ollabel{thm:soundness}
-Si $!A$ est !!{derivable} à partir d'hypothèses
-!!{undischarged}s appartenant à $\Gamma$, alors $\Gamma \Entails !A$.
+Si $!A$ est !!{derivable} à partir des hypothèses
+!!{undischarged}s~$\Gamma$, alors $\Gamma \Entails !A$.
 \end{thm}
 
 \begin{proof}
@@ -137,8 +137,8 @@ Par hypothèse de récurrence, $!A$ est une conséquence des
   Le cas où l'on conclut $!A \lor !B$ à partir de~$!B$ est analogue.
 
 \item La dernière inférence est \Intro{\lif}. L'!!{sentence}
-  $!A \lif !B$ est dérivé d'une sous-preuve de conclusion~$!B$
-  comportant éventuellement des hypothèses~$!A$ à décharger :
+  $!A \lif !B$ est dérivé d'une sous-preuve d'hypothèse~$!A$ et de
+  conclusion~$!B$, c'est-à-dire :
 \begin{prooftree}
     \AxiomC{$\Gamma, \Discharge{!A}{n}$}
     \RightLabel{$\delta_1$}
@@ -251,7 +251,7 @@ Par hypothèse de récurrence, $!A$ est une conséquence des
   hypothèses !!{undischarged}s~$\Gamma_1$ de~$\delta_1$, et
   $!B$ une conséquence des hypothèses
   !!{undischarged}s~$\Gamma_2$ de~$\delta_2$.
-  Les hypothèses !!{undischarged}s de~$\delta$ sont dans
+  Les hypothèses !!{undischarged}s de~$\delta$ sont celles de
   $\Gamma_1 \cup \Gamma_2$; il faut donc montrer que
   $\Gamma_1 \cup \Gamma_2 \Entails !A \land !B$.
   Considérons
@@ -336,7 +336,7 @@ de $\lfalse$ dont les hypothèses !!{undischarged}s appartiennent
 \iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}
 qui satisfait $\Gamma$ satisfait aussi $\lfalse$.
 Or $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ pour toute
-\iftag{FOL}{structure~$\Struct{M}$}{valuation~$\pAssign{v}$}.
+\iftag{FOL}{!!{structure}~$\Struct{M}$}{!!{valuation}~$\pAssign{v}$}.
 Aucune \iftag{FOL}{structure~$\Struct{M}$}{valuation~$\pAssign{v}$}
 ne satisfait donc $\Gamma$. Cet ensemble est insatisfaisable.
 \end{proof}

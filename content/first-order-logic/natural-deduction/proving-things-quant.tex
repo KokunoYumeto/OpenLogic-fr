@@ -64,7 +64,7 @@ $\lnot !A(a)$, qui sera déchargée par l'inférence
 \DischargeRule{\Intro{\lif}}{1}
 \UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
 \end{prooftree}
-Nous sommes près d'obtenir une contradiction. La règle la plus simple à appliquer est \Elim{\lforall}, qui n'est
+Il semble que nous soyons près d'obtenir une contradiction. La règle la plus simple à appliquer est \Elim{\lforall}, qui n'est
 soumise à aucune condition sur l'eigenvariable. Comme nous pouvons
 remplacer la !!{variable}~$x$ quantifiée universellement par n'importe
 quel terme, le plus judicieux est de continuer avec~$a$, afin
@@ -155,7 +155,7 @@ application directe de \Elim{\lif}.
 \insertBetweenHyps{\hspace{-5em}}
 \BinaryInfC{$\lexists[x][!C(x,b)]$}
 \end{prooftree}\endgroup
-Il ne reste qu'une application de \Intro{\lexists} pour atteindre
+Nous y sommes presque ! Il ne reste qu'une application de \Intro{\lexists} pour atteindre
 notre but.
 \begingroup\small
 \begin{prooftree}
@@ -213,7 +213,7 @@ $\lforall[x][!A(x)]$, permet d'appliquer \Elim{\lif}.
 \DischargeRule{\Intro{\lnot}}{1}
 \UnaryInfC{$\lnot\lforall[x][!A(x)]$}
 \end{prooftree}
-Il nous reste une hypothèse à exploiter; elle permet d'obtenir
+Il nous reste une hypothèse à exploiter; il semble qu'elle permette d'obtenir
 une contradiction par \Elim{\lnot}.
 \begin{prooftree}
 \AxiomC{$\lnot\lexists[y][!B(y)]$}

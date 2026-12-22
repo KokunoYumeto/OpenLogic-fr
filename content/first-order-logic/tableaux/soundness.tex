@@ -15,18 +15,19 @@
 \begin{explain}
 Un système de !!{derivation}, tel que celui des tableaux, est
 \emph{correct} si les conclusions qu'il permet de !!{derive} sont
-des conséquences logiques de leurs hypothèses. La correction
-garantit ainsi la fiabilité du système. Selon la propriété considérée,
+des conséquences logiques de leurs hypothèses. La correction constitue
+ainsi une sorte de propriété de sûreté garantie pour les systèmes de
+!!{derivation}. Selon la propriété considérée,
 nous voulons notamment savoir que :
 \begin{enumerate}
-\item tout $!A$ !!{derivable} sans hypothèses est
+\item tout $!A$ !!{derivable} est
   \iftag{FOL}{valide}{une tautologie} ;
 \item si !!a{sentence} est !!{derivable} à partir d'autres, il en est
   aussi une conséquence;
 \item si un ensemble d'!!{sentence}s est incohérent, il est
   insatisfaisable.
 \end{enumerate}
-Ces propriétés sont essentielles pour un système de !!{derivation}.
+Ce sont des propriétés importantes d'un système de !!{derivation}.
 Si l'une d'elles était en défaut, le système serait défectueux : il
 permettrait de !!{derive} trop de résultats. Il est donc primordial
 d'en établir la correction.
@@ -89,8 +90,8 @@ et soit $\sFmla{S}{!A} \in \Gamma$ la !!{signed formula} à laquelle
 la règle est appliquée. Si la règle ne provoque pas de ramification,
 il faut montrer que la branche prolongée, formée de $\Gamma$ et des
 conclusions de la règle, demeure satisfaisable. En cas de
-ramification, il suffit qu'au moins l'une des deux branches
-obtenues soit satisfaisable.
+ramification, il faut montrer qu'au moins l'une des deux branches
+obtenues est satisfaisable.
   
 Considérons d'abord les inférences qui ne provoquent pas de ramification.
 \begin{enumerate}

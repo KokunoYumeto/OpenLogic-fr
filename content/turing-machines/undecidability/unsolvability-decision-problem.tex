@@ -13,7 +13,7 @@
 \ollabel{thm:decision-prob}
 Le problème de la décision est insoluble : il n'existe aucune machine
 de Turing~$D$ qui, lancée sur un ruban portant en entrée
-!!a{sentence} de logique du premier ordre~$!B$, s'arrête toujours
+!!a{sentence} de logique du premier ordre~$!B$, finit par s'arrêter
 et produit~$1$ si et seulement si $!B$ est valide, et~$0$ sinon.
 \end{thm}
 
@@ -24,14 +24,14 @@ de l'arrêt comme suit. Construisons une machine de Turing~$E$ qui,
 recevant l'indice~$e$ de la machine~$M_e$ et l'entrée~$w$, calcule
 l'!!{sentence} correspondant $!T(M_e,w) \lif !E(M_e,w)$, puis s'arrête,
 sa tête lisant la case la plus à gauche sur le ruban. Lancée sur~$e$ et~$w$,
-la machine raccordée $E \concat D$ calcule d'abord
-$!T(M_e,w) \lif !E(M_e,w)$, puis soumet cet énoncé à~$D$.
+la machine $E \concat D$ calculerait alors d'abord
+$!T(M_e,w) \lif !E(M_e,w)$, puis exécuterait sur cette entrée la machine~$D$ du problème de la décision.
 $D$ s'arrête avec la sortie~$1$ si et seulement si
 $!T(M_e,w) \lif !E(M_e,w)$ est valide, et avec la sortie~$0$
 sinon. D'après le \olref[ver]{lem:halt-if-valid} et
 le \olref[ver]{lem:valid-if-halt}, $!T(M_e,w) \lif !E(M_e,w)$ est valide si et seulement
 si~$M_e$ s'arrête sur l'entrée~$w$. Ainsi, $E \concat D$, recevant $e$ et~$w$, s'arrête
-avec la sortie~$1$ si~$M_e$ s'arrête sur~$w$, et avec la sortie~$0$
+avec la sortie~$1$ si et seulement si~$M_e$ s'arrête sur~$w$, et avec la sortie~$0$
 sinon : autrement dit, $E \concat D$ résoudrait le problème de l'arrêt. Or, d'après
 le \olref[hal]{thm:halting-problem}, aucune machine de Turing ne peut
 le résoudre.
@@ -49,8 +49,8 @@ suivante. Étant donné en entrée !!a{sentence}~$!B$, décalons $!B$
 d'une case vers la droite. Revenons à la case~$1$ et inscrivons-y
 le symbole~$\lnot$.
 
-Lançons maintenant~$S$. Elle finit par s'arrêter avec la sortie~$1$
-si~$\lnot !B$ est satisfaisable, et avec la sortie~$0$ si~$\lnot !B$ est insatisfaisable.
+Lançons maintenant~$S$. Elle finit par s'arrêter avec, sur le ruban, la sortie~$1$
+(si~$\lnot !B$ est satisfaisable) ou~$0$ (si~$\lnot !B$ est insatisfaisable).
 Si la case~$1$ porte un symbole~$\TMstroke$, effaçons-le; si la case~$1$
 est vide, inscrivons-y un symbole~$\TMstroke$, puis arrêtons-nous.
 
@@ -65,8 +65,8 @@ valide, et~$0$ sinon. Elle résoudrait donc le problème de la décision.
 Aucune machine de Turing ne peut donc toujours répondre correctement
 « oui » ou « non » à la question : « $!B$ est-il un !!{sentence}
 valide de logique du premier ordre ? » Il \emph{existe} pourtant une machine
-qui répond correctement « oui » lorsque la réponse est affirmative,
-mais qui ne s'arrête pas lorsque la réponse est négative. Cela
+de Turing qui donne toujours une réponse « oui » correcte --- mais qui, simplement,
+ne s'arrête pas si la réponse est « non ». Cela
 résulte des théorèmes de correction et de complétude de la logique
 du premier ordre, ainsi que de la possibilité d'énumérer
 effectivement les !!{derivation}s.
@@ -76,8 +76,8 @@ effectivement les !!{derivation}s.
 \ollabel{thm:valid-ce}%
 La validité des !!{sentence}s du premier ordre est semi-décidable :
 il existe une machine de Turing~$E$ qui, lancée sur un ruban portant
-en entrée !!a{sentence} de logique du premier ordre~$!B$, s'arrête
-avec la sortie~$1$ si et seulement si $!B$ est valide, et ne
+en entrée !!a{sentence} de logique du premier ordre~$!B$, finit par s'arrêter
+avec la sortie~$1$ si et seulement si $!B$ est valide, mais ne
 s'arrête pas sinon.
 \end{thm}
 

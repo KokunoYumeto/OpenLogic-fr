@@ -16,8 +16,8 @@ Un interpolant de~$!A$ et~$!B$ est
 $!A\Entails !C$ et $!C\Entails !B$.
 Par contraposition, la seconde condition
 équivaut à $\lnot !B\Entails\lnot !C$.
-Un tel !!{sentence}~$!C$ \emph{sépare}
-donc~$!A$ de~$\lnot !B$.
+On dit qu'!!a{sentence}~$!C$ ayant cette propriété
+\emph{sépare}~$!A$ et~$\lnot !B$.
 Trouver un interpolant pour $!A$ et $!B$ revient ainsi
 à trouver un !!{sentence} qui sépare
 $!A$ et $\lnot !B$. Comme souvent, il sera
@@ -60,7 +60,7 @@ de~$\Gamma$, de~$\Delta$ et de~$!C$ :
 Soit $\Lang{L}_0$ le langage qui contient
 toutes les !!{constant}s,
 les !!{function}s et les !!{predicate}s
-autres que~$\doteq$ figurant à la fois
+(autres que~$\doteq$) figurant \emph{à la fois}
 dans~$\Gamma$ et dans~$\Delta$.
 Soit $\Lang{L}'_0$ le langage obtenu
 en lui adjoignant une infinité de
@@ -124,13 +124,13 @@ Distinguons deux cas :
 \item Si $c$ ne figure pas dans~$!C$,
   l'ensemble
   $\Gamma\cup\{\lexists[x][!S],\lnot !C\}$
-  est satisfaisable; sinon~$!C$
-  séparerait déjà
+  est satisfaisable (sinon~$!C$
+  séparerait
   $\Gamma\cup\{\lexists[x][!S]\}$
   de~$\Delta$). Il le reste si l'on ajoute $\Subst{!S}{c}{x}$,
   de sorte que $!C$ ne sépare finalement pas
   $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ et $\Delta$.
-\item Si $c$ figure dans~$!C$, de sorte que $!C$ a la forme
+\item $c$ figure dans~$!C$, de sorte que $!C$ a la forme
   $\Subst{!C}{c}{x}$. Nous avons alors
   \[
   \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},

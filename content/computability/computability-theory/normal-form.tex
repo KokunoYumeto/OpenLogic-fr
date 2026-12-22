@@ -12,10 +12,11 @@
 Supposons que nous puissions décrire les définitions des
 fonctions calculables et vérifier si un enregistrement
 proposé constitue bien le relevé complet du calcul d'une
-de ces fonctions sur une entrée donnée. Nous pouvons
-alors déterminer, indépendamment du modèle de calcul,
-la valeur d'une fonction calculable~$f$
-sur une entrée~$x$ en procédant ainsi :
+de ces fonctions sur une entrée donnée. Il est alors
+raisonnable de penser que, indépendamment du modèle de
+calcul, nous pouvons déterminer la valeur de n'importe
+quelle fonction calculable~$f$ sur n'importe quelle
+entrée~$x$ en procédant ainsi :
 \begin{enumerate}
   \item Parcourir toutes les descriptions possibles
   d'enregistrements de calcul.
@@ -24,8 +25,8 @@ sur une entrée~$x$ en procédant ainsi :
   \item Si un enregistrement correct est trouvé,
   en extraire la valeur de~$f(x)$.
 \end{enumerate}
-Le théorème de forme normale de Kleene donne un
-fondement rigoureux à cette procédure.
+Que ce soit effectivement le cas, c'est le contenu du
+théorème de forme normale de Kleene.
 
 \begin{thm}[Théorème de forme normale de Kleene]
 \ollabel{thm:normal-form}
@@ -43,7 +44,7 @@ pour tout~$x$.
 Pour tout modèle de calcul, on peut définir
 rigoureusement une description de la fonction
 calculable~$f$ et coder cette description par un
-entier naturel~$e$. On peut également définir une
+entier naturel~$e$. On peut également définir rigoureusement une
 « suite de calcul » qui enregistre le calcul de la
 fonction d'indice~$e$ sur l'entrée~$x$, puis coder
 cette suite par un entier~$s$. On choisit les codages
@@ -71,7 +72,7 @@ récursives primitives. Dans la plupart des
 applications, il suffit que $T$ et~$U$ soient
 calculables et que $U$ soit totale.
 
-On peut retenir la preuve sous la forme suivante :
+Le mieux est sans doute de retenir la preuve du théorème de forme normale sous forme de slogan :
 $\umin{s}{T(e, x, s)}$ cherche une suite de calcul
 de la fonction d'indice~$e$ sur l'entrée~$x$,
 et $U$ renvoie le résultat de ce calcul lorsqu'une
@@ -109,7 +110,7 @@ fonction, c'est-à-dire les mêmes couples
 entrée-résultat, après avoir effectué une
 opération sans effet sur le résultat, par exemple
 tester si $0=0$ ou compter jusqu'à~$5$.
-La nouvelle description possède un indice
+La nouvelle description possède toujours un indice
 différent de l'originale. Les deux indices
 désignent la même fonction calculée de deux
 manières légèrement différentes.

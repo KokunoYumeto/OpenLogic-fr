@@ -14,11 +14,12 @@
 
 \begin{explain}
 Les !!{derivation}s axiomatiques constituent peut-être le système de
-!!{derivation} le plus simple pour la logique. Une dérivation est une
-suite de !!{formula}s. Chacune est une hypothèse admise, une instance
-d'un axiome ou une conséquence de !!{formula}s qui la précèdent dans
-la suite, obtenue par une règle d'inférence. La dernière !!{formula}
-d'!!a{derivation} est celle qu'elle permet de !!{derive}.
+!!{derivation} le plus simple pour la logique. !!^a{derivation} est
+simplement une suite de !!{formula}s. Pour compter comme
+!!a{derivation}, chaque !!{formula} de la suite doit soit être une
+instance d'un axiome, soit découler d'une ou plusieurs !!{formula}s
+qui la précèdent dans la suite par une règle d'inférence.
+!!^a{derivation} !!{derive}s sa dernière !!{formula}.
 %
 \end{explain}
 
@@ -71,8 +72,8 @@ ci-dessus revient à ceci : $!A_1$, \dots,~$!A_n$ est une !!{derivation}
 si et seulement si, pour chaque $i \le n$,
 l'une des conditions suivantes est satisfaite :
 \begin{enumerate}
-\item $!A_i \in \Gamma$;
-\item $!A_i$ est un axiome;
+\item $!A_i \in \Gamma$; ou
+\item $!A_i$ est un axiome; ou
 \item pour un certain $j < i$, $!A_j$ est $!B \lif !A_i$, et, pour un
   certain $k < i$, $!A_k$ est~$!B$.
 \end{enumerate}

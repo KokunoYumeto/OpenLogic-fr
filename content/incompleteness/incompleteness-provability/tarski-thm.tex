@@ -68,8 +68,8 @@ Kleene affirme que toute fonction partiellement
 calculable~$f$ possède un indice~$e$ tel que,
 pour tout $x\in\Nat$,
 $f(x)=U(\umin{s}{T(e,x,s)})$, où $U$ et $T$
-sont récursives primitives : leurs évaluations
-terminent donc toujours.
+sont récursives primitives, et donc
+totales.
 Ainsi, $f(x)$ est définie, c'est-à-dire que le
 calcul s'arrête, si et seulement s'il existe
 un~$s$ tel que $T(e,x,s)$.
@@ -114,13 +114,13 @@ arithmétique.
 Supposons que $!D(x)$ définisse cet ensemble :
 $\Sat{N}{!A}$ si et seulement si
 $\Sat{N}{!D(\gn{!A})}$. Par le lemme du point
-fixe, il existe un !!{sentence}~$!A$ tel que
+fixe, il existe une formule~$!A$ telle que
 $\Th{Q}\Proves !A\liff\lnot !D(\gn{!A})$,
 et donc
 $\Sat{N}{!A\liff\lnot !D(\gn{!A})}$.
 Ainsi, $\Sat{N}{!A}$ si et seulement si
 $\Sat{N}{\lnot !D(\gn{!A})}$, ce qui contredit
-le fait que $!D(y)$ définisse l'ensemble des
+le fait que $!D(y)$ soit censée définir l'ensemble des
 !!{sentence}s vrais de l'arithmétique.
 \end{proof}
 
@@ -132,9 +132,9 @@ schéma suivant :
 \begin{quote}
 « $X$ » est vrai si et seulement si $X$.
 \end{quote}
-Son exemple souvent cité, formulé en français, est :
+Son exemple souvent cité, pour l'anglais, est l'énoncé
 \begin{quote}
-L'énoncé « La neige est blanche » est vrai si et
+« La neige est blanche » est vrai si et
 seulement si la neige est blanche.
 \end{quote}
 Cependant, dans tout langage assez puissant pour
@@ -147,9 +147,9 @@ Puisque nous ne voulons pas qu'un prédicat de
 vérité déclare certains !!{sentence}s à la fois
 vrais et faux, Tarski en conclut qu'on ne peut
 définir un prédicat de vérité pour tous les
-!!{sentence}s d'un tel langage sans sortir, d'une
+!!{sentence}s d'un langage sans sortir, d'une
 façon ou d'une autre, du langage lui-même.
-Autrement dit, le prédicat de vérité d'un tel langage
-ne peut pas être défini dans ce langage.
+Autrement dit, le prédicat de vérité d'un langage
+ne peut pas être défini dans le langage lui-même.
 
 \end{document}

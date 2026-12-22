@@ -74,8 +74,8 @@ $s'$ pour~$\Struct M$ qui ne diffère de~$s$ que,
 éventuellement, par la !!{value} attribuée à~$x$
 est une \emph{variante en~$x$} de~$s$.
 Si $s'$ est une variante en~$x$ de~$s$, nous écrivons $\varAssign{s'}{s}{x}$.
-On définit de même les variantes en une variable
-de relation~$X$ ou de fonction~$u$ du second ordre.
+(De même pour les variables du second ordre
+$X$ ou~$u$.)
 \end{defn}
 
 \begin{defn}
@@ -156,9 +156,9 @@ les !!{variable}s du second ordre $X$ et~$Y$,
 ici unaires. L'!!{sentence} correspondant du
 premier ordre,
 $\lforall[z][(\Atom{P}{z}\liff
-\lnot\Atom{R}{z})]$, dit que chaque objet relève
-de l'interprétation de~$P$ si et seulement s'il ne relève pas de celle
-de~$R$. Dans une
+\lnot\Atom{R}{z})]$, dit que ce qui relève
+de l'interprétation de~$P$ ne relève pas de celle
+de~$R$, et réciproquement. Dans une
 !!{structure}, l'interprétation d'un
 !!{predicate}~$P$ est donnée par
 $\Assign{P}{M}$. En revanche, l'interprétation
@@ -209,9 +209,9 @@ tel que
 $\Sat{M}{(\lexists[y][\Atom{Y}{y}]
 \land\lforall[z][(\Atom{X}{z}\liff
 \lnot\Atom{Y}{z})])}[\Subst{s}{N}{Y}]$.
-Cela se produit pour tout $N \neq \emptyset$, de sorte que
+Et c'est le cas pour tout $N \neq \emptyset$ (de sorte que
 $\Sat{M}{\lexists[y][\Atom{Y}{y}]}
-[\Subst{s}{N}{Y}]$, et que, comme dans l'exemple
+[\Subst{s}{N}{Y}]$) tel que, comme dans l'exemple
 précédent, $N=\Domain{M}\setminus s(X)$.
 Autrement dit,
 $\Sat{M}{\lexists[Y][(\lexists[y][\Atom{Y}{y}]
@@ -251,7 +251,7 @@ $M \subseteq \Domain{M}$ mais $M \neq \Domain{M}$
 L'!!{sentence} du second ordre
 $\lforall[X][\lforall[y][X(y)]]$ affirme que
 toute relation $1$-aire, c'est-à-dire toute propriété,
-vaut de chaque objet. Cela n'est jamais vrai :
+vaut de chaque objet. Cela n'est clairement jamais vrai :
 dans toute !!{structure}~$\Struct{M}$, pour une
 assignation de variables~$s$ telle que
 $s(X)=\emptyset$ et $s(y)=a\in\Domain{M}$,

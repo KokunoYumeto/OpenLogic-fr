@@ -25,9 +25,9 @@ Ainsi, la nouvelle !!{proof} a soit une longueur de coupure plus petite
 rang de coupure réduit (si la coupure maximale en question était la seule
 coupure maximale).
 
-Prenons le couple \Intro{\lif}, \Elim{\lif},
-avec $!A \ident !B \lif !C$. Une sous-preuve
-$\delta_1$ se termine par
+Par exemple, si les inférences en jeu sont \Intro{\lif} et \Elim{\lif},
+on a $!A \ident !B \lif !C$ et il existe une sous-preuve
+$\delta_1$ qui se termine par
 \[
 \AxiomC{$\Discharge{!B}{x}$}
 \RightLabel{$\delta_2$}
@@ -88,7 +88,6 @@ Cependant, deux choses peuvent se produire :
   sur une coupure la plus à droite. En choisissant toujours des coupures les
   plus à droite, nous garantissons que soit nous diminuons la longueur de
   coupure de la !!{proof}, soit nous réduisons même le rang de coupure.
-
   \item Si une hypothèse $!B^x$ dans $\delta_2$ est la prémisse majeure
   d'une inférence d'!!{elimination}, et que la dernière inférence de~$\delta_3$
   est \Elim{\lor}, \Elim{\lexists} ou une inférence d'!!{introduction},

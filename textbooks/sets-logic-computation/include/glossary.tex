@@ -4,12 +4,13 @@
 \newcommand*{\frentree}[5]{\newglossaryentry{#1}{sort={#2},name={#3},symbol={#4},description={#5}}}
 
 \frentree{dtheorem}{theoreme de deduction}{théorème de déduction}{}{%
-  Il relie la conséquence logique ou la dérivabilité sous une hypothèse à celle
-  du conditionnel correspondant. Sous sa forme sémantique
-  (\olref[fol][syn][sem]{thm:sem-deduction}), $\Gamma \cup \{!A\} \Entails !B$
-  si et seulement si $\Gamma \Entails !A \lif !B$. En théorie de la
-  démonstration, $\Gamma \cup \{!A\} \Proves !B$ si et seulement si $\Gamma
-  \Proves !A \lif !B$.}
+  Il relie la conséquence logique et la dérivabilité d'un énoncé à partir
+  d'une hypothèse à celles de l'implication correspondante. Sous sa forme
+  sémantique (\olref[fol][syn][sem]{thm:sem-deduction}), il énonce que
+  $\Gamma \cup \{!A\} \Entails !B$ si et seulement si $\Gamma \Entails !A \lif
+  !B$. Sous sa forme propre à la théorie de la démonstration, il énonce que
+  $\Gamma \cup \{!A\} \Proves !B$ si et seulement si $\Gamma \Proves !A \lif
+  !B$.}
 
 \frentree{set-extensionality}{extensionnalite des ensembles}{extensionnalité des ensembles}{}{%
   Deux ensembles $A$ et~$B$ sont identiques, $A=B$, si et seulement si tout
@@ -23,7 +24,7 @@
 
 \frentree{set}{ensemble}{ensemble}{}{%
   Collection d'objets considérée indépendamment de la manière dont on la
-  spécifie, de l'ordre des objets et du nombre de fois où chacun est mentionné
+  spécifie, de l'ordre des objets dans l'ensemble et de leur multiplicité
   (voir \olref[sfr][set][bas]{sec}).}
 
 \frentree{symmetric}{symetrique}{symétrique}{}{%
@@ -31,8 +32,8 @@
   \olref[sfr][rel][prp]{sec}).}
 
 \frentree{cp}{produit cartesien}{produit cartésien}{\ensuremath{A \times B}}{%
-  Ensemble des couples dont le premier terme appartient à~$A$ et le second
-  à~$B$. Ainsi $A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ et } y \in B}$
+  Ensemble de tous les couples d'éléments de~$A$ et de~$B$ ;
+  $A \times B = \Setabs{\tuple{x, y}}{x \in A \text{ et } y \in B}$
   (voir \olref[sfr][set][pai]{sec}).}
 
 \frentree{subset}{sous-ensemble}{sous-ensemble}{\ensuremath{A \subseteq B}}{%
@@ -40,11 +41,11 @@
   à~$B$ (voir \olref[sfr][set][sub]{sec}).}
 
 \frentree{finsequence}{suite finie}{suite finie}{\ensuremath{A^*}}{%
-  Chaîne finie d'éléments de~$A$, c'est-à-dire élément de $A^n$ pour un certain
-  entier naturel~$n$ (voir \olref[sfr][set][imp]{sec}).}
+  Chaîne finie d'éléments de~$A$ ; élément de $A^n$ pour un certain~$n$ (voir
+  \olref[sfr][set][imp]{sec}).}
 
 \frentree{infsequence}{suite infinie}{suite infinie}{\ensuremath{A^\omega}}{%
-  Suite sans lacune ni fin d'éléments de~$A$, autrement dit fonction $s\colon
+  Suite sans lacune ni fin d'éléments de~$A$ ; formellement, une fonction $s\colon
   \PosInt \to A$ (voir \olref[sfr][set][imp]{sec}).}
 
 \frentree{ps}{ensemble des parties}{ensemble des parties}{\ensuremath{\Pow{A}}}{%
@@ -70,12 +71,12 @@
   \olref[sfr][set][uni]{sec}).}
 
 \frentree{composition}{composition}{composition}{\ensuremath{g \circ f}}{%
-  On applique d'abord $f$ puis $g$. La composée $g\circ f$ est donc définie par
+  La fonction obtenue en «~enchaînant~» $f$ et $g$ ;
   $(g \circ f)(x) = g(f(x))$ (voir \olref[sfr][fun][cmp]{sec}).}
 
 \frentree{function}{fonction}{fonction}{\ensuremath{f \colon A \to B}}{%
-  À chaque élément du \renvoi{fdomain}{domaine}~$A$, une fonction associe un
-  unique élément de l'ensemble d'arrivée~$B$ (voir \olref[sfr][fun][bas]{sec}).}
+  Correspondance qui associe à chaque élément d'un \renvoi{fdomain}{domaine}~$A$
+  un élément de l'ensemble d'arrivée~$B$ (voir \olref[sfr][fun][bas]{sec}).}
 
 \frentree{fdomain}{domaine d une fonction}{domaine d'une fonction}{\ensuremath{\dom{f}}}{%
   Ensemble des objets pour lesquels la fonction, éventuellement partielle, est
@@ -83,7 +84,7 @@
 
 \frentree{range}{image}{image}{\ensuremath{\ran{f}}}{%
   Sous-ensemble de l'ensemble d'arrivée formé des valeurs effectivement prises
-  par~$f$. Ainsi $\ran{f}=\Setabs{y\in B}{\exists x\in A\, (f(x)=y)}$ (voir
+  par~$f$ ; $\ran{f} = \Setabs{y \in B}{f(x) = y \text{ pour un certain $x \in A$}}$ (voir
   \olref[sfr][fun][bas]{sec}).}
 
 \frentree{graph}{graphe d une fonction}{graphe d'une fonction}{}{%
@@ -91,9 +92,9 @@
   par $R_f = \Setabs{\tuple{x,y}}{f(x) = y}$ (voir \olref[sfr][fun][rel]{sec}).}
 
 \frentree{inverse}{fonction reciproque}{fonction réciproque}{}{%
-  Si $f\colon A \to B$ est une \renvoi{bijection}{bijection}, sa réciproque
-  $f^{-1}\colon B \to A$ associe à chaque $y\in B$ l'unique $x\in A$ tel que
-  $f(x)=y$. On écrit $f^{-1}(y)=x$ (voir \olref[sfr][fun][inv]{sec}).}
+  Si $f\colon A \to B$ est une \renvoi{bijection}{bijection}, $f^{-1}\colon B
+  \to A$ est la fonction telle que $f^-1(y) =$ l'unique $x \in A$, quel qu'il
+  soit, tel que $f(x) = y$ (voir \olref[sfr][fun][inv]{sec}).}
 
 \frentree{pf}{fonction partielle}{fonction partielle}{\ensuremath{f \colon A \pto B}}{%
   Elle associe à chaque élément de~$A$ au plus un élément de~$B$. Si $f$ associe
@@ -105,7 +106,7 @@
   \olref[sfr][rel][ops]{sec}).}
 
 \frentree{ir}{relation reciproque}{relation réciproque}{\ensuremath{R^{-1}}}{%
-  Elle s'obtient en inversant les deux termes de chaque couple de~$R$. Ainsi
+  La relation $R$ «~retournée~» ;
   $R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$ (voir
   \olref[sfr][rel][ops]{sec}).}
 
@@ -140,7 +141,7 @@
   Un \renvoi{po}{ordre partiel} connexe (voir \olref[sfr][rel][ord]{sec}).}
 
 \frentree{br}{relation binaire}{relation binaire}{}{%
-  Sous-ensemble de $A^{2}$. On écrit $Rxy$ ou $xRy$ pour $\tuple{x, y} \in R$
+  Sous-ensemble de~$A^{2}$ ; on écrit $Rxy$ (ou $xRy$) pour $\tuple{x, y} \in R$
   (voir \olref[sfr][rel][set]{sec}).}
 
 \frentree{reflexive}{reflexive}{réflexive}{}{%
@@ -166,8 +167,8 @@
 
 \frentree{sf}{surjective}{surjective}{}{%
   Une fonction $f\colon A \to B$ est surjective si et seulement si son image est
-  $B$ tout entier. Pour tout $y\in B$, il existe alors au moins un $x\in A$ tel
-  que $f(x)=y$, et réciproquement (voir \olref[sfr][fun][kin]{sec}).}
+  $B$ tout entier, c'est-à-dire si pour tout $y\in B$ il existe au moins un
+  $x\in A$ tel que $f(x)=y$ (voir \olref[sfr][fun][kin]{sec}).}
 
 \frentree{if}{injective}{injective}{}{%
   Une fonction $f\colon A \to B$ est injective si et seulement si, pour tout
@@ -180,7 +181,7 @@
 
 \frentree{enumeration}{enumeration}{énumération}{}{%
   Liste, éventuellement infinie, de tous les éléments d'un ensemble~$A$ ;
-  formellement, une fonction surjective $f\colon \PosInt \to A$ (voir
+  formellement, une fonction surjective $f\colon \Nat \to A$ (voir
   \olref[sfr][siz][enm]{sec}).}
 
 \frentree{equinumerous}{equipotents}{équipotents}{}{%
@@ -209,16 +210,17 @@
 \frentree{derivability}{derivabilite}{dérivabilité}{\ensuremath{\Gamma \Proves !A}}{%
   Dans le calcul des séquents, $!A$ est dérivable à partir de~$\Gamma$ s'il
   existe une \renvoi{derivation}{dérivation} d'un \renvoi{sequent}{séquent}
-  $\Gamma_0 \Sequent !A$, où $\Gamma_0$ est une suite finie d'énoncés
+  $\Gamma_0 \Sequent !A$, où $\Gamma_0 \subseteq \Gamma$ est une suite finie d'énoncés
   de~$\Gamma$ (voir \olref[fol][seq][ptn]{sec}). En déduction naturelle, $!A$
   est dérivable à partir de~$\Gamma$ s'il existe une dérivation de formule
   finale~$!A$ dans laquelle toute hypothèse est déchargée ou appartient
   à~$\Gamma$ (voir \olref[fol][ntd][ptn]{sec}).}
 
 \frentree{theorem}{theoreme}{théorème}{\ensuremath{\Proves !A}}{%
-  Dans le calcul des séquents, $!A$ est un théorème de la logique s'il existe
-  une dérivation du séquent $\Sequent !A$ (voir \olref[fol][seq][ptn]{sec}). En
-  déduction naturelle, $!A$ est un théorème s'il existe une dérivation de~$!A$
+  Dans le calcul des séquents, une formule~$!A$ est un théorème (de la logique)
+  s'il existe une dérivation du séquent $\Sequent !A$ (voir
+  \olref[fol][seq][ptn]{sec}). En déduction naturelle, une formule~$!A$ est un
+  théorème s'il existe une dérivation de~$!A$
   dont toutes les hypothèses sont \renvoi{discharged}{déchargées} (voir
   \olref[fol][ntd][ptn]{sec}). On dit aussi que $!A$ est un théorème d'une
   théorie~$\Gamma$ si $\Gamma \Proves !A$.}
@@ -253,21 +255,21 @@
   \renvoi{undischarged}{non déchargées} (voir \olref[fol][ntd][rul]{sec}).}
 
 \frentree{discharged}{dechargee}{déchargée}{}{%
-  Une règle d'inférence peut décharger une \renvoi{assumption}{hypothèse} située
-  plus haut dans la dérivation. On attribue alors la même étiquette à la règle
-  et à l'hypothèse, par exemple $[!A]^2$ pour cette dernière. À défaut,
-  l'hypothèse est dite non déchargée (voir \olref[fol][ntd][rul]{sec}).}
+  Une \renvoi{assumption}{hypothèse} d'une dérivation peut être déchargée par
+  une règle d'inférence située plus bas (la règle et l'hypothèse reçoivent
+  alors une même étiquette, par exemple $[!A]^2$). Si elle n'est pas
+  déchargée, on dit qu'elle est non déchargée (voir \olref[fol][ntd][rul]{sec}).}
 
 \frentree{undischarged}{non dechargee}{non déchargée}{}{%
   Voir \renvoi{discharged}{déchargée}.}
 
 \frentree{assumption}{hypothese}{hypothèse}{}{%
-  Formule située au sommet d'une branche d'une dérivation, appelée aussi formule
+  Formule située au sommet d'une dérivation, appelée aussi formule
   initiale. Elle peut être \renvoi{discharged}{déchargée} ou non déchargée (voir
   \olref[fol][ntd][rul]{sec}).}
 
 \frentree{soundness}{correction}{correction}{}{%
-  Un système de dérivation est correct si $\Gamma \Proves !A$ entraîne $\Gamma
+  Propriété d'un système de dérivation : il est correct si $\Gamma \Proves !A$ entraîne $\Gamma
   \Entails !A$ (voir \olref[fol][seq][sou]{sec} et \olref[fol][ntd][sou]{sec}).}
 
 \frentree{sequent}{sequent}{séquent}{}{%
@@ -288,7 +290,7 @@
   \olref[fol][syn][sat]{sec}).}
 
 \frentree{valid}{valide}{valide}{\ensuremath{\Entails !A}}{%
-  Un énoncé $!A$ est valide si et seulement si $\Sat{M}{!A}$ pour toute
+  Un énoncé $!A$ est \emph{valide} si et seulement si $\Sat{M}{!A}$ pour toute
   \renvoi{structure}{structure}~$\Struct M$ (voir \olref[fol][syn][sem]{sec}).}
 
 \frentree{entailment}{consequence logique}{conséquence logique}{\ensuremath{\Gamma \Entails !A}}{%
@@ -315,13 +317,14 @@
   quantificateur qui lie une variable de~$t$ (voir \olref[fol][syn][sub]{sec}).}
 
 \frentree{church-turing thesis}{these de church-turing}{thèse de Church--Turing}{}{%
-  Tout ce que l'on peut calculer par une procédure effective est calculable au
+  Elle énonce que tout ce que l'on peut calculer par une procédure effective est calculable au
   sens de Turing (voir \olref[tur][mac][ctt]{sec}).}
 
 \frentree{completeness}{completude}{complétude}{}{%
-  Un système de dérivation est complet si, chaque fois que $\Gamma \Entails !A$,
-  il existe une dérivation établissant que $\Gamma \Proves !A$. De façon
-  équivalente, tout ensemble \renvoi{consistent}{cohérent} d'énoncés est
+  Propriété d'un système de dérivation : il est complet si, chaque fois que
+  $!A$ est conséquence logique de~$\Gamma$, il existe aussi une dérivation qui
+  établit $\Gamma \Proves !A$ ; de façon équivalente, si et seulement si tout
+  ensemble \renvoi{consistent}{cohérent} d'énoncés est
   \renvoi{satisfiable}{satisfaisable} (voir \olref[fol][com][int]{sec}).}
 
 \frentree{formula}{formule}{formule}{}{%
@@ -339,7 +342,7 @@
   valeurs attribuées aux variables (voir \olref[fol][syn][str]{sec}).}
 
 \frentree{halting problem}{probleme de l arret}{problème de l'arrêt}{}{%
-  Étant donnés $e$ et $n$ quelconques, déterminer si la machine de Turing~$M_e$
+  Le problème consistant à déterminer (pour tous $e$, $n$) si la machine de Turing~$M_e$
   s'arrête sur l'entrée constituée de $n$ traits (voir
   \olref[tur][und][hal]{sec}).}
 
@@ -353,23 +356,23 @@
   (voir \olref[fol][syn][fvs]{sec}).}
 
 \frentree{compactness theorem}{theoreme de compacite}{théorème de compacité}{}{%
-  Tout ensemble d'énoncés \renvoi{finitely satisfiable}{finiment satisfaisable}
+  Il énonce que tout ensemble d'énoncés \renvoi{finitely satisfiable}{finiment satisfaisable}
   est satisfaisable (voir \olref[fol][com][com]{sec}).}
 
 \frentree{ls}{theoreme de lowenheim-skolem}{théorème de Löwenheim--Skolem}{}{%
-  Tout ensemble satisfaisable d'énoncés
+  Il énonce que tout ensemble satisfaisable d'énoncés
   possède un modèle au plus dénombrable (voir \olref[fol][com][dls]{sec}).}
 
 \frentree{Church-Turing Theorem}{theoreme de church-turing}{théorème de Church--Turing}{}{%
-  Aucune machine de Turing ne décide si un énoncé donné de la logique du premier
+  Il énonce qu'aucune machine de Turing ne décide si un énoncé donné de la logique du premier
   ordre est \renvoi{valid}{valide} ou non (voir \olref[tur][und][uns]{sec}).}
 
 \frentree{decision problem}{probleme de la decision}{problème de la décision}{}{%
-  Décider si un énoncé donné de la logique du premier ordre est
+  Problème consistant à décider si un énoncé donné de la logique du premier ordre est
   \renvoi{valid}{valide} ou non (voir le \renvoi{Church-Turing Theorem}{théorème
   de Church--Turing}).}
 
 \frentree{completeness-theorem}{theoreme de completude}{théorème de complétude}{}{%
-  La logique du premier ordre est complète. Tout ensemble
+  Il énonce que la logique du premier ordre est complète : tout ensemble
   \renvoi{consistent}{cohérent} d'énoncés est
   \renvoi{satisfiable}{satisfaisable}.}

@@ -15,9 +15,9 @@
 \begin{explain}
 Un système de !!{derivation}, tel que le calcul des séquents, est
 \emph{correct} s'il ne permet pas de !!{derive} ce qui n'est pas
-effectivement vrai. La correction constitue
-ainsi une garantie pour un système de !!{derivation}. Selon la notion syntaxique
-considérée, nous souhaitons notamment savoir que :
+effectivement vrai. La correction constitue ainsi une sorte de propriété
+de sûreté garantie pour les systèmes de !!{derivation}. Selon la propriété
+de théorie de la démonstration considérée, nous souhaitons notamment savoir que :
 \begin{enumerate}
 \item tout énoncé~$!A$ !!{derivable} est
   \iftag{FOL}{valide}{une tautologie} ;
@@ -25,11 +25,11 @@ considérée, nous souhaitons notamment savoir que :
   il en est aussi une conséquence logique ;
 \item si un ensemble d'!!{sentence}s est incohérent, il est insatisfaisable.
 \end{enumerate}
-Ces propriétés sont essentielles. Si l'une d'elles échoue, le système
+Ce sont des propriétés importantes d'un système de !!{derivation}. Si l'une d'elles échoue, le système
 de !!{derivation} est défectueux : il permet de !!{derive} trop de
 résultats. Il est donc crucial d'établir sa correction.
 
-Toutes ces notions syntaxiques sont définies par la !!{derivability}
+Toutes ces propriétés de théorie de la démonstration sont définies par la !!{derivability}
 de certains séquents dans le calcul des séquents. Pour démontrer
 (1)--(3), nous devons donc établir une propriété sémantique des
 séquents !!{derivable}s. Nous allons d'abord définir la \emph{validité}
@@ -60,7 +60,7 @@ Soit $\pi$ une !!{derivation} de $\Theta \Sequent \Xi$.
 Procédons par récurrence sur le nombre $n$ d'inférences de $\pi$.
 
 Si ce nombre est~$0$, $\pi$ se réduit à un séquent initial.
-Tout séquent initial $!A \Sequent !A$ est valide : pour toute
+Tout séquent initial $!A \Sequent !A$ est évidemment valide : pour toute
 \iftag{FOL}{$\Struct M$}{$\pAssign{v}$}, on a soit
 $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, soit
 $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
@@ -281,8 +281,8 @@ Considérons d'abord les inférences possibles à une seule prémisse.
   Il reste à établir (a), c'est-à-dire
   $\Sat{M}{\lforall[x][!A(x)]}$.
   D'après la \olref[syn][ass]{prop:sat-quant}, il suffit de montrer
-  que $\Sat{M}{!A(x)}[s]$ pour toute valuation des variables~$s$.
-  Soit donc $s$ une valuation des variables arbitraire.
+  que $\Sat{M}{!A(x)}[s]$ pour toute assignation de variables~$s$.
+  Soit donc $s$ une assignation de variables arbitraire.
   Considérons la structure $\Struct{M'}$ qui coïncide avec
   $\Struct{M}$, sauf que $\Assign{a}{M'} = s(x)$.
   D'après le \olref[syn][ext]{cor:extensionality-sent}, pour tout
@@ -299,7 +299,7 @@ Considérons d'abord les inférences possibles à une seule prémisse.
   Comme $a$ ne figure pas dans $!A(x)$, la
   \olref[syn][ext]{prop:extensionality} entraîne
   $\Sat{M}{!A(x)}[s]$. Puisque $s$ était arbitraire, nous avons
-  montré $\Sat{M}{!A(x)}[s]$ pour toute valuation des variables.
+  montré $\Sat{M}{!A(x)}[s]$ pour toute assignation de variables.
 \item La dernière inférence est \LeftR{\lexists} : cas laissé en exercice.
 }{}
 \end{enumerate}

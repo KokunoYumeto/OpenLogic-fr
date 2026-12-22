@@ -10,7 +10,7 @@
 
 \olsection{Règles dérivées}
 
-Trouver et rédiger des !!{derivation}s est souvent laborieux et
+Trouver et rédiger des !!{derivation}s est évidemment difficile, laborieux et
 répétitif. Par exemple, on veut fréquemment passer de $!A \lif !B$ à
 $\Box !A \lif \Box !B$, c'est-à-dire appliquer la règle~\RK. Il faut
 pour cela appliquer \Nec, écrire l'instance appropriée de~\Ax{K},
@@ -24,8 +24,8 @@ sous-!!{formula} par une !!{formula} dont on connaît l'équivalence :
 \iftag{prvDiamond}{$\Diamond !A$ par $\lnot\Box\lnot !A$}{$\Box !A$
   par $\lnot\Diamond\lnot !A$}, par exemple, ou bien
 $\lnot\lnot !A$ par $!A$. Au lieu de rédiger chaque !!{derivation}
-en entier, il est donc plus commode d'indiquer pourquoi les étapes
-intermédiaires sont !!{derivable}. Rassemblons à cette fin quelques
+en entier, il est donc plus commode d'indiquer simplement pourquoi les étapes
+intermédiaires sont !!{derivable}s. Rassemblons à cette fin quelques
 résultats sur la !!{derivability}.
 
 \begin{prop}
@@ -53,7 +53,7 @@ Nous noterons l'emploi de cette proposition par~\PL.
 \end{prop}
 
 \begin{proof}
-  Par récurrence sur $n$, comme dans la démonstration de la
+  Par récurrence sur $n$, tout comme dans la démonstration de la
   \olref[nor]{prop:rk}.
 \end{proof}
 
@@ -92,8 +92,8 @@ Cette proposition est particulièrement utile pour exprimer $\Diamond$
 au moyen de $\Box$ (ou inversement), ou pour éliminer les doubles
 négations à l'intérieur d'une !!{formula}. Dans la suite, nous
 signalerons les applications de la \olref{prop:rewriting} par
-« $!B$ à la place de $!A$ » lorsque nous remplaçons
-$!C(!A)$ par~$!C(!B)$. Autrement dit, « $!B$ à la place de $!A$ »
+« $!A$ à la place de $!B$ » lorsque nous remplaçons
+$!C(!A)$ par~$!C(!B)$. Autrement dit, « $!A$ à la place de $!B$ »
 abrège :
   \begin{derivation}
     & $\Proves !C(!A)$ \\
@@ -165,8 +165,8 @@ pour toute !!{formula}~$!A$.
   de tautologies, celles des instances de~\iftag{prvDiamond}{\Dual{}
     et de~}{}\Ax{K} sont encore des instances de~\iftag{prvDiamond}{\Dual{}
     et de~}{}\Ax{K}, et les applications de \MP{} et de~\Nec{} restent
-  correctes lorsque l'on substitue des !!{formula}s aux variables
-  propositionnelles dans les prémisses et la conclusion.
+correctes lorsque l'on substitue des !!{formula}s aux
+!!{propositional variable}s dans les prémisses et la conclusion.
 \end{proof}
 
 \end{document}

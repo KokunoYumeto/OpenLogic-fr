@@ -9,8 +9,8 @@
 
 \olsection{Récurrence sur~\texorpdfstring{$\Nat$}{ℕ}}
 
-La récurrence sur les entiers naturels permet d'établir
-qu'une propriété vaut pour chacun d'eux. Elle utilise
+Dans sa forme la plus simple, la récurrence est une technique permettant d'établir
+des résultats pour tous les entiers naturels. Elle utilise
 le fait qu'en partant de~$0$
 et en ajoutant~$1$ de façon
 répétée, on atteint finalement
@@ -38,16 +38,16 @@ comprend alors :
   pour tout~$k$, si $P(k)$,
   alors $P(k+1)$.
 \end{enumerate}
-Examinons précisément pourquoi
-ces deux étapes suffisent.
-La première donne~$P(0)$.
+Pour que ce soit parfaitement clair, supposons
+que nous ayons à la fois (1) et~(2).
+Alors (1) nous dit que $P(0)$ est vrai.
 Si nous avons aussi~(2), nous savons en particulier
 que si $P(0)$, alors $P(0+1)$,
 c'est-à-dire $P(1)$.
 Cela découle de l'énoncé général
 «~pour tout~$k$, si $P(k)$, alors $P(k+1)$~»
 en prenant~$0$ pour~$k$.
-Par modus ponens, nous
+Donc, par modus ponens, nous
 obtenons~$P(1)$.
 De~(2) à nouveau, en prenant
 cette fois $1$ pour~$n$,
@@ -69,10 +69,10 @@ Prenons un exemple.
 Combien de sommes différentes
 peut-on obtenir en lançant
 $n$ dés ? Commençons,
-même si cela paraît étrange,
+même si cela peut sembler saugrenu,
 avec $0$ dé. Sans dés,
 il n'y a qu'une somme
-possible : aucun point,
+possible que l'on puisse «~obtenir~» : aucun point,
 soit~$0$. Le nombre
 de sommes possibles est
 donc~$1$. Avec un seul
@@ -91,10 +91,8 @@ $11$, $16$ suggère
 une règle : la réponse
 serait-elle $5n+1$ ?
 Bien sûr, $5n+1$ est le
-maximum possible de
-valeurs distinctes
-possibles, car il y
-a précisément $5n+1$
+maximum possible, car il n'y
+a que $5n+1$
 entiers entre $n$,
 la plus petite somme
 possible avec $n$
@@ -161,8 +159,8 @@ obtenues avec $k+1$ dés
 l'on peut obtenir avec
 $k$ dés et de la valeur
 du $k+1$-ième dé supplémentaire :
-c'est ainsi que nous
-pourrons exploiter
+c'est pourtant ce que nous
+devons faire si nous voulons exploiter
 l'hypothèse de récurrence.
 
 Celle-ci dit qu'avec
@@ -185,7 +183,7 @@ tous les entiers de
 $k+1$ à $6(k+1)$ :
 nous avons démontré
 $P(k+1)$ à partir
-de l'hypothèse~$P(k)$.
+de l'hypothèse~$P(k)$, l'hypothèse de récurrence.
 \end{proof}
 
 Très souvent, on recourt
@@ -270,7 +268,7 @@ manière, comme dans
 l'exemple des dés,
 on peut utiliser
 la récurrence dès
-qu'on sait relier
+qu'on sait relier d'une façon ou d'une autre
 le cas~$k+1$ au
 cas~$k$.
 
