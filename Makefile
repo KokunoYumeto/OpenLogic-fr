@@ -5,8 +5,8 @@
 # Just run latexmk on whichever tex file you want to compile
 # The job of this makefile is to compile *everything*
 
-# Requires latexmk https://www.ctan.org/pkg/latexmk/ and XeLaTeX.
-# The file latexmkrc chooses XeLaTeX and adds -fr to the names of the PDFs.
+# Requires latexmk https://www.ctan.org/pkg/latexmk/ and LuaLaTeX.
+# The file latexmkrc chooses LuaLaTeX and adds -fr to the names of the PDFs.
 # The index pages also require pandoc http://pandoc.org/ and ImageMagick.
 
 .PHONY : FORCE_MAKE all everything textbooks clean clean-all

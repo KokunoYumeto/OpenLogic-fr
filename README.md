@@ -17,7 +17,7 @@ L’édition française de l’*Open Logic Text* présente la théorie des ensem
 
 ## Compiler les sources
 
-Ce dépôt a la disposition des localisations d’OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)) : il se clone comme `locale/fr` d’un dépôt OpenLogic. Il faut une distribution TeX récente avec XeLaTeX, latexmk et les polices TeX Gyre. Le fichier `latexmkrc` choisit XeLaTeX et ajoute `-fr` au nom des PDF.
+Ce dépôt a la disposition des localisations d’OpenLogic ([LOCALIZATION.md](https://github.com/OpenLogicProject/OpenLogic/blob/master/locale/LOCALIZATION.md)) : il se clone comme `locale/fr` d’un dépôt OpenLogic. Il faut une distribution TeX récente avec LuaLaTeX, latexmk et les polices TeX Gyre. Le fichier `latexmkrc` choisit XeLaTeX et ajoute `-fr` au nom des PDF.
 
 ```sh
 git clone https://github.com/OpenLogicProject/OpenLogic

@@ -2,6 +2,8 @@
 
 % make a cover PDF for KDP Crown Quarto booksize.
 
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
 % the fonts of the French textbooks, as in the SLC and ST drivers
 \input{../polices}
 
@@ -17,7 +19,7 @@
 \input{wi-metadata.tex}
 
 % the width of the spine: the number of pages of the print version
-\IfFileExists{wi-print-fr.pdf}{\edef\olpages{\number\XeTeXpdfpagecount "wi-print-fr.pdf" }}{\PackageError{OpenLogic}{Typeset wi-print.tex first}{}}
+\IfFileExists{wi-print-fr.pdf}{\saveimageresource{wi-print-fr.pdf}\edef\olpages{\the\lastsavedimageresourcepages}}{\PackageError{OpenLogic}{Typeset wi-print.tex first}{}}
 \expandafter\setOLPpagenumber\expandafter{\olpages}
 
 \definecolor{OLPcolor}{RGB}{124,67,110}

@@ -1,7 +1,8 @@
 # Réglages de latexmk pour toute l'édition française : le texte intégral, les manuels et les extraits.
 # Dans ce dossier, latexmk les lit seul. Dans un manuel : latexmk -r ../../latexmkrc settheory-screen
-# XeLaTeX: under pdfLaTeX French punctuation is active and breaks labels that contain a colon
-$pdf_mode = 5;
+# LuaLaTeX (XeLaTeX until 22 Dec 2026; LuaLaTeX gives the same pages): under pdfLaTeX French punctuation is active and breaks
+# labels that contain a colon
+$pdf_mode = 4;
 
 # Ajouter la langue au nom du PDF : settheory-screen-fr.pdf
 $jobname = '%A-fr';

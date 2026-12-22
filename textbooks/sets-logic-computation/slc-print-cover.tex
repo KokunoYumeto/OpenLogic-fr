@@ -10,7 +10,7 @@
 \newcommand*{\licensename}{CC BY 4.0}
 \input{slc-metadata}
 \IfFileExists{slc-print-fr.pdf}{%
-  \edef\frPages{\number\XeTeXpdfpagecount "slc-print-fr.pdf" }%
+  \saveimageresource{slc-print-fr.pdf}\edef\frPages{\the\lastsavedimageresourcepages}%
   \expandafter\setOLPpagenumber\expandafter{\frPages}%
   \typeout{Pages de l'interieur : \OLPpagenumber}%
 }{\PackageError{OpenLogic}{Compiler d'abord slc-print.tex}{}}

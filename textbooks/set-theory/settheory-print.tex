@@ -1,4 +1,7 @@
 \input{../polices}
+% LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
+\RequirePackage{luatex85}
+\pdfminorversion=3
 \documentclass[print]{../../../../sty/open-logic-book}
 \newcommand*{\olpath}{../../../..}
 \newcommand*{\ollangid}{fr}
@@ -12,7 +15,7 @@
 \OLPbookformat{9.69in}{7.44in}{90pt}{1.3}
 % Intérieur sans fond perdu. Le format fini coïncide avec celui de la page.
 \makeatletter
-\def\pdfx@everypage@xetex{%
+\pdfpagesattr{%
  /MediaBox[0 0 535.68 697.68] /BleedBox[0 0 535.68 697.68]
  /CropBox[0 0 535.68 697.68] /TrimBox[0 0 535.68 697.68]}
 \makeatother
