@@ -21,8 +21,7 @@ valides : pour toute !!{structure}~$\Struct M$, on a
 $\Sat{M}{\eq[t][t]}$. (Remarquons que nous supposons le terme~$t$
 clos, c'est-à-dire sans variable ; les assignations de variables n'interviennent donc pas.)
 
-Supposons que la dernière inférence d'une !!{derivation} soit la
-règle $=$ dont la prémisse est
+Supposons que la dernière inférence d'une !!{derivation} soit la première règle pour~$\eq$, dont la prémisse est
 $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_1)$ et la conclusion
 $\eq[t_1][t_2], \Gamma \Sequent \Delta, !A(t_2)$.
 Considérons une !!{structure}~$\Struct M$.
@@ -46,8 +45,9 @@ $\Value{t_1}{M} = \Value{t_2}{M}$, et donc
 $s(x) = \Value{t_2}{M}$.
 En appliquant de nouveau la \olref[syn][ext]{prop:ext-formulas},
 on obtient $\Sat{M}{!A(t_2)}[s]$.
-Enfin, la \olref[syn][ass]{prop:sentence-sat-true} entraîne
-$\Sat{M}{!A(t_2)}$.
+Enfin, la \olref[syn][ass]{prop:sentence-sat-true} entraîne $\Sat{M}{!A(t_2)}$.
+La seconde règle pour~$\eq$ se traite par la même équivalence, en
+échangeant $t_1$ et~$t_2$.
 %
 %
 \end{proof}

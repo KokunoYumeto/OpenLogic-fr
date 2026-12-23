@@ -14,7 +14,7 @@
 
 !!^a{tableau} examine systématiquement les façons dont
 !!a{sentence} peut être vrai ou faux
-dans !!a{structure}. Il se construit
+dans \iftag{FOL}{!!a{structure}}{!!a{valuation}}. Il se construit
 à partir de !!{signed formula}s, c'est-à-dire d'!!{sentence}s munis
 d'un « signe » de vérité, $\True$ ou~$\False$, et disposés dans un arbre
 qui croît vers le bas.
@@ -29,7 +29,7 @@ qui croît vers le bas.
 
 Intuitivement, on peut lire $\sFmla{\True}{!A}$ comme « $!A$ pourrait
 être vrai » et $\sFmla{\False}{!A}$ comme « $!A$ pourrait être faux »
-(dans une !!{structure}).
+(dans une \iftag{FOL}{!!{structure}}{!!{valuation}}).
 
 Chaque !!{signed formula} de l'arbre est soit une \emph{hypothèse}
 (les hypothèses sont placées tout en haut de l'arbre), soit obtenue
@@ -44,20 +44,22 @@ branche. Une règle peut être (et doit souvent être) appliquée non à la
 !!{signed formula} de la branche, entre la racine et l'endroit où la
 règle est appliquée.
 
-Une branche est \emph{fermée} lorsqu'elle contient à la fois
-$\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$. Un !!{tableau} est fermé
+Une branche est \emph{fermée} lorsqu'elle contient à la fois $\sFmla{\True}{!A}$ et
+$\sFmla{\False}{!A}$\iftag{prvTrue}{, ou lorsqu'elle contient
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, ou lorsqu'elle contient
+$\sFmla{\True}{\lfalse}$}{}. Un !!{tableau} est fermé
 lorsque toutes ses branches le sont. Selon l'interprétation intuitive,
 chaque branche décrit une possibilité conjointe, mais
-$\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$ y sont incompatibles.
+$\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$ y sont incompatibles\iftag{prvFalse}{, et $\lfalse$ ne peut pas
+être vrai}{}\iftag{prvTrue}{, et $\ltrue$ ne peut pas être faux}{}.
 Une branche fermée élimine donc la possibilité qu'elle
 décrit. En particulier, un !!{tableau} fermé élimine toute possibilité
 de rendre vraies toutes les hypothèses de la forme
 $\sFmla{\True}{!A}$ et fausses toutes celles de la forme
 $\sFmla{\False}{!A}$.
 
-Un !!{tableau} fermé \emph{pour $!A$} est un !!{tableau} fermé de
-racine~$\sFmla{\False}{!A}$. S'il existe un tel !!{tableau} fermé, toutes
+Un !!{tableau} fermé \emph{pour $!A$} est un !!{tableau} fermé dont la seule hypothèse est~$\sFmla{\False}{!A}$. S'il existe un tel !!{tableau} fermé, toutes
 les possibilités que $!A$ soit faux ont été éliminées ; autrement dit,
-$!A$ doit être vrai dans toute !!{structure}.
+$!A$ doit être vrai dans toute \iftag{FOL}{!!{structure}}{!!{valuation}}.
 
 \end{document}

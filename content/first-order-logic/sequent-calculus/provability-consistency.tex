@@ -55,9 +55,10 @@ $\Gamma \cup \{\lnot !A\}$ est incohérent.
 
 \begin{proof}
 Supposons d'abord $\Gamma \Proves !A$, c'est-à-dire qu'il existe une
-!!{derivation}~$\pi_0$ de $\Gamma \Sequent !A$. En ajoutant une
+!!{derivation}~$\pi_0$ de $\Gamma_0 \Sequent !A$ pour une certaine partie
+finie $\Gamma_0 \subseteq \Gamma$. En ajoutant une
 règle $\LeftR{\lnot}$, on obtient une !!{derivation} de
-$\lnot !A, \Gamma \Sequent \quad$, c'est-à-dire que
+$\lnot !A, \Gamma_0 \Sequent \quad$, c'est-à-dire que
 $\Gamma \cup \{\lnot !A\}$ est incohérent.
 %
 %
@@ -65,17 +66,18 @@ $\Gamma \cup \{\lnot !A\}$ est incohérent.
 %
 
 Si $\Gamma \cup \{\lnot !A\}$ est incohérent, il existe une
-!!{derivation}~$\pi_1$ de $\lnot !A, \Gamma \Sequent \quad$.
-L'arbre suivant est une !!{derivation} de $\Gamma \Sequent !A$ :
+!!{derivation}~$\pi_1$ de $\lnot !A, \Gamma_0 \Sequent \quad$ pour une
+certaine partie finie $\Gamma_0 \subseteq \Gamma$.
+L'arbre suivant est une !!{derivation} de $\Gamma_0 \Sequent !A$ :
 \begin{prooftree}
   \Axiom$!A \fCenter !A$
   \RightLabel{\RightR{\lnot}}
   \UnaryInf$\fCenter !A, \lnot !A$
   \AxiomC{}
   \RightLabel{$\pi_1$}
-  \Deduce$\lnot !A, \Gamma \fCenter$
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
   \RightLabel{\Cut}
-  \BinaryInf$\Gamma \fCenter !A$
+  \BinaryInf$\Gamma_0 \fCenter !A$
 \end{prooftree}
 \end{proof}
 

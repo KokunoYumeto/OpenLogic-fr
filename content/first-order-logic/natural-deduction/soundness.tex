@@ -100,7 +100,7 @@ Par hypothèse de récurrence, $\lfalse$ est une conséquence des
 Par hypothèse de récurrence, $!A \land !B$ est une conséquence
   des hypothèses !!{undischarged}s~$\Gamma$ de~$\delta_1$.
   Considérons
-  !!a{structure}~\iftag{FOL}{$\Struct{M}$}{$\pAssign{v}$}.
+  \iftag{FOL}{!!a{structure}~$\Struct{M}$}{!!a{valuation}~$\pAssign{v}$}.
   Il faut montrer que, si
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, alors
   $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
@@ -205,7 +205,8 @@ Par hypothèse de récurrence, la prémisse $!A(a)$ est une
   à montrer que $\Sat{M}{!A(x)}[s]$ pour toute assignation de
   variables~$s$ (\olref[syn][ass]{prop:sat-quant}).
   Les éléments de $\Gamma$ étant des énoncés, on a
-  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$, d'après la \olref[syn][sat]{defn:satisfaction}.
+  $\Sat{M}{!B}[s]$ pour tout $!B \in \Gamma$, d'après la \olref[syn][ass]{defn:sat} et la
+  \olref[syn][ass]{defn:satisfaction}.
   Soit $\Struct{M'}$ la structure qui ne diffère de $\Struct{M}$
   que par $\Assign{a}{M'} = s(x)$.
   Puisque $a$ ne figure pas dans~$\Gamma$, on a
@@ -231,8 +232,8 @@ $\Subst{!A(x)}{a}{x}$). On a donc $\Sat{M'}{!A(x)}[s]$.
 \end{enumerate}
 
 Considérons maintenant les inférences à plusieurs prémisses :
-\Elim{\lor}, \Intro{\land},
-\iftag{FOL}{\Elim{\lif} et \Elim{\lexists}}{et \Elim{\lif}}.
+\Elim{\lor}, \Intro{\land}, \Elim{\lnot}\iftag{FOL}{, \Elim{\lif} et
+\Elim{\lexists}}{ et \Elim{\lif}}.
 \begin{enumerate}
 
 \item La dernière inférence est \Intro{\land}. On dérive

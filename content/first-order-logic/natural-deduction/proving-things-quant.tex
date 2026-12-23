@@ -35,9 +35,9 @@ Précisons d'abord ce qu'il faudrait pour justifier la dernière
 Aucune règle à appliquer à $\lnot \lforall[x][!A(x)]$ ne
 s'impose immédiatement; préparons donc la !!{derivation} de façon
 à utiliser \Elim{\lexists}. Il faut ici respecter la condition
-sur l'eigenvariable : choisissons une constante absente de
-$\lexists[x][!A(x)]$ ou de toute hypothèse dont elle dépend.
-(Toutefois, comme aucune !!{constant} n'apparaît, n'importe quel choix convient.)
+sur l'eigenvariable : choisissons une constante absente de $\lexists[x][\lnot !A(x)]$, de la
+conclusion et de toute autre hypothèse !!{undischarged}. (Ainsi, toute
+!!{constant}~$a$ qui n'apparaît pas dans~$!A(x)$ convient.)
 \begin{prooftree}
 \AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
 \AxiomC{$\Discharge{\lnot !A(a)}{2}$}
@@ -88,7 +88,7 @@ d'arriver à une contradiction.
 Il faut maintenant vérifier, surtout en présence de quantificateurs,
 qu'aucune condition sur une eigenvariable n'a été enfreinte.
 Puisque la seule règle appliquée qui impose une telle condition est
-\Elim{\lexists}, et que l'eigenvariable~$a$ n'apparaît dans aucune
+\Elim{\lexists}, et que l'eigenvariable~$a$ n'apparaît ni dans la conclusion ni dans aucune
 hypothèse dont elle dépend, cette !!{derivation} est correcte.
 \end{ex}
 
@@ -111,7 +111,9 @@ Nous disposons de deux hypothèses. Pour exploiter la première,
 c'est-à-dire chercher une !!{derivation} de
 $\lexists[x][!C(x, b)]$ à partir de $\lexists[x][(!A(x) \land !B(x))]$, nous utilisons la règle
 \Elim{\lexists}. Cette règle étant soumise à une condition sur
-l'eigenvariable, préparons d'abord son application. Nous obtenons :
+l'eigenvariable, préparons d'abord son application. Comme les hypothèses
+contiennent la !!{constant}~$b$, nous devons en utiliser une autre, par
+exemple~$a$. Nous obtenons :
 \begin{prooftree}
 \AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
 \AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}

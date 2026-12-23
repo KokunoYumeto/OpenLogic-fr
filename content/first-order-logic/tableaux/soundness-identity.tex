@@ -12,7 +12,8 @@
 
 \begin{prop}
 Les !!{tableau}s munis des règles de l'égalité sont corrects :
-aucun !!{tableau} fermé n'est satisfaisable.
+si un ensemble de !!{signed formula}s~$\Gamma$ possède un !!{tableau}
+fermé, alors $\Gamma$ est insatisfaisable.
 \end{prop}
 
 \begin{proof}
@@ -29,7 +30,7 @@ $\Sat{M}{\eq[t][t]}$; par conséquent, $\Struct{M}$ satisfait aussi
 $\Gamma \cup \{\sFmla{\True}{\eq[t][t]}\}$.
 
 Si la branche est prolongée au moyen de $\TRule{\True}{\eq}$, nous
-ajoutons une !!{formula} signée $\sFmla{S}{!A(t_2)}$, mais
+ajoutons une !!{formula} signée $\sFmla{\True}{!A(t_2)}$, mais
 $\Gamma$ contient déjà $\sFmla{\True}{\eq[t_1][t_2]}$ et
 $\sFmla{\True}{!A(t_1)}$. Nous avons donc
 $\Sat{M}{\eq[t_1][t_2]}$ et $\Sat{M}{!A(t_1)}$. Soit $s$ une

@@ -35,9 +35,9 @@ d'en établir la correction.
 Comme toutes ces propriétés de théorie de la démonstration sont
 définies au moyen de !!{tableau}s fermés, la preuve de (1)--(3) exige
 une propriété sémantique de ces tableaux. Nous définirons d'abord ce
-que signifie, pour une structure, satisfaire
+que signifie, pour \iftag{FOL}{!!a{structure}}{!!a{valuation}}, satisfaire
 !!a{signed formula}, puis nous montrerons que, si !!a{tableau} est
-fermé, aucune structure ne satisfait toutes ses
+fermé, aucune \iftag{FOL}{!!{structure}}{!!{valuation}} ne satisfait toutes ses
 hypothèses. Les propriétés (1)--(3) en découleront comme corollaires.
 \end{explain}
 
@@ -72,9 +72,11 @@ découlera : tout !!{tableau} fermé s'obtient en appliquant des règles
 d'inférence au !!{tableau} qui ne contient que les hypothèses de
 $\Gamma$. Si $\Gamma$ était satisfaisable, tout !!{tableau} pour
 cet ensemble le serait donc aussi. Or un !!{tableau} fermé n'est
-manifestement pas satisfaisable : chaque branche contient à la fois
-$\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$, et aucune structure ne
-peut à la fois satisfaire et ne pas satisfaire~$!A$.
+manifestement pas satisfaisable : aucune \iftag{FOL}{!!{structure}}{!!{valuation}} ne peut satisfaire à la
+fois $\sFmla{\True}{!A}$ et $\sFmla{\False}{!A}$.
+\iftag{prvTrue}{Elle ne peut pas non plus satisfaire $\sFmla{\False}{\ltrue}$.}{}
+\iftag{prvFalse}{Elle ne peut pas non plus satisfaire $\sFmla{\True}{\lfalse}$.}{}
+Toute branche fermée est donc insatisfaisable.
 
 Supposons donné un !!{tableau} satisfaisable, c'est-à-dire un
 !!{tableau} qui possède au moins une branche satisfaisable. L'application
@@ -86,7 +88,8 @@ prolongé; celui-ci est donc satisfaisable. Il suffit par conséquent
 d'examiner le cas où la règle est appliquée à une branche satisfaisable.
 
 Soit $\Gamma$ l'ensemble des !!{signed formula}s de cette branche,
-et soit $\sFmla{S}{!A} \in \Gamma$ la !!{signed formula} à laquelle
+et, sauf dans le cas de \Cut{}, soit $\sFmla{S}{!A} \in \Gamma$ la
+!!{signed formula} à laquelle
 la règle est appliquée. Si la règle ne provoque pas de ramification,
 il faut montrer que la branche prolongée, formée de $\Gamma$ et des
 conclusions de la règle, demeure satisfaisable. En cas de
@@ -138,21 +141,21 @@ Considérons d'abord les inférences qui ne provoquent pas de ramification.
 \item La branche est prolongée par l'application de
   $\TRule{\True}{\lforall}$ à
   $\sFmla{\True}{\lforall[x][!B(x)]} \in \Gamma$. Cela ajoute une
-  nouvelle !!{signed formula}~$\sFmla{\True}{!A(t)}$ sur la branche.
+  nouvelle !!{signed formula}~$\sFmla{\True}{!B(t)}$ sur la branche.
   Supposons $\Sat{M}{\Gamma}$, et en particulier
-  $\Sat{M}{\lforall[x][!A(x)]}$. D'après la
-  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!A(t)}$. Par conséquent,
-  $\Struct{M}$ satisfait $\sFmla{\True}{!A(t)}$.
+  $\Sat{M}{\lforall[x][!B(x)]}$. D'après la
+  \olref[syn][sem]{prop:quant-terms}, $\Sat{M}{!B(t)}$. Par conséquent,
+  $\Struct{M}$ satisfait $\sFmla{\True}{!B(t)}$.
 
 \item La branche est prolongée par l'application de
   $\TRule{\False}{\lforall}$ à
   $\sFmla{\False}{\lforall[x][!B(x)]} \in \Gamma$. On ajoute la
-  !!{signed formula}~$\sFmla{\False}{!A(a)}$, où $a$ est une
+  !!{signed formula}~$\sFmla{\False}{!B(a)}$, où $a$ est une
   !!{constant} qui ne figure pas dans~$\Gamma$. Comme $\Gamma$ est
   satisfaisable, il existe une $\Struct{M}$ telle que
   $\Sat{M}{\Gamma}$, et en particulier
   $\Sat/{M}{\lforall[x][!B(x)]}$. Il faut montrer que
-  $\Gamma \cup \{\sFmla{\False}{!A(a)}\}$ est satisfaisable. Pour ce
+  $\Gamma \cup \{\sFmla{\False}{!B(a)}\}$ est satisfaisable. Pour ce
   faire, définissons une structure appropriée~$\Struct{M'}$.
 
   D'après la \olref[syn][ass]{prop:sat-quant},
@@ -165,11 +168,11 @@ Considérons d'abord les inférences qui ne provoquent pas de ramification.
   $\sFmla{\False}{!C} \in \Gamma$, on a $\Sat/{M'}{!C}$, puisque $a$
   ne figure pas dans~$\Gamma$.
 
-  D'après la \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!A(x)}[s]$.
-  D'après la \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!A(a)}[s]$.
-  Comme $!A(a)$ est !!a{sentence}, la
-  \olref[syn][ass]{prop:sentence-sat-true} entraîne $\Sat/{M'}{!A(a)}$.
-  Ainsi, $\Struct{M'}$ satisfait $\sFmla{\False}{!A(a)}$.
+  D'après la \olref[syn][ext]{prop:extensionality}, $\Sat/{M'}{!B(x)}[s]$.
+  D'après la \olref[syn][ext]{prop:ext-formulas}, $\Sat/{M'}{!B(a)}[s]$.
+  Comme $!B(a)$ est !!a{sentence}, la
+  \olref[syn][ass]{prop:sentence-sat-true} entraîne $\Sat/{M'}{!B(a)}$.
+  Ainsi, $\Struct{M'}$ satisfait $\sFmla{\False}{!B(a)}$.
 \item La branche est prolongée par l'application de
   $\TRule{\True}{\lexists}$ à
   $\sFmla{\True}{\lexists[x][!B(x)]} \in \Gamma$ : exercice.

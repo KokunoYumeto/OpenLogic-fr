@@ -29,11 +29,13 @@ arbre fini de !!{signed formula}s qui satisfait aux conditions suivantes :
   $\sFmla{S_i}{!A_i}$, l'une au-dessous de l'autre.
 \item Toute !!{signed formula} de l'arbre qui n'est pas l'une des
   hypothèses résulte d'une application correcte d'une règle d'inférence
-  à !!a{signed formula} située au-dessus d'elle sur cette branche.
+  sur la branche située au-dessus d'elle ; si la règle divise la branche,
+  l'arbre contient les deux branches qui en résultent.
 \end{enumerate}
 Une branche d'!!a{tableau} est \emph{fermée} si et seulement si elle
-contient à la fois $\sFmla{\True}{!A}$ et~$\sFmla{\False}{!A}$, et
-est \emph{ouverte} dans le cas contraire. !!^a{tableau} dont toutes les
+contient à la fois $\sFmla{\True}{!A}$ et~$\sFmla{\False}{!A}$\iftag{prvTrue}{, ou si elle contient
+$\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, ou si elle contient
+$\sFmla{\True}{\lfalse}$}{}, et est \emph{ouverte} dans le cas contraire. !!^a{tableau} dont toutes les
 branches sont fermées est un \emph{!!{tableau} fermé} pour son ensemble
 d'hypothèses. Si !!a{tableau} n'est pas fermé, c'est-à-dire s'il contient
 au moins une branche ouverte, il est \emph{ouvert}.
@@ -43,13 +45,15 @@ au moins une branche ouverte, il est \emph{ouvert}.
   Tout ensemble d'hypothèses forme à lui seul !!a{tableau}, mais il
   n'est généralement pas fermé. (Évidemment, il n'est fermé que si les
   hypothèses contiennent déjà une paire de !!{signed formula}s
-  $\sFmla{\True}{!A}$ et~$\sFmla{\False}{!A}$.)
+  $\sFmla{\True}{!A}$ et~$\sFmla{\False}{!A}$\iftag{prvTrue}{, ou
+  $\sFmla{\False}{\ltrue}$}{}\iftag{prvFalse}{, ou
+  $\sFmla{\True}{\lfalse}$}{}.)
 
   À partir d'!!a{tableau} (ouvert ou fermé), on peut en obtenir un
   nouveau, plus grand, en appliquant une règle d'inférence à une
   !!{signed formula}~$\sFmla{S}{!A}$ qui y figure. La règle ajoute
   une ou plusieurs !!{signed formula}s à l'extrémité de toute branche
-  contenant l'occurrence de~$!A$ à laquelle on applique la règle.
+  contenant l'occurrence de~$\sFmla{S}{!A}$ à laquelle on applique la règle.
 
   Considérons par exemple l'hypothèse $\sFmla{\True}{!A \land \lnot
     !A}$. Voici le !!{tableau} ouvert qui ne contient que cette hypothèse :

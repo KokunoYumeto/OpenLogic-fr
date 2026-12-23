@@ -18,7 +18,7 @@ le raisonnement informel des démonstrations mathématiques, d'où leur
 caractère quelque peu « naturel ». Les preuves en déduction naturelle commencent
 par des hypothèses, auxquelles on applique ensuite des règles
 d'inférence. Les règles \Intro{\lnot}, \Intro{\lif},
-\iftag{FOL}{\Elim{\lor} et \Elim{\lexists}}{et \Elim{\lor}}
+\FalseCl\iftag{FOL}{, \Elim{\lor} et \Elim{\lexists}}{ et \Elim{\lor}}
 permettent de « !!{discharge} » des hypothèses. Pour indiquer
 clairement quelle inférence décharge une hypothèse, on place à côté
 de l'inférence l'étiquette de cette hypothèse.
@@ -31,8 +31,7 @@ la plus haute d'une branche.
 
 Les !!{derivation}s en déduction naturelle sont certains arbres
 d'!!{sentence}s. Chaque !!{sentence} situé tout en haut est une
-hypothèse, et si !!a{sentence} se trouve sous un, deux ou trois autres
-séquents, il doit en résulter par une application correcte d'une
+hypothèse, et si !!a{sentence} se trouve sous un, deux ou trois autres !!{sentence}s, il doit en résulter par une application correcte d'une
 règle d'inférence. Les !!{sentence}s au-dessus du trait d'inférence
 sont les \emph{prémisses}, et l'!!{sentence} situé en dessous est la
 \emph{conclusion} de l'inférence. Les règles vont par paires : une règle d'introduction et une règle

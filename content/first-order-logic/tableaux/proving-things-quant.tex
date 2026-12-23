@@ -38,8 +38,8 @@ $\TRule{\False}{\lif}$ :
 \end{oltableau}
 La ligne suivante à traiter est la ligne~$2$. Nous utilisons
 $\TRule{\True}{\lexists}$. Cela exige une nouvelle !!{constant} ;
-comme aucune !!{constant} ne figure encore, nous pouvons en choisir
-n'importe laquelle, par exemple~$a$.
+n'importe laquelle qui ne figure pas dans~$!A(x)$ convient, par
+exemple~$a$.
 %
 \begin{oltableau}
 [\sFmla{\False}{\lexists[x][\lnot \formula{A}(x)]\lif \lnot
@@ -218,7 +218,7 @@ L'application de $\TRule{\True}{\lif}$ à la ligne~$6$ ferme alors le
 \begin{ex}
 Construisons !!a{tableau} pour l'ensemble
 \[
-\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)] 
+\sFmla{\True}{\lforall[x][!A(x)]}, \sFmla{\True}{\lforall[x][!A(x)]
   \lif \lexists[y][!B(y)]}, \sFmla{\True}{\lnot\lexists[y][!B(y)]}.
 \]
 Comme d'habitude, inscrivons les hypothèses :
@@ -285,7 +285,7 @@ la condition sur l'eigenvariable ; elles doivent donc venir ensuite :
   ]
 \end{oltableau}
 Pour fermer les branches, nous devons utiliser les !!{signed formula}s
-des lignes $1$ et~$3$. Les règles correspondantes
+des lignes $1$ et~$4$. Les règles correspondantes
 (\TRule{\True}{\lforall} et \TRule{\False}{\lexists}) ne comportent
 pas de condition sur l'eigenvariable ; nous sommes donc libres de choisir
 les termes qui conviennent. Ici, ce sont respectivement $b$ et~$c$.

@@ -63,8 +63,7 @@ Commençons par écrire la conclusion recherchée tout en bas de la
 Pour trouver une règle logique qui puisse donner cette conclusion,
 examinons les connecteurs qui y figurent : $\lnot$, $\lor$ et
 $\lif$. Seule la première occurrence de $\lif$ nous intéresse pour
-l'instant, car elle est l'!!{main operator} de l'!!{sentence}
-final. Les connecteurs $\lnot$, $\lor$ et la seconde occurrence de
+l'instant, car elle est l'!!{main operator} de la conclusion. Les connecteurs $\lnot$, $\lor$ et la seconde occurrence de
 $\lif$ sont dans la portée d'un autre connecteur; nous les traiterons
 donc plus tard. Commençons par la règle \Intro{\lif}. Une
 application correcte doit avoir la forme suivante :
@@ -116,7 +115,7 @@ Dans chacune des deux branches de droite, nous voulons
 
 Pour compléter les deux parties manquantes, il nous faut dériver
 $!B$ à partir de $\lnot !A$ et $!A$ au milieu, et à partir de
-$!A$ et $!B$ à gauche. Commençons par la branche du milieu :
+$!A$ et $!B$ à droite. Commençons par la branche du milieu :
 $\lnot !A$ et $!A$ sont les deux prémisses de \Elim{\lnot}.
 \begin{prooftree}
 \AxiomC{$\Discharge{\lnot !A}{2}$}

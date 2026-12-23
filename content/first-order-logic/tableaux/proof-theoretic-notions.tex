@@ -105,11 +105,16 @@ $\Delta_0 = \{!C_1, \dots, !C_n\} \subseteq \Delta$ telle que
 \{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
 \dots, \sFmla{\True}{!C_n}\}
 \intertext{possède un !!{tableau} fermé. Si $\Gamma \Proves !A$,
-  il existe $!D_1$, \dots, $!D_m \subseteq \Gamma$ tels que}
+  il existe $!D_1$, \dots, $!D_m \in \Gamma$ tels que}
 \{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
 \dots, \sFmla{\True}{!D_m}\}
 \end{align*}
-possède un !!{tableau} fermé.
+possède un !!{tableau} fermé. \iftag{FOL}{Nous pouvons supposer qu'aucune
+!!{constant} utilisée comme eigenvariable dans l'un de ces !!{tableau}s ne
+figure dans les hypothèses de l'autre. (Si c'est le cas, remplaçons-la
+partout dans son !!{tableau} par une nouvelle !!{constant}. Les hypothèses de
+ce !!{tableau} ne changent pas, puisque, d'après la condition sur
+l'eigenvariable, elles ne la contiennent pas.)}{}
 
 Considérons maintenant le !!{tableau} ayant pour hypothèses
 \[
