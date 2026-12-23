@@ -84,7 +84,7 @@ s'il existe une énumération de ses !!{element}s
 m_0,m_1,m_2,\dots
 \]
 (sans répétitions, mais éventuellement finie).
-Une telle énumération existe si et seulement
+Pour $M$ non vide, une telle énumération existe si et seulement
 s'il existe un !!{element}~$z\in M$ et une
 fonction $f\colon M\to M$ tels que
 $z$, $f(z)$, $f(f(z))$, \dots, parcourent tous
@@ -93,8 +93,8 @@ En effet, si l'énumération existe,
 $z=m_0$ et $f(m_k)=m_{k+1}$ (ou
 $f(m_k)=m_k$ si $m_k$ est le dernier !!{element} de l'énumération)
 sont l'!!{element} et la fonction requis. D'autre part, si de tels $z$ et~$f$
-existent, alors $z$, $f(z)$, $f(f(z))$, \dots, est
-une énumération de~$M$, et $M$ est !!{enumerable}.
+existent, alors, en supprimant les répétitions de $z$, $f(z)$,
+$f(f(z))$, \dots, on obtient une énumération de~$M$, et $M$ est !!{enumerable}.
 Nous pouvons exprimer l'existence de~$z$ et
 de~$f$ en logique du second ordre par un
 !!{sentence} vrai dans une !!{structure} si et
@@ -117,7 +117,8 @@ $\Domain{M}$ est !!{enumerable}.
 Supposons $\Domain{M}$ !!{enumerable}, et
 soit $m_0$, $m_1$, \dots, une énumération. En supprimant
 les répétitions, nous pouvons garantir qu'aucun $m_k$
-n'apparaît deux fois. Définissons $f(m_k)=m_{k+1}$
+n'apparaît deux fois. Définissons $f(m_k)=m_{k+1}$ (ou
+$f(m_k)=m_k$ si $m_k$ est le dernier !!{element} de l'énumération)
 et prenons $s(z)=m_0$ et $s(u)=f$.
 Montrons que
 \[

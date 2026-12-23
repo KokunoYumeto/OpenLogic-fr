@@ -84,7 +84,7 @@ une !!{structure}~$\Struct M$ et si
 $m\in\Domain{M}$, l'assignation
 $\Subst{s}{m}{x}$ est définie par
 \[
-\Subst{s}{m}{y}=\begin{cases}
+\Subst{s}{m}{x}(y)=\begin{cases}
   m & \text{si }y\ident x,\\
   s(y) & \text{sinon}.
 \end{cases}
@@ -93,18 +93,18 @@ Si $X$ est une variable de relation $n$-aire et
 si $M\subseteq\Domain{M}^n$, l'assignation
 $\Subst{s}{M}{X}$ est définie par
 \[
-\Subst{s}{M}{y}=\begin{cases}
-  M & \text{si }y\ident X,\\
-  s(y) & \text{sinon}.
+\Subst{s}{M}{X}(Y)=\begin{cases}
+  M & \text{si }Y\ident X,\\
+  s(Y) & \text{sinon}.
 \end{cases}
 \]
 Si $u$ est une variable de fonction $n$-aire et
 si $f\colon\Domain{M}^n\to\Domain{M}$,
 l'assignation $\Subst{s}{f}{u}$ est définie par
 \[
-\Subst{s}{f}{y}=\begin{cases}
-  f & \text{si }y\ident u,\\
-  s(y) & \text{sinon}.
+\Subst{s}{f}{u}(v)=\begin{cases}
+  f & \text{si }v\ident u,\\
+  s(v) & \text{sinon}.
 \end{cases}
 \]
 Dans chacun de ces cas, $y$ peut être n'importe
@@ -156,9 +156,9 @@ les !!{variable}s du second ordre $X$ et~$Y$,
 ici unaires. L'!!{sentence} correspondant du
 premier ordre,
 $\lforall[z][(\Atom{P}{z}\liff
-\lnot\Atom{R}{z})]$, dit que ce qui relève
-de l'interprétation de~$P$ ne relève pas de celle
-de~$R$, et réciproquement. Dans une
+\lnot\Atom{R}{z})]$, dit que chaque objet relève
+de l'interprétation de~$P$ si et seulement s'il ne relève pas de celle
+de~$R$. Dans une
 !!{structure}, l'interprétation d'un
 !!{predicate}~$P$ est donnée par
 $\Assign{P}{M}$. En revanche, l'interprétation
@@ -175,8 +175,8 @@ assignation de !!{variable}s~$s$.
 On a
 $\Sat{M}{\lforall[z][(\Atom{X}{z}\liff
 \lnot\Atom{Y}{z})]}[s]$
-si et seulement si chaque !!{element} de~$s(X)$
-est hors de~$s(Y)$ et réciproquement ; autrement dit,
+si et seulement si tout objet appartient à un et un seul
+des ensembles~$s(X)$ et~$s(Y)$ ; autrement dit,
 $s(Y)=\Domain{M}\setminus s(X)$.
 Prenons, par exemple,
 $\Domain{M}=\{1,2,3\}$. Aucun !!{predicate},
@@ -273,9 +273,10 @@ les autres connecteurs :
 \begin{enumerate}
 \item Démontrez qu'en logique du second ordre
   $!A\land !B$ équivaut à
-  $\lforall[X][(!A\lif
-  (!B\lif\lforall[x][X(x)])\lif
-  \lforall[x][X(x)])]$.
+  $\lforall[X][((!A\lif
+  (!B\lif\lforall[x][X(x)]))\lif
+  \lforall[x][X(x)])]$, où la variable de relation unaire~$X$
+  n'apparaît libre ni dans~$!A$ ni dans~$!B$.
 \item Trouvez une !!{formula} du second ordre
   n'utilisant que $\lforall$ et $\lif$ et
   équivalente à $!A\lor !B$.

@@ -130,8 +130,9 @@ si $n\le m$. Considérons
 \[
 !B(x,Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))].
 \]
-Clairement, $!B(\num n,Y)$ est satisfaite par un ensemble
-$Y\subseteq\Nat$ si et seulement si $\Setabs{m}{n \le m} \subseteq Y$.
+Si $!B(\num n,Y)$ est satisfaite par un ensemble
+$Y\subseteq\Nat$, alors $\Setabs{m}{n \le m} \subseteq Y$.
+Cette queue satisfait elle-même $!B(\num n,Y)$.
 Nous pouvons donc poser
 $!A_\le(x,y)\ident
 \lforall[Y][(!B(x,Y)\lif Y(y))]$.
@@ -142,8 +143,8 @@ $u(0)=k$, $u(n')=u(n)'$ pour tout~$n$ et
 $m = u(l)$. Cette équivalence permet de définir
 l'addition dans~$\Th{PA^{2\dagger}}$ par la formule suivante :
 \[
-!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(x')=u
- (x)'] \land u(y)=z)]
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
+ (w)'] \land u(y)=z)]
 \]
 Il devrait être clair que
 $\Sat{N}{!A_+(\num k,\num l,\num m)}$

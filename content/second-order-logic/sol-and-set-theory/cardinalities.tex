@@ -21,9 +21,9 @@ $\Domain{M}$.
 \begin{prop}
 La !!{formula} $\fn{Inf}(X)\ident$
 \begin{multline*}
-\lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif 
+\lexists[u][(\lforall[x][(X(x) \lif X(u(x)))] \land {} \\\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif
       \eq[x][y])]] \land {} \\\lexists[y][(X(y) \land \lforall[x][(X(x)
-      \lif \eq/[y][u(x)])]])]
+      \lif \eq/[y][u(x)])])])]
 \end{multline*}
 est satisfaite sous une assignation~$s$ si et
 seulement si $s(X)$ est infini.
@@ -32,9 +32,10 @@ seulement si $s(X)$ est infini.
 \begin{prop}
 La !!{formula} $\fn{Count}(X)\ident$
 \begin{multline*}
-\lexists[z][\lexists[u][(X(z) \land 
+\lforall[x][\lnot X(x)] \lor {} \\
+\lexists[z][\lexists[u][(X(z) \land
     \lforall[x][(X(x) \lif X(u(x)))] \land {} \\ \lforall[Y][((Y(z) \land
-      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X = Y])]])
+      \lforall[x][(Y(x) \lif Y(u(x)))]) \lif X \subseteq Y)])]]
 \end{multline*}
 est satisfaite sous une assignation~$s$ si et
 seulement si $s(X)$ est !!{enumerable}.
@@ -55,12 +56,12 @@ $\aleph_1$. C'est la plus petite taille qu'un ensemble
 puisse avoir sans être dénombrable (c'est-à-dire de
 taille~$\aleph_0$). Nous pouvons définir « $X$ est de taille
 $\aleph_0$ » par $\fn{Aleph}_0(X) \liff \fn{Inf}(X) \land \fn{Count}(X)$.
-$X$ est de taille~$\aleph_1$ si et seulement si tous ses
-sous-ensembles sont finis ou de taille~$\aleph_0$, sans
-qu'il soit lui-même de taille~$\aleph_0$. Nous pouvons donc
-l'exprimer par la formule $\fn{Aleph_1}(X) \ident \lforall[Y][(Y \subseteq X \lif
-  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))] \land \lnot
-\fn{Aleph}_0(X)$. Être de taille $\aleph_2$ se définit de
+$X$ est de taille~$\aleph_1$ si et seulement s'il est infini, n'est pas
+de taille~$\aleph_0$, et si tout sous-ensemble qui ne lui est pas
+équipotent est fini ou de taille~$\aleph_0$. Nous pouvons donc
+l'exprimer par la formule $\fn{Aleph_1}(X) \ident \fn{Inf}(X) \land \lnot\fn{Aleph}_0(X) \land
+\lforall[Y][((Y \subseteq X \land \lnot\cardeq{X}{Y}) \lif
+  (\lnot\fn{Inf}(Y) \lor \fn{Aleph}_0(Y)))]$. Être de taille $\aleph_2$ se définit de
 manière analogue, etc.
 
 Une taille présente un intérêt particulier :

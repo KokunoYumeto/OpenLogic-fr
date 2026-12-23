@@ -73,7 +73,7 @@ La !!{formula}
   \fn{Pow}(Y, R, X) \ident \\
   \lforall[Z][(Z \subseteq X \lif \lexists[x][(Y(x) \land
     \fn{Codes}(x, R, Z))])] \land {} \\ \lforall[x][(Y(x) \lif
-  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)]]
+  \lforall[Z][(\fn{Codes}(x, R, Z) \lif Z \subseteq X)])]
 \end{multline*}
 exprime que $s(Y)$ code par~$s(R)$
 l'ensemble des parties de~$s(X)$, c'est-à-dire que les !!{element}s
@@ -112,7 +112,8 @@ Si le !!{domain} est assez grand pour coder
 l'ensemble des parties d'un ensemble !!{denumerable},
 nous pouvons exprimer qu'un ensemble a la taille du continu
 en disant qu'il est équipotent à un ensemble~$Y$ quelconque qui
-code l'ensemble des parties d'un ensemble~$X$ de taille~$\aleph_0$.
+code l'ensemble des parties d'un ensemble~$X$ de taille~$\aleph_0$ et
+dans lequel deux !!{element}s distincts ne codent pas le même ensemble.
 (Si le domaine n'est pas assez grand, c'est-à-dire s'il ne
 contient aucun sous-ensemble équipotent à~$\Real$, alors il ne
 peut exister non plus aucune relation qui code~$\Pow{X}$.)
@@ -139,15 +140,15 @@ au moins la taille du continu, bien qu'il
 puisse être plus grand (si plusieurs !!{element}s de~$s(Y)$
 codaient le même sous-ensemble de~$X$). Cela est exclu par
 le dernier conjoint, qui exige que l'association entre les
-!!{element}s de~$s(Y)$ et les sous-ensembles de~$s(Z)$ via
+!!{element}s de~$s(Y)$ et les sous-ensembles de~$s(X)$ via
 $s(R)$ soit !!{injective}.
 \end{proof}
 
 \begin{prop}
 $\cardeq{\Domain{M}}{\Real}$ si et seulement si
 \begin{multline*}
-  \Sat{M}{\lexists[X][\lexists[Y][\lexists[R][(\fn{Aleph}_0(X) \land \fn{Pow}(Y, R, X) \land \\
-          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land {} \\\lforall[y][(Y(y) \lif \lexists[x][\eq[y][u(x)]])])])]]]}.
+  \Sat{M}{\lexists[Y][(\fn{Cont}(Y) \land {} \\
+          \lexists[u][(\lforall[x][\lforall[y][(\eq[u(x)][u(y)] \lif \eq[x][y])]] \land \lforall[x][Y(u(x))])])]}.
         \end{multline*}
 \end{prop}
 

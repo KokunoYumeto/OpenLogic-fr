@@ -34,9 +34,12 @@ Soit $!A$ un !!{sentence} dans le langage de l'arithmétique.
 $\Sat{N}{!A}$ si et seulement si $\Th{PA^2} \Entails !A$.
 Soit $!P$ la conjonction des neuf axiomes de~$\Th{PA^2}$.
 $\Th{PA^2} \Entails !A$ si et seulement si $\Entails !P \lif !A$,
-c'est-à-dire $\Sat{M}{!P \lif !A}$. Considérons maintenant l'!!{sentence}
+c'est-à-dire $\Sat{M}{!P \lif !A}$ pour toute !!{structure}~$\Struct{M}$.
+Considérons maintenant l'!!{sentence}
 $\lforall[z][\lforall[u][\lforall[u'][\lforall[u''][\lforall[L][(!P' \lif !A')]]]]]$
-obtenu en remplaçant $\Obj{0}$ par $z$, $\prime$ par la variable de fonction
+obtenu en renommant d'abord les variables liées de sorte que $z$, $u$,
+$u'$, $u''$ et~$L$ n'apparaissent ni dans~$!P$ ni dans~$!A$, en remplaçant
+ensuite $\Obj{0}$ par $z$, $\prime$ par la variable de fonction
 unaire $u$, $+$ et $\times$ par les variables de fonction binaires
 $u'$ et $u''$, respectivement, et $<$ par la variable de relation binaire~$L$,
 puis en quantifiant universellement. C'est un énoncé valide de la logique pure
