@@ -27,7 +27,7 @@ La preuve du \olref[seq][inv]{lem:G3c-invert} montre que, lorsque
 chacune de ses prémisses sans augmenter la !!{height} de la preuve.
 Nous pouvons faire mieux et montrer que cela vaut aussi pour $\Log{G3c}+\CutCS$.
 
-Comme précédemment, nous prenons pour \emph{rang de coupure} d'une inférence \CutCS
+Comme précédemment, nous prenons pour \emph{rang de coupure} d'une inférence \CutCS{}
 la profondeur de sa !!{formula} de coupure.
 
 \begin{lem}\ollabel{lem:inv-G3c-cut}
@@ -39,7 +39,7 @@ ses prémisses au moyen d'une !!{proof}~$\pi'$ ou, pour une règle
 En outre,
 (a)~$\pheight{\pi'}\le\pheight{\pi}$ et, le cas échéant,
 $\pheight{\pi''}\le\pheight{\pi}$;
-(b)~le nombre d'inférences \CutCS ainsi que leurs rangs sont les
+(b)~le nombre d'inférences \CutCS{} ainsi que leurs rangs sont les
 mêmes dans~$\pi'$ (et dans~$\pi''$) que dans~$\pi$.
 \end{lem}
 
@@ -79,7 +79,7 @@ $\LeftR{\land}$. Elle fournit des !!{proof}s
 $\pi_1'$ et~$\pi_2'$ respectivement de
 $!B,!C,\Gamma\fCenter\Delta,!A$ et
 $!A,!B,!C,\Gamma\fCenter\Delta$.
-On les réunit par \CutCS pour obtenir~$\pi'$ :
+On les réunit par \CutCS{} pour obtenir~$\pi'$ :
 \[
 \AxiomC{}
 \RightLabel{$\pi_1'$}
@@ -94,7 +94,7 @@ On les réunit par \CutCS pour obtenir~$\pi'$ :
 Clairement, (a) et~(b) sont satisfaites.
 \end{proof}
 
-Notons que ce raisonnement ne fonctionnerait pas si nous utilisions \Cut
+Notons que ce raisonnement ne fonctionnerait pas si nous utilisions \Cut{}
 à la place de \CutCS : la conclusion de la dernière !!{proof} contiendrait alors deux copies
 de $!B,!C,\Gamma$ dans l'antécédent et deux copies de $\Delta$ dans le conséquent.
 Il faudrait utiliser l'admissibilité de la contraction; or la
@@ -103,7 +103,7 @@ d'inversion. Nous raisonnerions donc en cercle.
 
 Le \zcref{pt:cut:inv:lem:inv-G3c-cut} permet de donner une autre preuve
 de l'élimination des coupures. Nous ne supprimons plus successivement
-les inférences \CutCS les plus hautes de l'arbre, mais celles
+les inférences \CutCS{} les plus hautes de l'arbre, mais celles
 de rang maximal. Autrement dit, partant d'une !!{proof}~$\pi$ dans
 $\Log{G3c}+\CutCS$, nous supprimons une coupure, où qu'elle
 se trouve, en la remplaçant éventuellement par des coupures
@@ -114,11 +114,11 @@ au-dessus de celle que nous traitons.
 
 \begin{lem}\ollabel{lem:max-cut-red-G3c}
 Si $\pi$ est une !!{proof} dans $\Log{G3c}+\CutCS$
-qui se termine par une inférence \CutCS de rang~$n$ et dont
+qui se termine par une inférence \CutCS{} de rang~$n$ et dont
 toutes les autres inférences sont des règles de~$\Log{G3c}$
-ou des coupures \CutCS de rang $<n$, il existe une preuve~$\pi'$
+ou des coupures \CutCS{} de rang $<n$, il existe une preuve~$\pi'$
 du même séquent final dans~$\Log{G3c}+\CutCS$ dont toutes
-les inférences \CutCS ont un rang~$<n$.
+les inférences \CutCS{} ont un rang~$<n$.
 \end{lem}
 
 \begin{proof}
@@ -137,9 +137,9 @@ La !!{proof}~$\pi$ se termine par
 Nous distinguons plusieurs cas suivant la forme de~$!A$.
 
 Supposons que $!A$ soit atomique.
-Toutes les inférences \CutCS de~$\pi_1$ et $\pi_2$ doivent
+Toutes les inférences \CutCS{} de~$\pi_1$ et $\pi_2$ doivent
 avoir un rang $<\depth{!A}=0$; il ne peut donc y avoir aucune
-inférence \CutCS dans~$\pi_1$ ni dans~$\pi_2$.
+inférence \CutCS{} dans~$\pi_1$ ni dans~$\pi_2$.
 Montrons par récurrence sur $\pheight{\pi_2}$ que
 $\Gamma\Sequent\Delta$ possède une preuve sans coupure.
 Si $\pheight{\pi_2}=0$, le séquent
@@ -322,7 +322,7 @@ du \olref[top]{lem:cut-adm-G3c}.
   Répétons l'opération jusqu'à ce que toutes les
   « inférences » \LeftR{\lforall} dont la prémisse contient
   une occurrence marquée de $!B(t)$ soient remplacées
-  par une coupure \CutCS sur~$!B(t)$.
+  par une coupure \CutCS{} sur~$!B(t)$.
   La !!{proof} obtenue est correcte, et son séquent final
   est de la forme
   $\Gamma,\dots,\Gamma\Sequent\Delta,\dots,\Delta$.
@@ -362,12 +362,12 @@ de rang $<\depth{!B\land!C}$.
 % \olref{lem:inv-G3c-cut}.
 % \end{prob}
 
-Le \olref{lem:max-cut-red-G3c} établit que nous pouvons remplacer une inférence \CutCS
-de rang le plus élevé dans une !!{proof} par des inférences \CutCS
+Le \olref{lem:max-cut-red-G3c} établit que nous pouvons remplacer une inférence \CutCS{}
+de rang le plus élevé dans une !!{proof} par des inférences \CutCS{}
 de rang inférieur. Nous pouvons à nouveau utiliser ce lemme pour montrer que nous pouvons
-éliminer un nombre quelconque d'inférences \CutCS d'une !!{proof} en l'appliquant
+éliminer un nombre quelconque d'inférences \CutCS{} d'une !!{proof} en l'appliquant
 successivement aux sous-!!{proof}s les plus hautes qui se terminent par une
-\CutCS maximale.
+\CutCS{} maximale.
 
 \begin{thm}\ollabel{thm:cut-elim-G3c-largest}
 Toute !!{proof} $\pi$ dans $\Log{G3c}+\CutCS$ peut être

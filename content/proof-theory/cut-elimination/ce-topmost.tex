@@ -47,9 +47,9 @@ $\cutrank{\pi}=\depth{!A}$.
 \end{defn}
 
 \begin{lem}\ollabel{lem:cut-adm-G3c}
-La règle \CutCS est admissible dans~\Log{G3c}.
+La règle \CutCS{} est admissible dans~\Log{G3c}.
 Autrement dit, si $\pi$ est une !!{proof} qui se termine
-par une unique inférence~\CutCS et ne comporte ailleurs
+par une unique inférence~\CutCS{} et ne comporte ailleurs
 que des règles de~$\Log{G3c}$, il existe une !!{proof}~$\pi'$
 du même séquent final dans~\Log{G3c}.
 \end{lem}
@@ -161,10 +161,10 @@ Dans les cas restants, $\cheight{\pi}>0$ : au moins une prémisse
 est la conclusion d'une inférence.
 
 \paragraph{Cas C et D : permutation des coupures.}
-Les possibilités examinées dans les cas~C et~D suivent toutes un même schéma. Nous partons d'une !!{proof} qui se termine par \CutCS et dont une prémisse est obtenue par
+Les possibilités examinées dans les cas~C et~D suivent toutes un même schéma. Nous partons d'une !!{proof} qui se termine par \CutCS{} et dont une prémisse est obtenue par
 une règle~$R$ dans laquelle la !!{formula} coupée~$!A$ n'est pas
 principale (une autre formule~$!D$ l'est). Dans cette !!{proof},
-\CutCS suit la règle~$R$, ce qui s'écrit schématiquement :
+\CutCS{} suit la règle~$R$, ce qui s'écrit schématiquement :
 \[
 \AxiomC{}
 \RightLabel{$\pi_1$}
@@ -206,13 +206,13 @@ Les preuves $ \pi_1'$ et $\pi_3'$ sont obtenues à partir
 de $\pi_1$ et de $\pi_3$ par affaiblissement sans
 augmentation de hauteur.
 
-Parce qu'on échange l'ordre de \CutCS et de~$R$, on parle de « permuter une coupure vers le haut à travers~$R$ ».
+Parce qu'on échange l'ordre de \CutCS{} et de~$R$, on parle de « permuter une coupure vers le haut à travers~$R$ ».
 Cela diminue la hauteur de la !!{proof} qui se termine par la prémisse droite de~\CutCS, et donc
 la !!{height} de coupure. Autrement dit, on peut supposer que les sous-!!{proof}s qui se terminent par la
-nouvelle \CutCS ont une !!{height} au plus égale à celle de
+nouvelle \CutCS{} ont une !!{height} au plus égale à celle de
 $\pi_1$ et de $\pi_3$, de sorte que la !!{height} de coupure diminue (nous avons supprimé
 une inférence à droite). L'hypothèse de récurrence s'applique alors et nous dit que
-l'inférence \CutCS peut être supprimée. Enfin, nous supprimons la copie
+l'inférence \CutCS{} peut être supprimée. Enfin, nous supprimons la copie
 supplémentaire de~$!D$ par admissibilité de
 \RightR{\Contraction}.
 
@@ -403,7 +403,7 @@ c'est-à-dire $\Gamma\fCenter\Delta',!B\land!C$.
 Le dernier cas concerne la situation où $\pi_1$ et $\pi_2$ se terminent toutes deux
 par des inférences où $!A$ est principal.
 Il y a six cas, un pour chaque !!{main operator} possible de~$!A$.
-Dans chacun d'eux, on remplace une coupure \CutCS sur~$!A$
+Dans chacun d'eux, on remplace une coupure \CutCS{} sur~$!A$
 par une ou plusieurs coupures sur des sous-!!{formula}s de~$!A$,
 à savoir sur les formules actives des inférences dont~$!A$ est
 la !!{formula} principale.
@@ -429,7 +429,7 @@ de l'inférence de coupure.
 \BinaryInf$\Gamma \fCenter \Delta$
 \DisplayProof
 \]
-L'hypothèse de récurrence permet de supprimer \CutCS de
+L'hypothèse de récurrence permet de supprimer \CutCS{} de
 \[
 \AxiomC{}
 \RightLabel{$\pi_2'$}
@@ -571,7 +571,7 @@ de $\Gamma\fCenter\Delta$ dans \Log{G3c}.
 \BinaryInf$\Gamma \fCenter \Delta$
 \DisplayProof
 \]
-L'hypothèse de récurrence permet de supprimer \CutCS de
+L'hypothèse de récurrence permet de supprimer \CutCS{} de
 \[
 \AxiomC{}
 \RightLabel{$\pi_1''$}
@@ -653,7 +653,7 @@ dans les dernières inférences de $\pi_1$ et de $\pi_2$,
 et où $!A\ident\lexists[x][!B(x)]$.
 \end{prob}
 
-Notons que, dans le cas~E, la !!{height} de coupure de la !!{proof} se terminant par \CutCS à laquelle
+Notons que, dans le cas~E, la !!{height} de coupure de la !!{proof} se terminant par \CutCS{} à laquelle
 nous appliquons l'hypothèse de récurrence peut dépasser celle de la preuve
 initiale. Par exemple, pour $!A\ident(!B\lif!C)$,
 nous avons transformé $\pi$ en une !!{proof} avec
@@ -684,9 +684,9 @@ de la coupure inférieure est $!B$, son \emph{rang} de coupure
 est toutefois inférieur au rang de coupure de~$\pi$.
 
 Le \olref{lem:cut-adm-G3c} permet de supprimer une unique
-inférence \CutCS la plus haute d'une !!{proof}.
+inférence \CutCS{} la plus haute d'une !!{proof}.
 Nous pouvons montrer que nous pouvons éliminer un nombre quelconque d'inférences
-\CutCS d'une !!{proof} en appliquant successivement le lemme
+\CutCS{} d'une !!{proof} en appliquant successivement le lemme
 aux sous-!!{proof}s les plus hautes qui se terminent
 par~\CutCS.
 
@@ -697,7 +697,7 @@ peut être transformée en une !!{proof} dans~\Log{G3c}.
 
 \begin{proof}
 Raisonnons par récurrence sur le nombre~$n$
-d'inférences \CutCS dans~$\pi$.
+d'inférences \CutCS{} dans~$\pi$.
 Si $n=0$, il n'y a rien à faire : $\pi$ est déjà une !!{proof} dans~\Log{G3c}.
 Sinon, choisissons la sous-!!{proof}~$\pi'$
 qui se termine par une coupure la plus haute.
