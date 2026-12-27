@@ -147,7 +147,15 @@ valable si l'on remplace les références à la
 \olref[ccs]{prop:ccs}\iftag{FOL}{ et à la
 \olref[hen]{prop:saturated-instances}}{} par des références à la
 \olref{prop:fsat-ccs}\iftag{FOL}{ et à la \olref{prop:fsat-instances},
-respectivement}{}.
+respectivement}{}.\iftag{FOL}{ Si $\Gamma$ contient~$\eq$, nous utilisons
+à la place la !!{structure} $\Struct{\equivclass{M}{\approx}}$ de la
+\olref[ide]{defn:term-model-factor} et le \olref[ide]{lem:truth}. La
+\olref[ide]{prop:approx-equiv} vaut aussi pour $\Gamma^*$ !!{complete} et
+finiment satisfaisable : si l'une des propriétés qui y sont énumérées
+n'était pas vérifiée, $\Gamma^*$ aurait un sous-ensemble fini
+insatisfaisable, par exemple
+$\{\eq[t][t'], \eq[t'][t''], \eq/[t][t'']\}$ si $\approx$ n'était pas
+transitive.}{}
 \end{proof}
 
 \tagprob{FOL}

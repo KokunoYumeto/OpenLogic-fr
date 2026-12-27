@@ -138,8 +138,8 @@ Soit $\Struct M(\Gamma^*)$ le modèle des termes de la
     existe une assignation~$s$ telle que
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Comme
     $\Domain{M(\Gamma^*)}$ est l'ensemble des termes clos de
-    $\Lang{L}$, cela revient à dire qu'il existe au moins un terme
-    clos~$t$ tel que $s(x)=t$ et $\Sat{M(\Gamma^*)}{!A(x)}[s]$.
+    $\Lang{L}$, cela revient à dire qu'il existe une assignation~$s$ et un terme
+    clos~$t$ tels que $s(x)=t$ et $\Sat{M(\Gamma^*)}{!A(x)}[s]$.
     Par la \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si et seulement si
     $\Sat{M(\Gamma^*)}{!A(t)}[s]$, où $s(x)=t$. Enfin, la
@@ -154,8 +154,8 @@ Soit $\Struct M(\Gamma^*)$ le modèle des termes de la
     pour toute assignation~$s$,
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$. Rappelons que
     $\Domain{M(\Gamma^*)}$ est constitué des termes clos de~$\Lang{L}$,
-    de sorte que pour tout terme clos~$t$, $s(x) = t$ est une telle
-    assignation de variables, et pour toute assignation de variables,
+    de sorte que pour tout terme clos~$t$, il existe une assignation de
+    variables~$s$ telle que $s(x) = t$, et pour toute assignation de variables,
     $s(x)$ est un certain terme clos~$t$. Par la
     \olref[fol][syn][ext]{prop:ext-formulas},
     $\Sat{M(\Gamma^*)}{!A(x)}[s]$ si et seulement si
@@ -266,22 +266,22 @@ Démontrons les deux sens simultanément, par récurrence sur~$!A$.
     \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
     \indcase{!A}{\lforall[x][!B(x)]}{%
       $\Sat{M(\Gamma^*)}{\indfrm}$ si et seulement si
-      $\Sat{M(\Gamma^*)}{!B(t)}$ pour tout terme~$t$,
+      $\Sat{M(\Gamma^*)}{!B(t)}$ pour tout terme clos~$t$,
       d'après la \olref{prop:quant-termmodel}. Par hypothèse de
       récurrence, cela équivaut à $!B(t)\in\Gamma^*$ pour tout
-      terme~$t$. Par la
+      terme clos~$t$. Par la
       \olref[hen]{prop:saturated-instances}, cela équivaut à
-      $\lforall[x][!A(x)]\in\Gamma^*$.}}}{}
+      $\lforall[x][!B(x)] \in \Gamma^*$.}}}{}
 
 \tagitem{prvEx}{%
   \iftag{probEx}{%
     \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
     \indcase{!A}{\lexists[x][!B(x)]}{%
       $\Sat{M(\Gamma^*)}{\indfrm}$ si et seulement si
-      $\Sat{M(\Gamma^*)}{!B(t)}$ pour au moins un terme~$t$,
+      $\Sat{M(\Gamma^*)}{!B(t)}$ pour au moins un terme clos~$t$,
       d'après la \olref{prop:quant-termmodel}. Par hypothèse de
       récurrence, cela équivaut à $!B(t)\in\Gamma^*$ pour au
-      moins un terme~$t$. Par la
+      moins un terme clos~$t$. Par la
       \olref[hen]{prop:saturated-instances}, cela équivaut à
       $\lexists[x][!B(x)]\in\Gamma^*$.}}}{}
 }{}

@@ -36,7 +36,7 @@ sur l'entrée~$w$, nous pouvons construire de la même manière un modèle
 fini~$\Struct M'$. Supposons que~$M$, lancée sur l'entrée~$w$, s'arrête
 après~$k$ étapes. Prenons pour domaine~$\Domain{M'}$ l'ensemble
 $\{0,\dots,n\}$, où $n$ est le plus grand des deux nombres $k$ et
-la longueur de~$w$, et posons
+la longueur de~$w$, augmenté de~$1$, et posons
 \[
 \Assign{\prime}{M'}(x)=
 \begin{cases}
@@ -72,9 +72,10 @@ Nous pouvons cependant modifier~$!T(M,w)$ de façon appropriée pour exclure de 
 \begin{prob}
 Soit~$M$ une machine de Turing ayant pour seul état~$q_0$
 et pour seule instruction
-$\delta(q_0,\TMblank)=\tuple{q,\TMblank,\TMstay}$.
+$\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$.
 Prenez $\Domain{M''}=\{0,1,2\}$,
-$\Assign{\prime}{M''}(0)=\Assign{\prime}{M'}(1)=1$,
+$\Assign{\prime}{M''}(0) =
+    \Assign{\prime}{M''}(1) = 1$,
 $\Assign{\prime}{M''}(2)=2$, et
 $\Assign{<}{M''}=\{\tuple{0,1},\tuple{1,1},\tuple{2,2}\}$.
 Définissez $\Assign{\Obj Q_{q_0}}{M''}$,
@@ -123,17 +124,14 @@ Gardons la définition précédente de~$!A(x,y)$ et posons
   $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMleft}$,
   l'!!{sentence} :
 \begin{align*}
-& \lforall[x][\lforall[y][(
-  (\Obj Q_{q_i}(x',y)\land\Obj S_{\sigma}(x',y))\lif {}]]\\
-&\qquad (\Obj Q_{q_j}(x,y')\land
-  \Obj S_{\sigma'}(x',y')\land
-  !A(x,y)))\land {}\\
-& \lforall[y][(
-  (\Obj Q_{q_i}(\num{0},y)\land
-  \Obj S_{\sigma}(\num{0},y))\lif {}]\\
-&\qquad (\Obj Q_{q_j}(\num{0},y')\land
-  \Obj S_{\sigma'}(\num{0},y')\land
-  !A(\num{0},y)\land !B(y')))
+& \lforall[x][\lforall[y][
+    ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
+!A(x', y) \land !B(y'))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
+  y') \land !A(\num{0}, y) \land !B(y')))
 \end{align*}
 \item \ollabel{rep-stay} Pour chaque instruction
   $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMstay}$,
@@ -193,7 +191,7 @@ Soit $\Struct{M'}$ comme dans la preuve du
 \tuple{x,y}\in\Assign{<}{M'}
 &\text{ si et seulement si $x<y$ ou $x=y=n$,}
 \end{align*}
-où $n=\max(k,\len{w})$ et où $k$~est le plus petit nombre tel que~$M$,
+où $n = \max(k,\len{w}) + 1$ et où $k$~est le plus petit nombre tel que~$M$,
 lancée sur l'entrée~$w$, se soit arrêtée après~$k$ étapes. Nous laissons
 en exercice la vérification de
 $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
@@ -201,7 +199,7 @@ $\Sat{M'}{!T'(M,w)\land !E(M,w)}$.
 
 \begin{prob}
 Complétez la preuve du \olref[tur][und][tra]{lem:halts-sat} en montrant
-que $\Sat{M'}{!T(M,w)\land E(M,w)}$.
+que $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -213,14 +211,15 @@ s'arrête sur l'entrée~$w$.
 Raisonnons par contraposition. Supposons que~$M$ ne s'arrête pas
 sur~$w$. Si $!T'(M,w)\land !E(M,w)$ n'a aucun modèle, il n'y a rien
 à démontrer. Supposons donc que~$\Struct{M}$ soit un modèle
-de~$!T(M,w)\land !E(M,w)$. Nous devons montrer qu'il ne peut pas
+de~$!T'(M,w) \land !E(M, w)$. Nous devons montrer qu'il ne peut pas
 être fini.
 
 On peut montrer, exactement comme pour le \olref[ver]{lem:config}, que
 si~$M$, lancée sur l'entrée~$w$, ne s'est pas arrêtée après~$n$ étapes,
-alors $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$. Puisque~$M$ ne s'arrête pas sur
+alors $!T'(M,w)\Entails !C(M,w,n)$, et aussi
+$!T'(M,w)\Entails !B(\num{n})$ si $n > 0$. Puisque~$M$ ne s'arrête pas sur
 l'entrée~$w$, $!T'(M,w)\Entails !C(M,w,n)\land !B(\num{n})$ pour
-tout~$n\in\Nat$. Remarquons que, d'après la \olref[rep]{prop:mlessk},
+tout~$n > 0$. Remarquons que, d'après la \olref[rep]{prop:mlessk},
 $!T'(M,w)\Entails\num{k}<\num{n}$ pour tout~$k<n$. De plus,
 $!B(\num{n})\Entails\num{k}<\num{n}\lif\eq/[\num{k}][\num{n}]$. On a donc
 $\Sat{M}{\eq/[\num{k}][\num{n}]}$ pour tout~$k<n$ : les termes~$\num{k}$,
@@ -233,7 +232,7 @@ de~$!T'(M,w)\land !E(M,w)$.
 \begin{prob}
 Complétez la preuve du \olref[tur][und][tra]{lem:sat-halts} en montrant
 que, si~$M$, lancée sur l'entrée~$w$, ne s'est pas arrêtée après~$n$
-étapes, alors $!T'(M,w)\Entails !B(\num{n})$.
+étapes et que $n > 0$, alors $!T'(M,w)\Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Théorème de Trakhtenbrot]

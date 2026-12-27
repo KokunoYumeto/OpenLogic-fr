@@ -70,7 +70,7 @@ valide, ce qui n'a rien de surprenant, mais demande une preuve.
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{par définition de $\pSat{v}{}$}.
+        &\qquad \text{par définition de $\mSat{M}{}[w]$}.
       \end{align*}}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
       \begin{align*}
@@ -121,7 +121,7 @@ valide, ce qui n'a rien de surprenant, mais demande une preuve.
       \end{align*}}}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
       \begin{align*}
-        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
         \text{soit } \pSat{v}{!B} \text{ et } \pSat{v}{!C}\\
         & \text{soit } \pSat/{v}{!B} \text{ et } \pSat/{v}{!C}\\
         &\qquad \text{par définition de $\pSat{v}{}$}\\
@@ -129,7 +129,7 @@ valide, ce qui n'a rien de surprenant, mais demande une preuve.
         \text{soit } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
             \subst{!D_n}{p_n}}}[w] \text{ et }\\
         & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
-          \subst{!D_n}{p_n}}}[w]\\ 
+          \subst{!D_n}{p_n}}}[w]\\
         &  \text{soit } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
             \subst{!D_n}{p_n}}}[w] \text{ et }\\
         & \qquad \mSat/{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,

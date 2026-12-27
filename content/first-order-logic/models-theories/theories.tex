@@ -20,11 +20,12 @@ est axiomatisée par l'ensemble
 & \lforall[x][\lforall[y][\lforall[z][((x < y
       \land y < z) \lif x < z)]]] \quad \}
 \end{align*}
-Il caractérise complètement les !!{structure}s visées : tout ordre
-linéaire strict est un modèle de ce système d'axiomes, et
-réciproquement, si $R$ est un ordre linéaire sur un ensemble~$X$, alors
+Il caractérise complètement les !!{structure}s visées : si $R$ est un
+ordre linéaire strict sur un ensemble non vide~$X$, alors
 la structure $\Struct M$ telle que $\Domain M = X$ et
-$\Assign{<}{M} = R$ est un modèle de cette théorie.
+$\Assign{<}{M} = R$ est un modèle de cette théorie et, réciproquement,
+si $\Struct M$ est un modèle de cette théorie, alors $\Assign{<}{M}$
+est un ordre linéaire strict sur~$\Domain M$.
 \end{ex}
 
 \begin{ex}
@@ -58,7 +59,8 @@ le système d'axiomes est infini. Cette dernière forme est appelée
 \emph{schéma d'induction}. (En réalité, le schéma d'induction est
 un peu plus complexe que cette présentation ne le laisse entendre.)
 
-Le dernier axiome est une \emph{définition explicite} de~$<$.
+Le dernier axiome avant le schéma d'induction est une
+\emph{définition explicite} de~$<$.
 \end{ex}
 
 \begin{ex}
@@ -81,7 +83,8 @@ des ensembles purs :
 (\eq[u][x] \lor \eq[u][y]))]]]]\\
 & \lforall[x][\lexists[y][\lforall[z][(z \in y \liff \lexists[u][(z \in
         u \land u \in x)])]]]\\
-\intertext{plus tous les énoncés de la forme} &
+\intertext{plus tous les énoncés de la forme suivante, où $x$ n'est pas
+libre dans~$!A(y)$ :} &
 \lexists[x][\lforall[y][(y \in x \liff !A(y))]]
 \end{align*}
 Le premier axiome affirme l'existence d'un ensemble sans

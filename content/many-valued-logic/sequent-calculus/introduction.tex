@@ -19,7 +19,7 @@ règles d'inférence dans le cas classique.
 
 Rappelons qu'un séquent
 \begin{align*}
-    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+    !A_1, \dots, !A_m & \Sequent !B_1, \dots, !B_n
 \intertext{peut s'interpréter comme la !!{formula}}
     (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
 !B_n)
@@ -30,7 +30,8 @@ $\pValue{v}(!A)=\False$ pour au moins une formule $!A\in\Gamma$,
 ou $\pValue{v}(!A)=\True$ pour au moins une formule $!A\in\Delta$.
 Dans cette interprétation, les séquents initiaux
 $!A \Sequent !A$ sont toujours satisfaits : on a soit
-$\pValue v(!A) = \True$, soit $\pValue(!A) = \False$.
+$\pValue v(!A) = \True$, soit $\pValue v(!A) =
+\False$.
 
 Voici les règles d'inférence pour l'implication dans~$\Log{LK}$,
 en omettant les formules de contexte $\Gamma$ et~$\Delta$ :

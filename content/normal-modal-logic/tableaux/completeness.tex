@@ -47,24 +47,25 @@
 \begin{explain}
 Par exemple, une branche complète contient $\sFmla{\True}{!B}[\sigma]$
 et $\sFmla{\True}{!C}[\sigma]$ chaque fois qu'elle contient
-$\sFmla{\True}{!B \land !C}$. Si elle contient
+$\sFmla{\True}{!B
+  \land !C}[\sigma]$. Si elle contient
 $\sFmla{\True}{!B \lor !C}[\sigma]$, elle contient au moins l'une
-des formules $\sFmla{\False}{!B}[\sigma]$ et
+des formules $\sFmla{\True}{!B}[\sigma]$ et
 $\sFmla{\True}{!C}[\sigma]$. Si elle contient \iftag{prvBox}
-{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$},
+{$\sFmla{\False}{\Box !B}[\sigma]$} {$\sFmla{\True}{\Diamond !B}[\sigma]$},
 elle contient également \iftag{prvBox}
-{$\sFmla{\False}{\Box}[\sigma.n]$}
-{$\sFmla{\True}{\Diamond}[\sigma.n]$} pour au moins un~$n$. Enfin,
-si elle contient \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
-{$\sFmla{\False}{\Diamond}[\sigma]$}, elle contient également \iftag{prvBox}
-{$\sFmla{\True}{\Box}[\sigma.n]$}
-{$\sFmla{\False}{\Diamond}[\sigma.n]$} pour chaque~$n$ tel que
+{$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$} pour au moins un~$n$. Enfin,
+si elle contient \iftag{prvBox} {$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$}, elle contient également \iftag{prvBox}
+{$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$} pour chaque~$n$ tel que
 $\sigma.n$ est déjà utilisé sur la branche.
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
   Tout ensemble fini $\Gamma$ admet !!a{tableau} dont chaque branche
-  est complète.
+  est fermée ou complète.
 \end{prop}
 
 \begin{proof}
@@ -80,20 +81,20 @@ $\sigma.n$ est déjà utilisé sur la branche.
   de préfixes utilisés sur la branche est fini, cette procédure aboutit
   finalement à (éventuellement plusieurs) branches prolongeant la
   branche initiale. Appliquons la procédure à chacune d'elles, et
-  répétons. Or, par construction, chaque branche est fermée.
+  répétons. Par construction, chaque branche qui reste ouverte est complète.
 \end{proof}
 
 \begin{thm}[Complétude]
   \ollabel{thm:tableau-completeness}
-  Si $\Gamma$ n'admet aucun !!{tableau} fermé, $\Gamma$ est
+  Si $\Gamma$ est fini et n'admet aucun !!{tableau} fermé, $\Gamma$ est
   satisfaisable.
 \end{thm}
 
 \begin{proof}
 D'après la proposition, $\Gamma$ admet
-!!a{tableau} dont chaque branche est complète. Puisqu'il n'admet aucun
-!!{tableau} fermé, il admet !!a{tableau} avec
-au moins une branche ouverte et complète. Soit $\Delta$ l'ensemble
+!!a{tableau} dont chaque branche est fermée ou complète. Puisqu'il
+n'admet aucun !!{tableau} fermé, au moins une branche est ouverte et
+complète. Soit $\Delta$ l'ensemble
 des !!{formula}s préfixées de cette branche, et $P(\Delta)$ l'ensemble
 des préfixes qui y figurent.
 
@@ -114,6 +115,14 @@ $\sFmla{\False}{!A}[\sigma] \in \Delta$, alors
 $\mSat/{M(\Delta)}{!A}[\sigma]$.
 
 \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{On a
+    $\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$, car sinon la branche
+    serait fermée. Et $\mSat/{M(\Delta)}{\indfrm}[\sigma]$ par
+    définition.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{On a
+    $\sFmla{\False}{\indfrm}[\sigma] \notin \Delta$, car sinon la branche
+    serait fermée. Et $\mSat{M(\Delta)}{\indfrm}[\sigma]$ par
+    définition.}}{}
   \item \indcase{!A}{p}{Si $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$,
     alors $\sigma \in V(p)$ par définition de~$V$, d'où
     $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
@@ -148,7 +157,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, puisque la branche est
       complète. Par hypothèse de récurrence,
       $\mSat/{M(\Delta)}{!B}[\sigma]$ ou
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Donc
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Donc
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{Exercice.}{Si
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, alors
@@ -164,7 +173,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, puisque la branche est
       complète. Par hypothèse de récurrence,
       $\mSat/{M(\Delta)}{!B}[\sigma]$ et
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Donc
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Donc
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{Exercice.}{Si
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, alors
@@ -180,7 +189,7 @@ $\mSat/{M(\Delta)}{!A}[\sigma]$.
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, puisque la branche est
       complète. Par hypothèse de récurrence,
       $\mSat{M(\Delta)}{!B}[\sigma]$ et
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Donc
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Donc
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{Exercice.}{Si
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, alors, comme la
@@ -225,7 +234,7 @@ Complétez la démonstration du \olref[nml][tab][cpl]{thm:tableau-completeness}.
 
 \begin{cor}
 \ollabel{cor:entailment-completeness}
-Si $\Gamma \Entails !A$, alors $\Gamma \Proves !A$.
+Si $\Gamma$ est fini et que $\Gamma \Entails !A$, alors $\Gamma \Proves !A$.
 \end{cor}
 
 \begin{cor}

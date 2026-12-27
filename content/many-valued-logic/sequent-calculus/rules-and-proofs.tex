@@ -18,7 +18,7 @@ Un \emph{séquent à $n$ places} est une expression de la forme
 \[
 \Gamma_1 \nSequent \dots \nSequent \Gamma_n
 \]
-où chaque $\Gamma_1$ est une suite finie, éventuellement vide,
+où chaque $\Gamma_i$ est une suite finie, éventuellement vide,
 d'!!{sentence}s du langage~$\Lang L$.
 \end{defn}
 
@@ -40,13 +40,13 @@ prendre dans~$\Log{L}$. Les !!{derivation}s d'un calcul des séquents
 à $n$ places pour~$\Log{L}$ sont des arbres de séquents dont les
 séquents situés tout en haut sont initiaux. Tout séquent placé sous un
 ou plusieurs autres doit s'en déduire correctement par une règle
-d'inférence pour les connecteurs de~$\Log{L}$.
+d'inférence, logique ou structurelle, du calcul pour~$\Log{L}$.
 
 \begin{defn}[Théorèmes]
 !!^a{sentence}~$!A$ est un \emph{théorème} d'une logique à $n$
 valeurs~$\Log{L}$ s'il existe !!a{derivation} du séquent à $n$ places
 qui contient~$!A$ à chacune des places correspondant à une valeur
-désignée de~$\Log{L}$. Nous
+désignée de~$\Log{L}$ et dont toutes les autres places sont vides. Nous
 écrivons $\Proves[\Log{L}] !A$ si $!A$ est un théorème, et
 $\Proves/[\Log{L}] !A$ dans le cas contraire.
 \end{defn}

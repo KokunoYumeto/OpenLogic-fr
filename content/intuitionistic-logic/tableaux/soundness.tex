@@ -30,8 +30,8 @@
   construit à partir de !!{formula}s préfixées satisfaisables possède
   au moins une branche ouverte.
 
-  Pour appliquer cette stratégie au cas modal, nous devons étendre
-  notre définition de «~satisfaisable~» au relationnel et aux
+  Pour appliquer cette stratégie au cas intuitionniste, nous devons étendre
+  notre définition de «~satisfaisable~» aux modèles relationnels et aux
   préfixes. Cela étant posé, cependant, la preuve est directe.
 \end{explain}
 
@@ -40,8 +40,9 @@
   (\PosInt)^* \setminus \{\emptyseq\}$, et soit $\mModel{M}$ un
   modèle. Une fonction~$f\colon P \to W$ est une
   \emph{interprétation de}~$P$ dans~$\mModel{M}$ si, chaque fois que
-  $\sigma$ et $\sigma.n$ appartiennent tous deux à~$P$, on a
-  $Rf(\sigma)f(\sigma.n)$.
+  $\sigma$ et $\sigma'$ appartiennent tous deux à~$P$ et que
+  $\sigma'$ prolonge~$\sigma$, on a
+  $Rf(\sigma)f(\sigma')$.
 
   Relativement à une interprétation des préfixes~$P$, nous posons :
   \begin{enumerate}
@@ -52,9 +53,9 @@
   \end{enumerate}
 \end{defn}
 
-Remarquons que, puisque $R$ est réflexive et transitive et que
-$\sigma.{*}$ désigne $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$,
-\dots, nous avons aussi $Rf(\sigma)f(\sigma.{*})$.
+Ainsi, chaque fois que $\sigma$ et $\sigma.{*}$ appartiennent à~$P$,
+nous avons $Rf(\sigma)f(\sigma.{*})$ ; le cas d'un prolongement vide
+résulte aussi de la réflexivité de~$R$.
 
 \begin{defn}
   Soit $\Gamma$ un ensemble de !!{formula}s préfixées, et soit
@@ -78,14 +79,15 @@ $\sigma.{*}$ désigne $\sigma$, $\sigma.n_1$, $\sigma.n_1.n_2$,
 
 \begin{proof}
   Comme on a toujours $\mSat/{M}{\lfalse}[f(\sigma)]$, un
-  ensemble~$\Gamma$ contenant $\sFmla{\True}{\lfalse}$ n'est pas
+  ensemble~$\Gamma$ contenant $\sFmla{\True}{\lfalse}[\sigma]$ n'est pas
   satisfaisable.
 
   Il ne peut pas non plus exister de modèle~$\mModel{M}$ et
-  d'interprétation~$f$ de $P(\Gamma)$ tels que les deux valent. Si
+  d'interprétation~$f$ de $P(\Gamma)$ tels que l'on ait à la fois
+  $\mSat{M}{!A}[f(\sigma)]$ et $\mSat/{M}{!A}[f(\sigma.{*})]$. Si
   $\mSat{M}{!A}[f(\sigma)]$, alors, d'après la
   \olref[sem][rel]{prop:true-monotonic}, puisque
-  $Rf(\sigma)(\sigma.{*})$, on a $\mSat{M}{!A}[f(\sigma)]$. On ne
+  $Rf(\sigma)f(\sigma.{*})$, on a $\mSat{M}{!A}[f(\sigma.{*})]$. On ne
   peut donc pas avoir à la fois $\mSat{M}{!A}[f(\sigma)]$ et
   $\mSat/{M}{!A}[f(\sigma.{*})]$.
 \end{proof}
@@ -149,7 +151,7 @@ qu'au moins l'une des deux nouvelles branches est satisfaisable.
   à la fois $\sFmla{\True}{!B}[\sigma]$ et
   $\sFmla{\True}{!C}[\sigma]$ relativement à~$f$.
 \item Appliquons $\TRule{\False}{\lor}$ à
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$ : exercice.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ : exercice.
 \item Appliquons $\TRule{\False}{\lif}$ à
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$. La branche
   reçoit deux nouvelles !!{signed formula}s :
@@ -160,7 +162,8 @@ qu'au moins l'une des deux nouvelles branches est satisfaisable.
   Puisque $\Gamma$ est satisfaisable, il existe un $\mModel{M}$ et une
   interprétation~$f$ de $P(\Gamma)$ tels que $\mSat{M}{\Gamma}[f]$,
   en particulier $\mSat/{M}{!B \lif !C}[f(\sigma)]$. Nous devons
-  montrer que $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$
+  montrer que $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n],
+  \sFmla{\False}{!C}[\sigma.n]\}$
   est satisfaisable. Pour ce faire, nous définissons une
   interprétation de $P(\Gamma) \cup \{\sigma.n\}$ comme suit :
 
@@ -168,15 +171,22 @@ qu'au moins l'une des deux nouvelles branches est satisfaisable.
   tel que $Rf(\sigma)w$ et tel que $\mSat{M}{!B}[w]$ et
   $\mSat/{M}{!C}[w]$. Soit $f'$ identique à $f$, sauf que
   $f'(\sigma.n) = w$. Puisque $f'(\sigma) = f(\sigma)$ et
-  $Rf(\sigma)w$, nous avons $Rf'(\sigma)f'(\sigma.n)$, donc $f'$
+  $Rf(\sigma)w$, nous avons $Rf'(\sigma)f'(\sigma.n)$. Si $\sigma$
+  prolonge un certain $\sigma' \in P(\Gamma)$, alors
+  $Rf(\sigma')f(\sigma)$, et donc aussi $Rf'(\sigma')f'(\sigma.n)$,
+  puisque $R$ est transitive. Aucun préfixe de~$P(\Gamma)$ ne
+  prolonge~$\sigma.n$ : comme toutes les hypothèses ont le même préfixe,
+  un préfixe $\sigma.n.k$ ne peut être introduit que sur une branche où
+  $\sigma.n$ figure déjà, or $\sigma.n$ est nouveau. Ainsi, $f'$
   est une interprétation de $P(\Gamma) \cup \{\sigma.n\}$.
   Évidemment, $\mSat{M}{!B}[f'(\sigma.n)]$ et
   $\mSat/{M}{!C}[f'(\sigma.n)]$. Puisque $f(\sigma') = f'(\sigma')$
   pour tous les préfixes $\sigma' \in P(\Gamma)$,
   $\mSat{M}{\Gamma}[f']$. Ainsi, $\mModel{M}, f'$ satisfait
-  $\Gamma \cup \{\sFmla{\False}{!B \lif !C}[\sigma.n]\}$.
+  $\Gamma \cup \{\sFmla{\True}{!B}[\sigma.n], \sFmla{\False}{!C}[\sigma.n]\}$.
 \end{enumerate}
-Examinons maintenant les inférences possibles à deux prémisses.
+Examinons maintenant les inférences possibles qui scindent une branche
+en deux.
 \begin{enumerate}
 \item Appliquons $\TRule{\False}{\land}$ à
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$. La branche
@@ -220,7 +230,7 @@ Si $\Gamma \Proves !A$, alors $\Gamma \Entails !A$.
   relativement à~$f$. Mais, par le
   \olref{thm:tableau-soundness}, $\Delta$ n'est pas satisfaisable,
   puisqu'il admet un !!{tableau} fermé, ce qui est une contradiction.
-  Nous devons donc bien avoir $\Gamma \Proves !A$.
+  Nous devons donc bien avoir $\Gamma \Entails !A$.
 \end{proof}
 
 \begin{cor}

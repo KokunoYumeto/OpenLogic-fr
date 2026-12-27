@@ -51,8 +51,8 @@ d'elles : il suffit donc d'énumérer ces notations. À chaque
 notation~$F$, nous pouvons associer récursivement un entier
 naturel $\#(F)$ de la manière suivante :
 \begin{eqnarray*}
-\#(0) & = & \langle 0 \rangle \\
-\#(S) & = & \langle 1 \rangle \\
+\#(\Zero) & = & \langle 0 \rangle \\
+\#(\Succ) & = & \langle 1 \rangle \\
 \#(\Proj{n}{i}) & = & \langle 2, n, i \rangle \\
 \#(\fn{Comp}_{k,l}[H,G_0,\dots,G_{k-1}]) & = & \langle
 3,k,l,\#(H),\#(G_0),\dots,\#(G_{k-1}) \rangle \\
@@ -72,7 +72,7 @@ récursives primitives unaires.
 plusieurs fois dans cette liste. Cela ne tient pas seulement à
 notre codage : la fonction constante nulle possède elle-même
 plusieurs notations. Nous verrons plus loin que l'on ne peut pas
-éviter ces répétitions de façon calculable ; par exemple, il
+décider de façon calculable quelles notations représentent la même fonction ; par exemple, il
 n'existe aucune fonction calculable qui décide si une notation
 donnée représente ou non la fonction constante nulle.)
 

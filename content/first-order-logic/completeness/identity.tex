@@ -89,12 +89,13 @@ Complétez la démonstration de la~\olref[fol][com][ide]{prop:approx-equiv}.
 \begin{defn}
 Supposons que $\Gamma^*$ soit un ensemble cohérent et !!{complete} dans
 le langage~$\Lang L$, que $t$ soit un terme clos et que $\approx$ soit
-la relation définie ci-dessus. Alors :
+la relation définie ci-dessus. Soit $T_0$ l'ensemble des termes clos
+de~$\Lang L$. Alors :
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
 \]
 et
-$\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$.
+$\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$.
 \end{defn}
 
 \begin{defn}
@@ -103,7 +104,7 @@ Soit $\Struct M=\Struct M(\Gamma^*)$ le modèle des termes associé à
 $\Gamma^*$ dans la~\olref[mod]{defn:termmodel}. Alors
 $\Struct{\equivclass{M}{\approx}}$ est la !!{structure} suivante :
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$.
 \item $\Assign{c}{\equivclass{M}{\approx}}=
   \equivrep{c}{\approx}$.
 \item $\Assign{f}{\equivclass{M}{\approx}}
@@ -119,7 +120,7 @@ $\Struct{\equivclass{M}{\approx}}$ est la !!{structure} suivante :
 \begin{explain}
 Pour définir $\Assign{f}{\equivclass{M}{\approx}}$ et
 $\Assign{R}{\equivclass{M}{\approx}}$ sur les éléments de
-$\equivclass{\Trm[L]}{\approx}$, nous avons désigné ces éléments sous la
+$\equivclass{T_0}{\approx}$, nous avons désigné ces éléments sous la
 forme $\equivrep{t}{\approx}$, c'est-à-dire au moyen de
 \emph{représentants}~$t\in\equivrep{t}{\approx}$. Il faut vérifier
 que les définitions ne dépendent pas du choix de ces représentants :

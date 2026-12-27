@@ -75,13 +75,19 @@
 \begin{prop}
   Si $\Gamma$ contient à la fois $\sFmla{\True}{!A}[\sigma]$ et
   $\sFmla{\False}{!A}[\sigma]$, pour une !!{formula}~$!A$ et un
-  préfixe~$\sigma$, alors $\Gamma$ n'est pas satisfaisable.
+  préfixe~$\sigma$\iftag{prvFalse}{, ou s'il contient
+  $\sFmla{\True}{\lfalse}[\sigma]$}{}\iftag{prvTrue}{, ou s'il contient
+  $\sFmla{\False}{\ltrue}[\sigma]$}{}, alors $\Gamma$ n'est pas satisfaisable.
 \end{prop}
 
 \begin{proof}
   Il ne peut exister un modèle~$\mModel{M}$ et une interprétation~$f$ de
   $P(\Gamma)$ tels que l'on ait à la fois $\mSat{M}{!A}[f(\sigma)]$ et
-  $\mSat/{M}{!A}[f(\sigma)]$.
+  $\mSat/{M}{!A}[f(\sigma)]$.\iftag{prvFalse}{ On a toujours
+  $\mSat/{M}{\lfalse}[f(\sigma)]$ ; $\mModel{M}$ ne peut donc pas non plus
+  satisfaire $\sFmla{\True}{\lfalse}[\sigma]$.}{}\iftag{prvTrue}{ On a
+  toujours $\mSat{M}{\ltrue}[f(\sigma)]$ ; $\mModel{M}$ ne peut donc pas
+  non plus satisfaire $\sFmla{\False}{\ltrue}[\sigma]$.}{}
 \end{proof}
 
 \begin{thm}[Correction]
@@ -121,9 +127,7 @@ montrer que la branche prolongée, c'est-à-dire $\Gamma$ avec les
 conclusions de la règle, reste satisfaisable. Si la règle scinde la
 branche, nous devons montrer qu'au moins une des deux branches
 obtenues est satisfaisable.
-
-\tagfalse{prvDiamond}
-Examinons d'abord les inférences possibles à une seule prémisse.
+Examinons d'abord les règles qui ne scindent pas la branche.
 \begin{enumerate}
 \item On prolonge la branche en appliquant $\TRule{\True}{\lnot}$ à
   $\sFmla{\True}{\lnot !B}[\sigma] \in \Gamma$. La branche prolongée
@@ -144,7 +148,7 @@ Examinons d'abord les inférences possibles à une seule prémisse.
   $\sFmla{\True}{!B}[\sigma]$ et $\sFmla{\True}{!C}[\sigma]$
   relativement à~$f$.
 \item On prolonge la branche en appliquant $\TRule{\False}{\lor}$ à
-  $\sFmla{\False}{!B \lor !C} \in \Gamma$ : exercice.
+  $\sFmla{\False}{!B \lor !C}[\sigma] \in \Gamma$ : exercice.
 \item On prolonge la branche en appliquant $\TRule{\False}{\lif}$ à
   $\sFmla{\False}{!B \lif !C}[\sigma] \in \Gamma$. Cela ajoute deux
   !!{signed formula}s à la branche : $\sFmla{\True}{!B}[\sigma]$ et
@@ -172,7 +176,7 @@ Examinons d'abord les inférences possibles à une seule prémisse.
 \item On prolonge la branche en appliquant $\TRule{\False}{\Box}$ à
   $\sFmla{\False}{\Box !B}[\sigma] \in \Gamma$ :
   \iftag{probBox}{Exercice.}{Cela ajoute une nouvelle !!{signed
-      formula}~$\sFmla{\False}{!A}[\sigma.n]$, où $\sigma.n$ est un
+      formula}~$\sFmla{\False}{!B}[\sigma.n]$, où $\sigma.n$ est un
     nouveau préfixe sur la branche, c'est-à-dire $\sigma.n \notin P(\Gamma)$.
     Puisque $\Gamma$ est satisfaisable, il existe un $\mModel{M}$ et
     une interprétation~$f$ de $P(\Gamma)$ tels que $\mSat{M}{\Gamma}[f]$,
@@ -196,7 +200,7 @@ Examinons d'abord les inférences possibles à une seule prémisse.
 \item On prolonge la branche en appliquant $\TRule{\True}{\Diamond}$ à
   $\sFmla{\True}{\Diamond !B}[\sigma] \in \Gamma$ :
   \iftag{probDiamond}{Exercice.}{Cela ajoute une nouvelle !!{signed
-      formula}~$\sFmla{\True}{!A}[\sigma.n]$, où $\sigma.n$ est un
+      formula}~$\sFmla{\True}{!B}[\sigma.n]$, où $\sigma.n$ est un
     nouveau préfixe sur la branche, c'est-à-dire $\sigma.n \notin P(\Gamma)$.
     Puisque $\Gamma$ est satisfaisable, il existe un $\mModel{M}$ et
     une interprétation~$f$ de $P(\Gamma)$ tels que $\mSat{M}{\Gamma}[f]$,
@@ -227,7 +231,7 @@ Examinons d'abord les inférences possibles à une seule prémisse.
     satisfait $\sFmla{\False}{!B}[\sigma.n]$.}
   }{}
 \end{enumerate}
-Examinons maintenant les inférences possibles à deux prémisses.
+Examinons maintenant les règles qui scindent la branche.
 \begin{enumerate}
 \item On prolonge la branche en appliquant $\TRule{\False}{\land}$ à
   $\sFmla{\False}{!B \land !C}[\sigma] \in \Gamma$, ce qui produit
@@ -268,7 +272,7 @@ Si $\Gamma \Proves !A$, alors $\Gamma \Entails !A$.
   satisfait~$\Delta$ relativement à~$f$. Or, d'après le
   \olref{thm:tableau-soundness}, $\Delta$ n'est pas satisfaisable,
   puisqu'il admet un !!{tableau} fermé : contradiction. Nous devons donc
-  avoir $\Gamma \Proves !A$ après tout.
+  avoir $\Gamma \Entails !A$ après tout.
 \end{proof}
 
 \begin{cor}

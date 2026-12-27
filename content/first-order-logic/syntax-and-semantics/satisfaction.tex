@@ -30,7 +30,7 @@ de son connecteur ou quantificateur principal et de la satisfaction,
 ou non, de ses !!{subformula}s immédiates.
 
 Le cas des quantificateurs est plus délicat : la !!{subformula}
-immédiate d'une !!{formula} quantifiée a une !!{variable}
+immédiate d'une !!{formula} quantifiée peut avoir une !!{variable}
 libre, dont la !!{value} n'est pas spécifiée par la !!{structure}.
 Pour traiter cette difficulté, nous introduisons des
 \emph{assignations de variables} et définissons la satisfaction
@@ -223,7 +223,7 @@ $\tuple{1, 3} \notin \Assign{R}{M}$.
 
 Pour déterminer si une !!{formula} non atomique~$!A$ est satisfaite,
 on applique la clause de la définition inductive correspondant à son
-connecteur principal. Par exemple, le connecteur principal de
+!!{main operator} (connecteur ou quantificateur). Par exemple, le connecteur principal de
 $R(a, a) \lif (R(b, x) \lor R(x, b))$ est~$\lif$, d'où
 \begin{align*}
   & \Sat{M}{R(a, a) \lif (R(b, x) \lor R(x, b))}[s]

@@ -56,7 +56,7 @@ d'ensemble premier de formules.
   de toutes les !!{formula}s de la forme~$!B \lor !C$. Nous allons
   définir une suite croissante d'ensembles de !!{formula}s~$\Gamma_n$
   où chaque $\Gamma_{n+1}$ est défini comme $\Gamma_n$ augmenté
-  d'une nouvelle !!{formula}. L'ensemble $\Gamma^*$ sera la
+  d'au plus une nouvelle !!{formula}. L'ensemble $\Gamma^*$ sera la
   réunion de tous les~$\Gamma_n$. Le choix des nouvelles
   !!{formula}s doit rendre $\Gamma^*$ premier tout en maintenant
   $\Gamma^* \Proves/ !A$. À chaque étape, cherchons donc la première
@@ -87,7 +87,7 @@ d'ensemble premier de formules.
 
   Montrons d'abord que pour tout $n$, $\Gamma_n \Proves/ !A$.
   Nous raisonnons par récurrence sur~$n$. Pour $n = 0$, cela résulte
-  de l'hypothèse du théorème, $\Gamma \Proves/ !A$. Si $n>0$,
+  de l'hypothèse du théorème, $\Gamma \Proves/ !A$. Pour $n \ge 0$,
   nous devons montrer que si $\Gamma_n \Proves/ !A$, alors
   $\Gamma_{n+1} \Proves/ !A$. Si $i(n)$ n'est pas défini, alors
   $\Gamma_{n+1} = \Gamma_n$ et il n'y a rien à démontrer. Supposons
@@ -135,9 +135,12 @@ d'ensemble premier de formules.
   la définition de $i(n)$ : nous avons
   $\Gamma_n \Proves !B_j \lor !C_j$, tandis que
   $!B_j \notin \Gamma_n$ et $!C_j \notin \Gamma_n$.
-  À chaque étape, au moins une disjonction $!B_i \lor !C_i$ de moins
-  satisfait les conditions (puisqu'à chaque étape nous ajoutons soit
-  $!B_i$, soit $!C_i$), si bien qu'à une certaine étape~$m$ nous aurons
+  À chaque étape ultérieure, $j$ reste éligible jusqu'à ce qu'il soit
+  choisi. Le plus petit indice éligible est donc au plus égal à~$j$. Chaque
+  indice plus petit que~$j$ peut être choisi au plus une fois, puisque l'un
+  des membres de la disjonction correspondante est alors ajouté
+  définitivement. Il n'y a qu'un nombre fini d'indices plus petits,
+  si bien qu'à une certaine étape~$m$ nous aurons
   $j = i(m)$. Mais alors $!B \in \Gamma_{m+1}$ ou
   $!C \in \Gamma_{m+1}$, contrairement à l'hypothèse
   $!B \notin \Gamma^*$ et $!C \notin \Gamma^*$.

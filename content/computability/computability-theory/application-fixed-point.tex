@@ -39,7 +39,7 @@ $\cfind{f(e)}$ est sa fonction caractéristique.
 \end{thm}
 
 \begin{proof}
-Soit $f$ une fonction calculable quelconque ; nous allons construire
+Soit $f$ une fonction calculable partielle quelconque ; nous allons construire
 un~$e$ tel que $W_e$ soit calculable, mais que $\cfind{f(e)}$ ne soit
 pas sa fonction caractéristique. Par le théorème du point fixe, on
 peut trouver un
@@ -70,9 +70,10 @@ Mais remarquons maintenant que si $\cfind{f(e)}(0)$ est définie et
 égale à~$0$, alors $\cfind{e}(y)$ est définie exactement lorsque $y$
 est égal à~$0$, donc $W_e = \{ 0 \}$. Si $\cfind{f(e)}(0)$ n'est pas
 définie, ou est définie mais différente de~$0$, alors $W_e = \emptyset$.
-Dans un cas comme dans l'autre, $\cfind{f(e)}$ n'est pas la fonction
-caractéristique de~$W_e$, puisqu'elle donne la mauvaise réponse sur
-l'entrée~$0$.
+Dans un cas comme dans l'autre, $W_e$ est calculable, mais soit $f(e)$
+n'est pas définie, soit $\cfind{f(e)}$ n'est pas la fonction
+caractéristique de~$W_e$, puisqu'elle ne donne aucune réponse ou donne
+la mauvaise réponse sur l'entrée~$0$.
 \end{proof}
 
 \end{document}

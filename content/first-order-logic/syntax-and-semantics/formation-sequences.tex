@@ -42,8 +42,8 @@ $\tuple{t_0,\dotsc,t_n}$, est une \emph{séquence de formation}
 d'un terme~$t$ si $t \ident t_n$ et si, pour tout $i \leq n$, soit
 $t_i$ est !!a{variable} ou !!a{constant}, soit $\Lang L$ contient
 un !!{function}~$f$ à $k$ places et il existe des indices
-$m_0,\dotsc,m_k < i$ tels que
-$t_i \ident f(t_{m_0},\dotsc,t_{m_k})$. Au besoin, nous parlerons
+$m_1,\dotsc,m_k < i$ tels que
+$t_i \ident f(t_{m_1},\dotsc,t_{m_k})$. Au besoin, nous parlerons
 de \emph{séquence de formation d'un terme} pour distinguer ce cas.
 \end{defn}
 
@@ -185,7 +185,7 @@ Supposons que $!A$ possède une séquence de formation
 $\tuple{!A_0,\dotsc,!A_n}$. Nous montrons que $!A \in \Frm[L]$
 par induction forte sur~$n$. Notre hypothèse d'induction affirme
 que toute chaîne de symboles ayant une séquence de formation de longueur
-$m < n$ appartient à~$\Frm[L]$. Par la définition d'une séquence de
+$m \leq n$ appartient à~$\Frm[L]$. Par la définition d'une séquence de
 formation, soit $!A \ident !A_n$ est atomique, soit il existe
 $j,k < n$ tels que l'un des cas suivants se présente :
 \begin{enumerate}
@@ -198,13 +198,13 @@ $j,k < n$ tels que l'un des cas suivants se présente :
     \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
 \end{enumerate}
 Raisonnons par cas. Si $!A$ est atomique, alors
-$!A_n \in \Frm[L_0]$. Supposons plutôt que
-$!A \equiv (!A_j \land !A_k)$. D'après le
+$!A_n \in \Frm[L]$. Supposons plutôt que
+$!A \ident (!A_j \land !A_k)$. D'après le
 \olref[fol][syn][fseq]{lem:fseq-init},
 $\tuple{!A_0,\dotsc,!A_j}$ et $\tuple{!A_0,\dotsc,!A_k}$
 sont des séquences de formation de $!A_j$ et~$!A_k$. Comme ce sont des sous-suites initiales propres de la séquence de
-formation de~$!A$, chacune est de longueur inférieure à~$n$. Par l'hypothèse
-d'induction, $!A_j$ et~$!A_k$ appartiennent donc à~$\Frm[L_0]$ et, par la
+formation de~$!A$, chacune est de longueur au plus égale à~$n$. Par l'hypothèse
+d'induction, $!A_j$ et~$!A_k$ appartiennent donc à~$\Frm[L]$ et, par la
 définition des !!{formula}s, $(!A_j \land !A_k)$ aussi. Les autres cas se traitent
 de la même façon.
 \end{proof}

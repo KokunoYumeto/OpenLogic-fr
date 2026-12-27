@@ -92,7 +92,7 @@ la preuve de la réciproque est symétrique.
     \]
     Pour $i = 1$, \dots,~$k$, d'après la \olref{prop:valindep},
     $\Value{t_i}{M}[s_1] = \Value{t_i}{M}[s_2]$. Par conséquent,
-    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    $\langle \Value{t_1}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
     \in \Assign{R}{M}$, d'où $\Sat{M}{\indfrm}[s_2]$.}
 \item
   \indcase{!A}{\eq[t_1][t_2]}{supposons $\Sat{M}{\indfrm}[s_1]$.
@@ -100,7 +100,7 @@ la preuve de la réciproque est symétrique.
     \begin{align*}
       \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
       & \text{(d'après la \olref{prop:valindep})} \\
-      & = \Value{t_2}{M}[s_1] 
+      & = \Value{t_2}{M}[s_1]
       & \text{(car $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
       &= \Value{t_2}{M}[s_2]
       & \text{(d'après la \olref{prop:valindep}),}
@@ -108,9 +108,10 @@ la preuve de la réciproque est symétrique.
     donc $\Sat{M}{\eq[t_1][t_2]}[s_2]$.}
 \end{enumerate}
 
-Supposons maintenant que $\Sat{M}{!B}[s_1]$ si et seulement si
-$\Sat{M}{!B}[s_2]$ pour toute !!{formula}~$!B$ moins
-complexe que~$!A$. L'étape inductive se divise selon l'opérateur principal
+Supposons maintenant que, pour toute !!{formula}~$!B$ moins
+complexe que~$!A$ et toutes assignations de !!{variable}s $s_1$, $s_2$
+qui coïncident sur les variables libres de~$!B$, on ait
+$\Sat{M}{!B}[s_1]$ si et seulement si $\Sat{M}{!B}[s_2]$. L'étape inductive se divise selon l'opérateur principal
 de~$!A$. Nous ne démontrons dans chaque cas que le sens direct de
 l'!!{biconditional}; la réciproque est symétrique. Sauf dans les cas
 des quantificateurs, nous appliquons l'hypothèse d'induction aux
@@ -188,8 +189,9 @@ celles de~$!B$, ce qui permet d'appliquer l'hypothèse d'induction à~$!B$.
       $m \in \Domain{M}$. Nous devons établir de même
       $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ pour tout
       $m \in \Domain{M}$. Choisissons donc $m \in \Domain{M}$
-      arbitrairement et considérons $s_1' = \Subst{s}{m}{x}$ et
-      $s_2' = \Subst{s}{m}{x}$. Nous avons
+      arbitrairement et considérons $s_1' = \Subst{s_1}{m}{x}$ et
+      $s_2' =
+      \Subst{s_2}{m}{x}$. Nous avons
       $\Sat{M}{!B}[s_1']$. Les variables libres de~$!B$
       figurent parmi $x_1$, \dots, $x_n$ et $x$.
       On a $s_1'(x_i) = s_2'(x_i)$, puisque
@@ -294,7 +296,8 @@ Démontrer la \olref[fol][syn][ass]{prop:sat-quant}.
 
 \begin{prob}
 \DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
-Supposons que $\Lang L$ soit un langage sans !!{function}s.
+Supposons que $\Lang L$ soit un langage comportant une infinité de
+!!{constant}s, mais sans !!{function}s.
 Étant donnés une !!{structure}~$\Struct M$, une !!{constant}~$c$
 et $a \in \Domain M$, soit $\Struct M[a/c]$ la !!{structure}
 identique à~$\Struct M$, sauf que $\Assign{c}{M[a/c]} = a$.
@@ -353,7 +356,7 @@ $\Struct M \VDash !A$ comme suit :
   $c$ n'apparaisse pas dans~$!B$.}}{}
 \end{enumerate}
 Soient $x_1$, \dots, $x_n$ toutes les !!{variable}s libres de~$!A$,
-$c_1$, \dots, $c_n$ des symboles de constante n'apparaissant pas
+$c_1$, \dots, $c_n$ des symboles de constante deux à deux distincts n'apparaissant pas
 dans~$!A$, et $a_1$, \dots, $a_n \in \Domain M$ avec
 $s(x_i) = a_i$.
 

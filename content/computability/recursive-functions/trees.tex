@@ -45,13 +45,12 @@ $\tuple{2,\tuple{0,l_2},\tuple{0,l_3},l_1}$.
   des sous-arbres immédiats de l'arbre~$t$.
   Nous pouvons maintenant définir une fonction auxiliaire
   $\fn{hSubtreeSeq}(t,n)$ qui calcule la suite de tous les
-  sous-arbres situés à $n$ nœuds de la racine. La suite des
+  sous-arbres situés à au plus $n$ nœuds de la racine. La suite des
   sous-arbres de~$t$ situés à $0$ nœud de la racine --- autrement
   dit, qui commencent à la racine de~$t$ --- est la suite formée
   uniquement de~$t$. Pour obtenir une suite de tous les sous-arbres
-  de niveau~$n+1$ de~$t$, nous concaténons les sous-arbres de
-  niveau~$n$ avec une suite constituée de tous les sous-arbres
-  immédiats des sous-arbres de niveau~$n$. Pour en obtenir la liste,
+  de~$t$ situés à au plus $n+1$ nœuds de la racine, nous concaténons la
+  suite correspondant à~$n$ avec une suite constituée de tous les sous-arbres immédiats des !!{element}s de la première. Pour en obtenir la liste,
   remarquons que si $f(x)$ est une fonction récursive primitive
   renvoyant des codes de suites, alors
   $g_f(s, k) = f((s)_0) \concat \dots \concat f((s)_k)$ est aussi

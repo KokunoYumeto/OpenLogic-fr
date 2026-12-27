@@ -34,8 +34,8 @@ Dans un système de !!{derivation} de type Hilbert, une
 conduit de certains axiomes à la !!{formula} en question au moyen de quelques
 règles d'inférence. Pour que le système corresponde à la sémantique,
 les formules !!{derivable}s doivent être vraies dans tous les modèles,
-ou dans tous les modèles où tous les axiomes
-sont vrais. Nous isolerons d'abord certaines propriétés des
+ou dans tous les modèles où toute instance par substitution de chaque
+axiome est vraie. Nous isolerons d'abord certaines propriétés des
 logiques modales qui sont nécessaires pour que cela fonctionne : les
 logiques modales « normales ». Pour ces logiques, deux règles d'inférence suffisent :
 le modus ponens et la nécessitation. Les axiomes comprennent toutes
@@ -85,10 +85,11 @@ disons que $!A$ est \emph{!!{derivable} de $\Sigma$}, ce que nous
 notons $\Sigma \Proves !A$.
 \end{defn}
 
-Avec cette définition, il s'avérera que l'ensemble des formules
-!!{derivable}s forme une logique modale normale, et que toute
+Avec cette définition, si $\Sigma$ contient
+$\Ax{K}$\iftag{prvDiamond}{ et $\Dual$}{}, l'ensemble des formules
+!!{derivable}s forme une logique modale normale. Toute
 !!{formula} !!{derivable} est vraie dans tout modèle dans lequel
-chaque axiome est vrai. Cette propriété des !!{derivation}s
+toute instance par substitution de chaque axiome est vraie. Cette propriété des !!{derivation}s
 s'appelle la \emph{correction}. La réciproque, la
 \emph{complétude}, est plus difficile à démontrer.
 \end{document}

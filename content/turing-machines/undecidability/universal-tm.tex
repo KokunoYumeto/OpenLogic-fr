@@ -87,7 +87,8 @@ de trois symboles~$\TMstroke$ (rappelons que le numéro du symbole~$\TMstroke$ e
 $1$ étant celui de~$\TMendtape$ et $2$
 celui de~$\TMblank$). À l'extrémité gauche de cette suite de blocs
 (séparés sur le ruban de~$U$ par des symboles~$\TMblank$), elle inscrit
-un seul~$\TMstroke$, le code de~$\TMendtape$.
+un seul~$\TMstroke$, le code de~$\TMendtape$. Elle ajoute aussi, à la
+fin, un bloc de deux~$\TMstroke$ pour une case blanche initiale ; chaque fois que la tête simulée sort de la partie représentée du ruban, $U$ ajoute un nouveau bloc de ce type.
 
 Le ruban de~$U$ contient alors l'indice~$e$, le nombre~$n$,
 le numéro de code de l'état initial
@@ -124,15 +125,18 @@ pas non plus et sa sortie n'est pas définie.
 Si, à l'étape~\olref{find-inst}, il s'avère que la description de~$M_e$
 ne contient aucune instruction pour le couple « état »--« symbole » courant,
 alors~$M_e$ s'arrêterait. Dans ce cas, $U$ efface la partie de son ruban
-située à gauche du « ruban ». Pour chaque bloc de trois~$\TMstroke$
+située à gauche du « ruban », ainsi que le code de~$\TMendtape$ au début
+du « ruban ». Pour chaque bloc de trois~$\TMstroke$
 (représentant un~$\TMstroke$ sur le ruban de~$M_e$), elle écrit un $\TMstroke$
 à l'extrémité gauche de son propre ruban et efface successivement le « ruban ».
+S'il ne reste que des blocs de deux~$\TMstroke$ (représentant~$\TMblank$),
+elle les efface également.
 Une fois cela terminé, le ruban de~$U$ contient un seul bloc de~$\TMstroke$
 de longueur~$m$.
 
-Si $U$ rencontre autre chose qu'un bloc de trois~$\TMstroke$ sur le « ruban »,
-elle s'arrête immédiatement. Puisque le ruban de~$U$ ne contient alors pas
-un seul bloc de~$\TMstroke$, sa sortie n'est pas un entier naturel,
+Si $U$ rencontre quoi que ce soit d'autre sur le « ruban »,
+elle efface le reste du « ruban », écrit $\TMblank\TMstroke$ à droite
+des~$\TMstroke$ qu'elle a déjà écrits, puis s'arrête. Puisque le contenu du ruban de~$U$ n'est alors pas formé d'un bloc unique de~$\TMstroke$, sa sortie n'est pas un entier naturel,
 c'est-à-dire que $f(e,n)$ est non définie dans ce cas.
 \end{proof}
 

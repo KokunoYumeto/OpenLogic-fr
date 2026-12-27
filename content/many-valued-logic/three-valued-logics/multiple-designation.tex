@@ -27,7 +27,7 @@ dans sa matrice.
 La \emph{logique du paradoxe}~$\LogLP$
 est définie par la matrice suivante :
 \begin{enumerate}
-  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
+  \item Le sous-langage de~$\Lang L_0$ contenant uniquement $\lnot$,
   $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
@@ -44,8 +44,8 @@ La \emph{logique du non-sens}
 de Halld\'en~$\LogHal$ est définie
 par la matrice suivante :
 \begin{enumerate}
-  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
-  $\land$, $\lor$, $\lif$ et un connecteur d'arité~$1$~$+$.
+  \item Le sous-langage de~$\Lang L_0$ contenant uniquement $\lnot$,
+  $\land$, $\lor$ et $\lif$, enrichi d'un connecteur d'arité~$1$~$+$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
   \item $\True$ et $\Undef$ sont
@@ -123,7 +123,10 @@ propositionnelle classique.
   \begin{enumerate}
     \item Cas de base : $!A\ident p$.
     D'après la \olref[syn][val]{defn:pValue},
-    $\pValue v(!A)[\LogKs] = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$,
+    $\pValue v(!A)[\LogKs] = \pAssign v(p)$ et
+    $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$, et l'on a
+    $\pAssign {v'}(p) = \pAssign v(p)$ si
+    $\pAssign v(p) \in \{\True, \False\}$,
     ce qui implique à la fois (a) et~(b).
 
     Pour l'hérédité, examinons les cas
@@ -158,7 +161,7 @@ propositionnelle classique.
       de $\tf{\land}[\LogKs]$,
       $\pValue v(!B)[\LogKs] = \False$
       ou
-      $\pValue v(!B)[\LogKs] = \False$.
+      $\pValue v(!C)[\LogKs]  = \False$.
       L'hypothèse d'induction~(a)
       donne
       $\pValue {v'}(!B)[\LogCL] = \False$
@@ -171,7 +174,7 @@ propositionnelle classique.
       de $\tf{\land}[\LogKs]$,
       $\pValue v(!B)[\LogKs] = \True$
       et
-      $\pValue v(!B)[\LogKs] = \True$.
+      $\pValue v(!C)[\LogKs]  = \True$.
       L'hypothèse d'induction~(b)
       donne
       $\pValue{v'}(!B)[\LogCL]=\True$
@@ -236,7 +239,8 @@ $!B$ est une tautologie.
   \end{enumerate}
 \end{prob}
 
-Que se passe-t-il si l'on désigne $\Undef$ dans $\LogLuk[3]$?
+Il existe d'autres logiques intéressantes où $\Undef$ est désignée,
+comme~$\LogRM[3]$.
 
 \begin{defn}
   La \emph{logique R-Mingle à trois valeurs}~$\LogRM[3]$ est définie
@@ -250,8 +254,18 @@ Que se passe-t-il si l'on désigne $\Undef$ dans $\LogLuk[3]$?
     \item $\True$ et $\Undef$ sont
     désignées, c'est-à-dire
     $V^+=\{\True,\Undef\}$.
-    \item Les fonctions de vérité sont les mêmes que celles de la
-    logique de \L ukasiewicz~$\LogLuk[3]$.
+    \item La fonction de vérité de~$\lif$ est donnée par
+    \[
+    \begin{array}{c|ccc}
+    \tf{\lif} & \True & \Undef & \False\\
+    \hline
+    \True & \True & \False & \False\\
+    \Undef & \True & \Undef & \False\\
+    \False & \True & \True & \True
+    \end{array}
+    \]
+    et les autres fonctions de vérité sont les mêmes que celles de la
+    logique de \L ukasiewicz~$\LogLuk[3]$ (avec $\tf{\lfalse} = \False$).
   \end{enumerate}
 \end{defn}
 

@@ -158,7 +158,10 @@ inférieur ou égal à~$p_{k-1}$ et élevé à une puissance
 au plus égale à~$x+1$ dans la factorisation en nombres premiers
 de~$s$. Autrement dit, si nous définissons
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) = \begin{cases}
+1 & \text{si $k=0$},\\
+p_{k-1}^{k \cdot (x+1)} & \text{si $k>0$},
+\end{cases}
 \]
 alors le code numérique de la suite~$s$ décrite ci-dessus est
 au plus~$\fn{sequenceBound}(x,k)$.
@@ -172,8 +175,9 @@ cherché et une borne de recherche. Voici une définition qui convient :
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 \begin{prob}
@@ -197,7 +201,7 @@ $\fn{tail}(s)$ telle que
   \ollabel{prop:subseq}
   La fonction $\fn{subseq}(s,i,n)$, qui renvoie la
   sous-suite de~$s$ de longueur~$n$ commençant à
-  l'élément de rang~$i$, est récursive primitive.
+  l'élément de rang~$i$, ou $0$ s'il n'y en a pas, est récursive primitive.
 \end{prop}
 
 \begin{proof}

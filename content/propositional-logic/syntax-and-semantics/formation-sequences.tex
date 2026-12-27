@@ -32,6 +32,7 @@ des cas suivants se présente :
 \end{enumerate}
 \end{defn}
 
+\iftag{notprvNot,notprvAnd,notprvIf}{}{%
 \begin{ex}
 \[
 \tuple{
@@ -58,6 +59,7 @@ Comme le montre le second exemple, une suite de formation peut
 contenir des éléments superflus : des formules redondantes ou
 qui ne contribuent pas à la construction.
 \end{ex}
+}
 
 \begin{prop}
 \ollabel{prop:formed}
@@ -126,7 +128,7 @@ Supposons que $!A$ admette une suite de formation
 $\tuple{!A_0,\dotsc,!A_n}$. Montrons que $!A \in \Frm[L_0]$ par
 récurrence forte sur~$n$. L'hypothèse de récurrence
 est que toute chaîne de symboles admettant une suite de
-formation de longueur $m < n$ appartient à~$\Frm[L_0]$.
+formation de dernier indice $m < n$ appartient à~$\Frm[L_0]$.
 Par définition d'une suite de formation, $!A_n$ est atomique, ou bien il existe
 $j,k < n$ tels que l'un des cas suivants se présente :
 \begin{enumerate}
@@ -142,7 +144,7 @@ $!A_n \in \Frm[L_0]$. Supposons plutôt que $!A \equiv
 $\tuple{!A_0,\dotsc,!A_j}$ et $\tuple{!A_0,\dotsc,!A_k}$ sont
 respectivement des suites de formation de $!A_j$ et~$!A_k$. Comme
 ce sont des sous-suites initiales propres de la suite de formation
-de~$!A$, elles ont toutes deux une longueur inférieure à~$n$.
+de~$!A$, elles ont toutes deux un dernier indice inférieur à~$n$.
 Donc, par l'hypothèse de récurrence, $!A_j$ et~$!A_k$ appartiennent
 à~$\Frm[L_0]$, et par définition d'une !!{formula}, il en est de
 même de $(!A_j \land !A_k)$. Les autres cas se traitent par un

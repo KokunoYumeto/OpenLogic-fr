@@ -144,6 +144,8 @@ induction comme suit (on peut voir $!A^N$ comme la traduction
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -161,9 +163,9 @@ On a :
 \end{thm}
 
 Imaginons maintenant le dialogue suivant. Un mathématicien classique :
-« J'ai démontré $!A$ ! » Un mathématicien intuitionniste :
+« J'ai démontré $!A$ !{} » Un mathématicien intuitionniste :
 « Votre preuve n'est pas valable. Ce que vous avez réellement
-démontré, c'est $!A^N$. » Le premier répond : « Cela me va ! »
+démontré, c'est $!A^N$. » Le premier répond : « Cela me va !{} »
 À ses yeux, le second coupe les cheveux en quatre, puisque les deux
 énoncés sont équivalents. Mais l'intuitionniste insiste sur leur
 différence.
@@ -228,6 +230,9 @@ On la définit par induction :
   pour tout $w' \geq w$, $\mSat{M}{!A}[w']$ entraîne
   $\mSat{M}{!B}[w']$.
 \end{enumerate}
+(Pour $\lnot !A$, $\ltrue$ et $!A \liff !B$, lire respectivement
+$!A \lif \lfalse$, $\lfalse \lif \lfalse$ et
+$(!A \lif !B) \land (!B \lif !A)$.)
 Un bon exercice consiste à chercher une !!{structure} de Kripke
 qui montre que $\lnot (p \land q) \lif
 (\lnot p \lor \lnot q)$ n'est pas valide intuitionnistement.

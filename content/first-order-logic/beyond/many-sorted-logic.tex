@@ -23,7 +23,8 @@ auquel il est censé appartenir. On dispose alors de !!{variable}s et
 de quantificateurs pour chaque sorte et, en général, d'une relation
 d'!!{identity} pour chaque sorte. Les fonctions et les relations
 sont elles aussi « typées » selon les sortes des objets qu'elles peuvent
-recevoir comme arguments. Pour le reste, on conserve les règles
+recevoir comme arguments ; à chaque fonction est en outre attribuée une
+sorte déterminée pour son résultat. Pour le reste, on conserve les règles
 usuelles de la logique du premier ordre, en répétant les règles des
 quantificateurs pour chaque sorte.
 
@@ -63,7 +64,11 @@ distinctes, par exemple
 $\lforall[x][\lnot (\Atom{\Obj{German}}{x} \land
   \Atom{\Obj{French}}{x})]$, ainsi que des axiomes assurant que
 « boit du vin » ne vaut que des objets qui satisfont le prédicat
-$\Atom{\Obj{French}}{x}$, et ainsi de suite. Avec ces conventions
+$\Atom{\Obj{French}}{x}$, et ainsi de suite. Il faut également des
+axiomes énonçant que chaque sorte est non vide, par exemple
+$\lexists[x][\Atom{\Obj{German}}{x}]$, que les !!{constant}s désignent
+des objets de la bonne sorte et que les valeurs des !!{function}s sont
+de la bonne sorte dès lors que les arguments le sont. Avec ces conventions
 et ces axiomes, on montre sans difficulté que les !!{sentence}s de
 la logique multi-sortée se traduisent en !!{sentence}s du premier
 ordre, et ses !!{derivation}s en !!{derivation}s du premier ordre.

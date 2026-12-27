@@ -94,8 +94,8 @@ Notons que les réciproques du \olref{thm:soundschemas} ne valent pas :
 il n'est pas vrai que si un modèle vérifie un schéma, alors la
 relation d'accessibilité de ce modèle possède la propriété correspondante.
 Dans le cas de \Ax{T} et des modèles réflexifs, il est facile de donner
-l'exemple d'un modèle dans lequel \Ax{T} lui-même échoue : posons $W = \{w\}$
-et $V(p) = \emptyset$. La relation $R$
+l'exemple d'un modèle dans lequel \Ax{T} lui-même échoue : posons $W = \{w\}$,
+$R = \emptyset$ et $V(p) = \emptyset$. La relation $R$
 n'est pas réflexive, mais $\mSat{M}{\Box p}[w]$ et
 $\mSat/{M}{p}[w]$. Mais nous n'avons ici qu'une seule instance de \Ax{T}
 qui échoue dans~$\mModel{M}$ ; d'autres instances, par exemple
@@ -107,7 +107,7 @@ sont vraies dans~$\mModel{M}$. De tels modèles existent néanmoins :
 \begin{prop}\ollabel{prop:reflexive}
   Soit $\mModel{M} = \tuple{W, R, V}$ un modèle tel que
   $W = \{u, v\}$ où les deux mondes $u$ et $v$ sont reliés
-  par $R$ : c'est-à-dire que l'on a à la fois $Ruv$ et $Rvu$.
+  par $R$ : c'est-à-dire que $R = \{\tuple{u, v}, \tuple{v, u}\}$.
   Supposons
   en outre que, pour tout $p$,
   $u \in V(p) \Leftrightarrow v \in V(p)$. Alors :

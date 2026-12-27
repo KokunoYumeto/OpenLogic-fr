@@ -58,14 +58,15 @@ désigné~$q_0$.
 La \emph{configuration initiale} de~$M$ pour
 l'entrée $I\in\Sigma^*$ est
 \[
-\tuple{\TMendtape \frown I, 1, q_0}.
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
 Le symbole~$\frown$ désigne la \emph{concaténation} :
 la chaîne d'entrée commence immédiatement à droite
-du marqueur de début du ruban.
+du marqueur de début du ruban. Le~$\TMblank$ final garantit que la
+case~$1$ existe même si l'entrée est vide.
 \end{explain}
 
 \begin{defn}

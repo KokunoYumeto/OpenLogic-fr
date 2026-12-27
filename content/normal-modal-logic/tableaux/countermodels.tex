@@ -40,8 +40,8 @@
   \olref[cpl]{thm:tableau-completeness} donne un modèle explicite qui
   satisfait l'ensemble initial des !!{formula}s préfixées. Ainsi, non seulement,
   si $\Gamma \Entails !A$, il existe un !!{tableau} fermé et
-  $\Gamma \Proves !A$, mais, si nous cherchons le !!{tableau} fermé de la bonne manière
-  et aboutissons à un !!{tableau} « complet », nous saurons non seulement que
+  $\Gamma \Proves !A$, mais, si, pour $\Gamma$ fini, nous cherchons le !!{tableau} fermé de la bonne manière
+  et obtenons une branche ouverte complète, nous saurons non seulement que
   $\Gamma \Entails/ !A$, mais nous pourrons effectivement construire un contre-modèle.
 \end{explain}
 
@@ -53,16 +53,16 @@
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Box(p \lor q)}{1},
-        just = {\TRule{\False}{\lif}[1]}, 
+        just = {\TRule{\False}{\lif}[1]},
         [\pFmla{\False}{\Box p \lor \Box q}{1},
           just = {\TRule{\False}{\lif}[1]}, checked
           [\pFmla{\False}{\Box p}{1},
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
                 ]
               ]
@@ -75,27 +75,27 @@
   Le !!{tableau} n'est bien sûr pas encore terminé. Examinons la seule ligne
   non cochée : la !!{formula} préfixée
   $\sFmla{\True}{\Box(p \lor q)}[1]$ à la ligne~$2$. La construction
-  du tableau fermé impose d'appliquer $\TRule{\True}{\Box}$ à chaque
+  du tableau complet impose d'appliquer $\TRule{\True}{\Box}$ à chaque
   préfixe utilisé sur la branche, c'est-à-dire à la fois à $1.1$
   et à $1.2$ :
   \begin{oltableau}
     [\pFmla{\False}{\Box(p \lor q) \lif (\Box p \lor \Box q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Box(p \lor q)}{1},
-        just = {\TRule{\False}{\lif}[1]}, 
+        just = {\TRule{\False}{\lif}[1]},
         [\pFmla{\False}{\Box p \lor \Box q}{1},
           just = {\TRule{\False}{\lif}[1]}, checked
           [\pFmla{\False}{\Box p}{1},
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
-                  [\pFmla{\True}{p \lor q}{1.1}, 
+                  [\pFmla{\True}{p \lor q}{1.1},
                     just = {\TRule{\True}{\Box}[2]}
-                    [\pFmla{\True}{p \lor q}{1.2}, 
+                    [\pFmla{\True}{p \lor q}{1.2},
                       just = {\TRule{\True}{\Box}[2]}
                     ]
                   ]
@@ -121,13 +121,13 @@
             just = {\TRule{\False}{\lor}[3]}, checked
             [\pFmla{\False}{\Box q}{1},
               just = {\TRule{\False}{\lor}[3]}, checked
-              [\pFmla{\False}{p}{1.1}, 
+              [\pFmla{\False}{p}{1.1},
                 just = {\TRule{\False}{\Box}[4]}, checked
-                [\pFmla{\False}{q}{1.2}, 
+                [\pFmla{\False}{q}{1.2},
                   just = {\TRule{\False}{\Box}[5]}, checked
-                  [\pFmla{\True}{p \lor q}{1.1}, 
+                  [\pFmla{\True}{p \lor q}{1.1},
                     just = {\TRule{\True}{\Box}[2]}, checked
-                    [\pFmla{\True}{p \lor q}{1.2}, 
+                    [\pFmla{\True}{p \lor q}{1.2},
                       just = {\TRule{\True}{\Box}[2]}, checked
                       [\pFmla{\True}{p}{1.1},
                         just = {\TRule{\True}{\lor}[8]}, checked, close
@@ -161,9 +161,9 @@
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]
-      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$};
       \node[world] (w2) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
-        above left=of w1]{$1.1$}; 
+        above left=of w1]{$1.1$};
       \node[world] (w3) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
         above right=of w1] {$1.2$};
       \draw[->] (w1) to (w2);
@@ -174,7 +174,7 @@
     q)$.}
   \ollabel{fig:counter-Box}
 \end{figure}
-\end{ex}          
+\end{ex}
 }
 {
 \begin{ex}
@@ -191,9 +191,9 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
                 ]
               ]
@@ -205,12 +205,12 @@
   \end{oltableau}
   Le !!{tableau} n'est bien sûr pas encore terminé. Examinons la seule ligne
   non cochée : la !!{formula} préfixée
-  $\sFmla{\True}{\Diamond(p \land q)}[1]$ à la ligne~$3$. La
-  construction du tableau fermé impose d'appliquer
-  $\TRule{\True}{\Diamond}$ à chaque préfixe utilisé
+  $\sFmla{\False}{\Diamond(p \land q)}[1]$ à la ligne~$3$. La
+  construction du tableau complet impose d'appliquer
+  $\TRule{\False}{\Diamond}$ à chaque préfixe utilisé
   sur la branche, c'est-à-dire à la fois à $1.1$ et à $1.2$ :
   \begin{oltableau}
-    [\pFmla{\False}{\Diamond(p \land q) \lif (\Diamond p \land \Diamond q)}{1},
+    [\pFmla{\False}{(\Diamond p \land \Diamond q) \lif \Diamond(p \land q)}{1},
       just = \TAss, checked
       [\pFmla{\True}{\Diamond p \land \Diamond q}{1},
         just = {\TRule{\False}{\lif}[1]}, checked
@@ -220,13 +220,13 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
-                  [\pFmla{\False}{p \land q}{1.1}, 
+                  [\pFmla{\False}{p \land q}{1.1},
                     just = {\TRule{\False}{\Diamond}[3]}
-                    [\pFmla{\False}{p \land q}{1.2}, 
+                    [\pFmla{\False}{p \land q}{1.2},
                       just = {\TRule{\False}{\Diamond}[3]}
                     ]
                   ]
@@ -252,13 +252,13 @@
             just = {\TRule{\True}{\land}[2]}, checked
             [\pFmla{\True}{\Diamond q}{1},
               just = {\TRule{\True}{\land}[2]}, checked
-              [\pFmla{\True}{p}{1.1}, 
+              [\pFmla{\True}{p}{1.1},
                 just = {\TRule{\True}{\Diamond}[4]}, checked
-                [\pFmla{\True}{q}{1.2}, 
+                [\pFmla{\True}{q}{1.2},
                   just = {\TRule{\True}{\Diamond}[5]}, checked
-                  [\pFmla{\False}{p \land q}{1.1}, 
+                  [\pFmla{\False}{p \land q}{1.1},
                     just = {\TRule{\False}{\Diamond}[3]}, checked
-                    [\pFmla{\False}{p \land q}{1.2}, 
+                    [\pFmla{\False}{p \land q}{1.2},
                       just = {\TRule{\False}{\Diamond}[3]}, checked
                       [\pFmla{\False}{p}{1.1},
                         just = {\TRule{\False}{\land}[8]}, checked, close
@@ -286,15 +286,15 @@
   $R = \{\tuple{1, 1.1}, \tuple{1, 1.2}\}$. Sa valuation est $V(p) =
   \{1.1\}$, car la ligne~6 contient $\sFmla{\True}{p}[1.1]$, et
   $V(q) = \{1.2\}$, car la ligne~7 contient
-  $\sFmla{\True}{q}[1.1]$. Le modèle est représenté dans la
+  $\sFmla{\True}{q}[1.2]$. Le modèle est représenté dans la
   \olref{fig:counter-Diamond} ; on peut vérifier qu'il réfute
   $(\Diamond p \land \Diamond q) \lif \Diamond (p \land q)$.
   \begin{figure}
   \begin{center}
     \begin{tikzpicture}[modal]
-      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$}; 
+      \node[world] (w1) [label={[align=right]right:\mFalse{p}\\ \mFalse{q}}]{$1$};
       \node[world] (w2) [label={[align=right]right:\mTrue{p}\\ \mFalse{q}},
-        above left=of w1]{$1.1$}; 
+        above left=of w1]{$1.1$};
       \node[world] (w3) [label={[align=right]right:\mFalse{p}\\ \mTrue{q}},
         above right=of w1] {$1.2$};
       \draw[->] (w1) to (w2);
@@ -305,6 +305,6 @@
     \Diamond (p \land q)$.}
   \ollabel{fig:counter-Diamond}
 \end{figure}
-\end{ex}          
+\end{ex}
 }
 \end{document}

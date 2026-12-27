@@ -13,14 +13,15 @@
 La méthode de la \olref[acc]{sec} ne fonctionne pas pour les modèles
 euclidiens, ni pour les modèles à la fois sériels et euclidiens.
 Considérons le modèle en haut de la \olref{fig:ser-eucl} : il est à la
-fois euclidien et sériel. Soit $\Gamma = \{p, \Box p \}$. Dans une
+fois euclidien et sériel. Soit
+\iftag{prvBox}{$\Gamma = \{p, \Box p \}$}{$\Gamma = \{p, \lnot p, \Diamond\lnot p, \Box p\}$}. Dans une
 filtration par $\Gamma$, on a $[w_1] = [w_3]$, car $w_1$ et $w_3$
 sont les seuls mondes qui s'accordent sur~$\Gamma$. Toute filtration
 doit aussi conserver les flèches héritées de $\mModel{M}$, comme dans la
 \olref{fig:ser-eucl2}. Ce modèle n'est pas euclidien. De plus, nous ne
 pouvons pas lui ajouter des flèches pour le rendre euclidien. Il
 faudrait ajouter des doubles flèches entre $[w_2]$ et $[w_4]$, puis
-aussi entre $w_2$ et~$w_5$. Or $\Box p$ est censée être vraie en~$w_2$,
+aussi entre $[w_2]$ et~$[w_5]$. Or $\Box p$ est censée être vraie en~$w_2$,
 tandis que $p$ est fausse en~$w_5$.
 
 \begin{figure}[htpb]
@@ -68,6 +69,7 @@ tandis que $p$ est fausse en~$w_5$.
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
            right=of w1, yshift=1.5cm] {$[w_2]$};
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},

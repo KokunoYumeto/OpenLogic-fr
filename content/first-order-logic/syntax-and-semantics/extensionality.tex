@@ -14,7 +14,7 @@
 L'extensionalité, parfois appelée pertinence, s'exprime
 informellement ainsi : les seuls facteurs qui influent sur la
 satisfaction d'!!a{formula}~$!A$ dans !!a{structure}~$\Struct M$
-relativement à une assignation de variables~$s$ sont la taille du
+relativement à une assignation de variables~$s$ sont le
 !!{domain} et les valeurs que~$\Struct M$ et~$s$ attribuent aux
 éléments du langage qui apparaissent effectivement dans~$!A$.
 
@@ -37,7 +37,8 @@ s'accordent aussi sur la vérité de~$!A$.
 \end{prop}
 
 \begin{proof}
-  Montrons d'abord, par induction sur~$t$, que pour tout terme,
+  Montrons d'abord, par induction sur~$t$, que pour tout terme dont les
+  !!{constant}s et les !!{function}s figurent dans~$!A$,
   $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$. Démontrons ensuite la
   proposition par induction sur~$!A$, en utilisant ce résultat
   dans le cas de base où $!A$ est atomique.

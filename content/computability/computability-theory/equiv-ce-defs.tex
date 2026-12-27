@@ -62,7 +62,7 @@ partielle $\cfind{e}$. Si $S$ est vide, c'est fini.
 Sinon, soit $a$ un élément quelconque de~$S$. Par le théorème de forme
 normale de Kleene, on peut écrire
 \[
-\cfind{e}(x) = U(\umin{s}{T(e, x, s)}).
+\cfind{e}(x) \simeq U(\umin{s}{T(e, x, s)}).
 \]
 En particulier, $\cfind{e}(x) \fdefined$ et $= y$
 si et seulement s'il existe un~$s$ tel que $T(e,x,s)$
@@ -75,8 +75,7 @@ f(z) = \begin{cases}
 \]
 La fonction $f$ est récursive primitive, puisque
 $T$ et~$U$ le sont. \iftag{TMs}{En termes de machines
-  de Turing, si $z$ code une paire $\tuple{(z)_0, (z)_1}$
-  telle que $(z)_1$ décrit
+  de Turing, si $(z)_1$ décrit
   un calcul qui s'arrête pour la machine~$M_e$ sur
   l'entrée $(z)_0$, alors $f$ renvoie la sortie de ce
   calcul; sinon, elle renvoie~$a$.}{}
@@ -88,7 +87,8 @@ Alors $y$ est dans l'image de $\cfind{e}$, donc il existe $x$ et~$s$
 tels que $T(e,x,s)$ et $U(s)=y$; on a donc $y=f(\tuple{x,s})$.
 Réciproquement, supposons que $y$ soit dans l'image de~$f$. Alors
 soit $y=a$, soit il existe un~$z$ tel que $T(e,(z)_0,(z)_1)$ et
-$U((z)_1)=y$. Puisque, dans ce dernier cas, $\cfind{e}(x) \fdefined = y$,
+$U((z)_1)=y$. Puisque, dans ce dernier cas, $\cfind{e}((z)_0) \fdefined =
+y$,
 dans les deux cas, $y$ appartient à~$S$.
 
 (La notation $\cfind{e}(x) \fdefined = y$ signifie

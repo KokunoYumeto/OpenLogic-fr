@@ -88,9 +88,14 @@ En particulier,
 Autrement dit, $\tuple{x,y}\in K_0$ si et seulement si
 $s(e,x,y)\in K_1$. Ainsi, la fonction $g$ définie par
 \[
-g(w) = s(e,(w)_0,(w)_1)
+g(w) = \begin{cases}
+s(e,(w)_0,(w)_1) & \text{si $w = \tuple{(w)_0, (w)_1}$}\\
+a & \text{sinon,}
+\end{cases}
 \]
-est une réduction de $K_0$ à~$K_1$.
+où $a$ est un indice de la fonction qui n'est définie nulle part,
+est une réduction de $K_0$ à~$K_1$. (Si $w$ ne code pas une paire,
+alors $w \notin K_0$ et $g(w) = a \notin K_1$.)
 \end{proof}
 
 \end{document}

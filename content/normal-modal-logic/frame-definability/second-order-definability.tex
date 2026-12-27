@@ -25,10 +25,11 @@ présente dans~$!A$.
 
 \begin{defn}
   La \emph{traduction standard}~$\ST_x(!A)$ est définie par récurrence
-  comme suit :
+  comme suit. Dans les clauses modales, on choisit une !!{variable}~$y$
+  nouvelle, en renommant au besoin les !!{variable}s liées :
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
-  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$.}}{}
   \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$.}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$.}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
@@ -92,7 +93,8 @@ modèle modal et celle de $\ST_x(!A)$ dans la
 
 \begin{proof}
   $\Sat{F'}{!A'}$ si et seulement si, pour toute
-  !!{structure}~$\mModel{M'}$ où $\Assign{P_i}{M'} \subseteq W$
+  expansion~$\Struct{M'}$ de~$\Struct{F'}$, avec $\Domain{M'}=W$ et
+  $\Assign{Q}{M'}=R$, où $\Assign{P_i}{M'} \subseteq W$
   pour $i = 1$, \dots,~$n$ et pour
   toute affectation~$s$ telle que $s(x) \in W$,
   $\Sat{M'}{\ST_x(!A)}[s]$. D'après la \olref{prop:st}, cela revient à
@@ -105,7 +107,7 @@ modèle modal et celle de $\ST_x(!A)$ dans la
   Une classe~$\mClass{F}$ de cadres est \emph{définissable au second
   ordre} s'il existe un !!{sentence}~$!A$ dans le langage du second
   ordre ayant un seul !!{predicate} binaire~$P$ et dont tous les
-  quantificateurs portent sur des variables
+  quantificateurs du second ordre portent sur des variables
   d'ensembles unaires, tel que
   $\mModel{F} = \tuple{W, R} \in \mClass{F}$ si et seulement si
   $\Sat{M}{!A}$ dans la !!{structure}~$\Struct{M}$ où
@@ -138,9 +140,10 @@ Supposons d'abord que l'énoncé du second ordre soit vrai dans une
 quantifiés, la suite vaut pour tout $x \in W$ et tout ensemble
 $X \subseteq W$, notamment pour $\Setabs{z}{Rxz}$, où
 $R = \Assign{Q}{M}$. Pour toute affectation~$s$ telle que
-$s(x) \in W$ et $s(X) = \Setabs{z}{Rxz}$, nous avons donc
+$s(x) \in W$ et $s(X) =
+\Setabs{z}{R s(x) z}$, nous avons donc
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
-    \Atom{X}{y})] \lif \Atom{X}{x}}$. Par le choix de $s(X)$,
+    \Atom{X}{y})] \lif \Atom{X}{x}}[s]$. Par le choix de $s(X)$,
 cela revient à
 $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
     \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$.

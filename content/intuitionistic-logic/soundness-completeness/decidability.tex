@@ -23,27 +23,25 @@ dont l'ensemble des mondes est fini.
 
 \begin{proof}
   Supposons $\mModel{M}=\tuple{W, R, V}$ tel que $\mSat/{M}{!A}$ et soit
-  $P$ l'ensemble des !!{propositional variable}s apparaissant dans~$!A$.
+  $\Sigma$ l'ensemble des !!{subformula}s de~$!A$.
   Définissons $\mModel{M'}=\tuple{W', R', V'}$ en posant
-  $W' = \Setabs{[w]}{w \in W}$, où $[w] = \Setabs{p \in P}{w \in V(p)}$,
+  $W' = \Setabs{[w]}{w \in W}$, où $[w] = \Setabs{!B \in \Sigma}{\mSat{M}{!B}[w]}$,
   en prenant pour $R'$ la relation d'inclusion et en posant
   $V'(p)=\Setabs{[w]}{p \in [w]}$. Il devrait être clair que $W'$ est un ensemble
   fini et que $\mModel{M'}$ est !!a{relational model}.
 
-  On peut montrer, par induction sur~$!A$, que
+  On peut montrer, par induction sur~$!B$, que
   \[
-    \mSat{M}{!A}[w] \text{ si et seulement si } \mSat{M'}{!A}[{[w]}]
+    \mSat{M}{!B}[w] \text{ si et seulement si } \mSat{M'}{!B}[{[w]}]
   \]
-  pour toutes les !!{formula}s $!A$ ne contenant que des
-  !!{propositional variable}s de~$P$. Cela est laissé en exercice au
+  pour toute !!{formula} $!B \in \Sigma$. Cela est laissé en exercice au
   lecteur.
 \end{proof}
 
 \begin{prob}
 Achevez la preuve du \olref[int][sc][dec]{thm:decidability} en montrant
-que $\mSat{M,w}{!A}$ si et seulement si $\mSat{M',[w]}{!A}$ pour toutes
-les !!{formula}s~$!A$ ne contenant que des variables propositionnelles
-de~$P$.
+que $\mSat{M,w}{!B}$ si et seulement si $\mSat{M',[w]}{!B}$ pour toute
+!!{formula} $!B \in \Sigma$.
 \end{prob}
 
 Du \olref{thm:decidability}, il s'ensuit qu'il existe un algorithme pour

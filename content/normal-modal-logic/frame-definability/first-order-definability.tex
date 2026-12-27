@@ -70,7 +70,8 @@ Considérons alors l'ensemble de !!{formula}s
 \]
 Tout sous-ensemble fini de $\Gamma$ est satisfaisable : soit $k$ le
 plus grand entier tel que $!A_k$ appartienne au sous-ensemble,
-$\Domain{M_k} = \{1, \dots, k\}$, $\Assign{a_i}{M_k} = i$, et
+$\Domain{M_k} = \{1, \dots, k\}$, $\Assign{a_i}{M_k} = i$ si $i \le k$ et
+$\Assign{a_i}{M_k} = 1$ si $i > k$, et
 $\Assign{Q}{M_k} = <$. Puisque $<$ sur $\{1, \dots, k\}$ est
 transitive et inversement bien fondée, $\Sat{M_k}{!F}$.
 Par construction, $\Sat{M_k}{!A_i}$ pour tout $i \le k$.

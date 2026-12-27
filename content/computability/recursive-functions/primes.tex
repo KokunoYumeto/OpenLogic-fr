@@ -15,9 +15,9 @@ usuelles sont récursives primitives. Considérons, par exemple,
 la relation « $x$ divise $y$ », notée $x \mid y$. La relation $x \mid y$
 vaut si la division de $y$ par~$x$ est possible sans reste, c'est-à-dire si
 $y$ est un multiple entier de~$x$. (Si elle ne vaut pas, c'est-à-dire si le
-reste en divisant $x$ par $y$ est $> 0$, nous écrivons $x \nmid y$.)
+reste en divisant $y$ par $x$ est $> 0$, nous écrivons $x \nmid y$.)
 Autrement dit, $x \mid y$ si et seulement s'il existe un~$z$ tel que
-$x \cdot z = y$. Manifestement, un tel~$z$, s'il existe, doit être $\leq y$.
+$x \cdot z = y$. Manifestement, s'il existe un tel~$z$, il en existe un qui est $\leq y$.
 Ainsi, nous avons que $x \mid y$ si et seulement s'il existe un $z \le y$
 tel que $x \cdot z = y$. Nous pouvons définir la relation $x \mid y$ par
 quantification existentielle bornée à partir de $=$ et de la multiplication par :
@@ -68,7 +68,8 @@ que $\fn{nextPrime}(x)$, puis $p(x)$, sont récursives
 primitives, et non simplement calculables.
 
 (Si vous êtes curieux, voici une preuve rapide du théorème d'Euclide.
-Supposons que $p_n$ soit le plus grand nombre premier $\le x$ et
+Pour $x=0$ ou $x=1$, le nombre premier $2$ possède la propriété requise.
+Sinon, supposons que $p_n$ soit le plus grand nombre premier $\le x$ et
 considérons le produit $p = p_0 \cdot p_1 \cdot \dots \cdot p_n$
 de tous les nombres premiers~$\le x$. Soit $p+1$ est premier, soit
 il existe un nombre premier entre $x$ et~$p+1$. Pourquoi ?

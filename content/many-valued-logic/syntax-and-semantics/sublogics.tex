@@ -50,7 +50,7 @@ fonctions de vérité vérifient :
    =\tf{\lif}[\LogCL](x,y)$,
   si $x, y \in \{\True, \False\}$.
 \end{enumerate}
-Alors, pour toute valuation $\pAssign v$ dans~$V$ telle que $\pAssign v(p) \in \{\True,\False\}$, $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$.
+Alors, pour toute valuation $\pAssign v$ dans~$V$ telle que $\pAssign v(p) \in \{\True,\False\}$ pour toute !!{propositional variable}~$p$, on a $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$ pour toute !!{formula}~$!A$ construite à partir de !!{propositional variable}s au moyen de ces seuls connecteurs.
 \end{prop}
 
 \begin{proof}
@@ -113,8 +113,8 @@ de~$\Log L$. Par la
 pour tout $!A \in \Gamma$ et
 $\pValue v[\Log L](!B) = \False$. Comme $\True\in V^+$
 et $\False\notin V^+$, cela signifie que
-$\pAssign v \Entails[\Log L] \Gamma$ et
-$\pAssign v \Entails/[\Log L] !B$.
+$\pSat{v}{\Gamma}[\Log L]$ et
+$\pSat/{v}{!B}[\Log L]$.
 Donc $\Gamma\Entails/[\Log L] !B$.
 \end{proof}
 

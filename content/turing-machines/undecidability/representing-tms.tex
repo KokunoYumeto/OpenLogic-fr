@@ -118,7 +118,7 @@ sont les suivants :
   suivante :
 
 Dans ce qui suit, $!A(x,y)$ désigne la conjonction, pour tous les
-symboles $\sigma\in\Sigma$, des !!{sentence}s de la forme
+symboles $\sigma\in\Sigma$, des !!{formula}s de la forme
 \[
 \lforall[z][
   (((z<x\lor x<z)\land\Obj S_\sigma(z,y))
@@ -147,15 +147,14 @@ contient le même symbole qu'après~$y$ étapes.
   $\delta(q_i,\sigma)=\tuple{q_j,\sigma',\TMleft}$,
   l'!!{sentence} :
 \begin{align*}
-& \lforall[x][\lforall[y][(
-  (\Obj Q_{q_i}(x',y)\land\Obj S_{\sigma}(x',y))\lif {}]]\\
-&\qquad (\Obj Q_{q_j}(x,y')\land\Obj S_{\sigma'}(x',y')
-  \land !A(x,y)))\land {}\\
-& \lforall[y][(
-  (\Obj Q_{q_i}(\num{0},y)\land\Obj S_{\sigma}(\num{0},y))\lif {}]\\
-&\qquad (\Obj Q_{q_j}(\num{0},y')
-  \land\Obj S_{\sigma'}(\num{0},y')
-  \land !A(\num{0},y)))
+& \lforall[x][\lforall[y][
+    ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
+& \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
+!A(x', y))) \land {}\\
+& \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
+    y)) \lif {}]\\
+& \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
+  y') \land !A(\num{0}, y)))
 \end{align*}
 Prenons un moment pour réfléchir à ce fonctionnement : cette fois, nous ne partons pas
 de « si la tête lit la case~$x$\dots », mais de « si la tête lit la case~$x+1$\dots ».

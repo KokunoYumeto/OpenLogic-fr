@@ -13,7 +13,7 @@
 L'une des premières propositions de
 logique plurivalente élaborées et
 publiées est due au philosophe
-polonais Jan \L ukasiewicz, en 1921.
+polonais Jan \L ukasiewicz, en 1920.
 Il s'inspirait du problème de la
 bataille navale d'Aristote : il semble
 que, \emph{aujourd'hui}, la phrase
@@ -81,7 +81,8 @@ vraie ou fausse. Nous posons donc
 En revanche, si l'autre membre est
 faux, la conjonction ne pourra pas
 devenir vraie; ainsi,
-\[\tf{\land}(\False, \Undef) = \tf{\land}(\False, \Undef) = \False.\]
+\[\tf{\land}(\False, \Undef) =
+\tf{\land}(\Undef, \False) = \False.\]
 Lorsque les arguments ont déjà une
 valeur fixée, $\True$ ou $\False$,
 les autres valeurs coïncident avec
@@ -120,7 +121,7 @@ La logique à trois valeurs de
 \L ukasiewicz est définie par la matrice
 suivante :
 \begin{enumerate}
-  \item Le langage propositionnel usuel $\Lang L_0$ avec $\lnot$,
+  \item Le sous-langage de~$\Lang L_0$ contenant uniquement $\lnot$,
   $\land$, $\lor$ et $\lif$.
   \item L'ensemble des valeurs de vérité
   $V=\{\True,\Undef,\False\}$.
@@ -327,7 +328,8 @@ impossible : $\lnot\Diamond
 (p\land\lnot p)$ devrait donc être
 une tautologie. Pourtant, si
 $\pAssign v(p) = \Undef$, alors
-$\pValue v(\lnot \Diamond(p \land \lnot p)) = \Undef$.
+$\pValue v(\lnot \Diamond(p \land \lnot p)) =
+\False$.
 Bien que \L ukasiewicz eût raison de penser que deux valeurs de vérité
 ne suffisent pas pour rendre compte des distinctions modales telles que
 la possibilité et la nécessité, introduire une troisième valeur de vérité

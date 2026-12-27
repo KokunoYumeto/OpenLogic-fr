@@ -10,9 +10,9 @@
 
 \olsection{Substitution simultanée}
 
-Une \emph{instance} d'!!a{formula}~$!A$ s'obtient en remplaçant
-toutes les occurrences d'une !!{propositional variable} dans~$!A$
-par une autre !!{formula}. Nous parlerons souvent d'instances de
+Une \emph{instance} d'!!a{formula}~$!A$ s'obtient en remplaçant simultanément
+toutes les occurrences d'une ou de plusieurs !!{propositional variable}s
+dans~$!A$ par des !!{formula}s correspondantes. Nous parlerons souvent d'instances de
 !!{formula}s, aussi bien à propos de la validité que de
 la !!{derivability}. Il est donc utile de définir précisément cette
 notion.
@@ -90,13 +90,13 @@ notion.
       exemple $\SSubst{!A}{\subst{!D_1}{p_1}, \subst{!D_2}{p_2}}$
       ci-dessus avec $\Subst{(\Subst{!A}{!D_1}{p_1})}{!D_2}{p_2}$,
       qui vaut :}
-    \Diamond(p_2 \lif p_3) & \Subst{\lif \Box(\Diamond(p_2 \lif p_3) \land p_2)}{\lnot\Box p_1}{p_2}, \text{ c'est-à-dire}\\
+    & \Subst{(\Diamond(p_2 \lif p_3) \lif \Box(\Diamond(p_2 \lif p_3) \land p_2))}{\lnot\Box p_1}{p_2}, \text{ c'est-à-dire}\\
     \Diamond(\lnot\Box p_1 \lif p_3) &
     \lif \Box(\Diamond(\lnot\Box p_1
     \lif p_3) \land \lnot\Box p_1)\\
     \intertext{et avec
       $\Subst{(\Subst{!A}{!D_2}{p_2})}{!D_1}{p_1}$ :}
-    p_1 & \lif \Subst{\Box(p_1 \land \lnot\Box p_1)}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ c'est-à-dire}\\
+    & \Subst{(p_1 \lif \Box(p_1 \land \lnot\Box p_1))}{\Diamond(p_2 \lif p_3)}{p_1}, \text{ c'est-à-dire}\\
     \Diamond(p_2 \lif p_3) &
     \lif \Box(\Diamond(p_2
     \lif p_3) \land \lnot\Box\Diamond(p_2 \lif p_3)).

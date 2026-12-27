@@ -40,7 +40,7 @@ comportement, procédons comme suit :
     \item Sa fonction de transition est la fonction~$\delta''$ donnée par :
     \[\delta''(q,\sigma) =
     \begin{cases}
-      \delta(q,\sigma) & \text{si $q\in Q$}\\
+      \delta(q,\sigma) & \text{si $q\in Q$ et $\delta(q,\sigma)$ est définie}\\
       \delta'(q,\sigma) & \text{si $q\in Q'$}\\
       \tuple{q_0',\sigma,\TMstay} & \text{si $q\in Q$ et
       $\delta(q,\sigma)$ est indéfinie}
@@ -162,7 +162,8 @@ Le diagramme complet est donné dans la
     Si~$M$ et~$M'$ sont disciplinées et calculent respectivement
     $f\colon\Nat^k\to\Nat$ et
     $f'\colon\Nat\to\Nat$, alors $M\frown M'$
-    est disciplinée et calcule~$\comp{f}{f'}$.
+    calcule~$\comp{f}{f'}$. Si~$M$ et~$M'$ ont le même alphabet de ruban,
+    $M\frown M'$ est elle aussi disciplinée.
 \end{prop}
 
 \begin{proof}
@@ -171,7 +172,7 @@ Le diagramme complet est donné dans la
     la case~$1$. Si l'on passe alors à l'état initial
     de~$M'$, la machine s'arrête avec la sortie
     $f'(m)$, de nouveau sur la case~$1$.
-    Les autres conditions de la
+    Si les alphabets de ruban coïncident, les autres conditions de la
     \olref[dis]{defn:disciplined} sont également satisfaites.
 \end{proof}
 
