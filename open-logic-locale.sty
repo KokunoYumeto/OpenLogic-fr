@@ -26,6 +26,11 @@
 \setlocalecaption{french}{instigator}{Initiative du projet}
 \setlocalecaption{french}{editorialboard}{Comité éditorial}
 \setlocalecaption{french}{contributors}{Contributions}
+% Table des matières : depuis sa version 4.1 (2026), babel-french prend pour un numéro de partie tout numéro qui contient
+% une majuscule, et « A.1 » y devient « partie ». La classe memoir écrit les parties avec \partnumberline, que
+% babel-french traduit aussi (« Première partie ») ; \numberline reprend donc ici sa définition d'origine.
+% Avec une version plus ancienne de babel-french, cette ligne ne fait rien.
+\AtBeginDocument{\ifdefined\numberlineORI\let\numberline\numberlineORI\fi}
 % Noms des renvois. Les textes emploient \zcref et \zcpageref. Ces lignes conviennent aux deux versions de
 % sty/open-logic.sty : avec zref-clever, les noms sont déclarés ici ; avec cleveref, \zcref est transmis à cleveref.
 \ifdefined\zcsetup
