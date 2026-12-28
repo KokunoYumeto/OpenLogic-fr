@@ -199,8 +199,6 @@ Voici donc \emph{tous} les axiomes que nous examinerons dans la
 le souci de la lisibilité guide le choix des minuscules et des
 majuscules.
 
-\begingroup
-\tcbset{defstyle/.append style={breakable=false}}
 \begin{defish}
 \emph{Extensionnalité.}
 \[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
@@ -275,7 +273,6 @@ autrement dit, $\Setabs{x\in A}{\phi(x)}$ existe pour tout ensemble~$A$.
 autrement dit, $\Setabs{y}{(\exists x\in A)\phi(x,y)}$ existe pour
 tout $A$ dès lors que $\phi$ est «~fonctionnelle~».
 \end{defish}
-\endgroup
 
 Dans les deux schémas, les formules peuvent contenir des paramètres.
 De fait, nous convenons dans toute la \olref[sth][][]{part} que
@@ -363,4 +360,4 @@ fécondes.
 \bibliographystyle{../../bib/natbib-oup-fr}
 \bibliography{\olpath/bib/open-logic,../../bib/open-logic-fr}
 
-\input{../../content/open-logic-about}
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

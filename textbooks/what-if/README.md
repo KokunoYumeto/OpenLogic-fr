@@ -29,7 +29,7 @@ Le fichier `wi-screen.tex` produit la version en couleur pour l’écran, avec d
 
 ## Licence
 
-_Et si ?_ reprend _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_, d’[Audrey Yap](https://audreysh.wordpress.com/) et [Richard Zach](https://richardzach.org/), diffusé sous [licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). La traduction française a été produite par intelligence artificielle (collection KokunoYumeto) et est diffusée sous la même licence. Elle suit le texte anglais au [commit 0c87d6b9](https://github.com/OpenLogicProject/OpenLogic/tree/0c87d6b912a97f6d74dff9e9425ff52f7fa39bbb). Les textes propres au livre ont été traduits par Claude Opus 5.5 (Anthropic) à l’effort xhigh ; les modèles qui ont traduit les chapitres sont nommés dans le [README de la traduction](https://github.com/KokunoYumeto/OpenLogic-fr#readme).
+_Et si ?_ reprend _[What If?](https://builds.openlogicproject.org/textbooks/what-if/)_, d’[Audrey Yap](https://audreysh.wordpress.com/) et [Richard Zach](https://richardzach.org/), diffusé sous [licence Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). La traduction française a été produite par intelligence artificielle (collection KokunoYumeto) et est diffusée sous la même licence. Elle suit le texte anglais au commit indiqué dans le README de la traduction. Les textes propres au livre ont été traduits par Claude Opus 5.5 (Anthropic) à l’effort xhigh ; les modèles qui ont traduit les chapitres sont nommés dans le [README de la traduction](https://github.com/KokunoYumeto/OpenLogic-fr#readme).
 
 ---
 title: 'Et si ? Introduction libre aux logiques non classiques'

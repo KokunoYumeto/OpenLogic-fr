@@ -1,27 +1,48 @@
-\input{../polices}
+% settheory-print.tex
+
+% driver file settheory-print.tex to produce the Set Theory textbook
+% on Crown Quarto stock for printing (KDP).
+
 % LuaLaTeX: the PDF version that pdfx needs, set before the class is loaded
 \RequirePackage{luatex85}
+% the fonts of the French textbooks
+\input{../polices}
+
 \pdfminorversion=3
 \documentclass[print]{../../../../sty/open-logic-book}
-\newcommand*{\olpath}{../../../..}
+
+%\usepackage[nonumberlist,toc,style=index]{glossaries}
+%\makeglossaries
+
+% \olpath has to point to the location of the OLP main
+% directory/folder.  We're compiling from subdirectory
+% courses/set-theory/, so the main directory is two
+% levels up.
+
+\newcommand{\olpath}{../../../..}
+
 \newcommand*{\ollangid}{fr}
 \newcommand*{\ollanguage}{french}
 \def\oljobname{settheory}
+
+% load all the Open Logic definitions. This will also load the
+% local definitions in bd-config.sty
+
 \input{\olpath/sty/open-logic.sty}
+
 \input{settheory-metadata}
+
 \input{\olpath/sty/open-logic-defer.sty}
-\input{../manuel}
-\excludeenv{editorial}
-\OLPbookformat{9.69in}{7.44in}{90pt}{1.3}
-% Intérieur sans fond perdu. Le format fini coïncide avec celui de la page.
-\makeatletter
-\pdfpagesattr{%
- /MediaBox[0 0 535.68 697.68] /BleedBox[0 0 535.68 697.68]
- /CropBox[0 0 535.68 697.68] /TrimBox[0 0 535.68 697.68]}
-\makeatother
+
+% end preamble
 
 \begin{document}
+
+\excludeenv{editorial}
+
+% Now load the actual text
+
 \input{settheory}
 
-\cleardoublepage
 \end{document}
+
