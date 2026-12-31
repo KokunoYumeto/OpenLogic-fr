@@ -10,6 +10,16 @@
 
 \olsection{Substitution}
 
+Les !!{variable}s et les termes désignent tous deux des objets ; il est donc
+naturel d'envisager de remplacer des !!{variable}s par des termes. Mais nous
+devons être prudents : nous ne pouvons pas remplacer n'importe quelle
+!!{variable} figurant dans !!a{formula} par n'importe quel terme. Évidemment,
+nous ne devons remplacer que les occurrences libres de !!{variable}s. Mais
+nous devons aussi éviter qu'!!a{variable} d'un terme introduit en remplacement
+ne soit liée par un quantificateur de la !!{formula} dans laquelle nous
+insérons ce terme. Le remplacement (prudent) d'!!a{variable} dans !!a{formula}
+effectué de sorte que cela ne se produise pas est appelé \emph{substitution}.
+
 \begin{defn}[Substitution dans un terme]
 Nous définissons récursivement $\Subst{s}{t}{x}$, le résultat de la
 \emph{substitution} de~$t$ à chaque occurrence de~$x$ dans~$s$ :

@@ -65,9 +65,12 @@ ces résultats facilitent l'établissement de la !!{derivability}.
 \end{prop}
 
 \begin{proof}
+Ce qui suit n'est pas à proprement parler une dérivation, puisque nous y
+utilisons les règles dérivées. Nous l'indiquons en plaçant $\Log{K} \Proves$
+en début de ligne.
   \begin{derivation}
-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
   \end{derivation}
 \end{proof}
@@ -96,8 +99,8 @@ signalerons les applications de la \olref{prop:rewriting} par
 $!C(!A)$ par~$!C(!B)$. Autrement dit, « $!B$ à la place de $!A$ »
 abrège :
   \begin{derivation}
-    & $\Proves !C(!A)$ \\
-    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!A)$ \\*
+    & $\Proves !A \liff !B$\\*
     & $\Proves !C(!B)$ & par la \olref{prop:rewriting}
   \end{derivation}
 Par exemple :
@@ -107,16 +110,17 @@ Par exemple :
 \end{prop}
 
 \begin{proof}
+  Nous utilisons de nouveau les règles dérivées :
   \iftag{prvDiamond}{% Diamond est primitif
   \begin{derivation}
     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
-    \Dual\\
-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    \Dual\\*
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ à la place de $\lnot\lnot p$\\
   \end{derivation}
   }{% Diamond est défini
   \begin{derivation}
-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ à la place de $\lnot\lnot p$\\
   \end{derivation}
   La !!{formula} de la ligne~$1$ est une instance de
@@ -130,8 +134,8 @@ Dans la !!{derivation} précédente, la dernière étape, « $p$ à la
 place de $\lnot\lnot p$ », abrège
   \begin{derivation}
     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
-    p$\\
-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    p$\\*
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & par la \olref{prop:rewriting}
   \end{derivation}
 Les rôles de $!C(q)$, $!A$ et $!B$ dans la \olref{prop:rewriting} sont
