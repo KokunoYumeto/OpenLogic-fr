@@ -103,7 +103,7 @@ puis raccordées au bord du carré par des segments !!{colorC}s.
 On voit ainsi le schéma général permettant de définir $h_{n+1}$ à
 partir de $h_n$. Enfin, nous définissons la courbe $h$ \emph{elle-même}
 comme la limite point par point de ces applications successives
-$h_1$, $h_2$, \dots\@ Autrement dit, pour chaque $x \in \unitsquare$ :
+$h_1$, $h_2$, \dots\@ Autrement dit, pour chaque $x \in \unitline$ :
 \begin{align*}
 	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
 \end{align*}
@@ -123,8 +123,10 @@ La distance maximale de tout point à $h$ est donc donnée par :
 \lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
 \]
 Autrement dit, tout point de $\unitsquare$ est à distance $0$ de~$h$.
-En d'autres termes, chaque point de $\unitsquare$ appartient \emph{à}
-la courbe. Donc $h$ remplit l'espace !{}
+Puisque $h$ est continue (comme nous allons le montrer), il s'ensuit que
+chaque point de $\unitsquare$ appartient \emph{à} la courbe.\footnote{L'image
+d'une application continue sur $\unitline$ est un ensemble fermé, et tout
+point à distance~$0$ d'un ensemble fermé lui appartient.} Donc $h$ remplit l'espace !{}
 
 Il reste à montrer que $h$ est bien une \emph{courbe}. Pour cela,
 nous devons définir cette notion. La définition moderne s'appuie sur
@@ -137,32 +139,34 @@ $\Real^2$.
 \end{defn}
 
 C'est assez intuitif : une courbe est, intuitivement, une application
-«~lisse~» qui applique un segment canonique sur le plan $\Real^2$.
+«~sans rupture~» qui envoie un segment canonique dans le plan $\Real^2$.
 Notre application, $h$, est bien une application de $\unitline$ dans
 $\Real^2$. Il suffit donc de montrer que $h$ est continue. Nous avons
 défini la continuité dans la \olref[limits]{sec} à l'aide de la
 notation $\epsilon$/$\delta$. En langage courant, nous voulons établir
-ceci : \emph{si vous choisissez un point $p$ dans $\unitsquare$, ainsi
+ceci : \emph{si vous choisissez un point $x_0$ dans $\unitline$, ainsi
 que n'importe quel niveau de précision voulu $\epsilon$, nous pouvons
-trouver une portion ouverte de $\unitline$ telle que, pour tout $x$
-dans cette portion ouverte, $h(x)$ soit à moins de $\epsilon$ de $p$.}
+trouver une portion ouverte de $\unitline$ autour de~$x_0$ telle que, pour tout $x$
+dans cette portion ouverte, $h(x)$ soit à moins de $\epsilon$ de $h(x_0)$.}
 
-Supposons donc que vous ayez choisi $p$ et $\epsilon$. Cela revient à
+Supposons donc que vous ayez choisi $x_0$ et $\epsilon$, et posons $p = h(x_0)$. Cela revient à
 tracer un cercle de centre $p$ et de rayon $\epsilon$ sur
 $\unitsquare$. (Le cercle peut déborder du bord de $\unitsquare$, mais
 cela n'a pas d'importance.) Rappelons maintenant que, lors de la
 description de la fonction $h_n$, nous avons tracé une grille
 $2^n \times 2^n$ sur $\unitsquare$. Il est évident que, aussi petit que
-soit $\epsilon$, il existe un $n$ tel qu'une cellule individuelle de
-la grille $2^n \times 2^n$ sur $\unitsquare$ soit entièrement contenue
+soit $\epsilon$, il existe un $n$ tel que, dans la grille $2^n \times 2^n$ sur $\unitsquare$,
+toute cellule contenant $p$ soit entièrement contenue
 dans le cercle de centre $p$ et de rayon $\epsilon$.
 
-Prenons donc ce $n$, et soit $I$ la plus grande portion ouverte de
-$\unitline$ que $h_n$ applique entièrement dans la cellule considérée.
-(Il est clair que $(a,b)$ existe, puisque nous avons déjà remarqué que
-$h_n$ traverse chaque cellule de la grille $2^n\times 2^n$.) Il suffit
+Prenons donc ce $n$, et soit $I$ une portion ouverte de $\unitline$ autour de~$x_0$ que $h_n$
+envoie entièrement dans une seule cellule de la grille ou, si $h_n$
+passe d'une cellule à la suivante en~$x_0$, entièrement dans la réunion
+de ces deux cellules. Il suffit
 maintenant de montrer que, dès que $x \in I$, le point $h(x)$ appartient
-à cette même cellule. Et pour \emph{cela}, il suffit de montrer que
+à la même cellule de la grille que $h_n(x)$. (Pour $x = x_0$, cela signifie
+que la cellule considérée, ou chacune des deux cellules, contient~$p$
+et se trouve donc à l'intérieur du cercle.) Et pour \emph{cela}, il suffit de montrer que
 $h_m(x)$ appartient à cette même cellule pour tout $m > n$. Mais c'est
 évident : si nous examinons ce qui se passe avec $h_m$ pour $m > n$,
 nous voyons qu'exactement la «~même partie~» de l'intervalle unité est
